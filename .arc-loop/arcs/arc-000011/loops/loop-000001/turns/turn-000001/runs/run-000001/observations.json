@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000011",
+  "assignmentSha256": "01ec834a1675c32cec92cdd97142d12fa1787ec20d3d8c4432ab1b860a966923",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/210fc75166b1e340985d3e996ca3b97e4f977c9d/src/modules/arc-outcome/index.ts — исходный путь, наблюдённый возврат синтетического теста приведён в observed.",
+      "id": "check-0001",
+      "observed": "В настоящем установленном 0.16.0 (Effect 4.2.1) корректный чтение отрицательного fixture отклонило reached (ARC_CRITERIA_NOT_EVIDENCED), но подставной disposable Store вернул подлинный FAIL при проверке и PASS при втором чтении; система приняла reached. Подлинный result остался FAILED, SHA256 0816499d255abc7f4463ded5295d86f249f3896154bafedd0db11e69f1e25612. Это дефект контракта чтения, не случай повреждения рабочих данных пользователя.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/210fc75166b1e340985d3e996ca3b97e4f977c9d/src/modules/inquiry/index.ts — на установленной версии прочитано и посчитано через инструментированный Store, полный счётчик в observed.",
+      "id": "check-0002",
+      "observed": "Две ссылки на один run потребовали 31 чтение шести файлов: arc 7, loop 6, plan 6, assignment 6, observations 4, result 2; независимый снимок не использовался. Обычный и непоследовательный проходы дали один счётчик.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/210fc75166b1e340985d3e996ca3b97e4f977c9d/src/modules/run/index.ts — исходник старой функции; native API испробованы на Effect 4.2.1.",
+      "id": "check-0003",
+      "observed": "Установленная версия 0.16.0; чистый Result-вычислитель ещё не поставлен (старый Effect.gen обёрнут Effect.runSync). Новая версия и историческая parity до изменения не оцениваются. Native Schema.fromJsonString принимает и стирает повторяющиеся JSON keys; Effect Hash возвращает число вместо SHA256.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
