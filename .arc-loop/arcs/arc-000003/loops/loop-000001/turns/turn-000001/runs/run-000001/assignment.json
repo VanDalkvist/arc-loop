@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000003",
+  "checks": [
+    {
+      "criterion": "Автор использует публичные типы и схему: роль guide/sensor/gate и способ computational/inferential независимы; неверная роль или перепутанные оси отвергаются до подключения, правильное объявление проходит.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Хост, пакет в дереве разработки и независимо установленный внешний пакет пользуются одним опубликованным контрактом. После переноса каталога поставщика агент находит и вызывает его через нативный интерфейс; в поставщике нет импорта внутренних Arc/Loop/Run/CLI.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Из одного определения получены проверяемые TypeScript-типы, runtime decoder и открытая JSON Schema. На показанном наборе корректные и ошибочные данные одинаково различимы опубликованной схемой и хостом; в MCP агент видит настоящий контракт входа, неверный ввод не вызывает поставщика.",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "cef1aeab40c7132eeb942d759c9bd60e6a5e913e16dd2d0ec334ed59f52b5d27"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "c1e70b99afefd1a80bf299c825e98706608b64b32c2b384de8f42f8cbace8fdd",
+  "revision": "3db8d14ea3a70ecdd5aa9607a588c97e31b3b9c6",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "Released Arc Loop 0.10.0 public SDK and two independently installed packages; public Arch Rules 7071d05cb9c099e42f3923111700401cc0dbfe65; native MCP from a clean project.",
+  "turnId": "turn-000001"
+}
