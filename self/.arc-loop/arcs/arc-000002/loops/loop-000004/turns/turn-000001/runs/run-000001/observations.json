@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000002",
+  "assignmentSha256": "3584bbad2ee37b8aeaa326287796e71e5fe2944b2e49e10ca4732cd96ac2f0f0",
+  "checks": [
+    {
+      "evidence": "self/evidence/instrument-review/observations.json#/checks/check-0001",
+      "id": "check-0001",
+      "observed": "Новый Run в отдельном Git-каталоге записал Git измерителя 79efd77 и предмет VanDalkvist/arc-loop@a688ee2 как разные ревизии. Собственный HEAD каталога вызова отличался от обоих. Измерялось реальное значение --version исходного checkout.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "self/evidence/instrument-review/observations.json#/checks/check-0002",
+      "id": "check-0002",
+      "observed": "Изменённый локальный измеритель отказался пересчитывать и записывать прежний возврат (INSTRUMENT_MISMATCH), показал прежний SATISFIED как HISTORICAL. То же наблюдение по-новому было записано как FAILED только в новом run. Байты первого комплекта совпали.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "self/evidence/instrument-review/observations.json#/checks/check-0003",
+      "id": "check-0003",
+      "observed": "В публичном checkout до и после чтения совпали 41 первичный JSON. Четыре исходных результата старой арки и четыре записи памяти доступны как HISTORICAL, instrument неизвестен; старый 0.2.0 воспроизвёл прежний FAILED, новый отказался присвоить ему свою оценку.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "self/evidence/instrument-review/observations.json#/checks/check-0004",
+      "id": "check-0004",
+      "observed": "В чистом источнике кандидата TypeScript завершился с кодом 0 и штатные 12/12 тестов прошли. Прямой вызов CLI, восстановление и негативный контроль не потребовали диспетчера версий. Принятие версии сохраняется отдельным решением.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000004",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

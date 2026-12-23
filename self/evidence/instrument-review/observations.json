@@ -1,0 +1,67 @@
+{
+  "archive": {
+    "archivedReadByOriginal": "FAILED",
+    "historicalMeterUnknownForAll": true,
+    "historicalRunStatuses": [
+      "FAILED",
+      "SATISFIED",
+      "FAILED",
+      "SATISFIED"
+    ],
+    "identicalExistingJsonFiles": 41,
+    "newEvaluatorReplay": "INSTRUMENT_MISMATCH",
+    "originalArcRuns": 4,
+    "sourceLinkedMemories": 4
+  },
+  "candidate": {
+    "revision": "79efd770ef337d086b739b0a1bc688c62bba2c4d",
+    "version": "0.3.0"
+  },
+  "checks": {
+    "check-0001": {
+      "actual": "Новый Run в отдельном Git-каталоге записал Git измерителя 79efd77 и предмет VanDalkvist/arc-loop@a688ee2 как разные ревизии. Собственный HEAD каталога вызова отличался от обоих. Измерялось реальное значение --version исходного checkout.",
+      "state": "PASS"
+    },
+    "check-0002": {
+      "actual": "Изменённый локальный измеритель отказался пересчитывать и записывать прежний возврат (INSTRUMENT_MISMATCH), показал прежний SATISFIED как HISTORICAL. То же наблюдение по-новому было записано как FAILED только в новом run. Байты первого комплекта совпали.",
+      "state": "PASS"
+    },
+    "check-0003": {
+      "actual": "В публичном checkout до и после чтения совпали 41 первичный JSON. Четыре исходных результата старой арки и четыре записи памяти доступны как HISTORICAL, instrument неизвестен; старый 0.2.0 воспроизвёл прежний FAILED, новый отказался присвоить ему свою оценку.",
+      "state": "PASS"
+    },
+    "check-0004": {
+      "actual": "В чистом источнике кандидата TypeScript завершился с кодом 0 и штатные 12/12 тестов прошли. Прямой вызов CLI, восстановление и негативный контроль не потребовали диспетчера версий. Принятие версии сохраняется отдельным решением.",
+      "state": "PASS"
+    }
+  },
+  "crossRevision": {
+    "differentPolicyResultOnNewRun": "FAILED",
+    "differentPolicyWasALocalControl": true,
+    "measuringGitRevision": "79efd770ef337d086b739b0a1bc688c62bba2c4d",
+    "measuringSourceSha256": "ad6ea58349a0cf762865879d1b76c72224746138f172ffca89d32c4cf315bb92",
+    "observedVersion": "0.2.0",
+    "originalBytesUnchanged": true,
+    "originalResult": "SATISFIED",
+    "otherMeterHistory": {
+      "state": "HISTORICAL",
+      "status": "SATISFIED"
+    },
+    "otherMeterVerification": "INSTRUMENT_MISMATCH",
+    "otherMeterWrite": "INSTRUMENT_MISMATCH",
+    "subjectRepository": "VanDalkvist/arc-loop",
+    "subjectRevision": "a688ee253661ecb4e008f7841454dd0c6ddbbf28",
+    "unrelatedConsumerGitRevision": "2c84884d4a09031b9405dbf96a5cd110b4b47e68"
+  },
+  "limits": "Тестируется контракт и сохранение фактов на локальном POSIX checkout; это не внешний бизнес-кейс, не аттестация ОС или установленных зависимостей и не автоматическое разрешение на продвижение.",
+  "suite": {
+    "failed": 0,
+    "passed": 12,
+    "testExit": 0,
+    "typecheckExit": 0
+  },
+  "tool": {
+    "revision": "a688ee253661ecb4e008f7841454dd0c6ddbbf28",
+    "version": "0.2.0"
+  }
+}
