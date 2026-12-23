@@ -117,20 +117,23 @@ export function createCli({
         }),
     });
   const lessons = Cli.create("memory", {
-    description:
-      "Optional, evidence-linked interpretations; never automatic policy.",
+    description: "Reusable, source-linked project learning across arcs. Listing never starts work.",
   })
     .command("add", {
-      description:
-        "Store a scoped lesson. Supersede an earlier lesson by ID to correct it.",
+      description: "Record one project lesson with its scope, reconsideration condition and source.",
       options: payloadOptions("lesson"),
       run: ({ options }) => operation(() => memory.add(options.payload)),
     })
     .command("list", {
-      description:
-        "Read verified sources, interpretations, and supersession links.",
-      args: z.object({ arc }),
-      run: ({ args }) => operation(() => memory.list({ arcId: args.arc })),
+      description: "List active project lessons. Use --archived for retired lessons; --query matches literal text.",
+      options: z.object({ archived: z.boolean().optional(), query: z.string().optional() }),
+      run: ({ options }) => operation(() => memory.list(options.archived, options.query)),
+    })
+    .command("archive", {
+      description: "Retire a project lesson with a reason; the original and references remain readable.",
+      args: z.object({ lesson: z.string().describe("Stable project lesson ID") }),
+      options: z.object({ reason: z.string().regex(/\S/).describe("Why the lesson no longer applies") }),
+      run: ({ args, options }) => operation(() => memory.archive(args.lesson, options.reason)),
     });
   return cmd
     .command("open", {

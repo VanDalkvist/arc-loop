@@ -37,11 +37,10 @@ test("checked-in source-linked interpretations remain reproducible", () => {
   const actual = JSON.parse(r.stdout);
   const expected = read("expected-memory.json") as typeof actual;
   for (const [i, row] of actual.entries.entries()) {
-    assert.equal(row.sourceState, "VERIFIED");
-    assert.match(row.resultSha256, /^[0-9a-f]{64}$/);
-    assert.notEqual(row.resultSha256, expected.entries[i].resultSha256);
-    delete row.sourceState;
-    row.resultSha256 = expected.entries[i].resultSha256;
+    assert.equal(row.source.kind, "run");
+    assert.match(row.source.resultSha256, /^[0-9a-f]{64}$/);
+    assert.notEqual(row.source.resultSha256, expected.entries[i].source.resultSha256);
+    row.source.resultSha256 = expected.entries[i].source.resultSha256;
   }
   assert.deepEqual(actual, expected);
 });

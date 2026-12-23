@@ -31,7 +31,8 @@ JS
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const template=JSON.parse(readFileSync(process.argv[2],'utf8'));
-console.log(JSON.stringify({...template,resultSha256:createHash('sha256').update(readFileSync(process.argv[3])).digest('hex')}));
+const resultSha256=createHash('sha256').update(readFileSync(process.argv[3])).digest('hex');
+console.log(JSON.stringify(template.source ? {...template,source:{...template.source,resultSha256}} : {...template,resultSha256}));
 JS
   }
   if [ -f "$sample/$t/decision.json" ]; then cli_exec decide --payload "$(bind "$sample/$t/decision.json")" >/dev/null; fi
@@ -39,6 +40,6 @@ JS
 done
 case "${1:-ledger}" in
   ledger) cli_exec ledger "$a" ;;
-  memory) cli_exec memory list "$a" ;;
+  memory) cli_exec memory list ;;
   *) printf '%s\n' 'usage: sh replay.sh [ledger|memory]' >&2; exit 2 ;;
 esac

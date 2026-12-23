@@ -11,7 +11,7 @@ const entry = fileURLToPath(new URL("../../composition/arc-loop.ts", import.meta
 const skill = fileURLToPath(new URL("../../skills/arc-loop/SKILL.md", import.meta.url));
 
 // Discovery must not read or write a real project or agent profile.
-test("install exactly the authored skill; discover the ten real MCP tools and reject an empty record", { timeout: 30000 }, async (t) => {
+test("install exactly the authored skill; discover the project MCP tools and reject an empty record", { timeout: 30000 }, async (t) => {
   const temp = mkdtempSync(join(tmpdir(), "arc-agent-surface-"));
   t.after(() => rmSync(temp, { recursive: true, force: true }));
   const project = join(temp, "project"), home = join(temp, "home");
@@ -51,7 +51,7 @@ test("install exactly the authored skill; discover the ten real MCP tools and re
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
   const listing = await rpc("tools/list", {});
   const tools = listing.result.tools as { name: string; inputSchema: { properties: Record<string, unknown> } }[];
-  assert.deepEqual(tools.map(x => x.name).sort(), ["decide", "ledger", "loop", "memory_add", "memory_list", "open", "run_record", "run_start", "run_verify", "turn"]);
+  assert.deepEqual(tools.map(x => x.name).sort(), ["decide", "ledger", "loop", "memory_add", "memory_archive", "memory_list", "open", "run_record", "run_start", "run_verify", "turn"]);
   for (const [name, field] of [["turn", "hypothesis"], ["run_record", "assignmentSha256"], ["decide", "resultSha256"], ["memory_add", "appliesWhen"]]) {
     const tool = tools.find(x => x.name === name)!;
     assert.ok(tool.inputSchema.properties.payload, name);
@@ -60,4 +60,21 @@ test("install exactly the authored skill; discover the ten real MCP tools and re
   const rejected = await rpc("tools/call", { name: "turn", arguments: { payload: {} } });
   assert.ok(rejected.error || rejected.result?.isError, "empty payload rejected");
   assert.equal(existsSync(join(project, ".arc-loop")), false);
+  const listEmpty = await rpc("tools/call", { name: "memory_list", arguments: {} });
+  assert.equal(listEmpty.result.isError ?? false, false);
+  assert.equal(existsSync(join(project, ".arc-loop")), false);
+  const payload = {
+    schemaVersion: 3, lessonId: "lesson-000001", statement: "The public entry caught the fixture change.",
+    appliesWhen: "The entry is shared.", reconsiderWhen: "The public interface changes.",
+    source: { kind: "reference", ref: "fixture:public-entry" },
+  };
+  const decode = (reply: any) => JSON.parse(reply.result.content[0].text);
+  const created = decode(await rpc("tools/call", { name: "memory_add", arguments: { payload } }));
+  assert.equal(created.lessonId, payload.lessonId);
+  const visible = decode(await rpc("tools/call", { name: "memory_list", arguments: {} }));
+  assert.equal(visible.entries[0].source.ref, "fixture:public-entry");
+  const retired = decode(await rpc("tools/call", { name: "memory_archive", arguments: { lesson: payload.lessonId, reason: "Surface retired." } }));
+  assert.equal(retired.reason, "Surface retired.");
+  assert.deepEqual(decode(await rpc("tools/call", { name: "memory_list", arguments: {} })).entries, []);
+  assert.equal(decode(await rpc("tools/call", { name: "memory_list", arguments: { archived: true } })).entries[0].lessonId, payload.lessonId);
 });

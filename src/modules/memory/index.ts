@@ -1,71 +1,51 @@
 import type { Store } from "../artifact-store/index.ts";
-import type { Inquiry } from "../inquiry/index.ts";
-import {
-  checkId,
-  digest,
-  validate,
-  type ArcKey,
-  type Lesson,
-} from "../records/index.ts";
+import { checkId, digest, validate, type RunKey, type Result } from "../records/index.ts";
 
-const root = (arcId: string) => ["arcs", checkId("arc", arcId), "memory"];
-const path = (arcId: string, id: string) => [
-  ...root(arcId),
-  checkId("lesson", id),
-];
-// Source-backed, attributed interpretation. A passing run creates no lesson on its own.
-export function createMemory(
-  store: Store,
-  source: Pick<Inquiry, "arc" | "verify" | "readReceipt">,
-) {
-  function evidence(l: Lesson) {
-    if (digest(source.verify(l)) !== l.resultSha256)
-      throw Error("LESSON_SOURCE_MISMATCH");
-  }
-  function read(arcId: string, lessonId: string) {
-    const p = path(arcId, lessonId);
-    store.restrict(p, ["lesson.json"]);
-    const l = store.read(p, "lesson");
-    if (l.arcId !== arcId || l.lessonId !== lessonId)
-      throw Error("LESSON_MISMATCH");
-    const { result, state } = source.readReceipt(l);
-    if (digest(result) !== l.resultSha256) throw Error("LESSON_SOURCE_MISMATCH");
-    return { ...l, sourceState: state };
-  }
+const root = ["memory"];
+const path = (id: string) => [...root, checkId("lesson", id)];
+const files = ["lesson.json", "archive.json"];
+
+// An archived ID still resolves: a turn's historical reference never changes meaning.
+export function readProjectLesson(store: Store, id: string) {
+  const p = path(id);
+  store.restrict(p, files);
+  const lesson = store.read(p, "lesson");
+  if (lesson.lessonId !== id) throw Error("LESSON_MISMATCH");
+  return lesson;
+}
+
+export function createMemory(store: Store, readReceipt: (k: RunKey) => { result: Result }) {
   function add(input: unknown) {
-    const l = validate("lesson", input);
-    evidence(l);
-    if (l.supersedes) {
-      if (l.supersedes === l.lessonId) throw Error("SELF_SUPERSESSION");
-      read(l.arcId, l.supersedes);
+    const lesson = validate("lesson", input);
+    if (lesson.source.kind === "run") {
+      const { result } = readReceipt(lesson.source);
+      if (digest(result) !== lesson.source.resultSha256) throw Error("LESSON_SOURCE_MISMATCH");
     }
-    const destination = path(l.arcId, l.lessonId);
-    store.reserve(destination, "lesson", ["lesson.json"]);
-    return store.put(destination, "lesson", l);
+    // A reference is an attributed pointer. Reading or validating external content is not implied.
+    const dest = path(lesson.lessonId);
+    store.reserve(dest, "lesson", files);
+    return store.put(dest, "lesson", lesson);
   }
-  function list(k: ArcKey) {
-    source.arc(k);
-    const lessons = store
-      .ids(root(k.arcId), "lesson")
-      .map((id) => read(k.arcId, id));
-    const replacements = new Map<string, string[]>();
-    const names = new Set(lessons.map((l) => l.lessonId));
-    for (const l of lessons) {
-      if (!l.supersedes) continue;
-      if (!names.has(l.supersedes) || l.supersedes === l.lessonId)
-        throw Error("MISSING_OR_INVALID_PRIOR_LESSON");
-      replacements.set(l.supersedes, [
-        ...(replacements.get(l.supersedes) ?? []),
-        l.lessonId,
-      ]);
-    }
-    return {
-      arcId: k.arcId,
-      entries: lessons.map((lesson) => ({
-        ...lesson,
-        supersededBy: replacements.get(lesson.lessonId) ?? [],
-      })),
-    };
+  function archive(id: string, reason: string) {
+    const lesson = readProjectLesson(store, id);
+    return store.put(path(id), "archive", validate("archive", {
+      schemaVersion: 3, lessonId: id, lessonSha256: digest(lesson), reason,
+    }));
   }
-  return { add, list };
+  function list(archived = false, query = "") {
+    const needle = query.trim().toLowerCase();
+    const entries = store.ids(root, "lesson").flatMap((id) => {
+      const lesson = readProjectLesson(store, id), p = path(id);
+      const note = store.optional(p, "archive") ? store.read(p, "archive") : undefined;
+      if (note && (note.lessonId !== id || note.lessonSha256 !== digest(lesson))) {
+        throw Error("ARCHIVE_MISMATCH");
+      }
+      if (Boolean(note) !== archived) return [];
+      if (needle && ![id, lesson.statement, lesson.appliesWhen, lesson.reconsiderWhen, note?.reason ?? ""]
+        .some(value => value.toLowerCase().includes(needle))) return [];
+      return [{ ...lesson, ...(note ? { archivedReason: note.reason } : {}) }];
+    });
+    return { entries };
+  }
+  return { add, list, archive };
 }

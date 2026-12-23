@@ -1,13 +1,15 @@
 {
-  "schemaVersion": 2,
-  "arcId": "arc-000099",
-  "loopId": "loop-000001",
-  "turnId": "turn-000001",
-  "runId": "run-000001",
-  "resultSha256": "c9df416191e03acf46bf2661253694c6965b222a366ac42f60b8f8e7e7483bf4",
+  "schemaVersion": 3,
   "lessonId": "lesson-000001",
-  "kind": "HYPOTHESIS",
-  "statement": "The acceptance receipt might refer to a queued request.",
+  "statement": "The acceptance receipt alone did not establish delivery in this fixture.",
   "appliesWhen": "Only this fixture's acceptance response is available.",
-  "reconsiderWhen": "The recipient's read path is exercised."
+  "reconsiderWhen": "The recipient's read path is exercised.",
+  "source": {
+    "kind": "run",
+    "arcId": "arc-000099",
+    "loopId": "loop-000001",
+    "turnId": "turn-000001",
+    "runId": "run-000001",
+    "resultSha256": "c9df416191e03acf46bf2661253694c6965b222a366ac42f60b8f8e7e7483bf4"
+  }
 }

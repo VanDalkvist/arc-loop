@@ -1,14 +1,15 @@
 {
-  "schemaVersion": 2,
-  "arcId": "arc-000099",
-  "loopId": "loop-000001",
-  "turnId": "turn-000002",
-  "runId": "run-000001",
-  "resultSha256": "0b1a149f179f537968b5d3df65403d4c1f6b5f234a3fc80bb82a1c61444eb11c",
+  "schemaVersion": 3,
   "lessonId": "lesson-000002",
-  "supersedes": "lesson-000001",
-  "kind": "LESSON",
   "statement": "In this fixture the readback demonstrated delivery; the earlier receipt alone did not.",
   "appliesWhen": "Distinguishing acknowledgement from delivery in this fixture.",
-  "reconsiderWhen": "The recipient, access policy, or product changes."
+  "reconsiderWhen": "The recipient, access policy, or product changes.",
+  "source": {
+    "kind": "run",
+    "arcId": "arc-000099",
+    "loopId": "loop-000001",
+    "turnId": "turn-000002",
+    "runId": "run-000001",
+    "resultSha256": "0b1a149f179f537968b5d3df65403d4c1f6b5f234a3fc80bb82a1c61444eb11c"
+  }
 }

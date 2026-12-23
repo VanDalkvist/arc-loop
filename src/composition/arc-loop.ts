@@ -3,16 +3,16 @@ import { readFileSync } from "node:fs";
 import { createCli } from "../modules/cli/index.ts";
 import { openStore } from "../modules/artifact-store/index.ts";
 import { createInquiry } from "../modules/inquiry/index.ts";
-import { createMemory } from "../modules/memory/index.ts";
+import { createMemory, readProjectLesson } from "../modules/memory/index.ts";
 import { type Instrument } from "../modules/records/index.ts";
 import { identifyInstrument } from "../modules/instrument/index.ts";
 
 const store = openStore(process.cwd());
 let identity: Instrument | undefined;
-const inquiry = createInquiry(store, () => identity ??= identifyInstrument());
+const inquiry = createInquiry(store, () => identity ??= identifyInstrument(), (id) => readProjectLesson(store, id));
 const cli = createCli({
   inquiry,
-  memory: createMemory(store, inquiry),
+  memory: createMemory(store, inquiry.readReceipt),
   version: JSON.parse(
     readFileSync(new URL("../../package.json", import.meta.url), "utf8"),
   ).version,

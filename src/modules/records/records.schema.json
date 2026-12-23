@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:arc-loop:records:2",
-  "title": "Arc Loop immutable records and caller proposal (v2)",
+  "$id": "urn:arc-loop:records:3",
+  "title": "Arc Loop inquiry records (v2) and project memory (v3)",
   "$comment": "At the public root, exactly one current record shape must match. A command selects its specific definition before verifying provenance and cross-record facts.",
   "oneOf": [
     {
@@ -30,6 +30,9 @@
     },
     {
       "$ref": "#/$defs/lesson"
+    },
+    {
+      "$ref": "#/$defs/archive"
     }
   ],
   "$defs": {
@@ -205,6 +208,15 @@
         },
         "checks": {
           "$ref": "#/$defs/checks"
+        },
+        "lessonRefs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/lessonId"
+          },
+          "description": "Project lessons consulted for this turn. Referencing does not move a lesson or require following it."
         }
       }
     },
@@ -267,6 +279,15 @@
         },
         "loopSha256": {
           "$ref": "#/$defs/digest"
+        },
+        "lessonRefs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/lessonId"
+          },
+          "description": "Project lessons consulted for this turn. Referencing does not move a lesson or require following it."
         }
       }
     },
@@ -530,59 +551,30 @@
       "additionalProperties": false,
       "required": [
         "schemaVersion",
-        "arcId",
-        "loopId",
-        "turnId",
-        "runId",
         "lessonId",
-        "kind",
-        "resultSha256",
         "statement",
         "appliesWhen",
-        "reconsiderWhen"
+        "reconsiderWhen",
+        "source"
       ],
       "properties": {
         "schemaVersion": {
-          "const": 2
-        },
-        "arcId": {
-          "$ref": "#/$defs/arcId"
-        },
-        "loopId": {
-          "$ref": "#/$defs/loopId"
-        },
-        "turnId": {
-          "$ref": "#/$defs/turnId"
-        },
-        "runId": {
-          "$ref": "#/$defs/runId"
+          "const": 3
         },
         "lessonId": {
           "$ref": "#/$defs/lessonId"
         },
-        "kind": {
-          "enum": [
-            "HYPOTHESIS",
-            "LESSON"
-          ]
-        },
-        "resultSha256": {
-          "$ref": "#/$defs/digest"
-        },
         "statement": {
-          "type": "string",
-          "pattern": "\\S"
+          "$ref": "#/$defs/text"
         },
         "appliesWhen": {
-          "type": "string",
-          "pattern": "\\S"
+          "$ref": "#/$defs/text"
         },
         "reconsiderWhen": {
-          "type": "string",
-          "pattern": "\\S"
+          "$ref": "#/$defs/text"
         },
-        "supersedes": {
-          "$ref": "#/$defs/lessonId"
+        "source": {
+          "$ref": "#/$defs/lessonSource"
         }
       }
     },
@@ -630,6 +622,84 @@
         },
         "decision": {
           "$ref": "#/$defs/text"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "lessonSource": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "arcId",
+            "loopId",
+            "turnId",
+            "runId",
+            "resultSha256"
+          ],
+          "properties": {
+            "kind": {
+              "const": "run"
+            },
+            "arcId": {
+              "$ref": "#/$defs/arcId"
+            },
+            "loopId": {
+              "$ref": "#/$defs/loopId"
+            },
+            "turnId": {
+              "$ref": "#/$defs/turnId"
+            },
+            "runId": {
+              "$ref": "#/$defs/runId"
+            },
+            "resultSha256": {
+              "$ref": "#/$defs/digest"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "ref"
+          ],
+          "properties": {
+            "kind": {
+              "const": "reference"
+            },
+            "ref": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$",
+              "description": "Durable authorized source locator (for example a Git permalink pinned to a commit). Stored verbatim; never fetched or certified by Arc Loop."
+            }
+          }
+        }
+      ]
+    },
+    "archive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "lessonId",
+        "lessonSha256",
+        "reason"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 3
+        },
+        "lessonId": {
+          "$ref": "#/$defs/lessonId"
+        },
+        "lessonSha256": {
+          "$ref": "#/$defs/digest"
         },
         "reason": {
           "$ref": "#/$defs/text"

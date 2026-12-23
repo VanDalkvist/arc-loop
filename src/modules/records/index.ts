@@ -14,6 +14,7 @@ export type Loop = LoopKey &
 export type Check = { readonly id: string; readonly criterion: string };
 export type Proposal = TurnKey &
   Versioned & {
+    readonly lessonRefs?: readonly string[];
     readonly goal: string;
     readonly observation: string;
     readonly hypothesis: string;
@@ -54,16 +55,23 @@ export type Result = RunKey &
     readonly failedIds: readonly string[];
     readonly unresolvedIds: readonly string[];
   };
-export type Lesson = RunKey &
-  Versioned & {
-    readonly lessonId: string;
-    readonly kind: "HYPOTHESIS" | "LESSON";
-    readonly resultSha256: string;
-    readonly statement: string;
-    readonly appliesWhen: string;
-    readonly reconsiderWhen: string;
-    readonly supersedes?: string;
-  };
+export type LessonSource =
+  | (RunKey & { readonly kind: "run"; readonly resultSha256: string })
+  | { readonly kind: "reference"; readonly ref: string };
+export type Lesson = {
+  readonly schemaVersion: 3;
+  readonly lessonId: string;
+  readonly statement: string;
+  readonly appliesWhen: string;
+  readonly reconsiderWhen: string;
+  readonly source: LessonSource;
+};
+export type Archive = {
+  readonly schemaVersion: 3;
+  readonly lessonId: string;
+  readonly lessonSha256: string;
+  readonly reason: string;
+};
 export type Decision = RunKey &
   Versioned & {
     readonly decisionId: string;
@@ -81,6 +89,7 @@ export type Records = {
   observations: Observations;
   result: Result;
   lesson: Lesson;
+  archive: Archive;
 };
 export type Artifact = Exclude<keyof Records, "proposal">;
 export type IdKind = "arc" | "loop" | "turn" | "run" | "lesson" | "decision";

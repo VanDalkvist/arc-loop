@@ -22,7 +22,7 @@ function fresh(t: TestContext) {
   const root = mkdtempSync(join(tmpdir(), "arc-fact-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const identity = identifyInstrument();
-  const q = createInquiry(openStore(root), () => identity),
+  const q = createInquiry(openStore(root), () => identity, () => assert.fail("fixture uses no lessons")),
     p = {
       schemaVersion: 2,
       arcId: "arc-000099",

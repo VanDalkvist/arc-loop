@@ -60,9 +60,11 @@ test("native discovery without creating state; no v1 commands", () => {
     const schema = call([...command, "--schema"]).options.properties.payload;
     const objectSchema = schema.type === "object" ? schema : schema.anyOf.find((branch: any) => branch.type === "object");
     assert.ok(objectSchema.properties.schemaVersion);
-    assert.ok(objectSchema.required.includes("arcId"));
+    assert.ok(objectSchema.required.includes(command[0] === "memory" ? "source" : "arcId"));
     assert.equal(raw([...command, "--payload", "{}"]).status, 2);
   }
+  assert.deepEqual(call(["memory", "list"]).entries, []);
+  assert.equal(raw(["memory", "list", arc]).status, 2, "old arc-scoped invocation must not silently return all lessons");
   assert.equal(raw(["plan"]).status, 2);
   assert.deepEqual(readdirSync(root), []);
 });
@@ -147,27 +149,25 @@ test("one question, two turns; a retry is neither a run nor a new turn; ledger a
   assert.equal(sum(receipt), hash1);
   assert.equal(before.ino, statSync(receipt).ino);
   assert.equal(before.mode & 0o222, 0);
-  assert.equal(call(["memory", "list", arc]).entries.length, 0);
+  assert.equal(call(["memory", "list"]).entries.length, 0);
   const first = {
-    schemaVersion: 2,
-    ...ids,
-    runId: run,
-    lessonId: "lesson-000001",
-    kind: "HYPOTHESIS",
-    resultSha256: hash1,
-    statement: "An acknowledgement may refer to a queued request.",
+    schemaVersion: 3, lessonId: "lesson-000001",
+    source: { kind: "run", ...ids, runId: run, resultSha256: hash1 },
+    statement: "An acceptance receipt alone did not establish delivery in this fixture.",
     appliesWhen: "Only the acceptance response is available.",
     reconsiderWhen: "An actual readback is available.",
   };
-  call(["memory", "add"], { ...first, resultSha256: "0".repeat(64) }, 2);
+  call(["memory", "add"], { ...first, source: { ...first.source, resultSha256: "0".repeat(64) } }, 2);
   call(["memory", "add"], first);
   call(["memory", "add"], first);
   call(["memory", "add"], { ...first, statement: "Changed in place." }, 2);
   const t2 = "turn-000002",
     id2 = [arc, loop, t2, run];
+  call(["turn"], { ...plan, turnId: t2, lessonRefs: ["lesson-999999"] }, 2);
   call(["turn"], {
     ...plan,
     turnId: t2,
+    lessonRefs: [first.lessonId],
     hypothesis: "Reading the stored result demonstrates delivery.",
     falsifier: "The reader cannot open the result.",
   });
@@ -201,16 +201,16 @@ test("one question, two turns; a retry is neither a run nor a new turn; ledger a
   const secondLesson = {
     ...first,
     lessonId: "lesson-000002",
-    turnId: t2,
-    resultSha256: source2,
-    supersedes: first.lessonId,
-    kind: "LESSON",
+    source: { ...first.source, turnId: t2, resultSha256: source2 },
     statement: "A successful readback distinguished delivery in this fixture.",
   };
   call(["memory", "add"], secondLesson);
-  const entries = call(["memory", "list", arc]).entries;
-  assert.deepEqual(entries[0].supersededBy, [secondLesson.lessonId]);
-  assert.deepEqual(entries[1].supersededBy, []);
+  assert.deepEqual(second[1].lessonRefs, [first.lessonId]);
+  call(["memory", "archive", first.lessonId, "--reason", "Narrowed by a direct readback."]);
+  const entries = call(["memory", "list"]).entries;
+  assert.deepEqual(entries.map((x: any) => x.lessonId), [secondLesson.lessonId]);
+  assert.equal(call(["memory", "list", "--archived"]).entries[0].archivedReason, "Narrowed by a direct readback.");
+  assert.deepEqual(call(["ledger", arc]).loops[0].turns[1].lessonRefs, [first.lessonId]);
   assert.equal(sum(receipt), hash1);
   assert.equal(
     call(["run", "verify", ...identity], undefined, 1).status,

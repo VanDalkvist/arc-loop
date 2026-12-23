@@ -51,7 +51,7 @@ const runFiles = [
 
 // The caller freezes direction and the question; each turn owns its prediction,
 // each distinct run owns an assignment and a return. Nothing here accepts a product.
-export function createInquiry(store: Store, instrument: () => Instrument) {
+export function createInquiry(store: Store, instrument: () => Instrument, readLesson: (id: string) => unknown) {
   const sameInstrument = (a: Assignment) =>
     a.instrument !== undefined && bytes(a.instrument) === bytes(instrument());
   const requireInstrument = (a: Assignment) => {
@@ -59,7 +59,7 @@ export function createInquiry(store: Store, instrument: () => Instrument) {
   };
   function arc(k: ArcKey) {
     const path = arcPath(k);
-    store.restrict(path, ["arc.json", "loops", "memory"]);
+    store.restrict(path, ["arc.json", "loops"]);
     const a = store.read(path, "arc");
     if (a.arcId !== k.arcId) mismatch("ARC_MISMATCH");
     return a;
@@ -111,7 +111,7 @@ export function createInquiry(store: Store, instrument: () => Instrument) {
   function open(arcId: string, idealState: string) {
     const candidate = validate("arc", { schemaVersion: 2, arcId, idealState });
     const p = arcPath(candidate);
-    store.reserve(p, "arc", ["arc.json", "loops", "memory"]);
+    store.reserve(p, "arc", ["arc.json", "loops"]);
     return store.put(p, "arc", candidate);
   }
   function openLoop(k: LoopKey, question: string) {
@@ -132,6 +132,7 @@ export function createInquiry(store: Store, instrument: () => Instrument) {
       l = loop(p);
     if (new Set(p.checks.map((c) => c.id)).size !== p.checks.length)
       mismatch("DUPLICATE_CHECK");
+    for (const id of p.lessonRefs ?? []) readLesson(id);
     const data = { ...p, checks: ordered(p.checks), loopSha256: digest(l) },
       path = turnPath(p);
     store.reserve(path, "plan", ["plan.json", "runs"]);
@@ -280,6 +281,7 @@ export function createInquiry(store: Store, instrument: () => Instrument) {
           return {
             turnId,
             goal: p.goal,
+            ...(p.lessonRefs ? { lessonRefs: p.lessonRefs } : {}),
             hypothesis: p.hypothesis,
             planSha256: digest(p),
             runs: store
