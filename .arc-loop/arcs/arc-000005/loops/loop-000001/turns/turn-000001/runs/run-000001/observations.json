@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000005",
+  "assignmentSha256": "ef60515491fac458e40196f431f394cfd9870a3881245a27499b4e1976e07ff6",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/7025ae114862c75ce65ca3850b2bb80b2cd28786/src/modules/records/schema.ts ; https://github.com/VanDalkvist/arc-loop/blob/7025ae114862c75ce65ca3850b2bb80b2cd28786/src/modules/records/portable-schema.test.ts ; https://github.com/VanDalkvist/arc-loop/blob/7025ae114862c75ce65ca3850b2bb80b2cd28786/src/modules/tool-sdk/README.md ; npm pack SHA-256 db8591a8f011206883798af8f2489f879dfb088408aebf102d8fd3962bc649a5",
+      "id": "check-0001",
+      "observed": "Из точного Git-снимка 7025ae1 после назначения успешно выполнены npm ci --offline, npm run check, npm run build, 36/36 npm test. Две отдельные упаковки дали один SHA-256 db8591a8f011206883798af8f2489f879dfb088408aebf102d8fd3962bc649a5. В чистой установке npm ls --all успешен, каталогов ajv/package.json — 0; в 0.10 он был. 12 видов записей, TS-типы и переносимый Draft строятся из одной Effect Schema; независимый Python meta-validator принял выходной документ. Отдельный TS-потребитель импортировал SDK штатным именем, скомпилировал типы и на форме, один раз заданной Schema.Struct, получил true/false/false/false на валидном, пустой строке, лишнем и отсутствующем поле. Zod остаётся зависимостью Incur, не второй моделью домена.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/7025ae114862c75ce65ca3850b2bb80b2cd28786/src/modules/records/portable-schema.test.ts ; https://github.com/VanDalkvist/arc-loop/tree/7025ae114862c75ce65ca3850b2bb80b2cd28786/.arc-loop ; sorted 56-file manifest SHA-256 3afb99f63ad845b460e37f2f74b5a960968bf9d8c593f9a208fd114fa874f516; independent parity receipt SHA-256 675830e35d20478d5f2cf03d92b387d0b94ab9a6e4e39083d9ad759b62f99777",
+      "id": "check-0002",
+      "observed": "Проверены все 56 опубликованных JSON на назначенной ревизии. 28 из них существовали в 0.9.0 (4d7a592) и совпали побайтно. 56 originals + 1 708 детерминированных изменений + 6 случаев proposal/archive: все 1 770 решений совпали у исходного Ajv, нового Effect, Ajv на сгенерированном документе и независимого Python jsonschema 4.26.0 Draft202012Validator. На отдельной установке overview, ledger каждой из 7 арок и memory list прочитались; до/после все 56 файлов идентичны. В одноразовых каталогах 6 write-путей (plan, assignment, observations+result, result store, decision, assessment) сохранили байты при точном повторе и отказали при изменении/invalid. Проверены лишние поля, ветки oneOf, дубли, целые/дробные числа и уникальность; это наблюдение на данном наборе, не доказательство эквивалентности всех Draft-схем.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/7025ae114862c75ce65ca3850b2bb80b2cd28786/src/modules/project-tools/fixtures/rule-reference ; https://github.com/VanDalkvist/arc-loop/blob/7025ae114862c75ce65ca3850b2bb80b2cd28786/src/tools/release-evidence/arc-loop-tools.json ; independent clean consumer receipt SHA-256 fcb52590fa806b5ea648bb29edb121b24bfa0dee8c6820e77160076a942fb5a2",
+      "id": "check-0003",
+      "observed": "В новом npm-проекте из готового Git-пакета установлены 0.11.0, rule-reference 1.0.1 и release-evidence 0.1.0. Для каждого из шести реальных инструментов проверены discovery, правильный payload и отказ на неправильный через публичные CLI и stdio MCP: 36 проверок. Поставщик увидел ровно переданные параметры; отдельно подтверждено, что некорректный аргумент не импортировал тестовый обработчик. У release sensor/gate валидный вход в локальном Git без origin вернул unavailable/hold, это не свидетельство реального внешнего релиза.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/7025ae114862c75ce65ca3850b2bb80b2cd28786/src/modules/tool-sdk/input-schema.ts ; https://github.com/VanDalkvist/arc-loop/blob/7025ae114862c75ce65ca3850b2bb80b2cd28786/src/modules/tool-sdk/input-schema.test.ts ; clean consumer 0.10 SHA-256 b6c00e7ba74d131bb88d8c818a2812fa04712ece943ef8d2947ea55d8ae905e5; 0.11 SHA-256 fcb52590fa806b5ea648bb29edb121b24bfa0dee8c6820e77160076a942fb5a2",
+      "id": "check-0004",
+      "observed": "Две независимые установки: 0.10 подключила contains, исполнила [2,1] и отказала на [2]; 0.11 отказала при tools add с INVALID_PROVIDER_INPUT_SCHEMA и путём свойства contains. Отдельное некорректное minLength:-1 тоже отклонено до импорта с указанием поля. Если подключение отклонено, байты конфигурации не меняются, исполняемый модуль неподдерживаемой коробочки не загружается и она не объявляется в MCP. Уже подключённая соседняя команда после отказов обнаруживается, отвергает плохой ввод без импорта и исполняется на корректном. Это объявленное сужение внешнего языка, не «полная поддержка Draft без Ajv».",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

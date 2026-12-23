@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000005",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000005",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "7c1b3d314735098b593a7dce23c7945eac92c0a0e34700fc8ab3532ab81855fc",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000005",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "7c1b3d314735098b593a7dce23c7945eac92c0a0e34700fc8ab3532ab81855fc",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000005",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "7c1b3d314735098b593a7dce23c7945eac92c0a0e34700fc8ab3532ab81855fc",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000005",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "7c1b3d314735098b593a7dce23c7945eac92c0a0e34700fc8ab3532ab81855fc",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Достигнуто для Arc Loop 0.11.0: Ajv отсутствует в поставке; формы 12 видов записей определены на Effect, а проверенные внешние инструменты сохраняют поведение на поддерживаемом профиле. Установленный CLI прочитал все семь арок и сохранил 56 исторических файлов. Полная совместимость со всяким Draft 2020-12 не обещалась: прежний contains и некорректная схема явно отклонены.",
+  "verdict": "reached"
+}
