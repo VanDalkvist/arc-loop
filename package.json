@@ -1,6 +1,6 @@
 {
   "name": "arc-loop",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,12 +9,13 @@
   "scripts": {
     "arc-loop": "node src/composition/arc-loop.ts",
     "check": "tsc --noEmit",
-    "test": "node --test src/modules/*/*.test.ts",
+    "test": "node --test src/modules/*/*.test.ts src/tools/*/*.test.mjs",
     "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && node scripts/emit-record-schema.mjs dist && tsc -p src/modules/tool-sdk/tsconfig.types.json --outDir dist/modules/tool-sdk && node --input-type=module -e \"import {writeFileSync} from 'node:fs'; import {toolManifestJsonSchema} from './dist/modules/tool-sdk/index.js'; writeFileSync('dist/modules/tool-sdk/manifest.schema.json',JSON.stringify(toolManifestJsonSchema,null,2)+'\\n')\"",
     "prepare": "npm run build",
     "schema:records": "node scripts/emit-record-schema.mjs src"
   },
   "dependencies": {
+    "@arc-loop/release-evidence": "file:src/tools/release-evidence",
     "effect": "4.2.1",
     "incur": "0.12.1",
     "jsonc-parser": "3.3.1"
@@ -41,5 +42,13 @@
       "default": "./dist/modules/tool-sdk/index.js"
     },
     "./tool-sdk/manifest.schema.json": "./dist/modules/tool-sdk/manifest.schema.json"
+  },
+  "bundleDependencies": [
+    "@arc-loop/release-evidence"
+  ],
+  "arcLoop": {
+    "defaultTools": [
+      "@arc-loop/release-evidence"
+    ]
   }
 }

@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import { closeSync, fsyncSync, lstatSync, openSync, readFileSync, realpathSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
+import { closeSync, existsSync, fsyncSync, lstatSync, openSync, readFileSync, realpathSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -125,10 +125,35 @@ function inspectError(error: unknown): string {
     ? "PROVIDER_NOT_INSTALLED" : message(error);
 }
 
-export function createProjectTools(projectDir: string, { presentInputSchema }: { presentInputSchema: CheckTransport }) {
+export interface ProjectToolOptions {
+  presentInputSchema: CheckTransport;
+  /** Distribution-owned coordinates; external packages remain unrestricted. */
+  distribution?: { root: string; packages: readonly string[] };
+}
+export function createProjectTools(projectDir: string, options: ProjectToolOptions) {
+  const { presentInputSchema } = options;
   const root = resolve(projectDir);
   const file = join(root, "arc-loop.tools.json");
   const lock = file + ".lock";
+  const shipped = new Set(options.distribution?.packages ?? []);
+  const distributionRoot = options.distribution ? resolve(options.distribution.root) : undefined;
+  function sources(packageName: string): string[] {
+    return shipped.has(packageName) && distributionRoot && distributionRoot !== root ? [distributionRoot, root] : [root];
+  }
+  function initial(): Config {
+    const rows: Connection[] = [], ids = new Set<string>();
+    for (const name of shipped) {
+      let providers: Provider[];
+      try { providers = describe(distributionRoot!, presentInputSchema, name); }
+      catch { continue; } // A missing installation cannot supply a tool or suppress a neighbor.
+      for (const p of providers) {
+        if (ids.has(p.binding.id)) fail("DUPLICATE_DISTRIBUTION_TOOL_ID:" + p.binding.id);
+        ids.add(p.binding.id);
+        rows.push({ ...p.binding, state: "active", settings: {} });
+      }
+    }
+    return { schemaVersion: 1, connections: rows };
+  }
   function read(): Config {
     try {
       if (!lstatSync(file).isFile()) return fail("INVALID_PROJECT_TOOLS_FILE");
@@ -147,7 +172,8 @@ export function createProjectTools(projectDir: string, { presentInputSchema }: {
       }
       return { ...parsed, connections: [...rows] };
     } catch (error) {
-      if (errorCode(error) === "ENOENT") return { schemaVersion: 1, connections: [] };
+      // No file: inherit the shipped set without writing. An existing empty file is authoritative.
+      if (errorCode(error) === "ENOENT") return initial();
       throw error;
     }
   }
@@ -191,10 +217,17 @@ export function createProjectTools(projectDir: string, { presentInputSchema }: {
     return current;
   }
   function checked(row: Connection): Provider {
-    const provider = describe(root, presentInputSchema, row.package, row.id)[0];
-    if (!provider || canonical(provider.binding) !== canonical(toolBinding(row)))
-      return fail("PROVIDER_REVISION_CHANGED");
-    return provider;
+    let firstError: unknown, found = false;
+    for (const location of sources(row.package)) {
+      try {
+        const p = describe(location, presentInputSchema, row.package, row.id)[0];
+        if (!p) continue;
+        found = true;
+        if (canonical(p.binding) === canonical(toolBinding(row))) return p;
+      } catch (error) { firstError ??= error; }
+    }
+    if (!found && firstError) throw firstError;
+    return fail("PROVIDER_REVISION_CHANGED");
   }
   function add(packageName: string, toolId?: string, settings: JsonObject = {}): Connection[] {
     if (toolId !== undefined && !Schema.is(ToolId)(toolId)) fail("INVALID_TOOL_ID");
@@ -202,7 +235,9 @@ export function createProjectTools(projectDir: string, { presentInputSchema }: {
     try { settingsValue = decodeJsonObject(settings); }
     catch { return fail("INVALID_TOOL_SETTINGS"); }
     return mutate(config => {
-      const providers = describe(root, presentInputSchema, packageName, toolId);
+      // Explicit project installation is a deliberate choice on add. Every later call still requires the exact pin.
+      const source = shipped.has(packageName) && !existsSync(join(root, "node_modules", packageName)) ? distributionRoot! : root;
+      const providers = describe(source, presentInputSchema, packageName, toolId);
       if (!providers.length) fail("UNKNOWN_PROVIDER_TOOL");
       const rows = providers.map(p => {
         if (config.connections.some(row => row.state === "archived" && key(row) === key(p.binding)))

@@ -51,7 +51,7 @@ test("install exactly the authored skill; discover the project MCP tools and rej
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
   const listing = await rpc("tools/list", {});
   const tools = listing.result.tools as { name: string; inputSchema: { properties: Record<string, unknown> } }[];
-  assert.deepEqual(tools.map(x => x.name).sort(), ["assess", "criteria", "decide", "ledger", "loop", "memory_add", "memory_archive", "memory_list", "open", "overview", "run_record", "run_start", "run_verify", "turn"]);
+  assert.deepEqual(tools.map(x => x.name).sort(), ["assess", "criteria", "decide", "ledger", "loop", "memory_add", "memory_archive", "memory_list", "open", "overview", "project_git-release-claim", "project_git-release-observation", "project_semver-change-guide", "run_record", "run_start", "run_verify", "turn"]);
   for (const [name, field] of [["criteria", "criteria"], ["assess", "decisionId"], ["turn", "hypothesis"], ["run_record", "assignmentSha256"], ["decide", "resultSha256"], ["memory_add", "appliesWhen"]]) {
     const tool = tools.find(x => x.name === name)!;
     assert.ok(tool.inputSchema.properties.payload, name);

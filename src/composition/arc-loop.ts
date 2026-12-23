@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { createCli } from "../modules/cli/index.ts";
 import { createOwnerTools, createProjectCommands, presentToolInput } from "../modules/cli/project-tools.ts";
 import { createProjectTools } from "../modules/project-tools/index.ts";
@@ -28,19 +29,23 @@ const agentDiscovery = argv.includes("--llms") || argv.includes("--llms-full");
 const store = openStore(process.cwd());
 let identity: Instrument | undefined;
 const inquiry = createInquiry(store, () => identity ??= identifyInstrument(), (id) => readProjectLesson(store, id));
+const ownerPackage = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")) as {
+  version: string; arcLoop: { defaultTools: string[] };
+};
 const cli = createCli({
   inquiry,
   syncSkills: skillCommand || help,
   arcOutcomes: createArcOutcomes(store, inquiry),
   memory: createMemory(store, inquiry.readReceipt),
-  version: JSON.parse(
-    readFileSync(new URL("../../package.json", import.meta.url), "utf8"),
-  ).version,
+  version: ownerPackage.version,
   outcome: (result) => {
     if (shellExitPolicy && result.status !== "SATISFIED") process.exitCode = 1;
   },
 });
-const projectTools = createProjectTools(process.cwd(), { presentInputSchema: presentToolInput });
+const projectTools = createProjectTools(process.cwd(), {
+  presentInputSchema: presentToolInput,
+  distribution: { root: fileURLToPath(new URL("../../", import.meta.url)), packages: ownerPackage.arcLoop.defaultTools },
+});
 const projectCommands = skillCommand ? undefined : createProjectCommands(projectTools);
 if (projectCommands) cli.command(projectCommands);
 
