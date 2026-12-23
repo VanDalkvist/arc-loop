@@ -1,11 +1,13 @@
+import { Array as Arr, Record as Rec } from "effect";
 import type { Store } from "../artifact-store/index.ts";
 import type { Inquiry } from "../inquiry/index.ts";
 import {
   bytes, checkId, digest, validate,
-  type ArcAssessment, type ArcCriteria, type ArcCriterion, type ArcEvidence, type Observation,
+  type ArcAssessment, type ArcCriteria, type ArcCriterion, type ArcEvidence, type Observation, type RunKey,
 } from "../records/index.ts";
 
 const directory = (arcId: string) => ["arcs", checkId("arc", arcId)];
+const runIdentity = (key: RunKey) => [key.arcId, key.loopId, key.turnId, key.runId].join("/");
 const assessments = (arcId: string) => [...directory(arcId), "assessments"];
 const fail = (reason: string): never => { throw Error(reason); };
 const unique = (ids: readonly string[], code: string) => {
@@ -40,7 +42,7 @@ const admitNew: Admission = (record, criteria, evidence) => {
 // of time can supply a missing judgement. Read only the cited facts.
 export function createArcOutcomes(
   store: Store,
-  inquiry: Pick<Inquiry, "arc" | "arcIds" | "plan" | "readReceipt" | "assignment">,
+  inquiry: Pick<Inquiry, "arc" | "arcIds" | "plan" | "readReceipt">,
   admit: Admission = admitNew,
 ) {
   function resolve(record: ArcCriteria): readonly ArcCriterion[] {
@@ -80,15 +82,14 @@ export function createArcOutcomes(
   function verifyBasis(record: ArcAssessment, criteria: readonly ArcCriterion[]): readonly VerifiedEvidence[] {
     if (!criteria.length) fail("MISSING_ARC_CRITERIA");
     const declared = new Set(criteria.map(c => c.id));
+    if (record.evidence.some(ref => !declared.has(ref.criterionId))) fail("UNKNOWN_ARC_CRITERION");
+    // Read each distinct receipt exactly once for this decision (never cache across calls).
+    const receipts = Rec.map(Arr.groupBy(record.evidence, runIdentity), refs => inquiry.readReceipt(refs[0]));
     return record.evidence.map(ref => {
-      if (!declared.has(ref.criterionId)) fail("UNKNOWN_ARC_CRITERION");
-      const { result } = inquiry.readReceipt(ref);
+      const { result, assignment, observations } = receipts[runIdentity(ref)] ?? fail("MISSING_EVIDENCE_RECEIPT");
       if (digest(result) !== ref.resultSha256) fail("ARC_EVIDENCE_RECEIPT_MISMATCH");
-      const a = inquiry.assignment(ref);
-      if (!a.checks.some(c => c.id === ref.checkId)) fail("UNKNOWN_EVIDENCE_CHECK");
-      const observed = store.read([
-        ...directory(ref.arcId), "loops", ref.loopId, "turns", ref.turnId, "runs", ref.runId,
-      ], "observations").checks.find(c => c.id === ref.checkId);
+      if (!assignment.checks.some(c => c.id === ref.checkId)) fail("UNKNOWN_EVIDENCE_CHECK");
+      const observed = observations.checks.find(c => c.id === ref.checkId);
       return { reference: ref, observation: observed ?? fail("MISSING_EVIDENCE_OBSERVATION") };
     });
   }

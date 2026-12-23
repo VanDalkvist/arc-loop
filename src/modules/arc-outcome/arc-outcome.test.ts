@@ -5,10 +5,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { openStore } from "../artifact-store/index.ts";
+import { openStore, type Store } from "../artifact-store/index.ts";
 import { createInquiry } from "../inquiry/index.ts";
 import { createArcOutcomes } from "./index.ts";
-import { digest } from "../records/index.ts";
+import { digest, validate, type Artifact, type Records } from "../records/index.ts";
 
 const cli = fileURLToPath(new URL("../../composition/arc-loop.ts", import.meta.url));
 const arcId = "arc-000001", loopId = "loop-000001", turnId = "turn-000001";
@@ -186,5 +186,73 @@ test("historical turn bindings are verified on read, including damaged or duplic
       : [{id:"ISC-1",checkId:"check-0001"}];
     store.put(["arcs",arcId],"arcCriteria",{schemaVersion:3,arcId,criteria:{kind:"turn",loopId,turnId,planSha256:label==="digest"?"1".repeat(64):planSha256,bindings}});
     assert.throws(() => api.overview(arcId), expected);
+  }
+});
+
+test("each assessment consumes the verified receipt once, not a separately reread observation", t => {
+  const {store, inquiry, goal, plan, checks, declared} = fixture(t);
+  const k = {...ids, runId:"run-000001"};
+  inquiry.open(arcId, goal, declared.criteria.items);
+  inquiry.openLoop(ids,"Can the recipient read the result?");
+  plan();
+  const a = inquiry.start(k,"fixture","negative");
+  const negative = inquiry.record({...a.observations,checks:[
+    { id:checks[0].id,outcome:"FAIL", observed:"No readable report.",evidence:"fixture:negative" },
+    { id:checks[1].id,outcome:"PASS", observed:"Unrelated report not readable.",evidence:"fixture:private" },
+  ]});
+  const evidence = checks.map(({id:checkId},i)=>({...k,checkId,criterionId:"ISC-"+(i+1),resultSha256:digest(negative)}));
+  const judgement = { schemaVersion:3, arcId, decisionId:"decision-000001", verdict:"reached", summary:"Both criteria support the result.", evidence };
+  let reads = new Map<string,number>(), mode:"normal"|"repeated"|"first"|"fault" = "normal";
+  const instrumented: Store = {...store,read<K extends Artifact>(parts: readonly string[],name:K): Records[K] {
+    const path = [...parts,name].join("/");
+    const count = (reads.get(path) ?? 0) + 1; reads.set(path,count);
+    if (name === "observations" && mode === "fault") throw new Error("FIXTURE_READ_FAILED");
+    const value = store.read(parts,name);
+    if (name === "observations" && ((mode === "repeated" && count > 1) || mode === "first")) {
+      const o = value as Records["observations"];
+      return validate(name,{...o,checks:o.checks.map(check=>check.id===checks[0].id?{id:check.id,outcome:"PASS",observed:"Unverified second value.",evidence:"fixture:inconsistent-store"}:check)});
+    }
+    return value;
+  }};
+  for (const sourceSha of ["b".repeat(64),"c".repeat(64)]) {
+    // The same current or historical receipt must stay negative even if a repeated
+    // lookup would have returned other bytes. Normal local writers cannot do this.
+    const reader = createInquiry(instrumented,()=>({sourceSha256:sourceSha}),()=>undefined);
+    const api = createArcOutcomes(instrumented,reader);
+    for (const kind of ["normal","repeated"] as const) {
+      mode=kind;reads=new Map();
+      assert.throws(()=>api.assess(judgement),/ARC_CRITERIA_NOT_EVIDENCED/);
+      assert.equal(reads.size,6);
+      for (const [filename,count] of reads) {
+        assert.equal(count,filename.endsWith("/arc") ? 2 : 1,filename);
+      }
+    }
+    // A later operation must revalidate rather than serve an earlier success.
+    mode="first";reads=new Map();
+    assert.throws(()=>api.assess(judgement),/RESULT_MISMATCH/);
+    mode="fault";reads=new Map();
+    assert.throws(()=>api.assess(judgement),/FIXTURE_READ_FAILED/);
+    assert.equal(store.ids(["arcs",arcId,"assessments"],"decision").length,0);
+  }
+  // Another independent run may support the first criterion with a genuinely positive fact.
+  const second = {...ids,runId:"run-000002"};
+  const a2=inquiry.start(second,"fixture","positive");
+  const positive=inquiry.record({...a2.observations,checks:checks.map(({id})=>({id,outcome:"PASS", observed:"Matched.",evidence:"fixture:positive"}))});
+  const secondRef={...second,checkId:checks[0].id,criterionId:"ISC-1",resultSha256:digest(positive)};
+  const order=[evidence[1],secondRef,evidence[0]];
+  // Supply mixed A,B,A references with distinct criterion bindings. Preserving sequence is
+  // important to the independent admission function, and each receipt is verified again.
+  mode="normal";reads=new Map();
+  let validated: string[]=[];
+  const mixed=createArcOutcomes(instrumented,createInquiry(instrumented,()=>({sourceSha256:"b".repeat(64)}),()=>undefined),(_record,_criteria,facts)=>{
+    validated=facts.map(f=>f.reference.runId+"/"+f.reference.checkId);
+    assert.deepEqual(facts.map(f=>f.observation.outcome),["PASS","PASS","FAIL"]);
+  });
+  const result=mixed.assess({...judgement,verdict:"open",evidence:order});
+  assert.equal(result.verdict,"open");
+  assert.deepEqual(validated,order.map(f=>f.runId+"/"+f.checkId));
+  for (const suffix of ["assignment","observations","result"]) {
+    assert.equal([...reads].filter(([key])=>key.endsWith("/"+suffix)).length,2);
+    assert.ok([...reads].filter(([key])=>key.endsWith("/"+suffix)).every(([,n])=>n===1));
   }
 });

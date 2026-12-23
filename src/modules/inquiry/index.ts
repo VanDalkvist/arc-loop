@@ -1,4 +1,4 @@
-import { Effect } from "effect";
+import { Result as EffectResult } from "effect";
 import {
   bytes,
   checkId,
@@ -178,19 +178,14 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
       observations: { ...key(k), assignmentSha256: digest(a) },
     };
   }
-  function evaluate(k: RunKey, obs: Observations, expect?: string) {
-    const a = assignment(k, expect);
+  function evaluate(a: Assignment, obs: Observations) {
     requireInstrument(a);
     const observation = { ...obs, checks: ordered(obs.checks) };
-    const value = Effect.runSync(
-      Effect.match(observeCoverage(a, digest(a), observation), {
-        onFailure: (code) => mismatch(code),
-        onSuccess: (value) => value,
-      }),
-    );
+    const assignmentSha256 = digest(a);
+    const value = EffectResult.getOrThrowWith(observeCoverage(a, assignmentSha256, observation), code => Error(code));
     const result = validate("result", {
-      ...key(k),
-      assignmentSha256: digest(a),
+      ...key(a),
+      assignmentSha256,
       observationsSha256: digest(observation),
       status: assess(value),
       ...value,
@@ -200,37 +195,41 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
   function record(input: unknown) {
     const o = validate("observations", input),
       p = runPath(o);
-    const { observation, result } = evaluate(o, o);
+    const { observation, result } = evaluate(assignment(o), o);
     if (store.optional(p, "result") && !store.optional(p, "observations"))
       mismatch("MISSING_OBSERVATIONS");
     store.put(p, "observations", observation);
     store.put(p, "result", result);
     return result;
   }
-  function verifiedReturn(k: RunKey, expect?: string) {
-    const p = runPath(k);
+  function verifiedReturn(a: Assignment) {
+    const p = runPath(a);
     const obs = store.read(p, "observations");
-    const { observation, result } = evaluate(k, obs, expect);
+    const { observation, result } = evaluate(a, obs);
     if (
       bytes(observation) !== bytes(obs) ||
       bytes(store.read(p, "result")) !== bytes(result)
     )
       mismatch("RESULT_MISMATCH");
-    return { result, observations: obs };
+    return { assignment: a, result, observations: obs };
   }
   function verify(k: RunKey, expect?: string): Result {
-    return verifiedReturn(k, expect).result;
+    return verifiedReturn(assignment(k, expect)).result;
   }
   // Historical receipts are links to original facts, not a replay under today's policy.
-  function readReceipt(k: RunKey) {
-    const p = runPath(k), a = assignment(k);
-    if (sameInstrument(a)) return { ...verifiedReturn(k), state: "VERIFIED" as const };
+  // Every consumer gets the actual assignment and observations whose identities were verified.
+  function receiptFor(a: Assignment) {
+    const p = runPath(a);
+    if (sameInstrument(a)) return { ...verifiedReturn(a), state: "VERIFIED" as const };
     const o = store.read(p, "observations"), r = store.read(p, "result");
-    if (bytes(key(o)) !== bytes(key(k)) || bytes(key(r)) !== bytes(key(k)) ||
+    if (bytes(key(o)) !== bytes(key(a)) || bytes(key(r)) !== bytes(key(a)) ||
         o.assignmentSha256 !== digest(a) || r.assignmentSha256 !== digest(a) ||
         r.observationsSha256 !== digest(o))
       mismatch("RESULT_MISMATCH");
-    return { result: r, observations: o, state: "HISTORICAL" as const };
+    return { assignment: a, result: r, observations: o, state: "HISTORICAL" as const };
+  }
+  function readReceipt(k: RunKey) {
+    return receiptFor(assignment(k));
   }
   function decide(input: unknown) {
     const d = validate("decision", input),
@@ -266,12 +265,12 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
       if (bytes(key(o)) !== bytes(key(k)) || o.assignmentSha256 !== digest(a))
         mismatch("ASSIGNMENT_MISMATCH");
       if (sameInstrument(a)) {
-        const { observation } = evaluate(k, o);
+        const { observation } = evaluate(a, o);
         if (bytes(observation) !== bytes(o)) mismatch("OBSERVATIONS_MISMATCH");
       }
       return { ...row, state: "AWAITING_RESULT" as const, observations: o.checks };
     }
-    const { result: r, observations, state } = readReceipt(k);
+    const { result: r, observations, state } = receiptFor(a);
     return {
       ...row,
       state,
