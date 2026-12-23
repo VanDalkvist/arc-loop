@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000010",
+  "assignmentSha256": "db2cc48052a6e95957317c496b02f3588b1f4c9f448b6b8d3a2d0bb59251581d",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/832a901ff8c0aed7234321b68d22a0b9b61f1982/src/tools/effect-quality ; команда сравнения: effect-language-service diagnostics --file <sample.ts> --format json. Общая native проба: https://github.com/VanDalkvist/arc-loop/blob/184a209ddab33e17f07f1b7c16b00b5fbc7231a0/.arc-loop/arcs/arc-000010/loops/loop-000001/turns/turn-000001/runs/run-000001/observations.json",
+      "id": "check-0001",
+      "observed": "В новом npm-проекте Git SemVer 0.18.0 разрешился в 832a901ff8c0aed7234321b68d22a0b9b61f1982. После явного подключения владелец не задавал идентификатор правила: агент обнаружил сенсор по назначению в stdio MCP. На отброшенном Effect.log официальный отчёт и штатный MCP совпали: floatingEffect, собственный код 3, sample.ts:5:3, severity=error, filesChecked=1/1, exit 1. Установлены TypeScript 5.9.3, Effect 4.2.1, @effect/language-service 0.87.5.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/832a901ff8c0aed7234321b68d22a0b9b61f1982/src/tools/effect-quality ; полное первичное свидетельство наблюдателя (четыре ответа и снимки потребителя), SHA256 e6f854af20a990756554744f54e92ed1c441a0b3fdad504971efa21971f97a3a.",
+      "id": "check-0002",
+      "observed": "Владелец примера явно добавил yield* в то же выражение на строке 5. При повторном штатном вызове по sample.ts получены status=observed, exit 0, filesChecked=1/1, diagnostics=[]; прямая официальная команда дала те же охват и сообщения. Это отсутствие сообщений по настройкам этого файла, не вердикт о программе.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/832a901ff8c0aed7234321b68d22a0b9b61f1982/src/tools/effect-quality ; тот же публичный выпуск и официальный пакет из установленного lock-файла.",
+      "id": "check-0003",
+      "observed": "В проекте с Effect и TypeScript, до явной установки владельцем language-service, сенсор вернул unavailable/project-package-unavailable для @effect/language-service и ничего не устанавливал. Когда служба была установлена, но не настроена в отдельном подпроекте с заведомой ошибкой, официальный CLI вышел 0: filesChecked=0 из 1. Сенсор вернул unavailable/file-not-checked без поля diagnostics. Оба отрицательных контроля отличены от проверенного пустого списка.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/832a901ff8c0aed7234321b68d22a0b9b61f1982/package.json ; bundleDependencies и arcLoop.defaultTools раздельны, прежние внешние пакеты по-прежнему подключаемы.",
+      "id": "check-0004",
+      "observed": "Обычная установка действительно содержала nested @arc-loop/effect-quality inBundle и не поставила @effect/language-service. До выбора владельца действия не было ни в --llms, ни в MCP; выборочный файл не появился от чтения. После штатного tools add @arc-loop/effect-quality действие tools_call_effect-file-diagnostics обнаружилось в обоих интерфейсах. Отдельная реальная tarball-установка дала ту же картину. В обоих проектах npm ls --all не обнаружил проблем; private scope registry был недоступен.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/832a901ff8c0aed7234321b68d22a0b9b61f1982/src/tools/effect-quality ; первичный журнал SHA256 e6f854af20a990756554744f54e92ed1c441a0b3fdad504971efa21971f97a3a.",
+      "id": "check-0005",
+      "observed": "Перед каждым штатным вызовом и сразу после него сравнили полный снимок файлов/ссылок потребительского каталога, включая исходник, tsconfig, package/lock, всю установку node_modules и настройки owner. Четыре совпадения: checkerMissing 6745 файлов/ссылок, SHA256 38c244ac044b651f2d60499338d2b16a05b684a7aa0cfa850a55732deb5bb85f; broken 6758 файлов/ссылок, SHA256 54fd1574ca83a485da8643160f2934411b997f4d445685d65b13469060f8ec04; corrected 6758 файлов/ссылок, SHA256 3515d310e4c268c1e0f1699385290c679427210dda5fa5fe9f505fcc50ff6aa0; unconfigured 6759 файлов/ссылок, SHA256 6d0fb8a46c2b619cd7fd0f841afdab114a1253241749f08ac68c567ffb1d5d4a. Осознанные действия владельца (tools add, установка аналитика и одно исправление) были вне этих интервалов. Об ОС вне каталога вывод не делался.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
