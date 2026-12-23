@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000002",
+  "assignmentSha256": "18fdf4a5bca0fdf70904695a116417efc1faef76b5d257eb23b1adae74941cc9",
+  "checks": [
+    {
+      "evidence": "self/evidence/core-review/observations.json#/checks/check-0001",
+      "id": "check-0001",
+      "observed": "Завершённый synthetic CLI маршрут прочёл выданное, получил SATISFIED, вернул решение и контекст урока по реальному digest. Полные границы: только локальный пример.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "self/evidence/core-review/observations.json#/checks/check-0002",
+      "id": "check-0002",
+      "observed": "Пустой каталог и неизвестная арка дали ENOENT; list отсутствует и не было подсказки для поиска или начала. Это проблема ориентации, не потеря подлинников.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "self/evidence/core-review/observations.json#/checks/check-0003",
+      "id": "check-0003",
+      "observed": "MISSING не создал результат; правильный возврат с NOT_RUN сохранён как INCOMPLETE, воспроизведён и не перезаписан конфликтующим PASS.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "self/evidence/core-review/observations.json#/checks/check-0004",
+      "id": "check-0004",
+      "observed": "Составной критерий дал два разных факта. Простую некаузальную проверку оператор успешно выразил («есть/нет»), но полная форма обязательна; отдельно решить по арке в CLI не вышло, ручная граница документирована. Общий PASS не присваиваем.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "evidence": "self/evidence/core-review/observations.json#/checks/check-0005",
+      "id": "check-0005",
+      "observed": "Внутри assignment сохранена только ревизия предмета. Отдельно запущенный --version и внешний before.json не превращают версию измерителя в свойство задания.",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000003",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
