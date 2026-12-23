@@ -13,9 +13,9 @@ const typeName = Schema.Literals(["object", "array", "string", "boolean", "null"
 const count = Schema.Int.check(Schema.isGreaterThanOrEqualTo(0));
 const positiveInt = Schema.Int.check(Schema.isGreaterThan(0));
 const names = Schema.Array(Schema.String).check(Schema.isUnique());
-const node: Schema.Codec<Schema.JsonObject> = Schema.suspend(() => {
+function fields() {
   const branch = Schema.Array(node).check(Schema.isNonEmpty());
-  return Schema.Struct({
+  return {
     $schema: opt(Schema.Literal(JsonSchema.META_SCHEMA_URI_DRAFT_2020_12)),
     $defs: opt(Schema.Record(Schema.String, node)),
     $ref: opt(Schema.String.check(Schema.isPattern(/^#\/\$defs\/[^/]+(?:\/[^/]+)*$/u))),
@@ -28,10 +28,14 @@ const node: Schema.Codec<Schema.JsonObject> = Schema.suspend(() => {
     minimum: opt(Schema.Finite), maximum: opt(Schema.Finite),
     exclusiveMinimum: opt(Schema.Finite), exclusiveMaximum: opt(Schema.Finite), multipleOf: opt(positiveInt),
     allOf: opt(branch), anyOf: opt(branch), oneOf: opt(branch),
-  });
-});
+  };
+}
+// One grammar for schema nodes. Only the tool's top-level input must be an object.
+const node: Schema.Codec<Schema.JsonObject> = Schema.suspend(() => Schema.Struct(fields()))
+  .annotate({ identifier: "PortableToolInputNode" });
+export const PortableInput = Schema.Struct({ ...fields(), type: Schema.Literal("object") });
 const strict = { onExcessProperty: "error" } as const;
-const documentShape = Schema.decodeUnknownSync(node, strict);
+const documentShape = Schema.decodeUnknownSync(PortableInput, strict);
 const isJsonObject = Schema.is(Schema.JsonObject);
 /** Compile a published object-input contract. Throw before discovery or invocation
  * when its language is unsupported; never replace the declared rule with an untyped input.
@@ -39,7 +43,6 @@ const isJsonObject = Schema.is(Schema.JsonObject);
 export function compileToolInputSchema(raw: unknown): (value: unknown) => boolean {
   try {
     const document = documentShape(raw);
-    if (document.type !== "object") throw Error("the root must declare type: object");
     const schema = SchemaRepresentation.fromJsonSchemaDocument(
       JsonSchema.fromSchemaDraft2020_12(document), { patterns: "apply" },
     );

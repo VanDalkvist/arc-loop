@@ -38,22 +38,167 @@
           "inputSchema": {
             "type": "object",
             "properties": {
+              "$schema": {
+                "type": "string",
+                "enum": [
+                  "https://json-schema.org/draft/2020-12/schema"
+                ]
+              },
+              "$defs": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/PortableToolInputNode"
+                }
+              },
+              "$ref": {
+                "type": "string",
+                "pattern": "^#\\/\\$defs\\/[^/]+(?:\\/[^/]+)*$"
+              },
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "default": {},
               "type": {
                 "type": "string",
                 "enum": [
                   "object"
                 ]
+              },
+              "const": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "enum": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "properties": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/PortableToolInputNode"
+                }
+              },
+              "required": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "$ref": "#/$defs/PortableToolInputNode"
+                  }
+                ]
+              },
+              "items": {
+                "$ref": "#/$defs/PortableToolInputNode"
+              },
+              "minItems": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "maxItems": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "uniqueItems": {
+                "type": "boolean"
+              },
+              "minLength": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "maxLength": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "pattern": {
+                "type": "string"
+              },
+              "minimum": {
+                "type": "number"
+              },
+              "maximum": {
+                "type": "number"
+              },
+              "exclusiveMinimum": {
+                "type": "number"
+              },
+              "exclusiveMaximum": {
+                "type": "number"
+              },
+              "multipleOf": {
+                "type": "integer",
+                "maximum": 9007199254740991,
+                "exclusiveMinimum": 0
+              },
+              "allOf": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/PortableToolInputNode"
+                },
+                "minItems": 1
+              },
+              "anyOf": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/PortableToolInputNode"
+                },
+                "minItems": 1
+              },
+              "oneOf": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/PortableToolInputNode"
+                },
+                "minItems": 1
               }
             },
             "required": [
               "type"
             ],
-            "allOf": [
-              {
-                "type": "object",
-                "additionalProperties": {}
-              }
-            ]
+            "additionalProperties": false
           },
           "entry": {
             "type": "string",
@@ -81,5 +226,175 @@
   "required": [
     "tools"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "PortableToolInputNode": {
+      "type": "object",
+      "properties": {
+        "$schema": {
+          "type": "string",
+          "enum": [
+            "https://json-schema.org/draft/2020-12/schema"
+          ]
+        },
+        "$defs": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/PortableToolInputNode"
+          }
+        },
+        "$ref": {
+          "type": "string",
+          "pattern": "^#\\/\\$defs\\/[^/]+(?:\\/[^/]+)*$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "default": {},
+        "type": {
+          "type": "string",
+          "enum": [
+            "object",
+            "array",
+            "string",
+            "boolean",
+            "null",
+            "number",
+            "integer"
+          ]
+        },
+        "const": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "enum": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "properties": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/PortableToolInputNode"
+          }
+        },
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "$ref": "#/$defs/PortableToolInputNode"
+            }
+          ]
+        },
+        "items": {
+          "$ref": "#/$defs/PortableToolInputNode"
+        },
+        "minItems": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxItems": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "uniqueItems": {
+          "type": "boolean"
+        },
+        "minLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "pattern": {
+          "type": "string"
+        },
+        "minimum": {
+          "type": "number"
+        },
+        "maximum": {
+          "type": "number"
+        },
+        "exclusiveMinimum": {
+          "type": "number"
+        },
+        "exclusiveMaximum": {
+          "type": "number"
+        },
+        "multipleOf": {
+          "type": "integer",
+          "maximum": 9007199254740991,
+          "exclusiveMinimum": 0
+        },
+        "allOf": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PortableToolInputNode"
+          },
+          "minItems": 1
+        },
+        "anyOf": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PortableToolInputNode"
+          },
+          "minItems": 1
+        },
+        "oneOf": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PortableToolInputNode"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  }
 }

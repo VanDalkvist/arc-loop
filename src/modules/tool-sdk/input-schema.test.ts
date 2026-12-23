@@ -1,7 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { z } from "incur";
-import { compileToolInputSchema } from "./index.ts";
+import { compileToolInputSchema, decodeToolManifest, preflightToolManifest, toolManifestJsonSchema } from "./index.ts";
+
+const editor = z.fromJSONSchema(toolManifestJsonSchema as Parameters<typeof z.fromJSONSchema>[0]);
+const declaration = (id: string, inputSchema: unknown) => ({
+  id, inputSchema, role: "sensor", execution: "computational", purpose: "Inspect one value.",
+  entry: "./handler", export: "inspect",
+});
 
 test("one portable provider profile rejects unsupported or malformed documents before any candidate input", () => {
   const base = (inner: unknown) => ({type:"object",properties:{values:inner},additionalProperties:false});
@@ -17,10 +23,29 @@ test("one portable provider profile rejects unsupported or malformed documents b
     ["dependentRequired",{type:"object",dependentRequired:{a:["b"]}}],
     ["external reference",{$ref:"https://example.invalid/never-fetch.json"}],
   ] as const) {
-    assert.throws(() => compileToolInputSchema(base(shape)), /INVALID_PROVIDER_INPUT_SCHEMA/, label);
+    const input = base(shape), catalog = { tools: [declaration("one", input)] };
+    assert.throws(() => compileToolInputSchema(input), /INVALID_PROVIDER_INPUT_SCHEMA/, label);
+    assert.throws(() => preflightToolManifest(catalog), /tools\[0\] \(one\)\.inputSchema:/, label);
+    assert.equal(editor.safeParse(catalog).success, false, "portable editor grammar: " + label);
   }
   assert.throws(() => compileToolInputSchema({...base({}),$defs:{unused:{minLength:-1}}}), /INVALID_PROVIDER_INPUT_SCHEMA/);
   assert.throws(() => compileToolInputSchema(base({$ref:"#/$defs/unavailable"})), /INVALID_PROVIDER_INPUT_SCHEMA/);
+});
+
+test("the editor checks syntax; whole-package preflight also resolves refs and compiles patterns", () => {
+  const valid = declaration("one", { type: "object", properties: { word: { $ref: "#/$defs/word" } },
+    $defs: { word: { type: "string", pattern: "^ok" } } });
+  assert.equal(editor.safeParse({ tools: [valid] }).success, true);
+  assert.deepEqual(preflightToolManifest({ tools: [valid] }), { tools: [valid] });
+  for (const shape of [{ $ref: "#/$defs/absent" }, { type: "string", pattern: "[" }]) {
+    const mixed = { tools: [valid, declaration("two", { type: "object", properties: { field: shape } })] };
+    assert.deepEqual(decodeToolManifest(mixed), mixed, "selection reads the declarations before choosing an action");
+    assert.equal(editor.safeParse(mixed).success, true, "static syntax does not promise semantic compilation");
+    assert.throws(() => preflightToolManifest(mixed), /tools\[1\] \(two\)\.inputSchema: INVALID_PROVIDER_INPUT_SCHEMA/);
+  }
+  const unused = { tools: [declaration("one", { type: "object", $defs: { unused: { minLength: -1 } } })] };
+  assert.equal(editor.safeParse(unused).success, false, "even an unreferenced invalid definition is a bad document");
+  assert.throws(() => preflightToolManifest(unused), /tools\[0\]/);
 });
 
 test("strict Effect inputs preserve matching transport data across refs, exact choice, arrays and Unicode", () => {

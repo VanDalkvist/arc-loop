@@ -1,4 +1,5 @@
 import { JsonSchema, Schema } from "effect";
+import { PortableInput, compileToolInputSchema } from "./input-schema.ts";
 
 /** Independent axes: what the tool contributes and how it obtains that contribution. */
 export const ToolRole = Schema.Literals(["guide", "sensor", "gate"]);
@@ -30,14 +31,17 @@ export const ToolDescriptorFields = {
 export const ToolDescriptor = Schema.Struct(ToolDescriptorFields);
 export type ToolDescriptor = typeof ToolDescriptor.Type;
 
-export const ToolManifest = Schema.Struct({
-  // Editor association only. The runtime validates this as data and never
-  // resolves or fetches a schema named by the provider.
-  $schema: Schema.optionalKey(Schema.String.check(Schema.isPattern(/\S/u)).annotate({
-    description: "Optional editor schema locator; never resolved by the Arc Loop runtime.",
-  })),
-  tools: Schema.Array(ToolDescriptor).check(Schema.isMinLength(1)),
-});
+function manifestOf<D extends Schema.Constraint>(descriptor: D) {
+  return Schema.Struct({
+    // Editor association only; the host never loads this URL.
+    $schema: Schema.optionalKey(Schema.String.check(Schema.isPattern(/\S/u)).annotate({
+      description: "Optional editor schema locator; never resolved by the Arc Loop runtime.",
+    })),
+    tools: Schema.Array(descriptor).check(Schema.isMinLength(1)),
+  });
+}
+// Selection reads the declarations before validating only the chosen actions.
+export const ToolManifest = manifestOf(ToolDescriptor);
 export type ToolManifest = typeof ToolManifest.Type;
 
 export const ToolContext = Schema.Struct({
@@ -57,10 +61,26 @@ export function decodeToolManifest(input: unknown): ToolManifest {
   return Schema.decodeUnknownSync(ToolManifest, { onExcessProperty: "error" })(input);
 }
 
-// JSON Schema describes the supported JSON boundary; Effect remains authoritative for
-// its own refinements. Unicode regex flags are intentional: the emitter otherwise
-// approximates regex checks. Provider schema syntax/execution remains a host concern.
-const document = Schema.toJsonSchemaDocument(ToolManifest, { onExcessProperty: "error" });
+/** Author preflight checks every input before a project attaches the package. The
+ * envelope reader remains separate: an unselected action must not block a good one. */
+export function preflightToolManifest(raw: unknown): ToolManifest {
+  const manifest = decodeToolManifest(raw);
+  for (const [index, tool] of manifest.tools.entries()) {
+    try { compileToolInputSchema(tool.inputSchema); }
+    catch (cause) {
+      const why = cause instanceof Error ? cause.message : String(cause);
+      throw new Error(`tools[${index}] (${tool.id}).inputSchema: ${why}`, { cause });
+    }
+  }
+  return manifest;
+}
+
+// The editor projects the syntax of that same PortableInput. Resolving a reference,
+// compiling a pattern and checking representable intersections still need preflight.
+export const ToolAuthorManifest = manifestOf(ToolDescriptor.mapFields(
+  fields => ({ ...fields, inputSchema: PortableInput }),
+));
+const document = Schema.toJsonSchemaDocument(ToolAuthorManifest, { onExcessProperty: "error" });
 export const toolManifestJsonSchema: JsonSchema.JsonSchema = {
   $schema: JsonSchema.META_SCHEMA_URI_DRAFT_2020_12,
   ...document.schema,
@@ -68,4 +88,4 @@ export const toolManifestJsonSchema: JsonSchema.JsonSchema = {
 };
 
 // Public author preflight and host execution share the same data-only input contract.
-export { compileToolInputSchema } from "./input-schema.ts";
+export { compileToolInputSchema };

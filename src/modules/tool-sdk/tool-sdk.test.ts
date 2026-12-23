@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 import { JsonSchema, Schema, SchemaRepresentation } from "effect";
 import { z } from "incur";
 import {
-  ToolRole, ToolExecution, ToolDescriptor, ToolManifest, ToolContext,
-  type ToolHandler, type ToolInputSchema, decodeToolManifest, toolManifestJsonSchema,
+  ToolRole, ToolExecution, ToolDescriptor, ToolManifest, ToolAuthorManifest, ToolContext,
+  type ToolHandler, type ToolInputSchema, decodeToolManifest, preflightToolManifest, toolManifestJsonSchema,
 } from "./index.ts";
 
 const fromPortable = (document: JsonSchema.JsonSchema) => {
@@ -20,7 +20,6 @@ const inputSchema: ToolInputSchema = {
   required: ["rule"],
   additionalProperties: false,
   "$defs": { unused: { enum: ["a", "b"] } },
-  "x-fixture": { nested: [true, null, 3] },
 };
 const descriptor: ToolDescriptor = {
   id: "fixture-guide", role: "guide", execution: "inferential", purpose: "  🙂  ",
@@ -45,7 +44,12 @@ test("SDK exposes inferred role and execution axes, decoder preserves provider J
   assert.deepEqual(Schema.decodeUnknownSync(ToolContext, { onExcessProperty: "error" })({
     projectDir: "/fixture", settings: { arbitrary: [1, null, false] },
   }), { projectDir: "/fixture", settings: { arbitrary: [1, null, false] } });
-  // JSON schema fields are open JSON data; executable and semantic validity are host concerns.
+  // The host may select a sound action without preflighting an unrelated one.
+  const unselected = withField("inputSchema", {...inputSchema, "x-fixture": {nested: [true, null, 3]}});
+  assert.deepEqual(decodeToolManifest(unselected), unselected);
+  assert.throws(() => preflightToolManifest(unselected), /tools\[0\].+inputSchema/);
+  assert.deepEqual(preflightToolManifest(manifest), manifest);
+  // An envelope may contain opaque JSON data, not arbitrary JavaScript values.
   assert.throws(() => decodeToolManifest(withField("inputSchema", { type: "object", nested: { fn: () => 1 } })));
   assert.throws(() => decodeToolManifest(withField("inputSchema", { type: "object", n: Infinity })));
 });
@@ -85,10 +89,10 @@ test("strict Effect manifest, published JSON and native Zod roundtrip agree on c
   const emitted = fromPortable(json);
   const converted = z.fromJSONSchema(json);
   const roundtrip = fromPortable(z.toJSONSchema(converted, { io: "input" }));
-  const standard = Schema.toStandardSchemaV1(ToolManifest, { parseOptions: { onExcessProperty: "error" } });
+  const standard = Schema.toStandardSchemaV1(ToolAuthorManifest, { parseOptions: { onExcessProperty: "error" } });
   for (const [label, value, expected] of cases) {
     let effect = true;
-    try { decodeToolManifest(value); } catch { effect = false; }
+    try { preflightToolManifest(value); } catch { effect = false; }
     const result = await standard["~standard"].validate(value);
     assert.deepEqual([
       effect, !result.issues, emitted(value), converted.safeParse(value).success, roundtrip(value),
