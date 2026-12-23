@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000001",
+  "assignmentSha256": "9f861cd504d8f03fc3111a78997f283fb83c656047e8d79d664e0df3add9a32a",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f2a8c820255a6066e1b10577bc60c4b9d3709b45/src/modules/cli/index.ts",
+      "id": "check-0001",
+      "observed": "В чистом checkout f2a8c82 установленный arc-loop 0.7.0 без аргументов завершился 0 и вывел “Usage: arc-loop <command>” и список семи групп команд, без арки. Попытка ledger --json без ID завершилась 2: VALIDATION_ERROR, обязательное поле arc отсутствует. Рабочее дерево после чтения чистое.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f2a8c820255a6066e1b10577bc60c4b9d3709b45/.arc-loop/arcs/arc-000001/loops/loop-000001/turns/turn-000001/plan.json",
+      "id": "check-0002",
+      "observed": "После явной подсказки ID ledger arc-000001 --json (exit 0) выдал только поля arcId, idealState, loops; в строке витка: turnId, goal, lessonRefs, hypothesis, planSha256, runs. Три условия, записанные до наблюдения в plan.json, как критерии самой арки отсутствуют.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f2a8c820255a6066e1b10577bc60c4b9d3709b45/src/modules/inquiry/index.ts",
+      "id": "check-0003",
+      "observed": "В том же фактически прочитанном ledger единственный виток имел runs: []. Нет ни результата уровня арки, ни явного сообщения, что пока неизвестно. В --llms команда decide описана как решение по одному проверенному прогону. Поведение после зелёного прогона на этой исходной ревизии здесь отдельно не проверялось.",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
