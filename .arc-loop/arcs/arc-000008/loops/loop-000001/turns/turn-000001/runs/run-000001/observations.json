@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000008",
+  "assignmentSha256": "0e632a1512c00eeb6031e4204fb051f1af53f0588828f1cd339c1d0922c9050e",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/095bd06ede44bd9ae54191a2e3f197d1af711e51/src/modules/cli/project-tools.ts ; 0.13.0 package SHA-256 09132551c7204ff6f676d42d0893c3d695df98cb4412e67f3f343a79ee11d750",
+      "id": "check-0001",
+      "observed": "Без подсказки имён независимый doer действительно нашёл арку, урок 000001, уместный гайд, sensor и gate через общую выдачу 0.13. Но из естественного входа tools --help доступны только add/archive/disable/enable/list/remove; tools call --help не перечисляет активные средства. Исполняемые команды названы другим корнем project. Следовательно, не подтверждён именно обещанный путь через tools, а не способность прежнего агента рассуждать.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/095bd06ede44bd9ae54191a2e3f197d1af711e51/src/modules/project-tools/fixtures/rule-reference/tools.mjs ; independent disposable result SHA-256 a5198f565bf1c4b9b35ecd54d918f94b02a5986038062cd51dc79b8e95f4445c",
+      "id": "check-0002",
+      "observed": "В одноразовом установленном проекте doer считал через публичные операции обзор/ledger/урок. На его Git HEAD 2cd8279d35e5a4f9f8591c02a77e355598ea346c настоящий rule-source-observation вернул AP-123 с indexStatus=sourceStatus=active, путь rules/modularity/AP-123.md и SHA-256 f60f854013f041a7f2e5f39485a9fb0a89660ddd3c8f039e87996968f7c713be. Узкий gate подтвердил право цитировать, но не соответствие кода. Doer штатно записал PASS по статусу и BLOCKED из-за отсутствия кода, verify --expect дал INCOMPLETE (exit 1), отдельное решение оставило цель открытой. Редакция rule-reference@1.0.1 ffc0de4b54cb0386c626c4549a2c402a80e5a42b9c5f8bb2126b964103abc426. Это уже работало на 0.13.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/095bd06ede44bd9ae54191a2e3f197d1af711e51/src/modules/cli/project-tools.test.ts ; clean policy smoke SHA-256 2935135d58986a44c4e5bde8803de8d1c27f99b9e35e1258d05fed243b727688",
+      "id": "check-0003",
+      "observed": "В новом проекте 0.13 через project_add/project_call/project_keep-active/project_list доступны 4 самостоятельных типизированных действия; действительный вложенный объект получен без потери через shell и stdio MCP. Неверный ввод отклонён. Изменение состава отсутствует из --llms/tools/list; реальный tools disable одного ID запретил его вызов через ранее открытый MCP и скрыл в новом списке, сосед остался доступен. Эту границу следует сохранить.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/095bd06ede44bd9ae54191a2e3f197d1af711e51/src/modules/tool-sdk/index.ts ; https://github.com/VanDalkvist/arc-loop/blob/095bd06ede44bd9ae54191a2e3f197d1af711e51/src/tools/release-evidence/package.json",
+      "id": "check-0004",
+      "observed": "Обе поставляемые в 0.13 коробочки называют физический файл arc-loop-tools.json, без ссылки на публичную схему. Короткий tools.json уже возможен под стабильным npm export: внешний тестовый пакет был подключён и вызван. Однако добавление корректного строкового $schema к реальному манифесту в установленном SDK дало SchemaError: Expected no excess property at [\"$schema\"]. На точном теге нет ни исходного, ни скомпилированного Git-файла portable manifest.schema.json (он существует только в npm-архиве).",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
