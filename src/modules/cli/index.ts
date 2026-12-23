@@ -1,15 +1,32 @@
 import { Cli, Errors, z } from "incur";
 import type { Inquiry } from "../inquiry/index.ts";
 import type { createMemory } from "../memory/index.ts";
-import type { Result } from "../records/index.ts";
+import { parse, recordSchema, type Records, type Result } from "../records/index.ts";
 
 type CliPorts = {
   inquiry: Inquiry;
   memory: ReturnType<typeof createMemory>;
-  input: () => unknown;
   outcome: (r: Result) => void;
   version: string;
 };
+// Incur transports argv as strings and MCP tool parameters as objects.
+// Both enter the same codec, derived from the canonical wire schema.
+function payloadOptions(kind: keyof Records) {
+  const shape = z.fromJSONSchema(recordSchema(kind));
+  const payload = z.codec(z.union([shape, z.string()]), shape, {
+    decode: (value, ctx) => {
+      if (typeof value !== "string") return value;
+      try {
+        return parse(Buffer.from(value));
+      } catch (error) {
+        ctx.issues.push({ code: "custom", input: value, message: error instanceof Error ? error.message : String(error) });
+        return z.NEVER;
+      }
+    },
+    encode: (value) => value,
+  }).describe("Structured record object; in CLI supply its JSON text.");
+  return z.object({ payload });
+}
 const arc = z.string().describe("Arc ID: arc-000001");
 const loop = z.string().describe("Loop ID within the arc: loop-000001");
 const turn = z.string().describe("Turn ID within the loop: turn-000001");
@@ -41,7 +58,6 @@ function operation<T>(fn: () => T): T {
 export function createCli({
   inquiry,
   memory,
-  input,
   outcome,
   version,
 }: CliPorts) {
@@ -49,8 +65,9 @@ export function createCli({
     version,
     description: "Record turns of an inquiry and verify their evidence.",
     format: "json",
-    sync: false,
+    sync: { depth: 0, include: ["_root"], command: "arc" },
     update: false,
+    mcp: { tools: { discovery: "direct" } },
   });
   const runs = Cli.create("run", {
     description: "Record an execution of one frozen turn.",
@@ -73,10 +90,11 @@ export function createCli({
     })
     .command("record", {
       description:
-        "Consume observations JSON on stdin. The run IDs come from the frozen assignment header.",
-      run: () =>
+        "Record observations; the run IDs come from the frozen assignment header.",
+      options: payloadOptions("observations"),
+      run: ({ options }) =>
         operation(() => {
-          const result = inquiry.record(input());
+          const result = inquiry.record(options.payload);
           outcome(result);
           return result;
         }),
@@ -104,8 +122,9 @@ export function createCli({
   })
     .command("add", {
       description:
-        "Store a scoped lesson JSON from stdin. Supersede an earlier lesson by ID to correct it.",
-      run: () => operation(() => memory.add(input())),
+        "Store a scoped lesson. Supersede an earlier lesson by ID to correct it.",
+      options: payloadOptions("lesson"),
+      run: ({ options }) => operation(() => memory.add(options.payload)),
     })
     .command("list", {
       description:
@@ -136,8 +155,9 @@ export function createCli({
     })
     .command("turn", {
       description:
-        "Freeze a turn proposal from JSON on stdin. A changed prediction or criterion gets a new turn ID.",
-      run: () => operation(() => inquiry.propose(input())),
+        "Freeze a turn proposal. A changed prediction or criterion gets a new turn ID.",
+      options: payloadOptions("proposal"),
+      run: ({ options }) => operation(() => inquiry.propose(options.payload)),
     })
     .command(runs)
     .command("ledger", {
@@ -148,8 +168,9 @@ export function createCli({
     })
     .command("decide", {
       description:
-        "Record an authorized decision and its reason on stdin; link to a verified run. No action is executed.",
-      run: () => operation(() => inquiry.decide(input())),
+        "Record an authorized decision and its reason; link to a verified run. No action is executed.",
+      options: payloadOptions("decision"),
+      run: ({ options }) => operation(() => inquiry.decide(options.payload)),
     })
     .command(lessons);
 }

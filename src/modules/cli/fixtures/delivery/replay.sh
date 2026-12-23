@@ -11,7 +11,7 @@ a=arc-000099 l=loop-000001 r=run-000001
 arc open "$a" 'A reader receives an accessible report.' >/dev/null
 arc loop "$a" "$l" 'How can a reader tell acknowledgement from delivery?' >/dev/null
 for t in turn-000001 turn-000002; do
-  arc turn < "$sample/$t/proposal.json" >/dev/null
+  arc turn --payload "$(cat "$sample/$t/proposal.json")" >/dev/null
   arc run start "$a" "$l" "$t" "$r" synthetic-delivery "fixture-$t" > assignment-output.json
   node --input-type=module - "$sample/$t/checks.json" <<'JS' > return.json
 import {readFileSync} from 'node:fs';
@@ -21,7 +21,7 @@ JS
   expect=$(node -p "require('./assignment-output.json').observations.assignmentSha256")
   expected=0
   [ "$t" != turn-000001 ] || expected=1
-  code=0; arc run record < return.json > produced.json || code=$?
+  code=0; arc run record --payload "$(cat return.json)" > produced.json || code=$?
   [ "$code" = "$expected" ] || { cat produced.json >&2; exit 1; }
   code=0; arc run verify "$a" "$l" "$t" "$r" --expect "$expect" > replayed.json || code=$?
   [ "$code" = "$expected" ] || { cat replayed.json >&2; exit 1; }
@@ -34,8 +34,8 @@ const template=JSON.parse(readFileSync(process.argv[2],'utf8'));
 console.log(JSON.stringify({...template,resultSha256:createHash('sha256').update(readFileSync(process.argv[3])).digest('hex')}));
 JS
   }
-  if [ -f "$sample/$t/decision.json" ]; then bind "$sample/$t/decision.json" | arc decide >/dev/null; fi
-  bind "$sample/$t/lesson.json" | arc memory add >/dev/null
+  if [ -f "$sample/$t/decision.json" ]; then arc decide --payload "$(bind "$sample/$t/decision.json")" >/dev/null; fi
+  arc memory add --payload "$(bind "$sample/$t/lesson.json")" >/dev/null
 done
 case "${1:-ledger}" in
   ledger) arc ledger "$a" ;;

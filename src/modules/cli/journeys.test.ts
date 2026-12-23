@@ -16,9 +16,8 @@ const cli = fileURLToPath(new URL("../../composition/arc.ts", import.meta.url));
 const root = mkdtempSync(join(tmpdir(), "arc-journey-"));
 test.after(() => rmSync(root, { recursive: true, force: true }));
 function raw(args: string[], input?: string, cwd = root) {
-  return spawnSync(process.execPath, [cli, ...args], {
+  return spawnSync(process.execPath, [cli, ...args, ...(input === undefined ? [] : ["--payload", input])], {
     cwd,
-    input: input ?? "",
     encoding: "utf8",
   });
 }
@@ -52,9 +51,16 @@ const sum = (file: string) =>
   createHash("sha256").update(readFileSync(file)).digest("hex");
 test("native discovery without creating state; no v1 commands", () => {
   assert.match(raw(["--help"]).stdout, /ledger/);
-  assert.match(raw(["--version"]).stdout, /0\.4\.0/);
+  assert.match(raw(["--version"]).stdout, /0\.5\.0/);
   assert.match(raw(["--llms"]).stdout, /run verify/);
   assert.ok(call(["run", "verify", "--schema"]).args.properties.turn);
+  for (const command of [["turn"], ["run", "record"], ["decide"], ["memory", "add"]]) {
+    const schema = call([...command, "--schema"]).options.properties.payload;
+    const objectSchema = schema.type === "object" ? schema : schema.anyOf.find((branch: any) => branch.type === "object");
+    assert.ok(objectSchema.properties.schemaVersion);
+    assert.ok(objectSchema.required.includes("arcId"));
+    assert.equal(raw([...command, "--payload", "{}"]).status, 2);
+  }
   assert.equal(raw(["plan"]).status, 2);
   assert.deepEqual(readdirSync(root), []);
 });

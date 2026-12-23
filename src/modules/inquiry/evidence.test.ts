@@ -130,13 +130,12 @@ test("input, plan-digest, canonical persisted bytes, and reference identity are 
     '"goal":',
     '"goal":"discarded","goal":',
   );
-  const invalid = spawnSync(process.execPath, [cli, "turn", "--json"], {
+  const invalid = spawnSync(process.execPath, [cli, "turn", "--payload", repeated, "--json"], {
     encoding: "utf8",
-    input: repeated,
     cwd: root,
   });
   assert.equal(invalid.status, 2);
-  assert.equal(JSON.parse(invalid.stdout).code, "DUPLICATE_KEY");
+  assert.match(JSON.parse(invalid.stdout).message, /DUPLICATE_KEY/);
   assert.throws(
     () => q.propose({ ...p, schemaVersion: 1 }),
     /INVALID_PROPOSAL/,
@@ -211,7 +210,7 @@ test("two processes cannot overwrite the same new identity", async (t) => {
 function recordFromProcess(root: string, input: unknown) {
   return new Promise<{ status: number | null; out: string }>(
     (resolve, reject) => {
-      const child = spawn(process.execPath, [cli, "run", "record", "--json"], {
+      const child = spawn(process.execPath, [cli, "run", "record", "--payload", JSON.stringify(input), "--json"], {
         cwd: root,
         stdio: ["pipe", "pipe", "pipe"],
       });
@@ -221,7 +220,7 @@ function recordFromProcess(root: string, input: unknown) {
       });
       child.on("error", reject);
       child.on("close", (status) => resolve({ status, out }));
-      child.stdin.end(JSON.stringify(input));
+      child.stdin.end();
     },
   );
 }

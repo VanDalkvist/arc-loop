@@ -10,12 +10,15 @@ import { digest, type Instrument } from "../records/index.ts";
 // of the OS or installed dependencies.
 export function identifyInstrument(): Instrument {
   const root = fileURLToPath(new URL("../../../", import.meta.url));
-  const directories = ["src"];
-  const files = ["package.json", "package-lock.json"];
+  const runtime = relative(root, fileURLToPath(new URL("../../", import.meta.url)));
+  if (runtime !== "src" && runtime !== "dist")
+    throw Error("UNSUPPORTED_INSTRUMENT_FILE:" + runtime);
+  const directories = [runtime];
+  const files = ["package.json", "npm-shrinkwrap.json"];
   // The same scope applies to the actual checkout and the Git tree. Module tests
   // and their fixtures are not part of the production measurement instrument.
   const production = (path: string) =>
-    !path.split("/").includes("fixtures") && !path.endsWith(".test.ts");
+    !path.split("/").includes("fixtures") && !path.endsWith(".test.ts") && !path.endsWith(".test.js");
   for (const path of files) {
     if (!lstatSync(join(root, path)).isFile())
       throw Error("UNSUPPORTED_INSTRUMENT_FILE:" + path);
@@ -37,13 +40,15 @@ export function identifyInstrument(): Instrument {
     sha256: createHash("sha256").update(readFileSync(join(root, path))).digest("hex"),
   }));
   const sourceSha256 = digest(manifest);
+  // Emitted bytes are not a Git source tree, even when built inside one.
+  if (runtime === "dist") return { sourceSha256 };
   try {
     const git = (...args: string[]) =>
       execFileSync("git", args, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
     if (relative(root, git("rev-parse", "--show-toplevel")) !== "")
       return { sourceSha256 };
     const revision = git("rev-parse", "HEAD");
-    const entries = git("ls-tree", "-r", "-z", revision, "--", ...directories, "package.json", "package-lock.json")
+    const entries = git("ls-tree", "-r", "-z", revision, "--", ...directories, "package.json", "npm-shrinkwrap.json")
       .split("\0").filter(Boolean).map(entry => {
         const tab = entry.indexOf("\t");
         return { mode: entry.slice(0, tab).split(" ")[0], path: entry.slice(tab + 1) };

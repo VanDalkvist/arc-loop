@@ -1,6 +1,6 @@
 {
   "name": "arc-loop",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,16 +9,27 @@
   "scripts": {
     "arc": "node src/composition/arc.ts",
     "check": "tsc --noEmit",
-    "test": "node --test src/modules/*/*.test.ts"
+    "test": "node --test src/modules/*/*.test.ts",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && node -e \"require('node:fs').copyFileSync('src/modules/records/records.schema.json','dist/modules/records/records.schema.json')\"",
+    "prepare": "npm run build"
   },
   "dependencies": {
-    "ajv": "8.*",
-    "effect": "4.*",
+    "ajv": "8.20.0",
+    "effect": "4.2.1",
     "incur": "0.12.1",
-    "jsonc-parser": "3.*"
+    "jsonc-parser": "3.3.1"
   },
   "devDependencies": {
     "@types/node": "22.20.8",
     "typescript": "5.9.3"
-  }
+  },
+  "bin": {
+    "arc": "dist/composition/arc.js"
+  },
+  "files": [
+    "dist/**/*.js",
+    "dist/modules/records/records.schema.json",
+    "SKILL.md",
+    "npm-shrinkwrap.json"
+  ]
 }

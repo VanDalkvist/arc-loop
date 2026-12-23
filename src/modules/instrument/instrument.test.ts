@@ -21,14 +21,14 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
   const id = ["arc-000001", "loop-000001", "turn-000001", "run-000001"];
   const [arcId, loopId, turnId, runId] = id;
   const call = (cli: string, args: string[], input?: unknown, code = 0) => {
-    const result = spawnSync(process.execPath, [join(cli, "src/composition/arc.ts"), ...args, "--json"], {
-      cwd: data, input: input === undefined ? "" : JSON.stringify(input), encoding: "utf8",
+    const result = spawnSync(process.execPath, [join(cli, "src/composition/arc.ts"), ...args, ...(input === undefined ? [] : ["--payload", JSON.stringify(input)]), "--json"], {
+      cwd: data, encoding: "utf8",
     });
     assert.equal(result.status, code, result.stdout + result.stderr);
     return JSON.parse(result.stdout);
   };
   try {
-    for (const dir of ["src", "package.json", "package-lock.json"])
+    for (const dir of ["src", "package.json", "npm-shrinkwrap.json"])
       cpSync(join(source, dir), join(A, dir), { recursive: true });
     const testOnly = join(A, "src/modules/instrument/instrument.test.ts");
     const fixtures = join(A, "src/modules/instrument/fixtures");
@@ -37,7 +37,7 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
     writeFileSync(fixtureOnly, "{}\n");
     git(A, "init"); const aRev = commit(A);
     git(B, "init");
-    for (const dir of ["src", "package.json", "package-lock.json"])
+    for (const dir of ["src", "package.json", "npm-shrinkwrap.json"])
       cpSync(join(A, dir), join(B, dir), { recursive: true });
     const runCode = join(B, "src/modules/run/index.ts");
     writeFileSync(runCode, readFileSync(runCode, "utf8").replace('return c.failedIds.length', 'return true || c.failedIds.length'));
@@ -100,5 +100,43 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
     const schemaChanged = call(B, ["run", "start", ...id.slice(0, 3), "run-000005", "fixture", subjectRev]);
     assert.equal(schemaChanged.assignment.instrument.gitRevision, undefined);
     assert.notEqual(schemaChanged.assignment.instrument.sourceSha256, dirty.assignment.instrument.sourceSha256);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});
+
+test("compiled instrument binds emitted bytes and shrinkwrap, never a source Git revision", () => {
+  const root = mkdtempSync(join(tmpdir(), "arc-compiled-instrument-"));
+  const source = fileURLToPath(new URL("../../../", import.meta.url));
+  try {
+    for (const file of ["package.json", "npm-shrinkwrap.json"])
+      cpSync(join(source, file), join(root, file));
+    execFileSync(process.execPath, [
+      join(source, "node_modules/typescript/bin/tsc"), "-p", join(source, "tsconfig.build.json"),
+      "--outDir", join(root, "dist"),
+    ], { cwd: source, stdio: "pipe" });
+    cpSync(join(source, "src/modules/records/records.schema.json"), join(root, "dist/modules/records/records.schema.json"));
+    symlinkSync(join(source, "node_modules"), join(root, "node_modules"), "dir");
+    const identify = () => {
+      const result = spawnSync(process.execPath, ["--input-type=module", "-e",
+        "import {identifyInstrument} from './dist/modules/instrument/index.js'; console.log(JSON.stringify(identifyInstrument()));",
+      ], { cwd: root, encoding: "utf8" });
+      assert.equal(result.status, 0, result.stderr);
+      return JSON.parse(result.stdout);
+    };
+    const compiled = identify();
+    assert.match(compiled.sourceSha256, /^[0-9a-f]{64}$/);
+    assert.equal(compiled.gitRevision, undefined);
+    // Source and test-only bytes outside the deployed runtime are irrelevant.
+    mkdirSync(join(root, "src"), { recursive: true });
+    writeFileSync(join(root, "src/ignored.ts"), "not executed\n");
+    assert.deepEqual(identify(), compiled);
+    const runtime = join(root, "dist/modules/run/index.js");
+    writeFileSync(runtime, readFileSync(runtime, "utf8") + "\n// actual compiled bytes changed\n");
+    assert.notEqual(identify().sourceSha256, compiled.sourceSha256);
+    rmSync(join(root, "npm-shrinkwrap.json"));
+    const missing = spawnSync(process.execPath, ["--input-type=module", "-e",
+      "import {identifyInstrument} from './dist/modules/instrument/index.js'; identifyInstrument();",
+    ], { cwd: root, encoding: "utf8" });
+    assert.notEqual(missing.status, 0);
+    assert.match(missing.stderr, /npm-shrinkwrap\.json/);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });

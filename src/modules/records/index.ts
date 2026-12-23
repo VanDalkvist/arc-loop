@@ -90,6 +90,10 @@ const schema = JSON.parse(
     "utf8",
   ),
 );
+/** Return a standalone public record definition for transport schema derivation. */
+export function recordSchema(kind: keyof Records) {
+  return { $schema: schema.$schema, $defs: schema.$defs, ...schema.$defs[kind] };
+}
 const validator = new Ajv2020({ strict: true }).addSchema(schema);
 const rule = (name: string) => {
   const predicate = validator.getSchema(schema.$id + "#/$defs/" + name);
