@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000001",
+  "decisionId": "decision-000002",
+  "evidence": [
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "bf4904b399f098f9424760a274632b13b5f4d0bec55670d0941a032845ef5da7",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "bf4904b399f098f9424760a274632b13b5f4d0bec55670d0941a032845ef5da7",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "bf4904b399f098f9424760a274632b13b5f4d0bec55670d0941a032845ef5da7",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "В установленной 0.8.0 из корня проекта без ID видны обещанный исход, три заранее опубликованных критерия и последнее решение с его основаниями. Если решения нет, показывается неизвестность, даже после зелёного прогона. Это подтверждает работу интерфейса; личная оценка удобства автором не измерялась.",
+  "verdict": "reached"
+}
