@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000008",
+  "assignmentSha256": "cbd9558755e01a53e837c002a8c7db75588d23b347ac7664efef750822fe81ac",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/210fc75166b1e340985d3e996ca3b97e4f977c9d/src/skills/arc-loop/SKILL.md ; primary teaching arc-000031/loop-000001/turn-000001/run-000001/result.json SHA-256 32066d2f9ef995db821706f6df92565239ddbeb1fc92a64c5d4f8f4675f1fb96 ; source bundle SHA-256 2fd592672203e8f5fa91b96d21f2efe8a3147ca5ea909b6a9dab8787ff23ab0a",
+      "id": "check-0001",
+      "observed": "Первичный результат независимого холодного исполнителя на опубликованной 0.16.0 был получен вне настоящего readback. Ему дали предметный вопрос AP-123 без ID арки, команд и ожидаемого исхода. Через установленный скилл/CLI он восстановил два ISC, вопрос, план, урок; среди 8 доступных средств выбрал guide по цитированию, sensor о первичном источнике и узкий gate. Уместной меры для соблюдения реальным кодом не нашёл и это отметил; не менял состав. Сам сообщил 22 вызова, из них 7 запросов схем, ни одной неверной команды. В моём заранее назначенном повторном чтении те же intent/checks/lesson-000001 и истинные роли/схемы найдены через публичный API. В 0.13 другой агент уже умел рассуждать; улучшение заключается в discoverability через tools и в явном контракте автора.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/210fc75166b1e340985d3e996ca3b97e4f977c9d/src/modules/project-tools/fixtures/rule-reference/tools.mjs ; primary observations SHA-256 88b348dbbaf5270ecc6d3e11c5dd0b31b332d4e80378d22e5e005e425e17a282, arc assessment SHA-256 3039c5fa924606b7a059c3cd97e1be4b38a644ccb5b48ef40ec8e6610278ceac; readback SHA-256 89c641c0420c150918d8453ec7ad6251ceefd08e125effd9dfc751dc13808349",
+      "id": "check-0002",
+      "observed": "Свежий оператор сохранил подлинный ответ rule-source-observation, включая provider revision 6ce2f3e98f6a2660eaafed8f236f93ebd0e68a44908746e90d80108f4323f016, первичный путь и SHA. Мой readback независимо повторил его вызов на Git 1d879833a58b62260487376ed66001d040dfc37f: AP-123 в индексе и первичном тексте active, SHA-256 f60f854013f041a7f2e5f39485a9fb0a89660ddd3c8f039e87996968f7c713be, gate supported только для цитирования. Без факта gate unknown, неверный ввод exit 2. Независимый verify --expect первичного assignment 3866f774f2813cf1c575ea99a47c39839713293f81012bc768eb0866c0d704d9: INCOMPLETE / VERIFIED (PASS + NOT_RUN); сохранённое открытое решение ссылалось на обе проверки. Повторные вызовы не изменили ни одной из девяти записей и настройки. Неполная успешная запись возвращает 1; ledger показывает решения прогона, assessment читается в overview. Этот сценарий не измеряет время на настоящем проекте.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/210fc75166b1e340985d3e996ca3b97e4f977c9d/src/modules/cli/project-tools.test.ts ; v0.16.0 tarball SHA-256 60fb88da06a491451dd8157172a7d1f7f027da7afe352f7bd25c209e18e9f20a; receipt SHA-256 81c949ec65383ff13808a0264d2423d460e315ee44c327d3901896787f76790d",
+      "id": "check-0003",
+      "observed": "Повтор на отдельном чистом клиенте опубликованного v0.16.0: 4/4 CLI и 4/4 MCP действия с зарезервированными словами или соседним ID вызываются под собственным именем, со схемой объекта/вложенного массива. Неверный ввод отклонён в обоих клиентах. Владелец отключил один ID: старое соединение не может вызвать его, новое не объявляет его, сосед доступен. Agent-facing --llms/MCP не содержит mutation команд и общего нетипизированного вызова.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://raw.githubusercontent.com/VanDalkvist/arc-loop/v0.15.0/src/modules/tool-sdk/manifest.schema.json ; https://github.com/VanDalkvist/arc-loop/blob/210fc75166b1e340985d3e996ca3b97e4f977c9d/src/modules/tool-sdk/tool-sdk.test.ts ; repeated editor receipt SHA-256 fc9a645b9d7dcf46677c67e1cd5f034096774a62a68c76d93fdf5a690eeddbcd",
+      "id": "check-0004",
+      "observed": "Установленный внешний rule-reference@2.0.0 на 0.16 объявляет tools.json со своим прежним реальным version-pinned URL 0.15; это нормально, редактировать такой пин не требовалось. Microsoft language service повторно загрузил HTTP 200 по этому URL, байты совпали с SDK 0.16 (d0ca16b2428ac4a6202caeab8e1785abad25ca5faa6afb336823621d3a84a450). Valid 0 ошибок; неверная роль и неизвестное поле давали error, completion вернул guide/sensor/gate. Хост с другой, недоступной editor-ссылкой по-прежнему подключился и выполнил действия; SDK отдельно не допускает лишние поля. Пять прежних записей и выбор владельца в операторском стенде без изменений.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000003",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

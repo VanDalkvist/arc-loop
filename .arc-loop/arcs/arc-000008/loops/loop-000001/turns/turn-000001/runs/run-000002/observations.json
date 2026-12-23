@@ -1,0 +1,33 @@
+{
+  "arcId": "arc-000008",
+  "assignmentSha256": "c8e7927c0b04294be3d7a190ac98e63240a88cb9fdae336ad0dbc624666a67ad",
+  "checks": [
+    {
+      "id": "check-0001",
+      "outcome": "NOT_RUN",
+      "reason": "Детерминированный установленный 0.15.0 успешно предъявил 6 отдельных средств через tools call (цель, роль и вход доступны), обзор и урок. Но холодный участник не назначался на этот конкретный тег: по решению владельца он работал на 0.16.0. Способность человека или агента нельзя вывести из сценарного теста. Независимый baseline 0.13 тоже умел выбрать меру, но не через единый вход tools."
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/2943243c4b861357e7a79d49bd9c85884ed5ca65/src/modules/cli/tool-observation-journey.test.ts ; installed synthetic result SHA-256 1164ffcf70ab7c764c29d969a989a5d830953cb44a0eb4122dab90e7a8a49fe8; deterministic readback SHA-256 b4a684b22fb8500d262a1cfdc32fda2bd811c75622e648b6423fc075c60f05df",
+      "id": "check-0002",
+      "observed": "Детерминированный повтор на 0.15.0, не холодный агент. Внешний rule-reference@2.0.0, revision 6ce2f3e98f6a2660eaafed8f236f93ebd0e68a44908746e90d80108f4323f016: на Git b764271d61e10311839570c9561a5413871315cf статус AP-123 в каталоге и rules/modularity/AP-123.md active, SHA-256 f60f854013f041a7f2e5f39485a9fb0a89660ddd3c8f039e87996968f7c713be. Ввод bad отклонён (exit 2), gate с наблюдением supported, без него unknown. Вызов не изменил записей. Штатные record/verify --expect вернули INCOMPLETE (exit 1), ledger VERIFIED: 1 PASS + 1 NOT_RUN по отсутствующему коду. Отдельный decide не решил арку, затем отдельный assess оставил её open. 5 старых записей и политика владельца побайтно прежние.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/2943243c4b861357e7a79d49bd9c85884ed5ca65/src/modules/cli/project-tools.test.ts ; external transport receipt SHA-256 c5945ad4ab57c563694fa21ae30e874beaca5313b00c017e93e6c8326fdf91ba",
+      "id": "check-0003",
+      "observed": "Чистый установленный клиент v0.15.0: tools_call_add, tools_call_call, tools_call_keep-active и tools_call_list — 4 самостоятельных типизированных stdio MCP/CLI действия. Поле format и вложенный массив доставлены в неизменном виде; неверное значение отвергнуто до вызова. Ни generic вызова, ни команд изменения состава в MCP/--llms. Отключённое владельцем средство отказало даже в старом соединении, исчезло в новом; сосед ответил, политика менялась только приказом владельца.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://raw.githubusercontent.com/VanDalkvist/arc-loop/v0.15.0/src/modules/tool-sdk/manifest.schema.json ; https://github.com/VanDalkvist/arc-loop/blob/2943243c4b861357e7a79d49bd9c85884ed5ca65/src/modules/tool-sdk/tool-sdk.test.ts ; Microsoft reader receipt SHA-256 fc9a645b9d7dcf46677c67e1cd5f034096774a62a68c76d93fdf5a690eeddbcd",
+      "id": "check-0004",
+      "observed": "Проверен независимый пакет с коротким tools.json без импорта SDK при исполнении. Внешний Microsoft vscode-json-languageservice@6.0.0-next.3 последовал по опубликованному $schema: правильный манифест без ошибок, неверная роль и лишнее поле отвергнуты, три подсказки guide/sensor/gate. Указатель не загружает хост: fetch=0 в тесте; пакет с недоступным URL продолжил работу. Неверный нестроковый указатель отвергает SDK; без строки редактор не ассоциирует схему. Эмитированная Effect схема, Git и git-установка совпали (d0ca16b2428ac4a6202caeab8e1785abad25ca5faa6afb336823621d3a84a450). Все 100 более ранних записей истории без изменений, при холодной установке npm ls завершился успешно. Не доказательство поддержки произвольного JSON Schema.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
