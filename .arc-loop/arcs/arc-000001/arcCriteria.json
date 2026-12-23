@@ -1,0 +1,24 @@
+{
+  "arcId": "arc-000001",
+  "criteria": {
+    "bindings": [
+      {
+        "checkId": "check-0001",
+        "id": "ISC-1"
+      },
+      {
+        "checkId": "check-0002",
+        "id": "ISC-2"
+      },
+      {
+        "checkId": "check-0003",
+        "id": "ISC-3"
+      }
+    ],
+    "kind": "turn",
+    "loopId": "loop-000001",
+    "planSha256": "460ea8bd88a6cbb768ed69bad1a4cde27e5ae1d07b928dc038210a5eea2e591c",
+    "turnId": "turn-000001"
+  },
+  "schemaVersion": 3
+}
