@@ -1,6 +1,6 @@
 {
   "name": "arc-loop",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,7 +15,7 @@
     "schema:records": "node scripts/emit-record-schema.mjs src"
   },
   "dependencies": {
-    "@arc-loop/release-evidence": "file:src/tools/release-evidence",
+    "@arc-loop/release-evidence": "0.1.0",
     "effect": "4.2.1",
     "incur": "0.12.1",
     "jsonc-parser": "3.3.1"
@@ -50,5 +50,8 @@
     "defaultTools": [
       "@arc-loop/release-evidence"
     ]
-  }
+  },
+  "workspaces": [
+    "src/tools/*"
+  ]
 }

@@ -1,17 +1,20 @@
 {
   "name": "arc-loop",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
       "name": "arc-loop",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "bundleDependencies": [
         "@arc-loop/release-evidence"
       ],
+      "workspaces": [
+        "src/tools/*"
+      ],
       "dependencies": {
-        "@arc-loop/release-evidence": "file:src/tools/release-evidence",
+        "@arc-loop/release-evidence": "0.1.0",
         "effect": "4.2.1",
         "incur": "0.12.1",
         "jsonc-parser": "3.3.1"
@@ -28,16 +31,8 @@
       }
     },
     "node_modules/@arc-loop/release-evidence": {
-      "version": "0.1.0",
-      "resolved": "file:src/tools/release-evidence",
-      "inBundle": true,
-      "license": "MIT",
-      "dependencies": {
-        "semver": "7.8.6"
-      },
-      "engines": {
-        "node": ">=22.18.0"
-      }
+      "resolved": "src/tools/release-evidence",
+      "link": true
     },
     "node_modules/@cfworker/json-schema": {
       "version": "4.1.9",
@@ -133,7 +128,6 @@
       "version": "7.8.6",
       "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
       "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
-      "inBundle": true,
       "license": "ISC",
       "bin": {
         "semver": "bin/semver.js"
@@ -191,6 +185,17 @@
       "license": "MIT",
       "funding": {
         "url": "https://github.com/sponsors/colinhacks"
+      }
+    },
+    "src/tools/release-evidence": {
+      "name": "@arc-loop/release-evidence",
+      "version": "0.1.0",
+      "license": "MIT",
+      "dependencies": {
+        "semver": "7.8.6"
+      },
+      "engines": {
+        "node": ">=22.18.0"
       }
     }
   }
