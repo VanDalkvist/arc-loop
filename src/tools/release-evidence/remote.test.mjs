@@ -105,3 +105,84 @@ test('public tool rejects unsafe locators and invalid release input before any n
   for (const expectedCommit of ['a'.repeat(39),'A'.repeat(40),'a'.repeat(65),'refs/heads/main']) await assert.rejects(observe({...input,expectedCommit},{settings:{remote:publicAddress}}),TypeError);
   const noOrigin=await observe(input,{settings:{}});assert.equal(noOrigin.status,'unavailable');
 });
+
+test('bounded observation allows real main fast-forwards before fetch and before tag recheck', { timeout: 30000 }, async t => {
+  const { bare, writer, bump, push, tag, runner, context, calls } = fixture(t);
+  const release = bump('1.0.0'); tag('1.0.0',release,true); push('main','refs/tags/v1.0.0');
+  const atFetch = bump('1.1.0'); const afterFetch = bump('1.2.0');
+  let adverts = 0;
+  const api = _withGit((args,opt)=>{
+    if(args.includes('ls-remote')) {
+      if(++adverts===1) {
+        const response = runner(args,opt);
+        push(atFetch+':refs/heads/main');
+        return response;
+      }
+      // This is a genuine remote read after branch advancement, not a mock receipt.
+      push(afterFetch+':refs/heads/main');
+      assert.ok(!args.includes('refs/heads/main'), 'final read concerns only the tag');
+    }
+    return runner(args,opt);
+  });
+  const result = await api.verify({version:'1.0.0',expectedCommit:release},context);
+  assert.equal(result.verdict,'eligible',JSON.stringify(result));
+  const {receipt} = result, {snapshot} = receipt;
+  assert.equal(snapshot.advertisement.mainCommit,release);
+  assert.equal(snapshot.fetch.mainCommit,atFetch);
+  assert.equal(receipt.main.commit,atFetch);
+  assert.equal(receipt.main.manifestVersion,'1.1.0');
+  assert.equal(git(bare,'rev-parse','refs/heads/main'),afterFetch);
+  assert.equal(snapshot.advertisement.tagObject,snapshot.fetch.tagObject);
+  assert.equal(snapshot.tagRecheck.tagObject,snapshot.fetch.tagObject);
+  assert.equal(snapshot.tagRecheck.tagCommit,release);
+  assert.equal(snapshot.ancestorOfFetchedMain,true);
+  for(const phase of [snapshot.advertisement,snapshot.fetch,snapshot.tagRecheck]){
+    assert.ok(Date.parse(phase.startedAt)>0); assert.ok(Date.parse(phase.startedAt)<=Date.parse(phase.finishedAt));
+  }
+  assert.ok(snapshot.advertisement.finishedAt<=snapshot.fetch.startedAt);
+  assert.ok(snapshot.fetch.finishedAt<=snapshot.tagRecheck.startedAt);
+  const bulk = calls.filter(args=>args.includes('fetch')&&args.includes('--no-write-fetch-head'));
+  assert.equal(bulk.length,1);
+  assert.equal(bulk[0].filter(x=>/^[0-9a-f]{40}$/.test(x)).length,2);
+});
+
+test('same peeled commit is not the same tag binding: actual rebind and disappearance hold', { timeout:30000 }, async t=>{
+  const { writer, bump, push, tag, runner, context }=fixture(t);
+  const release=bump('1.0.0'); tag('1.0.0',release,true); push('main','refs/tags/v1.0.0');
+  const rebind=message=>{git(writer,'tag','-f','-a','-m',message,'v1.0.0',release);push('+refs/tags/v1.0.0');};
+  const input={version:'1.0.0',expectedCommit:release};
+  let adverts=0;
+  const beforeFetch=_withGit((args,opt)=>{
+    const response=runner(args,opt);
+    if(args.includes('ls-remote')&&++adverts===1) rebind('different annotated object before fetch');
+    return response;
+  });
+  const before=await beforeFetch.verify(input,context);
+  assert.equal(before.verdict,'hold');assert.equal(before.receipt.status,'unavailable');
+  assert.notEqual(before.receipt.snapshot.fetch.tagObject,before.receipt.snapshot.advertisement.tagObject);
+  adverts=0;
+  const beforeRecheck=_withGit((args,opt)=>{
+    if(args.includes('ls-remote')&&++adverts===2) rebind('different annotated object before tag recheck');
+    return runner(args,opt);
+  });
+  const changed=await beforeRecheck.verify(input,context);
+  assert.equal(changed.verdict,'hold');assert.equal(changed.receipt.status,'unavailable');
+  assert.equal(changed.receipt.snapshot.fetch.tagCommit,changed.receipt.snapshot.tagRecheck.tagCommit);
+  assert.notEqual(changed.receipt.snapshot.fetch.tagObject,changed.receipt.snapshot.tagRecheck.tagObject);
+  adverts=0;
+  const offlineRecheck=_withGit((args,opt)=>{
+    if(args.includes('ls-remote')&&++adverts===2) return {code:128,stdout:''};
+    return runner(args,opt);
+  });
+  const offline=await offlineRecheck.verify(input,context);
+  assert.equal(offline.verdict,'hold');assert.equal(offline.receipt.reason,'remote-recheck-unavailable');
+  assert.equal(offline.receipt.snapshot.tagRecheck.unavailable,true);
+  adverts=0;
+  const deleted=_withGit((args,opt)=>{
+    if(args.includes('ls-remote')&&++adverts===2) push(':refs/tags/v1.0.0');
+    return runner(args,opt);
+  });
+  const vanished=await deleted.verify(input,context);
+  assert.equal(vanished.verdict,'hold');assert.equal(vanished.receipt.status,'unavailable');
+  assert.equal(vanished.receipt.snapshot.tagRecheck.tagObject,null);
+});

@@ -96,7 +96,6 @@ function parseAdvertisement(stdout, refs) {
   }
   return result;
 }
-function snapshotKey(ad, refs) { return JSON.stringify(refs.map(ref => ad[ref] ?? null)); }
 function manifest(output) {
   if (output.code !== 0 || output.failure || Buffer.byteLength(output.stdout, 'utf8') > maxOutput) return null;
   try {
@@ -112,16 +111,23 @@ export function _withGit(run) {
     const settings = context?.settings ?? {};
     const { version, expectedCommit, branch, packageName } = inputs(input, settings);
     const tagRef = `refs/tags/v${version}`, mainRef = `refs/heads/${branch}`, peelRef = `${tagRef}^{}`;
-    const refs = [mainRef, tagRef, peelRef], workspace = mkdtempSync(join(tmpdir(), 'arc-release-evidence-'));
+    const refs = [mainRef, tagRef, peelRef], tagRefs = [tagRef, peelRef], workspace = mkdtempSync(join(tmpdir(), 'arc-release-evidence-'));
     const deadline = Date.now() + 70_000, env = isolatedEnv(workspace);
     const release = { version, expectedCommit, tag: `v${version}` };
     let remote, main;
-    const result = (status, reason, extra = {}) => ({ toolId: "git-release-observation", schemaVersion: 1, checkedAt: new Date().toISOString(), status, reason, scope, ...(remote ? { remote } : {}), release: { ...release }, ...(main ? { main: { ...main } } : {}), ...extra });
+    const snapshot = {};
+    const result = (status, reason, extra = {}) => ({ toolId: "git-release-observation", schemaVersion: 1, checkedAt: new Date().toISOString(), status, reason, scope, snapshot: { ...snapshot }, ...(remote ? { remote } : {}), release: { ...release }, ...(main ? { main: { ...main } } : {}), ...extra });
     const cmd = (args, cwd = workspace) => run([...gitFlags, ...args], { cwd, env, workspace, deadline });
-    async function advertisement() {
-      const p = await cmd(['ls-remote', '--exit-code', remote, ...refs]);
-      if (p.failure || (p.code !== 0 && p.code !== 2)) return null;
-      return parseAdvertisement(p.stdout, refs);
+    async function advertisement(requested, phase) {
+      const startedAt = new Date().toISOString();
+      const p = await cmd(['ls-remote', '--exit-code', remote, ...requested]);
+      const finishedAt = new Date().toISOString();
+      const ad = !p.failure && (p.code === 0 || p.code === 2) ? parseAdvertisement(p.stdout, requested) : null;
+      snapshot[phase] = { startedAt, finishedAt, ...(ad ? {
+        ...(requested.includes(mainRef) ? { mainCommit: ad[mainRef] ?? null } : {}),
+        tagObject: ad[tagRef] ?? null, tagCommit: ad[peelRef] ?? ad[tagRef] ?? null,
+      } : { unavailable: true }) };
+      return ad;
     }
     try {
       if (settings.remote !== undefined) remote = publicRemote(settings.remote);
@@ -133,14 +139,16 @@ export function _withGit(run) {
         catch { return result('unavailable', 'unsupported-project-origin'); }
       }
       if ((await cmd(['check-ref-format', mainRef])).code !== 0) throw new TypeError('Invalid Git branch ref');
-      const observed = await advertisement();
+      const observed = await advertisement(refs, 'advertisement');
       if (!observed) return result('unavailable', 'remote-advertisement-unavailable');
       if (observed[mainRef]) main = { branch, commit: observed[mainRef], manifestVersion: null, packageName: null };
       if (observed[tagRef]) Object.assign(release, { tagObject: observed[tagRef], commit: observed[peelRef] ?? observed[tagRef] });
       const confirm = async (status, reason) => {
-        const latest = await advertisement();
+        // The branch was read at fetch time; normal forward motion need not stop.
+        // Re-read the exact mutable tag binding, not the whole branch.
+        const latest = await advertisement(tagRefs, 'tagRecheck');
         if (!latest) return result('unavailable', 'remote-recheck-unavailable');
-        if (snapshotKey(latest, refs) !== snapshotKey(observed, refs)) return result('unavailable', 'remote-snapshot-changed');
+        if (tagRefs.some(ref => latest[ref] !== observed[ref])) return result('unavailable', 'remote-snapshot-changed');
         return result(status, reason);
       };
       if (!main && !observed[tagRef]) return await confirm('missing', 'exact-remote-tag-absent');
@@ -153,36 +161,55 @@ export function _withGit(run) {
         return result('unavailable', 'clean-client-initialization-failed');
       const localMain = 'refs/remotes/observed/main';
       const specs = [`${mainRef}:${localMain}`, ...(observed[tagRef] ? [`${tagRef}:${tagRef}`] : [])];
-      const fetched = await cmd(['fetch', '-q', '--atomic', '--no-tags', '--filter=blob:none', 'origin', ...specs]);
+      const startedAt = new Date().toISOString();
+      const fetched = await cmd(['fetch', '-q', '--atomic', '--no-tags', '--no-recurse-submodules', '--filter=blob:none', 'origin', ...specs]);
+      snapshot.fetch = { startedAt, finishedAt: new Date().toISOString() };
       if (fetched.code !== 0 || fetched.failure) return result('unavailable', 'remote-snapshot-fetch-failed');
       const mainHead = await cmd(['rev-parse', '--verify', localMain]);
-      if (mainHead.code !== 0 || mainHead.stdout.trim() !== main.commit) return result('unavailable', 'remote-snapshot-changed');
-      // Inspect a tree entry separately from its contents: blob:none can require a
-      // network fetch on read. A missing path and an unavailable blob are not the same fact.
-      async function readManifest(commit) {
+      if (mainHead.failure || mainHead.code !== 0 || !SHA.test(mainHead.stdout.trim())) return result('unavailable', 'fetched-ref-inspection-failed');
+      // Git fetch --atomic updates LOCAL refs together. It does not lock the server.
+      // Ancestry and manifest are proved on the actually fetched branch, not the
+      // earlier advertisement or a later moving branch tip.
+      main.commit = snapshot.fetch.mainCommit = mainHead.stdout.trim();
+      if (observed[tagRef]) {
+        const [tagObject, peeled, tagType] = await Promise.all([
+          cmd(['rev-parse', '--verify', tagRef]), cmd(['rev-parse', '--verify', `${tagRef}^{commit}`]), cmd(['cat-file', '-t', tagRef])]);
+        if ([tagObject, tagType].some(p => p.code !== 0 || p.failure)) return result('unavailable', 'fetched-ref-inspection-failed');
+        snapshot.fetch.tagObject = tagObject.stdout.trim();
+        if (snapshot.fetch.tagObject !== observed[tagRef]) return result('unavailable', 'remote-snapshot-changed');
+        if (peeled.failure) return result('unavailable', 'fetched-ref-inspection-failed');
+        if (peeled.code !== 0) return await confirm('mismatch', 'remote-tag-not-commit');
+        snapshot.fetch.tagCommit = peeled.stdout.trim();
+        if (snapshot.fetch.tagCommit !== release.commit) return await confirm('mismatch', 'remote-tag-peel-mismatch');
+        release.tagKind = tagType.stdout.trim() === 'tag' ? 'annotated' : 'lightweight';
+      }
+      // Identify manifest blobs by immutable tree entries and get both in one native
+      // fetch, instead of paying a separate lazy network exchange per cat-file.
+      async function locateManifest(commit) {
         const tree = await cmd(['ls-tree', commit, '--', 'package.json']);
         if (tree.failure || tree.code !== 0) return { state: 'unavailable' };
         if (!tree.stdout.trim()) return { state: 'absent' };
         const entry = /^(100644|100755) blob ([0-9a-f]{40}|[0-9a-f]{64})\tpackage\.json$/.exec(tree.stdout.trim());
-        if (!entry) return { state: 'invalid' };
-        const blob = await cmd(['cat-file', 'blob', entry[2]]);
+        return entry ? { oid: entry[2] } : { state: 'invalid' };
+      }
+      const mainEntry = await locateManifest(main.commit);
+      const tagEntry = observed[tagRef] ? await locateManifest(release.commit) : {};
+      const oids = [...new Set([mainEntry.oid, tagEntry.oid].filter(Boolean))];
+      const blobs = oids.length ? await cmd(['fetch', '-q', '--no-tags', '--no-recurse-submodules', '--no-write-fetch-head', '--filter=blob:none', 'origin', ...oids]) : { code: 0 };
+      async function readManifest(entry) {
+        if (!entry.oid) return entry;
+        if (blobs.failure || blobs.code !== 0) return { state: 'unavailable' };
+        const blob = await cmd(['cat-file', 'blob', entry.oid]);
         if (blob.failure || blob.code !== 0) return { state: 'unavailable' };
         const data = manifest(blob);
         return data ? { state: 'available', data } : { state: 'invalid' };
       }
-      const mainManifest = await readManifest(main.commit);
+      const mainManifest = await readManifest(mainEntry);
       main.manifestState = mainManifest.state;
       if (mainManifest.data) { main.manifestVersion = mainManifest.data.version; main.packageName = mainManifest.data.name; }
-      // An absent tag and the version that main currently exposes are independent facts.
+      // Absence concerns the named tag, independently of branch manifest contents.
       if (!observed[tagRef]) return await confirm('missing', 'exact-remote-tag-absent');
-      const [tagObject, peeled, tagType] = await Promise.all([
-        cmd(['rev-parse', '--verify', tagRef]), cmd(['rev-parse', '--verify', `${tagRef}^{commit}`]), cmd(['cat-file', '-t', tagRef])]);
-      if ([tagObject, tagType].some(p => p.code !== 0)) return result('unavailable', 'fetched-ref-inspection-failed');
-      if (tagObject.stdout.trim() !== observed[tagRef]) return result('unavailable','remote-snapshot-changed');
-      if (peeled.code !== 0) return await confirm('mismatch', 'remote-tag-not-commit');
-      if (peeled.stdout.trim() !== release.commit) return await confirm('mismatch', 'remote-tag-peel-mismatch');
-      release.tagKind = tagType.stdout.trim() === 'tag' ? 'annotated' : 'lightweight';
-      const tagManifest = await readManifest(release.commit);
+      const tagManifest = await readManifest(tagEntry);
       if (tagManifest.state === 'unavailable') return result('unavailable', 'release-manifest-unavailable');
       release.manifestState = tagManifest.state;
       const pkg = tagManifest.data;
@@ -192,6 +219,7 @@ export function _withGit(run) {
       if (!pkg || pkg.version !== version) return await confirm('mismatch', 'release-manifest-version-mismatch');
       if (packageName !== undefined && pkg.name !== packageName) return await confirm('mismatch', 'release-manifest-package-name-mismatch');
       const ancestry = await cmd(['merge-base', '--is-ancestor', release.commit, main.commit]);
+      if (!ancestry.failure && [0, 1].includes(ancestry.code)) snapshot.ancestorOfFetchedMain = ancestry.code === 0;
       if (ancestry.code === 1 && !ancestry.failure) return await confirm('mismatch', 'release-not-on-remote-branch');
       if (ancestry.code !== 0 || ancestry.failure) return result('unavailable', 'remote-ancestry-check-failed');
       return await confirm('observed', 'remote-tag-commit-manifest-and-ancestry-verified');
@@ -201,7 +229,7 @@ export function _withGit(run) {
     observe: read,
     async verify(input, context) {
       const receipt = await read(input, context);
-      return { toolId: 'git-release-claim', schemaVersion: 1, verdict: receipt.status === 'observed' ? 'eligible' : 'hold', scope, limitations: ['Does not establish npm registry publication, installation, runtime behavior or arc acceptance.'], receipt };
+      return { toolId: 'git-release-claim', schemaVersion: 1, verdict: receipt.status === 'observed' ? 'eligible' : 'hold', scope, limitations: ['The branch is the fetched commit during snapshot.fetch, not a promise about its later tip. The tag is independently re-read during snapshot.tagRecheck; no remote lock or future validity is claimed.', 'Does not establish npm registry publication, installation, runtime behavior or arc acceptance.'], receipt };
     },
   };
 }

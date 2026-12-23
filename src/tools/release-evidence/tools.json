@@ -43,7 +43,7 @@
       "id": "git-release-observation",
       "role": "sensor",
       "execution": "computational",
-      "purpose": "Read independent, remote Git source-release facts for one intended version: tag, exact commit, tagged manifest and reachability from the release branch. Does not publish or accept work.",
+      "purpose": "Read independent, time-bounded remote Git source-release facts for one intended version: exact tag and commit, manifest and ancestry from the actually fetched release branch. Does not publish or accept work.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
@@ -72,7 +72,7 @@
       "id": "git-release-claim",
       "role": "gate",
       "execution": "computational",
-      "purpose": "Decide whether the narrow assertion that a particular Git source release is published is presently supported. Re-read the remote; never authorize an arc outcome, installation or registry publication.",
+      "purpose": "Decide whether an assertion that a particular Git source release was published is supported by a fresh bounded Git snapshot and exact tag re-read. Does not promise the branch has not advanced; never authorizes an arc outcome, installation or registry publication.",
       "inputSchema": {
         "type": "object",
         "additionalProperties": false,
