@@ -13,10 +13,20 @@ test("checked-in example recomputes the original two-turn ledger", () => {
   });
   assert.equal(r.status, 0, r.stderr + r.stdout);
   const actual = JSON.parse(r.stdout);
+  // Fresh schema-v4 arcs bind the criteria into the parent chain. Keep the
+  // old synthetic receipt fixture untouched, but require the new exact plan hashes.
+  const currentPlanHashes = [
+    "e6c1dca6357176c5062679e806be54221b8b2ea4669c22ef26c921d55bbac81a",
+    "0d7926f71927474043d70849bedb062530e16f31c635479643996e25d96fe5cd",
+  ];
   // A fresh run binds the current instrument, so its derived receipt hashes vary.
   const expected = read("expected-ledger.json") as typeof actual;
   for (const [i, t] of actual.loops[0].turns.entries()) {
-    const row = t.runs[0], fixture = expected.loops[0].turns[i].runs[0];
+    const expectedTurn = expected.loops[0].turns[i];
+    assert.equal(t.planSha256, currentPlanHashes[i]);
+    assert.notEqual(t.planSha256, expectedTurn.planSha256);
+    t.planSha256 = expectedTurn.planSha256;
+    const row = t.runs[0], fixture = expectedTurn.runs[0];
     assert.match(row.instrument.sourceSha256, /^[0-9a-f]{64}$/);
     assert.notEqual(row.assignmentSha256, fixture.assignmentSha256);
     assert.notEqual(row.resultSha256, fixture.resultSha256);

@@ -66,6 +66,7 @@ test("the distributed Draft document is derived from the canonical Effect schema
   }
   // Alternate legal branches: an actual observation, a run lesson, and turn-bound criteria.
   const alternatives = [
+    { ...input.arc, schemaVersion: 4, criteria: input.arcCriteria.criteria.items },
     { ...input.observations, checks: [{ id: "check-0001", outcome: "PASS", observed: "Seen", evidence: "fixture:receipt" }] },
     { ...input.lesson, source: { kind: "run", arcId: input.arc.arcId, loopId: input.loop.loopId,
       turnId: input.plan.turnId, runId: input.result.runId, resultSha256: "a".repeat(64) } },
@@ -85,6 +86,9 @@ test("strict records reject malformed branches, bad patterns, duplicate array it
   const x = fixtures(), portable = importPortable(read());
   const invalid = [
     { ...x.arc, idealState: " " }, { ...x.arc, arcId: "arc-00001" }, { ...x.arc, schemaVersion: 1 }, {}, "text",
+    { ...x.arc, schemaVersion: 4 }, { ...x.arc, schemaVersion: 4, criteria: [] },
+    { ...x.arc, schemaVersion: 4, criteria: [{ id: "ISC-0", criterion: "Invalid id" }] },
+    { ...x.arc, criteria: x.arcCriteria.criteria.items },
     { ...x.lesson, source: { kind: "reference", ref: "not a locator" } },
     { ...x.lesson, source: { kind: "reference", ref: "git:source", runId: "run-000001" } },
     { ...x.archive, reason: " " }, { ...x.lesson, arcId: x.arc.arcId, kind: "LESSON" },

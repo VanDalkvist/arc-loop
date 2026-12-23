@@ -14,9 +14,9 @@ type CliPorts = {
 };
 // Incur transports argv as strings and MCP tool parameters as objects.
 // Both enter the same codec, derived from the canonical wire schema.
-function payloadOptions(kind: keyof Records) {
+function wireInput(kind: Parameters<typeof recordSchema>[0], description: string) {
   const shape = z.fromJSONSchema(recordSchema(kind));
-  const payload = z.codec(z.union([shape, z.string()]), shape, {
+  return z.codec(z.union([shape, z.string()]), shape, {
     decode: (value, ctx) => {
       if (typeof value !== "string") return value;
       try {
@@ -27,8 +27,10 @@ function payloadOptions(kind: keyof Records) {
       }
     },
     encode: (value) => value,
-  }).describe("Structured record object; in CLI supply its JSON text.");
-  return z.object({ payload });
+  }).describe(description);
+}
+function payloadOptions(kind: keyof Records) {
+  return z.object({ payload: wireInput(kind, "Structured record object; in CLI supply its JSON text.") });
 }
 const arc = z.string().describe("Arc ID: arc-000001");
 const loop = z.string().describe("Loop ID within the arc: loop-000001");
@@ -70,10 +72,14 @@ function renderOverview(value: unknown): string {
     reached: "достигнут",
   } as const;
   if (!data.arcs.length) return "Arc Loop — пока нет арок проекта";
-  return data.arcs.map(({ arcId, idealState, criteria, position }) => [
+  const originLabels = {
+    "at-open": "зафиксированы при открытии", "separately-declared": "объявлены отдельно",
+    "separately-bound-to-turn": "связаны с прежним витком", "not-recorded": "не зафиксированы",
+  } as const;
+  return data.arcs.map(({ arcId, idealState, criteria, criteriaOrigin, position }) => [
     arcId,
     `  Идеальный результат: ${idealState}`,
-    "  Критерии:",
+    `  Критерии (${originLabels[criteriaOrigin.kind]}):`,
     ...(criteria.length ? criteria.map(({ id, criterion }) => `    ${id}: ${criterion}`) : ["    Пока не заданы"]),
     `  Сейчас: ${labels[position.verdict]}${position.decisionId ? ` (${position.decisionId})` : ""}`,
     `    ${position.summary}`,
@@ -175,23 +181,19 @@ export function createCli({
       run: ({ args }) => overview(args.arc),
       render: renderOverview,
     })
-    .command("criteria", {
-      description: "Record the arc-owned criteria for its intended outcome.",
-      options: payloadOptions("arcCriteria"),
-      run: ({ options }) => operation(() => arcOutcomes.setCriteria(options.payload)),
-    })
     .command("assess", {
       description: "Record an explicit, evidence-linked assessment of the whole arc. Does not execute work or infer success from runs.",
       options: payloadOptions("arcAssessment"),
       run: ({ options }) => operation(() => arcOutcomes.assess(options.payload)),
     })
     .command("open", {
-      description: "Name an arc by the outcome a person should experience.",
+      description: "Freeze one complete arc promise: an observable outcome and its ordered criteria. This operation never revises an existing promise.",
       args: z.object({
         arc,
         ideal: z.string().describe("Observable ideal state"),
       }),
-      run: ({ args }) => operation(() => inquiry.open(args.arc, args.ideal)),
+      options: z.object({ criteria: wireInput("arcCriteriaItems", "Ordered, nonempty list of {id, criterion} items. In CLI supply its JSON text.").nonoptional() }),
+      run: ({ args, options }) => operation(() => inquiry.open(args.arc, args.ideal, options.criteria)),
     })
     .command("loop", {
       description:

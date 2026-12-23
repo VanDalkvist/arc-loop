@@ -8,7 +8,7 @@ trap 'rm -rf -- "$work"' EXIT
 cd "$work"
 cli_exec() { node "$cli" "$@" --json; }
 a=arc-000099 l=loop-000001 r=run-000001
-cli_exec open "$a" 'A reader receives an accessible report.' >/dev/null
+cli_exec open "$a" 'A reader receives an accessible report.' --criteria '[{"id":"ISC-1","criterion":"The intended reader can open the completed report."}]' >/dev/null
 cli_exec loop "$a" "$l" 'How can a reader tell acknowledgement from delivery?' >/dev/null
 for t in turn-000001 turn-000002; do
   cli_exec turn --payload "$(cat "$sample/$t/proposal.json")" >/dev/null

@@ -9,7 +9,6 @@ import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 import { openStore } from "../artifact-store/index.ts";
 import { createInquiry } from "../inquiry/index.ts";
-import { createArcOutcomes } from "../arc-outcome/index.ts";
 
 const entry = fileURLToPath(new URL("../../composition/arc-loop.ts", import.meta.url));
 
@@ -28,9 +27,8 @@ test("an owner and a doer read the same frozen inquiry and exact historical fact
     falsifier:"The report cannot be read.",
     checks:[{id:"check-0001",criterion:"Request acknowledged."},{id:"check-0002",criterion:"Recipient reads output."}],
   };
-  inquiry.open(ids.arcId, goal);
-  inquiry.open("arc-000002", "A different goal.");
-  createArcOutcomes(store,inquiry).setCriteria({schemaVersion:3,arcId:ids.arcId,criteria:{kind:"declared",items:[{id:"ISC-1",criterion:goal}]}});
+  inquiry.open(ids.arcId, goal, [{id:"ISC-1",criterion:goal}]);
+  inquiry.open("arc-000002", "A different goal.", [{id:"ISC-1",criterion:"A separate reader receives the requested document."}]);
   inquiry.openLoop(ids, question);
   inquiry.propose(plan);
   const a = inquiry.start({...ids,runId:"run-000001"},"report","rev1");

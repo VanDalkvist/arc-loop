@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:arc-loop:records:3",
+  "$id": "urn:arc-loop:records:4",
   "title": "Arc Loop inquiry records, project memory, arc intent and explicit outcome decisions",
   "$comment": "Generated from the Effect Schema in schema.ts. At the public root, exactly one current record shape must match. A command selects its specific definition before verifying provenance and cross-record facts.",
   "oneOf": [
@@ -52,7 +52,7 @@
       "type": "string",
       "pattern": "\\S"
     },
-    "arc": {
+    "historicalArcDirection": {
       "type": "object",
       "properties": {
         "schemaVersion": {
@@ -74,6 +74,71 @@
         "idealState"
       ],
       "additionalProperties": false
+    },
+    "iscId": {
+      "type": "string",
+      "pattern": "^ISC-[1-9][0-9]*$"
+    },
+    "arcCriterion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/iscId"
+        },
+        "criterion": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "id",
+        "criterion"
+      ],
+      "additionalProperties": false
+    },
+    "arcCriteriaItems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/arcCriterion"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "completeArcIntent": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "enum": [
+            4
+          ]
+        },
+        "arcId": {
+          "$ref": "#/$defs/arcId"
+        },
+        "idealState": {
+          "$ref": "#/$defs/text"
+        },
+        "criteria": {
+          "$ref": "#/$defs/arcCriteriaItems"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "arcId",
+        "idealState",
+        "criteria"
+      ],
+      "additionalProperties": false
+    },
+    "arc": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/historicalArcDirection"
+        },
+        {
+          "$ref": "#/$defs/completeArcIntent"
+        }
+      ]
     },
     "loopId": {
       "type": "string",
@@ -736,26 +801,6 @@
       ],
       "additionalProperties": false
     },
-    "iscId": {
-      "type": "string",
-      "pattern": "^ISC-[1-9][0-9]*$"
-    },
-    "arcCriterion": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/iscId"
-        },
-        "criterion": {
-          "$ref": "#/$defs/text"
-        }
-      },
-      "required": [
-        "id",
-        "criterion"
-      ],
-      "additionalProperties": false
-    },
     "criteriaSource": {
       "anyOf": [
         {
@@ -768,12 +813,7 @@
               ]
             },
             "items": {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/arcCriterion"
-              },
-              "minItems": 1,
-              "uniqueItems": true
+              "$ref": "#/$defs/arcCriteriaItems"
             }
           },
           "required": [

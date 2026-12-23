@@ -53,7 +53,7 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
     symlinkSync(join(A, "package.json"), unsupported);
     assert.equal(spawnSync(process.execPath, [join(A, "src/composition/arc-loop.ts"), "--help"], { cwd: data }).status, 0);
     assert.ok(call(A, ["run", "verify", "--schema"]).args.properties.turn);
-    call(A, ["open", arcId, "A result stays historical"]);
+    call(A, ["open", arcId, "A result stays historical", "--criteria", JSON.stringify([{ id: "ISC-1", criterion: "The first result remains readable after the measuring CLI changes." }])]);
     call(A, ["loop", arcId, loopId, "Does a new measuring program reinterpret old data?"]);
     call(A, ["turn"], {
       schemaVersion: 2, arcId, loopId, turnId,

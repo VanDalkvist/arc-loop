@@ -12,6 +12,13 @@ const unique = (ids: readonly string[], code: string) => {
   if (new Set(ids).size !== ids.length) fail(code);
 };
 
+type CriteriaOrigin =
+  | { kind: "at-open" }
+  | { kind: "separately-declared" }
+  | { kind: "separately-bound-to-turn"; loopId: string; turnId: string; planSha256: string }
+  | { kind: "not-recorded" };
+type CriteriaBasis = { criteria: readonly ArcCriterion[]; criteriaOrigin: CriteriaOrigin };
+
 type Position = {
   verdict: "unknown" | ArcAssessment["verdict"]; summary: string;
   evidence: readonly ArcEvidence[]; decisionId?: string;
@@ -33,7 +40,7 @@ const admitNew: Admission = (record, criteria, evidence) => {
 // of time can supply a missing judgement. Read only the cited facts.
 export function createArcOutcomes(
   store: Store,
-  inquiry: Pick<Inquiry, "arc" | "plan" | "readReceipt" | "assignment">,
+  inquiry: Pick<Inquiry, "arc" | "arcIds" | "plan" | "readReceipt" | "assignment">,
   admit: Admission = admitNew,
 ) {
   function resolve(record: ArcCriteria): readonly ArcCriterion[] {
@@ -50,18 +57,25 @@ export function createArcOutcomes(
       id, criterion: plan.checks.find(c => c.id === checkId)?.criterion ?? fail("UNKNOWN_CRITERION_CHECK"),
     }));
   }
-  function setCriteria(input: unknown) {
-    const record = validate("arcCriteria", input);
-    inquiry.arc(record);
-    resolve(record);
-    return store.put(directory(record.arcId), "arcCriteria", record);
-  }
-  function criteriaFor(arcId: string): readonly ArcCriterion[] {
-    const path = directory(arcId);
-    if (!store.optional(path, "arcCriteria")) return [];
+  // New arcs seal their promise and criteria together. Separate historical criteria are
+  // read only for v2 arcs; a missing record is a missing fact, never a derived criterion.
+  // inquiry.arc is the authority on the integrity of the new sealed intent.
+  function criteriaFor(arc: ReturnType<Inquiry["arc"]>): CriteriaBasis {
+    if (arc.schemaVersion === 4) {
+      return { criteria: arc.criteria, criteriaOrigin: { kind: "at-open" } };
+    }
+    const path = directory(arc.arcId);
+    if (!store.optional(path, "arcCriteria")) {
+      return { criteria: [], criteriaOrigin: { kind: "not-recorded" } };
+    }
     const record = store.read(path, "arcCriteria");
-    if (record.arcId !== arcId) fail("ARC_CRITERIA_MISMATCH");
-    return resolve(record);
+    if (record.arcId !== arc.arcId) fail("ARC_CRITERIA_MISMATCH");
+    const criteria = resolve(record);
+    const source = record.criteria;
+    const criteriaOrigin: CriteriaOrigin = source.kind === "declared"
+      ? { kind: "separately-declared" }
+      : { kind: "separately-bound-to-turn", loopId: source.loopId, turnId: source.turnId, planSha256: source.planSha256 };
+    return { criteria, criteriaOrigin };
   }
   function verifyBasis(record: ArcAssessment, criteria: readonly ArcCriterion[]): readonly VerifiedEvidence[] {
     if (!criteria.length) fail("MISSING_ARC_CRITERIA");
@@ -88,8 +102,7 @@ export function createArcOutcomes(
   }
   function assess(input: unknown) {
     const record = validate("arcAssessment", input);
-    inquiry.arc(record);
-    const criteria = criteriaFor(record.arcId);
+    const { criteria } = criteriaFor(inquiry.arc(record));
     const parent = assessments(record.arcId), path = [...parent, record.decisionId];
     // Historical reads and exact retries verify the sealed record and its cited facts;
     // today's acceptance policy governs new decisions only.
@@ -116,10 +129,10 @@ export function createArcOutcomes(
     return { decisionId, verdict: record.verdict, summary: record.summary, evidence: record.evidence };
   }
   function overview(arcId?: string) {
-    return { arcs: (arcId === undefined ? store.ids(["arcs"], "arc") : [arcId]).map(id => {
-      const arc = inquiry.arc({ arcId: id }), criteria = criteriaFor(id);
-      return { arcId: id, idealState: arc.idealState, criteria, position: positionFor(id, criteria) };
+    return { arcs: (arcId === undefined ? inquiry.arcIds() : [arcId]).map(id => {
+      const arc = inquiry.arc({ arcId: id }), basis = criteriaFor(arc);
+      return { arcId: id, idealState: arc.idealState, ...basis, position: positionFor(id, basis.criteria) };
     }) };
   }
-  return { setCriteria, assess, overview };
+  return { assess, overview };
 }

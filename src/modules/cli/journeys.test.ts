@@ -69,7 +69,7 @@ test("native discovery without creating state; no v1 commands", () => {
   assert.deepEqual(readdirSync(root), []);
 });
 test("one question, two turns; a retry is neither a run nor a new turn; ledger and memory disagree honestly", () => {
-  call(["open", arc, "People can trust the output they receive."]);
+  call(["open", arc, "People can trust the output they receive.", "--criteria", JSON.stringify([{ id: "ISC-1", criterion: "The intended recipient can open the completed report." }])]);
   call(["loop", arc, loop, "Does the caller receive the finished result?"]);
   call(["turn"], plan);
   const a = call(["run", "start", ...identity, "fixture", "rev1"]);

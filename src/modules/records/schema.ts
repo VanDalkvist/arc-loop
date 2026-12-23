@@ -59,8 +59,14 @@ const lessonSource = named("lessonSource", S.Union([
   ).annotate({ description: "Durable authorized source locator (for example a Git permalink pinned to a commit). Stored verbatim; never fetched or certified by Arc Loop." }) }),
 ], { mode: "oneOf" }));
 const arcCriterion = named("arcCriterion", S.Struct({ id: iscId, criterion: text }));
+// The opening operation and the sealed record share one public list contract.
+const arcCriteriaItems = named("arcCriteriaItems", uniqueMany(arcCriterion));
+const historicalDirection = named("historicalArcDirection", S.Struct({ ...schema2, ...arcKey, idealState: text }));
+const completeIntent = named("completeArcIntent", S.Struct({
+  schemaVersion: S.Literal(4), ...arcKey, idealState: text, criteria: arcCriteriaItems,
+}));
 const criteriaSource = named("criteriaSource", S.Union([
-  S.Struct({ kind: S.Literal("declared"), items: uniqueMany(arcCriterion) }),
+  S.Struct({ kind: S.Literal("declared"), items: arcCriteriaItems }),
   S.Struct({
     kind: S.Literal("turn"), loopId, turnId, planSha256: digest,
     bindings: uniqueMany(S.Struct({ id: iscId, checkId })),
@@ -74,7 +80,8 @@ export const idSchemas = {
   arc: arcId, loop: loopId, turn: turnId, run: runId, lesson: lessonId, decision: decisionId,
 };
 export const recordSchemas = {
-  arc: named("arc", S.Struct({ ...schema2, ...arcKey, idealState: text })),
+  // Historical records remain readable. Only completeIntent is authored by open.
+  arc: named("arc", S.Union([historicalDirection, completeIntent], { mode: "oneOf" })),
   loop: named("loop", S.Struct({ ...schema2, ...loopKey, arcSha256: digest, question: text })),
   proposal: named("proposal", S.Struct(proposalFields)),
   plan: named("plan", S.Struct({ ...proposalFields, loopSha256: digest })),
@@ -137,7 +144,7 @@ export function portableRecordSchema() {
   const doc = S.toJsonSchemaDocument(recordEnvelope, { onExcessProperty: "error" });
   return {
     $schema: "https://json-schema.org/draft/2020-12/schema" as const,
-    $id: "urn:arc-loop:records:3",
+    $id: "urn:arc-loop:records:4",
     title: "Arc Loop inquiry records, project memory, arc intent and explicit outcome decisions",
     $comment: "Generated from the Effect Schema in schema.ts. At the public root, exactly one current record shape must match. A command selects its specific definition before verifying provenance and cross-record facts.",
     // The Effect exporter simplifies provably disjoint oneOf to anyOf; preserve

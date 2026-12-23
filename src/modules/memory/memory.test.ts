@@ -51,7 +51,7 @@ test("two independent arcs can cite one project lesson; archiving never invalida
     appliesWhen:"A receipt is being used as a proxy.",reconsiderWhen:"The receipt measures the recipient's action.",
     source:{kind:"reference",ref:"fixture:report/123"}});
   for (const arcId of ["arc-000007","arc-000023"]) {
-    inquiry.open(arcId,"A person can open their report.");
+    inquiry.open(arcId,"A person can open their report.", [{ id: "ISC-1", criterion: "The intended reader can open the report." }]);
     const k={arcId,loopId:"loop-000001",turnId:"turn-000001"};
     inquiry.openLoop(k,"Can a recipient open the output?");
     const p={schemaVersion:2,...k,goal:"Recipient reads output.",observation:"A receipt exists.",

@@ -15,7 +15,7 @@ const schema = portableRecordSchema();
 const definitions: { [K in keyof Records]: Schema.Codec<Records[K], Records[K]> } = recordSchemas;
 
 /** Return the public record definition derived from the canonical Effect schema. */
-export function recordSchema(kind: keyof Records) {
+export function recordSchema(kind: keyof Records | "arcCriteriaItems") {
   return { $schema: schema.$schema, $defs: schema.$defs, ...schema.$defs[kind] };
 }
 

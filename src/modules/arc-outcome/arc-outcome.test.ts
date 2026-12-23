@@ -30,7 +30,7 @@ function fixture(t: {after: (fn: () => void) => void}) {
     {id:"ISC-1",criterion:"The subscriber reads the returned report from the project."},
     {id:"ISC-2",criterion:"Unrelated reports remain unavailable."},
   ]}};
-  return {cwd, inquiry, api, goal, plan, checks, declared};
+  return {cwd, store, inquiry, api, goal, plan, checks, declared};
 }
 
 test("sensor: opening the project shows all promises; a SATISFIED run is not an arc outcome", t => {
@@ -42,8 +42,7 @@ test("sensor: opening the project shows all promises; a SATISFIED run is not an 
   };
   assert.deepEqual(read(), {arcs:[]});
   assert.deepEqual(readdirSync(cwd), []);
-  inquiry.open(arcId,goal); inquiry.open("arc-000002","A different independently useful outcome.");
-  api.setCriteria(declared);
+  inquiry.open(arcId,goal,declared.criteria.items); inquiry.open("arc-000002","A different independently useful outcome.",declared.criteria.items);
   inquiry.openLoop(ids,"Does a subscriber actually receive their report?"); plan();
   const key = {...ids,runId:"run-000001"};
   const a = inquiry.start(key,"disposable-subscriber","rev1");
@@ -55,25 +54,27 @@ test("sensor: opening the project shows all promises; a SATISFIED run is not an 
   const [first, second] = read().arcs;
   assert.equal(first.idealState,goal);
   assert.deepEqual(first.criteria,declared.criteria.items);
+  assert.deepEqual(first.criteriaOrigin,{kind:"at-open"});
   assert.notDeepEqual(first.criteria,checks);
   assert.equal(first.position.verdict,"unknown");
   assert.match(first.position.summary,/не установлен/);
   assert.deepEqual(first.position.evidence,[]);
   assert.equal(second.arcId,"arc-000002");
   assert.equal(second.position.verdict,"unknown");
+  const evidence = checks.map(({id},i)=>({...key,checkId:id,criterionId:"ISC-"+(i+1),resultSha256:digest(receipt)}));
+  api.assess({schemaVersion:3,arcId,decisionId:"decision-000001",verdict:"reached",summary:"Both expectations observed.",evidence});
+  assert.equal(read().arcs[0]?.position.verdict,"reached");
 });
 
 test("arc-local gate checks only cited evidence, never completion of unrelated work", t => {
-  const {inquiry, api, goal, plan, checks} = fixture(t);
-  inquiry.open(arcId,goal); inquiry.openLoop(ids,"Can the subscriber open it?");
+  const {store, inquiry, api, goal, plan, checks} = fixture(t);
+  store.put(["arcs",arcId],"arc",{schemaVersion:2,arcId,idealState:goal});
+  inquiry.openLoop(ids,"Can the subscriber open it?");
   const {planSha256} = plan();
   const binding = {kind:"turn",loopId,turnId,planSha256,bindings:[
     {id:"ISC-1",checkId:"check-0001"},{id:"ISC-2",checkId:"check-0002"}]};
-  const write = (criteria: unknown) => api.setCriteria({schemaVersion:3,arcId,criteria});
-  assert.throws(() => write({...binding,planSha256:"1".repeat(64)}),/ARC_CRITERIA_PLAN_MISMATCH/);
-  assert.throws(() => write({...binding,bindings:[{id:"ISC-1",checkId:"check-0999"}]}),/UNKNOWN_CRITERION_CHECK/);
-  assert.throws(() => write({...binding,bindings:[{id:"ISC-1",checkId:"check-0001"},{id:"ISC-1",checkId:"check-0002"}]}),/DUPLICATE_ARC_CRITERION/);
-  write(binding); write(binding);
+  store.put(["arcs",arcId],"arcCriteria",{schemaVersion:3,arcId,criteria:{...binding,kind:"turn"}});
+  assert.deepEqual(api.overview(arcId).arcs[0]?.criteriaOrigin,{kind:"separately-bound-to-turn",loopId,turnId,planSha256});
   assert.deepEqual(api.overview(arcId).arcs[0]?.criteria.map(x=>x.criterion),checks.map(x=>x.criterion));
   const other = { ...ids,loopId:"loop-000002",runId:"run-000001" };
   inquiry.openLoop(other,"A separate unresolved investigation.");
@@ -108,9 +109,11 @@ test("arc-local gate checks only cited evidence, never completion of unrelated w
 });
 
 test("historical and retried judgements verify source integrity without applying a later admission gate", t => {
-  const {cwd, inquiry, api, goal, plan, checks, declared} = fixture(t);
-  inquiry.open(arcId,goal); inquiry.openLoop(ids,"Can the subscriber open it?"); plan();
-  api.setCriteria({ ...declared, criteria: { kind: "declared", items: [declared.criteria.items[0]] } });
+  const {cwd, store, inquiry, api, goal, plan, checks, declared} = fixture(t);
+  store.put(["arcs",arcId],"arc",{schemaVersion:2,arcId,idealState:goal});
+  inquiry.openLoop(ids,"Can the subscriber open it?"); plan();
+  store.put(["arcs",arcId],"arcCriteria",{schemaVersion:3,arcId,criteria:{kind:"declared",items:[declared.criteria.items[0]!]}});
+  assert.deepEqual(api.overview(arcId).arcs[0]?.criteriaOrigin,{kind:"separately-declared"});
   const recordRun = (runId: string) => {
     const k={...ids,runId}, started=inquiry.start(k,"fixture-admission-policy","rev-"+runId);
     const receipt=inquiry.record({...started.observations,checks:checks.map(({id}) => ({
@@ -158,4 +161,30 @@ test("historical and retried judgements verify source integrity without applying
   assert.deepEqual(stricter.assess(accepted),accepted);
   assert.equal(calls,2);
   assert.deepEqual(readFileSync(path),acceptedBytes);
+});
+
+test("an older arc without separately recorded criteria does not reconstruct a promise from a plan", t => {
+  const {store, inquiry, api, goal, plan} = fixture(t);
+  store.put(["arcs",arcId],"arc",{schemaVersion:2,arcId,idealState:goal});
+  inquiry.openLoop(ids,"A historical question."); plan();
+  const view = api.overview(arcId).arcs[0]!;
+  assert.deepEqual(view.criteria, []);
+  assert.deepEqual(view.criteriaOrigin, {kind:"not-recorded"});
+  assert.equal(view.position.verdict,"unknown");
+  assert.throws(()=>api.assess({schemaVersion:3,arcId,decisionId:"decision-000001",verdict:"open",summary:"No criteria recorded.",evidence:[{...ids,runId:"run-000001",criterionId:"ISC-1",checkId:"check-0001",resultSha256:"0".repeat(64)}]}),/MISSING_ARC_CRITERIA/);
+});
+
+test("historical turn bindings are verified on read, including damaged or duplicate references", t => {
+  for (const [label, expected] of [["digest",/ARC_CRITERIA_PLAN_MISMATCH/],["unknown",/UNKNOWN_CRITERION_CHECK/],["duplicate",/DUPLICATE_ARC_CRITERION/],["duplicate-check",/DUPLICATE_CHECK_BINDING/]] as const) {
+    const {store,inquiry,api,goal,plan} = fixture(t);
+    store.put(["arcs",arcId],"arc",{schemaVersion:2,arcId,idealState:goal});
+    inquiry.openLoop(ids,"Historical question.");
+    const {planSha256} = plan();
+    const bindings = label==="unknown" ? [{id:"ISC-1",checkId:"check-0999"}]
+      : label==="duplicate" ? [{id:"ISC-1",checkId:"check-0001"},{id:"ISC-1",checkId:"check-0002"}]
+      : label==="duplicate-check" ? [{id:"ISC-1",checkId:"check-0001"},{id:"ISC-2",checkId:"check-0001"}]
+      : [{id:"ISC-1",checkId:"check-0001"}];
+    store.put(["arcs",arcId],"arcCriteria",{schemaVersion:3,arcId,criteria:{kind:"turn",loopId,turnId,planSha256:label==="digest"?"1".repeat(64):planSha256,bindings}});
+    assert.throws(() => api.overview(arcId), expected);
+  }
 });

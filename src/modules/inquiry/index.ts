@@ -42,6 +42,9 @@ const key = (k: RunKey) => ({
 const mismatch = (code: string): never => {
   throw Error(code);
 };
+const requireDistinctCriteria = (items: readonly { readonly id: string }[]) => {
+  if (new Set(items.map(item => item.id)).size !== items.length) mismatch("DUPLICATE_ARC_CRITERION");
+};
 const runFiles = [
   "assignment.json",
   "observations.json",
@@ -62,7 +65,22 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
     store.restrict(path, ["arc.json", "loops", "arcCriteria.json", "assessments"]);
     const a = store.read(path, "arc");
     if (a.arcId !== k.arcId) mismatch("ARC_MISMATCH");
+    if (a.schemaVersion === 4) {
+      if (store.optional(path, "arcCriteria")) mismatch("MIXED_ARC_INTENT");
+      requireDistinctCriteria(a.criteria);
+    }
     return a;
+  }
+  function arcIds(): string[] {
+    return store.ids(["arcs"], "arc").filter(arcId => {
+      const path = arcPath({ arcId });
+      if (store.optional(path, "arc")) return true;
+      // Directory reservation is not publication. A racing writer may finish
+      // between the two reads. Never hide a nonempty directory with missing history.
+      try { store.restrict(path, []); }
+      catch (error) { if (!store.optional(path, "arc")) throw error; }
+      return store.optional(path, "arc");
+    });
   }
   function loop(k: LoopKey) {
     const a = arc(k),
@@ -108,11 +126,16 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
       mismatch("ANCHOR_MISMATCH");
     return a;
   }
-  function open(arcId: string, idealState: string) {
-    const candidate = validate("arc", { schemaVersion: 2, arcId, idealState });
-    const p = arcPath(candidate);
-    store.reserve(p, "arc", ["arc.json", "loops", "arcCriteria.json", "assessments"]);
-    return store.put(p, "arc", candidate);
+  function open(arcId: string, idealState: string, criteria: unknown) {
+    // The host stamps the wire version. There is no separate criteria writer.
+    const candidate = validate("arc", { schemaVersion: 4, arcId, idealState, criteria });
+    if (candidate.schemaVersion !== 4) return mismatch("INCOMPLETE_ARC_INTENT");
+    requireDistinctCriteria(candidate.criteria);
+    const path = arcPath(candidate);
+    store.reserve(path, "arc", ["arc.json", "loops", "arcCriteria.json", "assessments"]);
+    // Validate any existing envelope before an idempotent retry; put never replaces it.
+    if (store.optional(path, "arc")) arc(candidate);
+    return store.put(path, "arc", candidate);
   }
   function openLoop(k: LoopKey, question: string) {
     const a = arc(k),
@@ -315,6 +338,7 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
     ledger,
     decide,
     arc,
+    arcIds,
   };
 }
 export type Inquiry = ReturnType<typeof createInquiry>;

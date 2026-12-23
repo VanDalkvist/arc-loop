@@ -45,7 +45,7 @@ function fresh(t: TestContext) {
     turnId: p.turnId,
     runId: "run-000001",
   };
-  q.open(k.arcId, "Recipient opens a result.");
+  q.open(k.arcId, "Recipient opens a result.", [{ id: "ISC-1", criterion: "The recipient can read the delivered output." }]);
   q.openLoop(k, "Can delivery be confirmed?");
   q.propose(p);
   const a = q.start(k, "fixture", "rev1");
@@ -182,7 +182,7 @@ test("two processes cannot overwrite the same new identity", async (t) => {
     new Promise<{ status: number | null; out: string }>((resolve, reject) => {
       const child = spawn(
         process.execPath,
-        [cli, "open", "arc-000007", ideal, "--json"],
+        [cli, "open", "arc-000007", ideal, "--criteria", JSON.stringify([{ id: "ISC-1", criterion: "The winning intention is persisted without replacement." }]), "--json"],
         { cwd: root, stdio: ["ignore", "pipe", "pipe"] },
       );
       let out = "";

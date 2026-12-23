@@ -21,7 +21,7 @@ test("domain outcomes are shell exit policy, not MCP server exit status", { time
     assert.equal(result.status, code, result.stdout + result.stderr);
     return JSON.parse(result.stdout);
   }
-  shell(["open", ARC, "Fixture outcome"]);
+  shell(["open", ARC, "Fixture outcome", "--criteria", JSON.stringify([{ id: "ISC-1", criterion: "The fixture reader can access the delivered report." }])]);
   shell(["loop", ARC, LOOP, "Can the independent checks distinguish outcomes?"]);
   shell(["turn", "--payload", JSON.stringify(proposal)]);
   const start = (run: string) => shell(["run", "start", ARC, LOOP, TURN, run, "fixture", "transport-v1"]).observations;
