@@ -9,6 +9,10 @@ license: MIT
 
 **Start with the change a person should experience.** Identify the project that owns it. Use its working directory, not the Arc Loop installation or an unrelated repository. Loading this skill does not start an inquiry; if the request is read-only or the owner has paused runs, do not create or run anything.
 
+**Guide: frame one arc before changing the product.** Name who opens or uses the product, in what situation, and the one change they should experience. Connect that result to the owning project's ISA. Write observable acceptance criteria in advance and a counterexample that must *not* count as success. For example, “the recipient can read the message” is not demonstrated by a green send request. Split independently useful outcomes into different arcs; changing the implementation or measuring instrument alone does not split an outcome.
+
+For the current loop, choose only the observations that can distinguish the desired result from that counterexample. An executable sensor can collect one of those facts. The gate is the decision about this arc: cite the relevant primary observations for each promised criterion, or state what is still unknown. No unrelated run needs to finish, and a passing run alone cannot make that decision.
+
 **Discover the installed version.** With a shell use `arc-loop --llms`, then `arc-loop <command> --schema --json` for the one operation you need. With MCP, inspect `tools/list` and use the exact advertised name and input schema. For record-shaped operations, send an object in `payload` via MCP; on the CLI pass a JSON string as `--payload`. Do not guess fields or copy schemas from examples.
 
 **Reuse project knowledge.** In the project that owns the change, use `arc-loop memory list` (optionally `--query <text>`) or its advertised MCP tool before planning. It reads active lessons without opening an arc. Weigh their source, applicability and reconsideration condition. When a lesson informs a turn, put its ID in `lessonRefs`; the plan owns its use. A lesson is not a new task, policy or proof of effect.
