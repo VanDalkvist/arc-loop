@@ -1,0 +1,26 @@
+{
+  "arcId": "arc-000004",
+  "assignmentSha256": "4a01d37cc6294d7f651ec9bec86fffef952770f5f8ea6dca48e0fac7bc8c26ab",
+  "checks": [
+    {
+      "id": "check-0001",
+      "outcome": "NOT_RUN",
+      "reason": "Установка и discovery не переназначались: этот независимый оператор проверял только ISC-2. Ранее наблюдавшийся результат сохраняется в run-000001."
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.13.1 ; raw MCP envelopes SHA256 447451ba8e64e7712cca75658412d32b25ae99e4bcabf797b7481630728528a3; scope git-source-release; ожидаемые значения заранее в назначении и плане, ни одного утверждения о registry/продуктовом исходе.",
+      "id": "check-0002",
+      "observed": "Свежий незаписанный Git-проект, установленный публичный Arc Loop 0.13.1. Независимый оператор нашёл роли в MCP и сделал ровно по одному вызову на каждый случай без повтора. published | 2026-12-23T17:10:44.287Z | hold/unavailable: remote-recheck-unavailable | tag=3db8d14ea3a70ecdd5aa9607a588c97e31b3b9c6, manifest=0.10.0 | main=a794b68b206e0a8794d1d8a378e2dc3c24c2371d, manifest=0.16.0; wrong | 2026-12-23T17:10:44.247Z | hold/unavailable: remote-recheck-unavailable | tag=3db8d14ea3a70ecdd5aa9607a588c97e31b3b9c6, manifest=0.10.0 | main=a794b68b206e0a8794d1d8a378e2dc3c24c2371d, manifest=0.16.0; absent | 2026-12-23T17:10:40.686Z | sensor/missing: exact-remote-tag-absent | tag=—, manifest=— | main=a794b68b206e0a8794d1d8a378e2dc3c24c2371d, manifest=0.16.0; outage | 2026-12-23T17:09:34.304Z | hold/unavailable: remote-advertisement-unavailable | tag=—, manifest=— | main=—, manifest=—. Отсутствующий тег отличён от недоступного транспорта. Для правильного и ложного ожидания получены реальные commit и manifest, но финальная перепроверка refs не завершена: не утверждаем ни eligible, ни новый окончательный mismatch. Прежний mismatch из run-000001 не затронут. Решение остаётся открытым.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "id": "check-0003",
+      "outcome": "NOT_RUN",
+      "reason": "Отключение, удаление и самостоятельную поставку сознательно не повторяли: другой вопрос и уже отдельное измерение."
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}
