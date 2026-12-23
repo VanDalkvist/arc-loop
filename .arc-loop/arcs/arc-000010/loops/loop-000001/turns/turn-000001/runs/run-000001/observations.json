@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000010",
+  "assignmentSha256": "999105f496b3194df096c40d8514e5dc181fa6566b2ef0d2bfac2ac2f67de946",
+  "checks": [
+    {
+      "evidence": "https://github.com/Effect-TS/language-service/blob/cb91d700a10e86de46d57b94261d4dcc9c92fc20/packages/harness-effect-v4/examples/diagnostics/floatingEffect.ts ; SHA256 полного исходного JSON: 74734139a1a93ba125e96af6a0dcb71c14f77318f2de3574c50e1c3be8ef1d2c.",
+      "id": "check-0001",
+      "observed": "Node 24.24.0, npm 11.21.3; чистый TypeScript 5.9.3 / Effect 4.2.1 / @effect/language-service 0.87.5. Внутри Effect.gen на строке 5 вызов Effect.log(\"counted\") был отброшен. tsc --noEmit --project tsconfig.json: exit 0, пусто. Официальный effect-language-service diagnostics --file <sample.ts> --format json: exit 1, filesChecked=1/1, error floatingEffect, code=3, sample.ts:5:3–5:24. Это native код 3, не номер ошибки TypeScript-Go.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/Effect-TS/language-service/blob/cb91d700a10e86de46d57b94261d4dcc9c92fc20/packages/language-service/src/cli/diagnostics.ts ; JSON исправленного случая SHA256 5fe32838034862075e3be33359e2137f912a9a6f24373b0461637eacd8846353.",
+      "id": "check-0002",
+      "observed": "Единственное ручное изменение: yield* Effect.log(\"counted\") в строке 5. Та же официальная команда: exit 0; diagnostics=[], filesChecked=1, totalFiles=1, errors=0. В обоих вызовах снимки исходника, tsconfig, package/lock, байтов tsc и CLI не менялись. Код приложения не запускали; compile/diagnostics прочитали его.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/Effect-TS/language-service/blob/cb91d700a10e86de46d57b94261d4dcc9c92fc20/packages/language-service/test/cli-diagnostics.test.ts ; JSON непроверенного случая SHA256 c429edb12dc319d4ee6ec054a2beedc47193e55936fd88f7a8b5eb63ef6c0853.",
+      "id": "check-0003",
+      "observed": "Отдельный проект без plugins в tsconfig содержал тот же заведомо отброшенный Effect и использовал тот же установленный language-service. diagnostics завершился 0 и вернул пустой массив, но summary={filesChecked:0,totalFiles:1,errors:0,warnings:0,messages:0}. Два одинаковых exit 0 имеют разные смыслы: здесь файл не был проверен.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
