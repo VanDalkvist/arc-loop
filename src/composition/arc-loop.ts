@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
 import { createCli } from "../modules/cli/index.ts";
+import { createOwnerTools, createProjectCommands } from "../modules/cli/project-tools.ts";
+import { createProjectTools } from "../modules/project-tools/index.ts";
 import { openStore } from "../modules/artifact-store/index.ts";
 import { createInquiry } from "../modules/inquiry/index.ts";
 import { createArcOutcomes } from "../modules/arc-outcome/index.ts";
@@ -12,11 +14,23 @@ import { identifyInstrument } from "../modules/instrument/index.ts";
 // The embedded CLI and persistent server must never change their host's exit status.
 const argv = import.meta.main ? process.argv.slice(2) : [];
 const shellExitPolicy = import.meta.main && !argv.includes("--mcp");
+// Incur hashes the entire command tree for skill staleness, not the authored
+// SKILL.md. Skill installation/listing therefore uses a stable core-only view.
+// Ordinary compositions have project-specific commands and must not emit sync CTAs.
+// Help can keep native skill help enabled: Incur skips the staleness check there.
+const valuedGlobalFlags = new Set(["--format", "--filter-output", "--token-limit", "--token-offset"]);
+const tokens = argv.filter((token, index) =>
+  !token.startsWith("-") && !valuedGlobalFlags.has(argv[index - 1] ?? ""));
+const command = tokens[0] === "arc-loop" ? tokens[1] : tokens[0];
+const skillCommand = command === "skills" || command === "skill";
+const help = argv.includes("--help") || argv.includes("-h");
+const agentDiscovery = argv.includes("--llms") || argv.includes("--llms-full");
 const store = openStore(process.cwd());
 let identity: Instrument | undefined;
 const inquiry = createInquiry(store, () => identity ??= identifyInstrument(), (id) => readProjectLesson(store, id));
 const cli = createCli({
   inquiry,
+  syncSkills: skillCommand || help,
   arcOutcomes: createArcOutcomes(store, inquiry),
   memory: createMemory(store, inquiry.readReceipt),
   version: JSON.parse(
@@ -26,6 +40,14 @@ const cli = createCli({
     if (shellExitPolicy && result.status !== "SATISFIED") process.exitCode = 1;
   },
 });
+const projectTools = createProjectTools(process.cwd());
+const projectCommands = skillCommand ? undefined : createProjectCommands(projectTools);
+if (projectCommands) cli.command(projectCommands);
+
+// Owner verbs are not part of the embedded instance or agent-facing discovery.
+const ownerShell = shellExitPolicy && !agentDiscovery && !skillCommand && command !== "mcp";
+if (ownerShell) cli.command(createOwnerTools(projectTools));
+
 export default cli;
 if (import.meta.main)
   await cli.serve(argv, {

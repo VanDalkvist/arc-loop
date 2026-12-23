@@ -10,6 +10,7 @@ type CliPorts = {
   memory: ReturnType<typeof createMemory>;
   outcome: (r: Result) => void;
   version: string;
+  syncSkills?: boolean;
 };
 // Incur transports argv as strings and MCP tool parameters as objects.
 // Both enter the same codec, derived from the canonical wire schema.
@@ -88,6 +89,7 @@ export function createCli({
   memory,
   outcome,
   version,
+  syncSkills = true,
 }: CliPorts) {
   const overview = (arcId?: string) => operation(() => arcOutcomes.overview(arcId));
   const cmd = Cli.create("arc-loop", {
@@ -96,7 +98,7 @@ export function createCli({
     run: () => overview(),
     render: renderOverview,
     format: "json",
-    sync: { depth: 0, include: ["src/skills/arc-loop"] },
+    sync: syncSkills ? { depth: 0, include: ["src/skills/arc-loop"] } : false,
     update: false,
     mcp: { tools: { discovery: "direct" } },
   });

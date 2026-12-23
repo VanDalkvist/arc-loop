@@ -1,0 +1,14 @@
+{
+  "name": "@arc-loop-example/rule-reference",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "arc-loop-tools.json",
+    "tools.mjs"
+  ],
+  "exports": {
+    "./arc-loop-tools": "./arc-loop-tools.json",
+    "./tools": "./tools.mjs"
+  }
+}

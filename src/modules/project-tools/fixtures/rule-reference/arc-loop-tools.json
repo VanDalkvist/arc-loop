@@ -1,0 +1,75 @@
+{
+  "tools": [
+    {
+      "id": "rule-citation-guide",
+      "role": "guide",
+      "execution": "inferential",
+      "purpose": "Before citing an architecture rule, obtain guidance for reasoning about source status and applicability. Guidance is interpreted by the caller; it does not inspect the project.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string",
+            "pattern": "^AP-[0-9]{3}$",
+            "description": "A rule identifier from this project's Arch Rules catalogue."
+          }
+        },
+        "required": [
+          "rule"
+        ],
+        "additionalProperties": false
+      },
+      "entry": "./tools",
+      "export": "guide"
+    },
+    {
+      "id": "rule-source-observation",
+      "role": "sensor",
+      "execution": "computational",
+      "purpose": "Inspect the project's catalogue and canonical rule file; report their IDs, statuses, source path and content digest. Report facts, not permission to cite.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string",
+            "pattern": "^AP-[0-9]{3}$",
+            "description": "A rule identifier from this project's Arch Rules catalogue."
+          }
+        },
+        "required": [
+          "rule"
+        ],
+        "additionalProperties": false
+      },
+      "entry": "./tools",
+      "export": "observe"
+    },
+    {
+      "id": "rule-active-citation",
+      "role": "gate",
+      "execution": "computational",
+      "purpose": "Decide whether a supplied primary observation supports citing the requested rule as currently active. Return supported, contradicted or unknown; does not decide compliance of code.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string",
+            "pattern": "^AP-[0-9]{3}$",
+            "description": "A rule identifier from this project's Arch Rules catalogue."
+          },
+          "observation": {
+            "type": "object",
+            "description": "The result object returned by the source observation; omit if no evidence.",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "rule"
+        ],
+        "additionalProperties": false
+      },
+      "entry": "./tools",
+      "export": "consider"
+    }
+  ]
+}
