@@ -1,14 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 
 const entry = fileURLToPath(new URL("../../composition/arc.ts", import.meta.url));
-const skill = fileURLToPath(new URL("../../../SKILL.md", import.meta.url));
+const skill = fileURLToPath(new URL("../../skills/arc/SKILL.md", import.meta.url));
 
 // Discovery must not read or write a real project or agent profile.
 test("install exactly the authored skill; discover the ten real MCP tools and reject an empty record", { timeout: 30000 }, async (t) => {
@@ -23,6 +23,9 @@ test("install exactly the authored skill; discover the ten real MCP tools and re
   };
   for (const dir of [project, home, env.CODEX_HOME, env.CLAUDE_CONFIG_DIR, env.TMPDIR])
     mkdirSync(dir, { recursive: true });
+  // The consumer may have a same-named skill. Incur must resolve the CLI's copy.
+  mkdirSync(join(project, "src/skills/arc"), { recursive: true });
+  writeFileSync(join(project, "src/skills/arc/SKILL.md"), "consumer file, not the Arc Loop skill");
   const enable = spawnSync(process.execPath, [entry, "skills", "add", "--no-global", "--json"], { cwd: project, env, encoding: "utf8" });
   assert.equal(enable.status, 0, enable.stdout + enable.stderr);
   const local = join(project, ".agents", "skills");

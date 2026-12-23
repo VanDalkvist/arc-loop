@@ -65,7 +65,7 @@ export function createCli({
     version,
     description: "Record turns of an inquiry and verify their evidence.",
     format: "json",
-    sync: { depth: 0, include: ["_root"], command: "arc" },
+    sync: { depth: 0, include: ["src/skills/arc"], command: "arc" },
     update: false,
     mcp: { tools: { discovery: "direct" } },
   });

@@ -51,7 +51,8 @@ const sum = (file: string) =>
   createHash("sha256").update(readFileSync(file)).digest("hex");
 test("native discovery without creating state; no v1 commands", () => {
   assert.match(raw(["--help"]).stdout, /ledger/);
-  assert.match(raw(["--version"]).stdout, /0\.5\.0/);
+  const manifest = JSON.parse(readFileSync(new URL("../../../package.json", import.meta.url), "utf8"));
+  assert.equal(raw(["--version"]).stdout.trim(), manifest.version);
   assert.match(raw(["--llms"]).stdout, /run verify/);
   assert.ok(call(["run", "verify", "--schema"]).args.properties.turn);
   for (const command of [["turn"], ["run", "record"], ["decide"], ["memory", "add"]]) {

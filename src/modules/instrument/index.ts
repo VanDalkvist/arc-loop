@@ -16,9 +16,10 @@ export function identifyInstrument(): Instrument {
   const directories = [runtime];
   const files = ["package.json", "npm-shrinkwrap.json"];
   // The same scope applies to the actual checkout and the Git tree. Module tests
-  // and their fixtures are not part of the production measurement instrument.
+  // and fixtures, like the agent's authored skill, do not evaluate receipts.
   const production = (path: string) =>
-    !path.split("/").includes("fixtures") && !path.endsWith(".test.ts") && !path.endsWith(".test.js");
+    !path.startsWith("src/skills/") && !path.split("/").includes("fixtures") &&
+    !path.endsWith(".test.ts") && !path.endsWith(".test.js");
   for (const path of files) {
     if (!lstatSync(join(root, path)).isFile())
       throw Error("UNSUPPORTED_INSTRUMENT_FILE:" + path);

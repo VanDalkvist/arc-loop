@@ -78,7 +78,8 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
     assert.equal(row.state, "HISTORICAL");
     assert.equal(row.status, result.status);
     assert.equal(row.instrument.gitRevision, aRev);
-    // Tracked and new test-only content must not change the measuring identity.
+    // Local wording and test changes must not change the deterministic evaluator.
+    writeFileSync(join(A, "src/skills/arc/SKILL.md"), "locally edited agent guidance\n");
     writeFileSync(testOnly, readFileSync(testOnly, "utf8") + "\n// non-production change\n");
     writeFileSync(fixtureOnly, '{"updated":true}\n');
     writeFileSync(join(fixtures, "untracked.json"), "{}\n");

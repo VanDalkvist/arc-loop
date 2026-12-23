@@ -1,0 +1,23 @@
+# Где живёт skill выпуска и как выбирается его версия
+
+**Вопрос.** Должен ли автор редактировать skill в корне Git-репозитория ради установки? Зависит от механизма поиска, не от стандарта. У Arc Loop один продуктовый источник: [`src/skills/arc/SKILL.md`](../../src/skills/arc/SKILL.md). Этот же файл попадает в npm-архив по тому же пути. В корне нет копии, при сборке Markdown не генерируется.
+
+## Три работающих варианта
+
+Сверили исходники конкретных выпусков **и списки файлов их опубликованных npm-архивов**, без запуска сторонних инструментов:
+
+| Пакет | Где автор пишет → что поставляется | Как выбирается и подключается |
+| --- | --- | --- |
+| [Incur 0.12.1](https://github.com/wevm/incur/blob/883712c6c120983043380bf25259bcb99cdda479/package.json) | Собственный CLI поставляет корневой `SKILL.md`; это выбор [его конфигурации](https://github.com/wevm/incur/blob/883712c6c120983043380bf25259bcb99cdda479/src/cli/index.ts#L3-L11). | Установленная npm-версия и её `skills add`. В [реализации](https://github.com/wevm/incur/blob/883712c6c120983043380bf25259bcb99cdda479/src/SyncSkills.ts#L43-L60) `_root` означает особый случай: обычный `include` указывает **каталог** с `SKILL.md` относительно пакета, найденного по исполняемому файлу. |
+| [Microsoft Playwright CLI 0.1.27](https://github.com/microsoft/playwright-cli/blob/v0.1.27/package.json) | `skills/playwright-cli/SKILL.md` + его references идут из [папки исходников](https://github.com/microsoft/playwright-cli/tree/v0.1.27/skills/playwright-cli) в ту же папку архива, явно разрешённую [правилами упаковки](https://github.com/microsoft/playwright-cli/blob/v0.1.27/.npmignore). Корневого `SKILL.md` нет. | [У автора](https://github.com/microsoft/playwright-cli/blob/v0.1.27/README.md#installation) npm-пакет `@playwright/cli@latest` и явное `playwright-cli install --skills=agents`. Установка исполняемого файла отделена от подключения навыка. |
+| [Vercel agent-browser 0.45.1](https://github.com/vercel-labs/agent-browser/blob/v0.45.1/package.json) | Короткий skill в `skills/agent-browser/` и отдельное содержимое в `skill-data/`. Обе папки из исходников входят в архив; корневого skill нет. | [Официальное описание](https://github.com/vercel-labs/agent-browser/blob/v0.45.1/docs/content/docs/skills.mdx) разделяет внешний шаг `skills add` и метод, доступный через установленную программу. Для наших десяти команд отдельный каталог справки не понадобился. |
+
+[Спецификация Agent Skills](https://agentskills.io/specification#directory-structure) определяет содержимое **каталога навыка**, а не его место относительно корня репозитория. Подключение может создать проектную копию для агента. Это установленный файл, а не второй редактируемый источник.
+
+## Что выбрано для Arc Loop
+
+- В [конфигурации CLI](../../src/modules/cli/index.ts) `sync.include: ["src/skills/arc"]`; в [npm files](../../package.json) этот же файл. Никакого копирования в корень при сборке и отдельного менеджера навыков. Для другого агента `arc --llms` / stdio MCP сообщают фактические команды установленной версии.
+- [npm поддерживает Git SemVer](https://docs.npmjs.com/cli/v11/commands/npm-install/#npm-install-git-remote-url): `#semver:^0.5.1` выбирает совместимый тег, `#semver:0.5.1` — точную версию. Для потребителя — версия/диапазон; SHA — для lock-файла или воспроизведения измерения. Не путать `npm-shrinkwrap.json` самого CLI (его зависимости) с lock-файлом проекта, который установил CLI (его выбор версии Arc Loop). Новый пакет в npm registry не требуется.
+- [Тест интерфейса](../../src/modules/cli/agent-discovery.test.ts) проверяет, что из чужого проекта Incur устанавливает ровно один skill, побайтно совпадающий с авторским, даже если у проекта есть одноимённый исходник. Смена формулировки в навыке не меняет детерминированную проверку свидетельства: это отдельно проверяется [на изолированной фикстуре](../../src/modules/instrument/instrument.test.ts). Эти проверки не запускают работу над этим или каким-либо реальным проектом.
+
+**Проверка артефакта до выпуска.** В чистом npm-проекте на Linux установка tarball 0.5.1 дала 14 файлов продукта. Единственный `SKILL.md` лежит по исходному пути; его 2 393 байта совпали с тем, что Incur установил агенту. Через stdio клиент получил 10 tools и четыре предметные схемы входа; пустой объект был отклонён, рабочая `.arc-loop/` не появилась. В этой установке все 16 runtime-версий совпали со shrinkwrap. Обычный набор: TypeScript + 14/14 тестов. Подключение профилей владельца, действия на настоящих арках и публикацию в registry не выполняли. При обновлении пакета для обновления проектной копии навыка можно снова выполнить `arc skills add --no-global`.
