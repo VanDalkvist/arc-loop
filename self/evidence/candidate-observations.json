@@ -1,0 +1,123 @@
+{
+  "loops": {
+    "loop-000001": {
+      "check-0001": {
+        "actual": "Команда ledger завершилась с кодом 0. Прочитана собственная арка и 2 независимых цикла.",
+        "exit": 0
+      },
+      "check-0002": {
+        "actual": "Команда memory list завершилась с кодом 0. Прочитаны записи lesson-000001,lesson-000002. Рабочие файлы до и после чтения не изменились.",
+        "exit": 0
+      },
+      "check-0003": {
+        "actual": "Новый участник по чистой ревизии назвал потерянный вход и неразличимую тестами регрессию. Отделил фактический вывод о потере доступа от принятого решения хранить подлинники рядом с кодом. Указал исходный результат и отдельное решение и не приписал проверке измерение внимания автора. Текст ответа и первичные ссылки: #/participantProbe.",
+        "passed": true
+      }
+    },
+    "loop-000002": {
+      "check-0001": {
+        "actual": "При независимой компиляции корня Ajv: {\"current\": true, \"emptyObject\": false, \"otherVersion\": false, \"scalar\": false}",
+        "passed": true
+      },
+      "check-0002": {
+        "actual": "Обычный npm test: 11/11; после удаления только корневого oneOf: exit 1, pass 10, fail 1.",
+        "passed": true
+      }
+    }
+  },
+  "node": "v24.24.0",
+  "npm": "11.21.3",
+  "participantProbe": {
+    "limits": "Участнику была доступна документация кандидата вместе с исходными записями. Это восстановление оснований в одном случае, не слепое сравнение двух способов работы и не наблюдение за автором.",
+    "mode": "Один новый агент без истории обсуждения получил только чистый checkout той же ревизии и открытый вопрос о причине изменения и границе свидетельств. Отдельно человеческое внимание, последующее решение в новой работе и длительность не измерялись.",
+    "readerCited": [
+      "self/evidence/baseline-observations.json#/loops/loop-000001/check-0001",
+      "self/evidence/baseline-observations.json#/loops/loop-000001/check-0002",
+      "self/evidence/baseline-observations.json#/loops/loop-000002/check-0002",
+      "self/.arc-loop/arcs/arc-000001/loops/loop-000001/turns/turn-000001/runs/run-000001/result.json",
+      "self/.arc-loop/arcs/arc-000001/loops/loop-000001/turns/turn-000001/runs/run-000001/decisions/decision-000001/decision.json",
+      "self/README.md"
+    ],
+    "reported": "Arc Loop меняет способ продолжения работы из-за двух наблюдений:\n\n- В чистой копии обе штатные команды чтения собственной истории и памяти завершились ошибкой. Поэтому решили хранить первичные записи рядом с кодом и читать их обычным CLI.\n- Удаление корневого ограничения JSON Schema осталось незамеченным штатными тестами (10/10). Поэтому решили добавить независимую проверку публичного контракта.\n\nВ предоставленной копии команды успешно вернули историю и память без изменения файлов. Причины решений удалось восстановить самостоятельно. Однако это не доказывает экономию внимания автора, устранение главного системного ограничения или воспроизводимость эффекта в дальнейшей работе. Арка остаётся открытой.",
+    "sourceRevision": "c024ce52f422186680b612ac9c52b6034c67de45",
+    "testedTree": "0094de4040c93ab1fcafc225799d3f3232552b35"
+  },
+  "recipient": {
+    "arcId": "arc-000001",
+    "cleanAfter": true,
+    "cleanBefore": true,
+    "history": [
+      {
+        "loopId": "loop-000001",
+        "turns": [
+          {
+            "statuses": [
+              "FAILED"
+            ],
+            "turnId": "turn-000001"
+          },
+          {
+            "statuses": [],
+            "turnId": "turn-000002"
+          }
+        ]
+      },
+      {
+        "loopId": "loop-000002",
+        "turns": [
+          {
+            "statuses": [
+              "FAILED"
+            ],
+            "turnId": "turn-000001"
+          },
+          {
+            "statuses": [],
+            "turnId": "turn-000002"
+          }
+        ]
+      }
+    ],
+    "ledgerExit": 0,
+    "lessonIDs": [
+      "lesson-000001",
+      "lesson-000002"
+    ],
+    "memoryExit": 0,
+    "selfScriptPresent": true
+  },
+  "repository": "VanDalkvist/arc-loop",
+  "sourceRevision": "c024ce52f422186680b612ac9c52b6034c67de45",
+  "stage": "candidate",
+  "testControl": {
+    "command": "npm test",
+    "normal": {
+      "exit": 0,
+      "failed": 0,
+      "failingTests": [],
+      "passed": 11,
+      "tests": 11
+    },
+    "oneChangedFile": [
+      "schemas/records.schema.json"
+    ],
+    "onlyChange": "Remove root oneOf from schemas/records.schema.json in a disposable copy. No published or working data changed.",
+    "withoutRootSelector": {
+      "exit": 1,
+      "failed": 1,
+      "failingTests": [
+        "portable root schema rejects an unrecognized record even when operation validators are unchanged",
+        "portable root schema rejects an unrecognized record even when operation validators are unchanged"
+      ],
+      "passed": 10,
+      "tests": 11
+    }
+  },
+  "testedTree": "0094de4040c93ab1fcafc225799d3f3232552b35",
+  "wireBoundary": {
+    "current": true,
+    "emptyObject": false,
+    "otherVersion": false,
+    "scalar": false
+  }
+}
