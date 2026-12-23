@@ -1,6 +1,6 @@
 {
   "name": "@arc-loop-example/rule-reference",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "files": [
@@ -10,5 +10,11 @@
   "exports": {
     "./arc-loop-tools": "./arc-loop-tools.json",
     "./tools": "./tools.mjs"
+  },
+  "scripts": {
+    "test": "node --test contract.test.mjs"
+  },
+  "devDependencies": {
+    "arc-loop": "git+https://github.com/VanDalkvist/arc-loop.git#semver:^0.10.0"
   }
 }

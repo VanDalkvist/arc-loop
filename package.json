@@ -1,6 +1,6 @@
 {
   "name": "arc-loop",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -10,7 +10,7 @@
     "arc-loop": "node src/composition/arc-loop.ts",
     "check": "tsc --noEmit",
     "test": "node --test src/modules/*/*.test.ts",
-    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && node -e \"require('node:fs').copyFileSync('src/modules/records/records.schema.json','dist/modules/records/records.schema.json')\"",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && node -e \"require('node:fs').copyFileSync('src/modules/records/records.schema.json','dist/modules/records/records.schema.json')\" && tsc -p src/modules/tool-sdk/tsconfig.types.json --outDir dist/modules/tool-sdk && node --input-type=module -e \"import {writeFileSync} from 'node:fs'; import {toolManifestJsonSchema} from './dist/modules/tool-sdk/index.js'; writeFileSync('dist/modules/tool-sdk/manifest.schema.json',JSON.stringify(toolManifestJsonSchema,null,2)+'\\n')\"",
     "prepare": "npm run build"
   },
   "dependencies": {
@@ -30,6 +30,15 @@
     "dist/**/*.js",
     "dist/modules/records/records.schema.json",
     "src/skills/arc-loop/SKILL.md",
-    "npm-shrinkwrap.json"
-  ]
+    "npm-shrinkwrap.json",
+    "dist/modules/tool-sdk/index.d.ts",
+    "dist/modules/tool-sdk/manifest.schema.json"
+  ],
+  "exports": {
+    "./tool-sdk": {
+      "types": "./dist/modules/tool-sdk/index.d.ts",
+      "default": "./dist/modules/tool-sdk/index.js"
+    },
+    "./tool-sdk/manifest.schema.json": "./dist/modules/tool-sdk/manifest.schema.json"
+  }
 }
