@@ -1,0 +1,100 @@
+{
+  "tools": [
+    {
+      "id": "semver-change-guide",
+      "role": "guide",
+      "execution": "inferential",
+      "purpose": "Decide whether a completed change set warrants a bump, what contract actually changed, or why this is not a release. The caller interprets the change, not the commit label. Does not publish.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "previousVersion": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "Previous known package release, without a v prefix."
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "work-in-progress",
+              "complete",
+              "undecided"
+            ]
+          },
+          "impact": {
+            "type": "string",
+            "enum": [
+              "evidence-only",
+              "compatible-fix",
+              "new-capability",
+              "breaking",
+              "uncertain"
+            ]
+          }
+        }
+      },
+      "entry": "./guide",
+      "export": "guide"
+    },
+    {
+      "id": "git-release-observation",
+      "role": "sensor",
+      "execution": "computational",
+      "purpose": "Read independent, remote Git source-release facts for one intended version: tag, exact commit, tagged manifest and reachability from the release branch. Does not publish or accept work.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "expectedCommit"
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "Exact intended SemVer, without a tag prefix or semver range."
+          },
+          "expectedCommit": {
+            "type": "string",
+            "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+            "description": "Independently expected full release commit. Do not copy the observed tag target into this field."
+          }
+        }
+      },
+      "entry": "./remote",
+      "export": "observe"
+    },
+    {
+      "id": "git-release-claim",
+      "role": "gate",
+      "execution": "computational",
+      "purpose": "Decide whether the narrow assertion that a particular Git source release is published is presently supported. Re-read the remote; never authorize an arc outcome, installation or registry publication.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "version",
+          "expectedCommit"
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256,
+            "description": "Exact intended SemVer, without a tag prefix or semver range."
+          },
+          "expectedCommit": {
+            "type": "string",
+            "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+            "description": "Independently expected full release commit. Do not copy the observed tag target into this field."
+          }
+        }
+      },
+      "entry": "./remote",
+      "export": "verify"
+    }
+  ]
+}

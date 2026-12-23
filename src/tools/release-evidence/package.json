@@ -1,0 +1,29 @@
+{
+  "name": "@arc-loop/release-evidence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Optional Git-backed SemVer release guidance, remote observations, and a publication-claim gate.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "exports": {
+    "./arc-loop-tools": "./arc-loop-tools.json",
+    "./guide": "./guide.mjs",
+    "./remote": "./remote.mjs"
+  },
+  "files": [
+    "arc-loop-tools.json",
+    "guide.mjs",
+    "remote.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test *.test.mjs"
+  },
+  "dependencies": {
+    "semver": "7.8.6"
+  }
+}
