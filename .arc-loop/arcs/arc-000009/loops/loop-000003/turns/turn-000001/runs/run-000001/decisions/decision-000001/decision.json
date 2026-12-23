@@ -1,0 +1,11 @@
+{
+  "arcId": "arc-000009",
+  "decision": "Подключить коробочку через обычный состав поставки с прежним lifecycle.",
+  "decisionId": "decision-000001",
+  "loopId": "loop-000003",
+  "reason": "Установленная коробочка исчезла при отключении, даже stale MCP не выполнил снятый вызов. Соседний semver guide работает, прежние записи неизменны.",
+  "resultSha256": "f7bd6f34eed091dc6e0c9f5b2070b6010623a6cce0a49a660b5f9c7c33a4722c",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

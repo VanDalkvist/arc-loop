@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000009",
+  "assignmentSha256": "0de5c513847b44c4ef1b32085684f62600c2a838fc310db0e2d64e1e80e459f3",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.16.0/src/tools/isa-quality/README.md",
+      "id": "check-0001",
+      "observed": "{\"arcDigestAfter\": \"f365d1106a2705dd947c944735936e0d3582b7893492d27e67b0609d1c1fe675\", \"arcDigestBefore\": \"f365d1106a2705dd947c944735936e0d3582b7893492d27e67b0609d1c1fe675\", \"disabledCLI\": \"COMMAND_NOT_FOUND\", \"neighborCall\": {\"execution\": \"inferential\", \"id\": \"semver-change-guide\", \"package\": \"@arc-loop/release-evidence\", \"revision\": \"52ee8ebea344f717d418b8c7f94b9181cb8d7d8b5b915a399df554c171922546\", \"role\": \"guide\", \"version\": \"0.2.0\"}, \"npmTree\": \"npm ls --all exit 0. Оба versioned bundled пакета установлены; Ajv отсутствует.\", \"resolved\": \"git+ssh://git@github.com/VanDalkvist/arc-loop.git#210fc75166b1e340985d3e996ca3b97e4f977c9d\", \"staleMcpRejected\": true, \"statesAfter\": {\"git-release-claim\": \"active\", \"git-release-observation\": \"active\", \"isa-draft-guide\": \"disabled\", \"isa-draft-review\": \"disabled\", \"semver-change-guide\": \"active\"}}",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000003",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
