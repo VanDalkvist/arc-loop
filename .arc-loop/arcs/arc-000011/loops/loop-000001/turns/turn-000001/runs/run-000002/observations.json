@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000011",
+  "assignmentSha256": "6f730778a058a48eb30640de65b4905b742b11aa71585cdad9edcfb71391f4b6",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/923356925c82208bd9b831571c784265e7fb8a95/src/modules/arc-outcome/arc-outcome.test.ts — проверенная реализация контрпримера; фактические ответы установленного пакета и исходный отпечаток приведены в observed.",
+      "id": "check-0001",
+      "observed": "В отдельной установке Git #semver:0.17.0, lock resolved 923356925c82208bd9b831571c784265e7fb8a95, CLI version 0.17.0, npm ls --all=0. Тот же test fixture с запечатанным FAILED (SHA256 0816499d255abc7f4463ded5295d86f249f3896154bafedd0db11e69f1e25612) и искусственно изменяемым вторичным чтением теперь оба раза возвращает ARC_CRITERIA_NOT_EVIDENCED. Первое искажённое чтение → RESULT_MISMATCH; ошибка адаптера → FIXTURE_READ_FAILED. В четырёх случаях запись оценки отсутствует. Обычный immutable Store не изменялся, это контролируемый тест непоследовательного подставного порта, не инцидент в рабочих данных.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/923356925c82208bd9b831571c784265e7fb8a95/src/modules/arc-outcome/index.ts — нативная groupBy/Record.map и использование только верифицированного пакета; дополнительная проверка нескольких источников в https://github.com/VanDalkvist/arc-loop/blob/923356925c82208bd9b831571c784265e7fb8a95/src/modules/arc-outcome/arc-outcome.test.ts.",
+      "id": "check-0002",
+      "observed": "Старый 0.16.0: 31 reads, 6 distinct; 0.17.0: 7 reads, те же 6 distinct. Assignment, observations и result читаются ровно по одному разу, arc дважды (обещание и проверка ancestry), loop и plan по одному. Тест на точном публичном дереве пропущен через настоящий active и historical receipt; порядок ссылок A,B,A сохранён, два разных run получают по одному собственному набору assignment/observations/result. При следующем вызове после предшествующего правильного отказа подставная ошибка чтения обнаружилась, а не скрылась кэшем. Все 55/55 тестов прошли; ни global cache, ни новый service не вводились.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/923356925c82208bd9b831571c784265e7fb8a95/.arc-loop — фактический неизменённый снимок; https://github.com/VanDalkvist/arc-loop/blob/923356925c82208bd9b831571c784265e7fb8a95/src/modules/run/index.ts — чистый Result; https://github.com/Effect-TS/effect/tree/97bb35b0d030a3423dd7ddb3517adfe7a1e4592b/packages/effect/src — именно Effect 4.2.1, проверенные API и ограничения.",
+      "id": "check-0003",
+      "observed": "Отдельный чистый Git install и точный tarball прочитали один публичный снимок релизного дерева с 135 JSON. Результаты overview, ledger и memory старой и новой установки совпали по 11 аркам, 14 loops, 16 turns, 21 runs и 10 run decisions. Только у двух прогонов VERIFIED закономерно сменилось на HISTORICAL после смены измерителя. Все 135 записей до/после сохранили байты; старые планы, оценки и незавершённые факты не переписаны. Публичный commit изменил 7 source/manifest/doc файлов, никакой .arc-loop файл. Вызов observeCoverage поставляемого модуля дал настоящий native Effect.Result.Success (PASS count 1) и Result.Failure MISSING:check-0001 для неполного отчёта. Удалено Effect.gen/runSync вокруг чистой функции; используется Result.getOrThrowWith и штатная группировка Array.groupBy + Record.map. Effect 4.2.1: Schema.fromJsonString на двух duplicate-key случаях молча приняла последнее значение; Hash вернул число, а не SHA-256. Parser, schema, canonical bytes, FS no-replace и исторические форматы намеренно не изменены.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
