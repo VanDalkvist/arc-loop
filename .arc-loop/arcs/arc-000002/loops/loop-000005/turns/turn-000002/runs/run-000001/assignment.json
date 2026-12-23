@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000002",
+  "checks": [
+    {
+      "criterion": "В docs/research есть ровно две ранее существовавшие работы. Арки, планы и подлинные доказательства остались под .arc-loop; все канонические JSON сохранены, нет старого каталога или копии документов.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Справка различает запуск Arc Loop пользователем, разработку проекта и возможности закреплённого upstream Incur. Установленный incur и package.json подтверждают описание; источники, npm bin и проверенные/непроверенные пути установки названы честно.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Локальные Markdown-ссылки внутри checkout разрешаются; npm-проверки/CLI остаются рабочими, а содержимое src, package.json и lockfile совпадает с исходной ревизией.",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "gitRevision": "8a892cd03dd63fbbefc60bd60626b14709e8e9e6",
+    "sourceSha256": "fcbada9dc80635f7f526963614c9147650f569d0f3e0739cfe8c762eb802371f"
+  },
+  "loopId": "loop-000005",
+  "planSha256": "237632a734728aaf65afd747d19f3bc97d2150449f8a29d138fe0f141e6f9167",
+  "revision": "8f9bb61b588313a25afdf079fff221a3d8ee00dc",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "https://github.com/VanDalkvist/arc-loop (documentation / public checkout)",
+  "turnId": "turn-000002"
+}

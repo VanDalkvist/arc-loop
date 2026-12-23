@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000002",
+  "checks": [
+    {
+      "criterion": "Установленная из локального tarball команда arc без исходного checkout стартует в отдельной директории и проходит open → loop → turn → run start/record/verify; замороженная ссылка на инструмент правдива без выдуманного Git SHA.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Состав tarball и реально установленного пакета наблюдаемы: определены runtime entry/schema/входы идентичности, нет собственной .arc-loop, TypeScript-тестов и dev-инструментов продукта. Исходный публичный package/code остаётся нетронутым.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Исследование отличает эксперимент от выпуска: объясняет, что делает Incur и npm, даёт проверенный путь и честно помечает неподтверждённое; будущую команду с лендинга не выдаёт за существующую.",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "gitRevision": "8a892cd03dd63fbbefc60bd60626b14709e8e9e6",
+    "sourceSha256": "fcbada9dc80635f7f526963614c9147650f569d0f3e0739cfe8c762eb802371f"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "406a91ff75e05c4bbd22b781c24c3030836242d1dd62ba766ffb914570ec2fc3",
+  "revision": "sha256:b4667e9939831e7cc2d0aaf3d36656be4241f687dad8a2fb622f3e78db13996c",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "arc-loop@0.4.0 / disposable npm tarball prototype",
+  "turnId": "turn-000001"
+}

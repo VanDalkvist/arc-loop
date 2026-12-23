@@ -31,7 +31,7 @@ node /путь/к/arc-loop/src/composition/arc.ts open arc-000001 'Читате�
 
 В корне checkout `npm run arc -- …` лишь сокращает вызов entrypoint. `npm run check` проверяет типы (`tsc --noEmit`), `npm test` выполняет тесты продукта через Node. Это проверки для разработчика; пользователю не требуется повторять их перед каждым запуском.
 
-[Incur 0.12.1](https://github.com/wevm/incur/blob/883712c6c120983043380bf25259bcb99cdda479/README.md) строит интерфейс команд. У самого Incur есть `gen` для типизации и [`build` для standalone-бинарников](https://github.com/wevm/incur/blob/883712c6c120983043380bf25259bcb99cdda479/docs/binaries.md). Ни одна из этих команд не проверяет выводы Arc Loop и не выпускает за нас готовый продукт.
+[Incur 0.12.1](https://github.com/wevm/incur/blob/883712c6c120983043380bf25259bcb99cdda479/README.md) строит интерфейс команд. У самого Incur есть `gen` для типизации и [`build` для standalone-бинарников](https://github.com/wevm/incur/blob/883712c6c120983043380bf25259bcb99cdda479/docs/binaries.md). Ни одна из этих команд не проверяет выводы Arc Loop и не выпускает за нас готовый продукт. [Что получилось при установке тестового npm-архива](docs/research/cli-distribution.md).
 
 [Собственные решения проекта](.arc-loop/README.md) читаются тем же CLI: `npm run --silent arc -- ledger arc-000002 --json`. Результат прогона относится только к назначенным критериям. Решение о результате всей арки принимается отдельно.
 
