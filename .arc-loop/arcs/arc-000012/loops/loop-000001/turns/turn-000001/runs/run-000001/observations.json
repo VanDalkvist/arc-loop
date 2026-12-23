@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000012",
+  "assignmentSha256": "833643f7f6ca3e1448af0af900008592e9fb1b169dd31c2207414c5ca2250e98",
+  "checks": [
+    {
+      "evidence": "https://raw.githubusercontent.com/VanDalkvist/arc-loop/v0.15.0/src/modules/tool-sdk/manifest.schema.json ; independent author receipt SHA-256 cf14c5b1e55bcb7b5b8eb75e5c80affd644643f0a745ad806d04c1b48cd20f3a",
+      "id": "check-0001",
+      "observed": "В настоящем Microsoft vscode-json-languageservice@6.0.0-next.3 редактор по объявленному в 0.18 публичному URL v0.15.0 не выдал ни одной диагностики для 10 вложенных недопустимых конструкций, включая minLenght, contains, отрицательную длину и неверный required. Четыре действующих пакета (9 действий) открылись без диагностик. Реальные HTTP-байты совпали с SDK 0.18.0, SHA-256 d0ca16b2428ac4a6202caeab8e1785abad25ca5faa6afb336823621d3a84a450.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/832a901ff8c0aed7234321b68d22a0b9b61f1982/src/modules/tool-sdk/index.ts ; https://github.com/VanDalkvist/arc-loop/blob/832a901ff8c0aed7234321b68d22a0b9b61f1982/src/modules/tool-sdk/input-schema.ts ; installed SDK/external reader SHA-256 cf14c5b1e55bcb7b5b8eb75e5c80affd644643f0a745ad806d04c1b48cd20f3a",
+      "id": "check-0002",
+      "observed": "Опубликованный decodeToolManifest работает как декодер декларации и принял все 10 неподдерживаемых форм. По отдельности compileToolInputSchema уже отвергал все 10 и отдельно отсутствующую локальную ссылку и неверный шаблон. В SDK не было готовой проверки всех действий перед передачей коробочки; автор, вызвавший пер-инструментную проверку сам, уже мог обнаружить ошибку. Публичный editor JSON не использовал эту грамматику.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/832a901ff8c0aed7234321b68d22a0b9b61f1982/src/modules/project-tools/index.ts ; clean host receipt SHA-256 daa59153b31082c5ed9db4fd6829f51f0a31be8631ecea8ac921c45d1ba78f91; released tarball SHA-256 c51ec1537562f1bf0d90d3b1d5dbe02714254a83a7a014425142ae13dd49993d",
+      "id": "check-0003",
+      "observed": "В чистом npm-клиенте 0.18.0 отдельная настоящая rule-reference@2.0.0 вернула гайд AP-123 по MCP. Вторая независимая коробочка имела допустимое действие и соседа с minLenght: выбор допустимого работал, выбор неверного получил INVALID_PROVIDER_INPUT_SCHEMA до загрузки модуля и не изменил пин. Собственный типизированный CLI и MCP вернули {\"default\":\"kept as actual field\",\"nested\":{}} без дополнения отсутствующего label. Неверный вызов отклонён в обоих клиентах, выбор владельца не менялся.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
