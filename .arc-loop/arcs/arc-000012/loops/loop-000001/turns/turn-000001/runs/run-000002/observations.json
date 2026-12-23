@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000012",
+  "assignmentSha256": "14375f65b7bdf9e8ad0de6f7f1d48600e15224ed63628bfd9fdf26b423a6b279",
+  "checks": [
+    {
+      "evidence": "https://raw.githubusercontent.com/VanDalkvist/arc-loop/v0.19.0/src/modules/tool-sdk/manifest.schema.json ; https://github.com/VanDalkvist/arc-loop/blob/e275cc5be304d53c0f54c26743c8a39b69ace8d4/src/modules/tool-sdk/manifest.schema.json ; real HTTP editor and installed SDK receipt SHA-256 da1e43b35a06eaacc82fdb742c02c59c5d56a58df2c74e1d4754b491da258fa3",
+      "id": "check-0001",
+      "observed": "В отдельном потребителе npm установил Git SemVer 0.19.0 из e275cc5b. Реальный Microsoft vscode-json-languageservice@6.0.0-next.3 без настройки по пути последовал по version-pinned HTTPS $schema. Полученные байты полностью совпали с SDK и исходной производной: SHA-256 1d8a004b211032cdfce24a535a8326796b919d81bd4a288e9cadb4426edc4fb9. По каждому из 10 контрпримеров ошибка указала именно строку вложенного ограничения (minLenght, contains, отрицательная длина, дробный minItems/multipleOf, required неверного типа или с дублем, пустой oneOf, удалённая ссылка, неверное неиспользуемое $defs). На 0.18 ни одной из десяти не было. При том же новом указателе все 9 инструментов из четырёх настоящих манифестов допустимы без диагностик. Старый URL не перенацелен; это проверка language service, не всех IDE.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/e275cc5be304d53c0f54c26743c8a39b69ace8d4/src/modules/tool-sdk/input-schema.ts ; https://github.com/VanDalkvist/arc-loop/blob/e275cc5be304d53c0f54c26743c8a39b69ace8d4/src/modules/tool-sdk/index.ts ; https://github.com/VanDalkvist/arc-loop/blob/e275cc5be304d53c0f54c26743c8a39b69ace8d4/src/modules/tool-sdk/input-schema.test.ts ; clean consumer/reader receipt SHA-256 da1e43b35a06eaacc82fdb742c02c59c5d56a58df2c74e1d4754b491da258fa3",
+      "id": "check-0002",
+      "observed": "Из чистой git-установки импортирован preflightToolManifest без установки самой авторской коробочки. Результат: 9/9 допустимых дескрипторов приняты; все 10 синтаксических ошибок отклонены до подключения. Отсутствующий #/$defs/not-defined и pattern \"[\" не дали редакторской диагностики, но оба отклонены SDK с индексом и ID инструмента и путём. Для допустимых данных с несуществующим entry проверка закончилась без выполнения кода; на отдельном тесте 0 обращений к fetch и удалённый $ref отклонён. В исходнике portable grammar одна (PortableInput в input-schema.ts): из неё получаются schema nodes редактора и строгий компилятор; открытое чтение оболочки не утверждает её исполнимость. S.is пропускал лишние поля на лабораторных пробах; сохранены строгий режим Effect и адаптер default для Incur.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/e275cc5be304d53c0f54c26743c8a39b69ace8d4/src/modules/project-tools/fixtures/rule-reference/tools.json ; https://github.com/VanDalkvist/arc-loop/blob/e275cc5be304d53c0f54c26743c8a39b69ace8d4/src/modules/tool-sdk/tool-sdk.test.ts ; external selective CLI/MCP receipt SHA-256 d3994bfa601cf155e6721413b9c9a12041452fe6320390cb30d171b37e5a11fd; immutable product tarball SHA-256 15c328a09c1c85629252e8ba25519485836ac5cfda3e99c6bf7c6f1846e712f1",
+      "id": "check-0003",
+      "observed": "На заново собранном публичном 0.19.0 независимый владелец выбрал рабочее действие из отдельного npm-пакета, где сосед содержит ошибочное minLenght. Рабочее действие объявлено индивидуально и вернуло без изменений {\"default\":\"kept as actual field\",\"nested\":{}} через CLI и stdio MCP. Непригодный сосед не объявлен, его явный выбор отклонён до исполнения без изменения пина; неверный payload отклонён обоими интерфейсами. Установленная отдельно настоящая rule-reference@2.0.0 передала гайд AP-123 по MCP. Два независимо собранных tarball совпали (15c328a0…), весь набор 59/59. Между публичным продуктовым коммитом и родителем все 157 прежних файлов .arc-loop и исходники всех поставщиков сохранили байты; старые пины не мигрировали.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

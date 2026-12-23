@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000012",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000012",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "710d58e4ccac61f15c42dd2f481186601ff90b0bf7924951f9cf5ad717d3281b",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000012",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "710d58e4ccac61f15c42dd2f481186601ff90b0bf7924951f9cf5ad717d3281b",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000012",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "710d58e4ccac61f15c42dd2f481186601ff90b0bf7924951f9cf5ad717d3281b",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Автор нового tools.json с версионным указателем видит неподдерживаемую форму на её строке до подключения, а установленный SDK отдельно проверяет каждый вход, включая локальные ссылки и выражения. На независимой установке прежние корректные выбранные действия сохранили тип и байты payload. Ни старые URL, ни уже зарегистрированные пины не переписывались. Эта проверка касается заявленного профиля и одного реального JSON language service, а не всего Draft или всех редакторов.",
+  "verdict": "reached"
+}
