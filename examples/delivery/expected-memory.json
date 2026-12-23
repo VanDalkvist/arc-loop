@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000099",
+  "entries": [
+    {
+      "appliesWhen": "Only this fixture's acceptance response is available.",
+      "arcId": "arc-000099",
+      "kind": "HYPOTHESIS",
+      "lessonId": "lesson-000001",
+      "loopId": "loop-000001",
+      "reconsiderWhen": "The recipient's read path is exercised.",
+      "resultSha256": "c9df416191e03acf46bf2661253694c6965b222a366ac42f60b8f8e7e7483bf4",
+      "runId": "run-000001",
+      "schemaVersion": 2,
+      "statement": "The acceptance receipt might refer to a queued request.",
+      "turnId": "turn-000001",
+      "supersededBy": [
+        "lesson-000002"
+      ]
+    },
+    {
+      "appliesWhen": "Distinguishing acknowledgement from delivery in this fixture.",
+      "arcId": "arc-000099",
+      "kind": "LESSON",
+      "lessonId": "lesson-000002",
+      "loopId": "loop-000001",
+      "reconsiderWhen": "The recipient, access policy, or product changes.",
+      "resultSha256": "0b1a149f179f537968b5d3df65403d4c1f6b5f234a3fc80bb82a1c61444eb11c",
+      "runId": "run-000001",
+      "schemaVersion": 2,
+      "statement": "In this fixture the readback demonstrated delivery; the earlier receipt alone did not.",
+      "supersedes": "lesson-000001",
+      "turnId": "turn-000002",
+      "supersededBy": []
+    }
+  ]
+}

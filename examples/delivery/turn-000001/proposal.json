@@ -14,8 +14,9 @@
   "goal": "Observe the saved output.",
   "hypothesis": "The job ran.",
   "intervention": "Inspect the sample response and read back output.",
-  "loopId": "loop-000099",
+  "loopId": "loop-000001",
   "observation": "Only an acknowledgement is available.",
-  "question": "Can the example prove delivery?",
-  "schemaVersion": 1
+  "schemaVersion": 2,
+  "arcId": "arc-000099",
+  "turnId": "turn-000001"
 }

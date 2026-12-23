@@ -1,0 +1,281 @@
+import { Effect } from "effect";
+import {
+  bytes,
+  checkId,
+  digest,
+  validate,
+  type ArcKey,
+  type LoopKey,
+  type TurnKey,
+  type RunKey,
+  type Observations,
+  type Result,
+} from "../records/index.ts";
+import { ordered, observeCoverage, assess } from "../run/index.ts";
+import type { Store } from "../artifact-store/index.ts";
+
+const arcPath = (k: ArcKey) => ["arcs", checkId("arc", k.arcId)];
+const loopPath = (k: LoopKey) => [
+  ...arcPath(k),
+  "loops",
+  checkId("loop", k.loopId),
+];
+const turnPath = (k: TurnKey) => [
+  ...loopPath(k),
+  "turns",
+  checkId("turn", k.turnId),
+];
+const runPath = (k: RunKey) => [
+  ...turnPath(k),
+  "runs",
+  checkId("run", k.runId),
+];
+const key = (k: RunKey) => ({
+  schemaVersion: 2 as const,
+  arcId: k.arcId,
+  loopId: k.loopId,
+  turnId: k.turnId,
+  runId: k.runId,
+});
+const mismatch = (code: string): never => {
+  throw Error(code);
+};
+const runFiles = [
+  "assignment.json",
+  "observations.json",
+  "result.json",
+  "decisions",
+];
+
+// The caller freezes direction and the question; each turn owns its prediction,
+// each distinct run owns an assignment and a return. Nothing here accepts a product.
+export function createInquiry(store: Store) {
+  function arc(k: ArcKey) {
+    const path = arcPath(k);
+    store.restrict(path, ["arc.json", "loops", "memory"]);
+    const a = store.read(path, "arc");
+    if (a.arcId !== k.arcId) mismatch("ARC_MISMATCH");
+    return a;
+  }
+  function loop(k: LoopKey) {
+    const a = arc(k),
+      path = loopPath(k);
+    store.restrict(path, ["loop.json", "turns"]);
+    const l = store.read(path, "loop");
+    if (
+      l.arcId !== k.arcId ||
+      l.loopId !== k.loopId ||
+      l.arcSha256 !== digest(a)
+    )
+      mismatch("LOOP_MISMATCH");
+    return l;
+  }
+  function plan(k: TurnKey) {
+    const l = loop(k),
+      path = turnPath(k);
+    store.restrict(path, ["plan.json", "runs"]);
+    const p = store.read(path, "plan");
+    if (
+      p.arcId !== k.arcId ||
+      p.loopId !== k.loopId ||
+      p.turnId !== k.turnId ||
+      p.loopSha256 !== digest(l) ||
+      bytes(p.checks) !== bytes(ordered(p.checks)) ||
+      new Set(p.checks.map((c) => c.id)).size !== p.checks.length
+    )
+      mismatch("PLAN_MISMATCH");
+    return p;
+  }
+  function assignment(k: RunKey, expect?: string) {
+    const p = plan(k),
+      path = runPath(k);
+    store.restrict(path, runFiles);
+    const a = store.read(path, "assignment");
+    if (
+      bytes(key(a)) !== bytes(key(k)) ||
+      a.planSha256 !== digest(p) ||
+      bytes(a.checks) !== bytes(p.checks)
+    )
+      mismatch("ASSIGNMENT_MISMATCH");
+    if (expect !== undefined && digest(a) !== expect)
+      mismatch("ANCHOR_MISMATCH");
+    return a;
+  }
+  function open(arcId: string, idealState: string) {
+    const candidate = validate("arc", { schemaVersion: 2, arcId, idealState });
+    const p = arcPath(candidate);
+    store.reserve(p, "arc", ["arc.json", "loops", "memory"]);
+    return store.put(p, "arc", candidate);
+  }
+  function openLoop(k: LoopKey, question: string) {
+    const a = arc(k),
+      p = loopPath(k);
+    const value = validate("loop", {
+      schemaVersion: 2,
+      arcId: k.arcId,
+      loopId: k.loopId,
+      arcSha256: digest(a),
+      question,
+    });
+    store.reserve(p, "loop", ["loop.json", "turns"]);
+    return store.put(p, "loop", value);
+  }
+  function propose(input: unknown) {
+    const p = validate("proposal", input),
+      l = loop(p);
+    if (new Set(p.checks.map((c) => c.id)).size !== p.checks.length)
+      mismatch("DUPLICATE_CHECK");
+    const data = { ...p, checks: ordered(p.checks), loopSha256: digest(l) },
+      path = turnPath(p);
+    store.reserve(path, "plan", ["plan.json", "runs"]);
+    return { plan: store.put(path, "plan", data), planSha256: digest(data) };
+  }
+  function start(k: RunKey, target: string, revision: string) {
+    const p = plan(k),
+      path = runPath(k);
+    const a = validate("assignment", {
+      ...key(k),
+      planSha256: digest(p),
+      checks: p.checks,
+      target,
+      revision,
+    });
+    store.reserve(path, "assignment", runFiles);
+    return {
+      assignment: store.put(path, "assignment", a),
+      observations: { ...key(k), assignmentSha256: digest(a) },
+    };
+  }
+  function evaluate(k: RunKey, obs: Observations, expect?: string) {
+    const a = assignment(k, expect);
+    const observation = { ...obs, checks: ordered(obs.checks) };
+    const value = Effect.runSync(
+      Effect.match(observeCoverage(a, digest(a), observation), {
+        onFailure: (code) => mismatch(code),
+        onSuccess: (value) => value,
+      }),
+    );
+    const result = validate("result", {
+      ...key(k),
+      assignmentSha256: digest(a),
+      observationsSha256: digest(observation),
+      status: assess(value),
+      ...value,
+    });
+    return { observation, result };
+  }
+  function record(input: unknown) {
+    const o = validate("observations", input),
+      p = runPath(o);
+    const { observation, result } = evaluate(o, o);
+    if (store.optional(p, "result") && !store.optional(p, "observations"))
+      mismatch("MISSING_OBSERVATIONS");
+    store.put(p, "observations", observation);
+    store.put(p, "result", result);
+    return result;
+  }
+  function verify(k: RunKey, expect?: string): Result {
+    const p = runPath(k);
+    const obs = store.read(p, "observations");
+    const { observation, result } = evaluate(k, obs, expect);
+    if (
+      bytes(observation) !== bytes(obs) ||
+      bytes(store.read(p, "result")) !== bytes(result)
+    )
+      mismatch("RESULT_MISMATCH");
+    return result;
+  }
+  function decide(input: unknown) {
+    const d = validate("decision", input),
+      result = verify(d);
+    if (digest(result) !== d.resultSha256) mismatch("DECISION_SOURCE_MISMATCH");
+    const path = [
+      ...runPath(d),
+      "decisions",
+      checkId("decision", d.decisionId),
+    ];
+    store.reserve(path, "decision", ["decision.json"]);
+    return store.put(path, "decision", d);
+  }
+  function runRow(k: RunKey) {
+    const p = runPath(k),
+      a = assignment(k);
+    const row = {
+      runId: k.runId,
+      source: [".arc-loop", ...p].join("/"),
+      target: a.target,
+      revision: a.revision,
+      assignmentSha256: digest(a),
+    };
+    const hasObs = store.optional(p, "observations"),
+      hasResult = store.optional(p, "result");
+    const decisions = store.ids([...p, "decisions"], "decision");
+    if (!hasResult && decisions.length) mismatch("MISSING_DECISION_SOURCE");
+    if (!hasObs && hasResult) mismatch("MISSING_OBSERVATIONS");
+    if (!hasObs) return { ...row, state: "AWAITING_RETURN" as const };
+    if (!hasResult) {
+      const o = store.read(p, "observations"),
+        { observation } = evaluate(k, o);
+      if (bytes(observation) !== bytes(o)) mismatch("OBSERVATIONS_MISMATCH");
+      return { ...row, state: "AWAITING_RESULT" as const };
+    }
+    const r = verify(k);
+    return {
+      ...row,
+      state: "VERIFIED" as const,
+      status: r.status,
+      resultSha256: digest(r),
+      failedIds: r.failedIds,
+      unresolvedIds: r.unresolvedIds,
+      decisions: decisions.map((id) => {
+        const dpath = [...p, "decisions", id];
+        store.restrict(dpath, ["decision.json"]);
+        const d = store.read(dpath, "decision");
+        if (
+          d.decisionId !== id ||
+          bytes(key(d)) !== bytes(key(k)) ||
+          d.resultSha256 !== digest(r)
+        )
+          mismatch("DECISION_SOURCE_MISMATCH");
+        return { id: d.decisionId, decision: d.decision, reason: d.reason };
+      }),
+    };
+  }
+  function ledger(k: ArcKey) {
+    const a = arc(k);
+    const loops = store.ids([...arcPath(k), "loops"], "loop").map((loopId) => {
+      const lk = { arcId: k.arcId, loopId },
+        l = loop(lk);
+      return {
+        loopId,
+        question: l.question,
+        turns: store.ids([...loopPath(lk), "turns"], "turn").map((turnId) => {
+          const tk = { ...lk, turnId },
+            p = plan(tk);
+          return {
+            turnId,
+            goal: p.goal,
+            hypothesis: p.hypothesis,
+            planSha256: digest(p),
+            runs: store
+              .ids([...turnPath(tk), "runs"], "run")
+              .map((runId) => runRow({ ...tk, runId })),
+          };
+        }),
+      };
+    });
+    return { arcId: a.arcId, idealState: a.idealState, loops };
+  }
+  return {
+    open,
+    openLoop,
+    propose,
+    start,
+    record,
+    verify,
+    ledger,
+    decide,
+    arc,
+  };
+}
+export type Inquiry = ReturnType<typeof createInquiry>;

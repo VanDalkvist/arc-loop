@@ -1,41 +1,20 @@
 import { Effect } from "effect";
+import type { Assignment, Observations } from "../records/index.ts";
 
-export type Check = { id: string; criterion: string };
-export type Observation = { id: string } & (
-  | {
-      outcome: "PASS" | "FAIL" | "INCONCLUSIVE";
-      observed: string;
-      evidence: string;
-    }
-  | { outcome: "BLOCKED" | "NOT_RUN"; reason: string }
-);
-export type Plan = { schemaVersion: 1; loopId: string; checks: Check[] };
-export type Assignment = Plan & {
-  runId: string;
-  target: string;
-  revision: string;
-  planSha256: string;
-};
-export type Observations = Pick<
-  Assignment,
-  "schemaVersion" | "loopId" | "runId"
-> & {
-  assignmentSha256: string;
-  checks: Observation[];
-};
-
-export function ordered<T extends { id: string }>(items: T[]) {
+export function ordered<T extends { id: string }>(items: readonly T[]) {
   return [...items].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 }
 
-export const reconcile = (
+export const observeCoverage = (
   assignment: Assignment,
   digest: string,
   observations: Observations,
 ) =>
   Effect.gen(function* () {
     if (
+      observations.arcId !== assignment.arcId ||
       observations.loopId !== assignment.loopId ||
+      observations.turnId !== assignment.turnId ||
       observations.runId !== assignment.runId ||
       observations.assignmentSha256 !== digest
     )
@@ -62,10 +41,17 @@ export const reconcile = (
     const missing = [...expected].filter((id) => !seen.has(id));
     if (missing.length)
       return yield* Effect.fail(`MISSING:${missing.join(",")}`);
-    const status = failedIds.length
-      ? "FAILED"
-      : unresolvedIds.length
-        ? "INCOMPLETE"
-        : "SATISFIED";
-    return { status, counts, failedIds, unresolvedIds };
+    return { counts, failedIds, unresolvedIds };
   });
+
+// This policy classifies assigned checks, never authorizes a repair, deployment, or acceptance.
+export function assess(c: {
+  readonly failedIds: readonly string[];
+  readonly unresolvedIds: readonly string[];
+}) {
+  return c.failedIds.length
+    ? ("FAILED" as const)
+    : c.unresolvedIds.length
+      ? ("INCOMPLETE" as const)
+      : ("SATISFIED" as const);
+}

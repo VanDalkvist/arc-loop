@@ -1,0 +1,13 @@
+[
+  {
+    "evidence": "fixture:response/202",
+    "id": "check-0001",
+    "observed": "HTTP 202",
+    "outcome": "PASS"
+  },
+  {
+    "id": "check-0002",
+    "outcome": "NOT_RUN",
+    "reason": "Synthetic example has no output service."
+  }
+]

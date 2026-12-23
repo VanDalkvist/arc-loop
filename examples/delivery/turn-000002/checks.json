@@ -1,0 +1,14 @@
+[
+  {
+    "id": "check-0001",
+    "outcome": "PASS",
+    "observed": "The fixture acknowledges receipt.",
+    "evidence": "fixture:202"
+  },
+  {
+    "id": "check-0002",
+    "outcome": "PASS",
+    "observed": "The simulated reader opened the fixture artifact.",
+    "evidence": "fixture:output"
+  }
+]

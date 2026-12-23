@@ -1,0 +1,22 @@
+{
+  "alternative": "Only the producer can see the output.",
+  "checks": [
+    {
+      "criterion": "Response acknowledges the request.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "The output can be read back.",
+      "id": "check-0002"
+    }
+  ],
+  "falsifier": "The locator is absent or unreadable.",
+  "goal": "Observe the saved output.",
+  "hypothesis": "An independent reader can open the returned artifact.",
+  "intervention": "Read the fixture with the recipient's read path.",
+  "loopId": "loop-000001",
+  "observation": "The first turn had no readback.",
+  "schemaVersion": 2,
+  "arcId": "arc-000099",
+  "turnId": "turn-000002"
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 2,
+  "arcId": "arc-000099",
+  "loopId": "loop-000001",
+  "turnId": "turn-000001",
+  "runId": "run-000001",
+  "resultSha256": "c9df416191e03acf46bf2661253694c6965b222a366ac42f60b8f8e7e7483bf4",
+  "decisionId": "decision-000001",
+  "decision": "Keep delivery unresolved; check the recipient's read path in another turn.",
+  "reason": "The acceptance receipt and delivered output are distinct observations."
+}
