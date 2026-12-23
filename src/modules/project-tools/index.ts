@@ -4,48 +4,33 @@ import { createRequire } from "node:module";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Ajv2020 } from "ajv/dist/2020.js";
+import { Schema } from "effect";
 import { z } from "incur";
+import { ToolDescriptorFields, ToolId, decodeToolManifest } from "../tool-sdk/index.ts";
 
 type JsonObject = Record<string, unknown>;
-type Role = "guide" | "sensor" | "gate";
-type Execution = "computational" | "inferential";
-type State = "active" | "disabled" | "archived";
-export type ToolBinding = {
-  id: string;
-  package: string;
-  version: string;
-  revision: string;
-  role: Role;
-  execution: Execution;
-  purpose: string;
-  inputSchema: JsonObject;
-};
-export type Connection = ToolBinding & { state: State; settings: JsonObject; reason?: string };
+const PackageName = Schema.String.check(Schema.isPattern(/^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/u));
+const PackageVersion = Schema.String.check(Schema.isPattern(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/u));
+const Revision = Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/u));
+const Nonblank = Schema.String.check(Schema.isPattern(/\S/u));
+const { entry: _entry, export: _export, ...metadata } = ToolDescriptorFields;
+const Binding = Schema.Struct({
+  ...metadata, package: PackageName, version: PackageVersion, revision: Revision,
+});
+const StoredConnection = Schema.Struct({
+  ...Binding.fields, state: Schema.Literals(["active", "disabled", "archived"]),
+  settings: Schema.JsonObject, reason: Schema.optionalKey(Nonblank),
+});
+const ConfigSchema = Schema.Struct({
+  schemaVersion: Schema.Literal(1), connections: Schema.Array(StoredConnection),
+});
+export type ToolBinding = typeof Binding.Type;
+export type Connection = typeof StoredConnection.Type;
 export type ConnectionView = Connection & { issue?: string };
 type Provider = { binding: ToolBinding; target: string; exportName: string };
-type Config = { schemaVersion: 1; connections: Connection[] };
-const pkgPattern = /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/;
-const idPattern = /^[a-z][a-z0-9-]{0,62}$/;
-const versionPattern = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
-const shaPattern = /^[a-f0-9]{64}$/;
-const role = z.enum(["guide", "sensor", "gate"]);
-const execution = z.enum(["computational", "inferential"]);
-const schemaObject = z.record(z.string(), z.json());
-const storedConnection = z.strictObject({
-  id: z.string().regex(idPattern), package: z.string().regex(pkgPattern),
-  version: z.string().regex(versionPattern), revision: z.string().regex(shaPattern),
-  role, execution, purpose: z.string().trim().min(1), inputSchema: schemaObject,
-  state: z.enum(["active", "disabled", "archived"]), settings: schemaObject,
-  reason: z.string().trim().min(1).optional(),
-});
-const configSchema = z.strictObject({ schemaVersion: z.literal(1), connections: z.array(storedConnection) });
-const descriptor = z.strictObject({
-  id: z.string().regex(idPattern), role, execution, purpose: z.string().trim().min(1),
-  inputSchema: schemaObject,
-  entry: z.string().regex(/^\.\/[a-zA-Z0-9][a-zA-Z0-9._-]*(?:\/[a-zA-Z0-9][a-zA-Z0-9._-]*)*$/),
-  export: z.string().regex(/^[A-Za-z_$][A-Za-z0-9_$]*$/),
-});
-const catalog = z.strictObject({ tools: z.array(descriptor).min(1) });
+type Config = { schemaVersion: (typeof ConfigSchema.Type)["schemaVersion"]; connections: Connection[] };
+const decodeConfig = Schema.decodeUnknownSync(ConfigSchema, { onExcessProperty: "error" });
+const decodeJsonObject = Schema.decodeUnknownSync(Schema.JsonObject, { onExcessProperty: "error" });
 const validator = new Ajv2020({ strict: false, addUsedSchema: false });
 const fail = (code: string): never => { throw Error(code); };
 const hash = (bytes: Uint8Array | string) => createHash("sha256").update(bytes).digest("hex");
@@ -63,13 +48,17 @@ const toolBinding = (row: ToolBinding): ToolBinding => ({
   role: row.role, execution: row.execution, purpose: row.purpose, inputSchema: row.inputSchema,
 });
 function validPackage(packageName: string) {
-  if (!pkgPattern.test(packageName)) fail("EXPECTED_INSTALLED_PACKAGE_NAME");
+  if (!Schema.is(PackageName)(packageName)) fail("EXPECTED_INSTALLED_PACKAGE_NAME");
 }
 function validSchema(inputSchema: JsonObject) {
   if (inputSchema.type !== "object" || !validator.validateSchema(inputSchema))
     fail("INVALID_PROVIDER_INPUT_SCHEMA");
-  try { return { parser: z.fromJSONSchema(inputSchema), validate: validator.compile(inputSchema) }; }
-  catch { return fail("INVALID_PROVIDER_INPUT_SCHEMA"); }
+  try {
+    // The advertised JSON Schema is authoritative for runtime values. Incur uses Zod
+    // for native transport discovery; reject unsupported schemas at attachment.
+    z.fromJSONSchema(inputSchema);
+    return validator.compile(inputSchema);
+  } catch { return fail("INVALID_PROVIDER_INPUT_SCHEMA"); }
 }
 
 // Native package exports resolution is anchored to the consumer project. The explicit local
@@ -90,19 +79,20 @@ function describe(projectDir: string, packageName: string, toolId?: string): Pro
   const manifestBytes = readFileSync(manifestPath);
   const manifest = JSON.parse(manifestBytes.toString("utf8"));
   if (manifest.name !== packageName || typeof manifest.version !== "string" ||
-    !versionPattern.test(manifest.version) || !manifest.exports ||
+    !Schema.is(PackageVersion)(manifest.version) || !manifest.exports ||
     !Object.hasOwn(manifest.exports, "./arc-loop-tools")) fail("INVALID_PROVIDER_MANIFEST");
   const catalogPath = inside("arc-loop-tools");
   if (extname(catalogPath) !== ".json") fail("EXPECTED_PROVIDER_JSON");
   const catalogBytes = readFileSync(catalogPath);
-  const parsed = catalog.safeParse(JSON.parse(catalogBytes.toString("utf8")));
-  if (!parsed.success) return fail("INVALID_PROVIDER_DESCRIPTOR");
+  let parsed;
+  try { parsed = decodeToolManifest(JSON.parse(catalogBytes.toString("utf8"))); }
+  catch { return fail("INVALID_PROVIDER_DESCRIPTOR"); }
   const ids = new Set<string>();
-  for (const d of parsed.data.tools) {
+  for (const d of parsed.tools) {
     if (ids.has(d.id)) fail("DUPLICATE_PROVIDER_TOOL:" + d.id);
     ids.add(d.id);
   }
-  return parsed.data.tools.filter(d => toolId === undefined || d.id === toolId).map(d => {
+  return parsed.tools.filter(d => toolId === undefined || d.id === toolId).map(d => {
     validSchema(d.inputSchema);
     const target = inside(d.entry.slice(2));
     const extension = extname(target);
@@ -130,7 +120,7 @@ function describe(projectDir: string, packageName: string, toolId?: string): Pro
     }));
     return { binding: {
       id: d.id, package: packageName, version: manifest.version, revision,
-      role: d.role, execution: d.execution, purpose: d.purpose, inputSchema: d.inputSchema,
+      role: d.role, execution: d.execution, purpose: d.purpose.trim(), inputSchema: d.inputSchema,
     }, target, exportName: d.export };
   });
 }
@@ -146,9 +136,11 @@ export function createProjectTools(projectDir: string) {
   function read(): Config {
     try {
       if (!lstatSync(file).isFile()) return fail("INVALID_PROJECT_TOOLS_FILE");
-      const parsed = configSchema.safeParse(JSON.parse(readFileSync(file, "utf8")));
-      if (!parsed.success) return fail("INVALID_PROJECT_TOOLS_FILE");
-      const rows = parsed.data.connections;
+      const raw = readFileSync(file, "utf8");
+      let parsed;
+      try { parsed = decodeConfig(JSON.parse(raw)); }
+      catch { return fail("INVALID_PROJECT_TOOLS_FILE"); }
+      const rows = parsed.connections;
       const keys = new Set<string>(), activeIds = new Set<string>();
       for (const row of rows) {
         if (keys.has(key(row)) || (selected(row) && activeIds.has(row.id)) ||
@@ -157,7 +149,7 @@ export function createProjectTools(projectDir: string) {
         keys.add(key(row));
         if (selected(row)) activeIds.add(row.id);
       }
-      return parsed.data;
+      return { ...parsed, connections: [...rows] };
     } catch (error) {
       if (errorCode(error) === "ENOENT") return { schemaVersion: 1, connections: [] };
       throw error;
@@ -196,7 +188,7 @@ export function createProjectTools(projectDir: string) {
   }
   function select(rows: Connection[], name: string, id?: string): Connection[] {
     validPackage(name);
-    if (id !== undefined && !idPattern.test(id)) fail("INVALID_TOOL_ID");
+    if (id !== undefined && !Schema.is(ToolId)(id)) fail("INVALID_TOOL_ID");
     const scoped = rows.filter(row => row.package === name && (id === undefined || row.id === id));
     const current = scoped.filter(selected);
     if (!current.length) fail(scoped.length ? "ARCHIVED_REVISION" : "UNKNOWN_CONNECTION");
@@ -209,9 +201,10 @@ export function createProjectTools(projectDir: string) {
     return provider;
   }
   function add(packageName: string, toolId?: string, settings: JsonObject = {}): Connection[] {
-    if (toolId !== undefined && !idPattern.test(toolId)) fail("INVALID_TOOL_ID");
-    const settingsValue = schemaObject.safeParse(settings);
-    if (!settingsValue.success) return fail("INVALID_TOOL_SETTINGS");
+    if (toolId !== undefined && !Schema.is(ToolId)(toolId)) fail("INVALID_TOOL_ID");
+    let settingsValue;
+    try { settingsValue = decodeJsonObject(settings); }
+    catch { return fail("INVALID_TOOL_SETTINGS"); }
     return mutate(config => {
       const providers = describe(root, packageName, toolId);
       if (!providers.length) fail("UNKNOWN_PROVIDER_TOOL");
@@ -220,7 +213,7 @@ export function createProjectTools(projectDir: string) {
           fail("ARCHIVED_REVISION");
         if (config.connections.some(row => selected(row) && row.id === p.binding.id))
           fail("TOOL_ID_ALREADY_CONNECTED:" + p.binding.id);
-        return { ...p.binding, state: "active" as const, settings: settingsValue.data };
+        return { ...p.binding, state: "active" as const, settings: settingsValue };
       });
       config.connections.push(...rows);
       return rows;
@@ -230,8 +223,9 @@ export function createProjectTools(projectDir: string) {
     return mutate(config => {
       const rows = select(config.connections, packageName, toolId);
       if (enabled) rows.forEach(checked);
-      rows.forEach(row => row.state = enabled ? "active" : "disabled");
-      return rows;
+      const updated = rows.map(row => ({ ...row, state: enabled ? "active" as const : "disabled" as const }));
+      config.connections = config.connections.map(row => rows.includes(row) ? updated[rows.indexOf(row)]! : row);
+      return updated;
     });
   }
   function remove(packageName: string, toolId?: string): Connection[] {
@@ -245,8 +239,9 @@ export function createProjectTools(projectDir: string) {
     if (typeof reason !== "string" || !reason.trim()) fail("ARCHIVE_REASON_REQUIRED");
     return mutate(config => {
       const rows = select(config.connections, packageName, toolId);
-      rows.forEach(row => { row.state = "archived"; row.reason = reason.trim(); });
-      return rows;
+      const updated = rows.map(row => ({ ...row, state: "archived" as const, reason: reason.trim() }));
+      config.connections = config.connections.map(row => rows.includes(row) ? updated[rows.indexOf(row)]! : row);
+      return updated;
     });
   }
   function list(): ConnectionView[] {
@@ -267,9 +262,11 @@ export function createProjectTools(projectDir: string) {
       return { row, provider: checked(row) };
     }
     const { provider } = current();
-    const schema = validSchema(provider.binding.inputSchema);
-    const validated = schema.parser.safeParse(input);
-    if (!schema.validate(input) || !validated.success) return fail("INVALID_TOOL_INPUT");
+    const validate = validSchema(provider.binding.inputSchema);
+    let payload;
+    try { payload = decodeJsonObject(input); }
+    catch { return fail("INVALID_TOOL_INPUT"); }
+    if (!validate(payload)) return fail("INVALID_TOOL_INPUT");
     // No code imported during add/discovery; executing reviewed provider code is trusted.
     const url = pathToFileURL(provider.target);
     url.searchParams.set("arcLoopRevision", provider.binding.revision);
@@ -279,7 +276,7 @@ export function createProjectTools(projectDir: string) {
     if (typeof fn !== "function") return fail("MISSING_PROVIDER_EXPORT");
     const { id, package: pkg, version, revision, role, execution } = provider.binding;
     return { tool: { id, package: pkg, version, revision, role, execution },
-      result: await fn(validated.data, { settings: row.settings, projectDir: root }) };
+      result: await fn(payload, { settings: row.settings, projectDir: root }) };
   }
   return { add, setEnabled, remove, archive, list, available, invoke };
 }

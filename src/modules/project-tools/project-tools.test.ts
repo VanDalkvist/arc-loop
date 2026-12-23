@@ -119,3 +119,38 @@ test("malformed schemas and JSON Schema constructs unsupported by the native ada
   assert.equal(existsSync(join(dir,"arc-loop.tools.json")),false);
   assert.equal(existsSync(join(pkg,"loaded")),false);
 });
+
+test("host retains strict historical config validation and invokes the original JSON payload without transport defaults", async t => {
+  const dir = fixture(t), pkg = provider(dir,"toolbox",[tool("guide-a","guide")]), core = createProjectTools(dir);
+  const conf = join(dir,"arc-loop.tools.json");
+  json(join(pkg,"catalog.json"),{tools:[{
+    ...tool("guide-a","guide"), purpose:"  A guide  ",
+    inputSchema:{...schema, properties:{...schema.properties, label:{type:"string",default:"transport default"}}},
+  }]});
+  assert.throws(() => core.add("toolbox",undefined,{bad:Infinity}), /INVALID_TOOL_SETTINGS/);
+  const [binding] = core.add("toolbox",undefined,{nested:[null,{ok:true}]});
+  assert.equal(binding.purpose,"A guide");
+  const reply = await core.invoke(binding,{value:3});
+  assert.deepEqual(reply.result.input,{value:3}); // JSON Schema default is an annotation, not input.
+  await assert.rejects(() => core.invoke(binding,{value:3,x:true}), /INVALID_TOOL_INPUT/);
+  const original = readFileSync(conf,"utf8");
+  const parsed = JSON.parse(original);
+  for (const bad of [
+    {...parsed.connections[0], unexpected:"unknown"},
+    {...parsed.connections[0], role:"unknown"},
+    {...parsed.connections[0], inputSchema:{type:"string"}},
+    {...parsed.connections[0], state:"archived"},
+  ]) {
+    json(conf,{...parsed, connections:[bad]});
+    const bytes = readFileSync(conf,"utf8");
+    assert.throws(() => core.list(), /INVALID_PROJECT_TOOLS_FILE/);
+    await assert.rejects(() => core.invoke(binding,{value:3}), /INVALID_PROJECT_TOOLS_FILE/);
+    assert.equal(readFileSync(conf,"utf8"),bytes);
+  }
+  writeFileSync(conf,original);
+  core.archive("toolbox","previous version");
+  const archived = readFileSync(conf,"utf8");
+  rmSync(pkg,{recursive:true});
+  assert.equal(core.list()[0].reason,"previous version");
+  assert.equal(readFileSync(conf,"utf8"),archived);
+});
