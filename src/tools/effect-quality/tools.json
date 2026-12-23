@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/VanDalkvist/arc-loop/v0.15.0/src/modules/tool-sdk/manifest.schema.json",
+  "tools": [
+    {
+      "id": "effect-file-diagnostics",
+      "role": "sensor",
+      "execution": "computational",
+      "purpose": "Read the configured official Effect diagnostics for one local TypeScript file. Returns native rule, code, location, tool versions and coverage; an unavailable checker or unchecked file is not a clean result. Does not install, patch or fix anything.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "A TypeScript source file relative to the project, for example src/counter.ts."
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "additionalProperties": false
+      },
+      "entry": "./entry",
+      "export": "observe"
+    }
+  ]
+}
