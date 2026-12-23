@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Arc Loop result v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "loopId",
+    "runId",
+    "assignmentSha256",
+    "observationsSha256",
+    "status",
+    "counts",
+    "failedIds",
+    "unresolvedIds"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "loopId": {
+      "type": "string",
+      "pattern": "^loop-[0-9]{6}$"
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^run-[0-9]{6}$"
+    },
+    "assignmentSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "observationsSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "status": {
+      "enum": [
+        "FAILED",
+        "INCOMPLETE",
+        "SATISFIED"
+      ]
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "PASS",
+        "FAIL",
+        "INCONCLUSIVE",
+        "BLOCKED",
+        "NOT_RUN"
+      ],
+      "properties": {
+        "PASS": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "FAIL": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "INCONCLUSIVE": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "BLOCKED": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "NOT_RUN": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "failedIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^check-[0-9]{4}$"
+      },
+      "uniqueItems": true
+    },
+    "unresolvedIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^check-[0-9]{4}$"
+      },
+      "uniqueItems": true
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "alternative": "The job was queued.",
+  "checks": [
+    {
+      "criterion": "Response acknowledges the request.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "The output can be read back.",
+      "id": "check-0002"
+    }
+  ],
+  "falsifier": "No output was produced.",
+  "goal": "Observe the saved output.",
+  "hypothesis": "The job ran.",
+  "intervention": "Inspect the sample response and read back output.",
+  "loopId": "loop-000099",
+  "observation": "Only an acknowledgement is available.",
+  "question": "Can the example prove delivery?",
+  "schemaVersion": 1
+}

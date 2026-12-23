@@ -1,0 +1,19 @@
+{
+  "assignmentSha256": "5056d8bdd5c40f2d37a642c384943e70dba07a4026871eac0587dd3a84f584c0",
+  "counts": {
+    "BLOCKED": 0,
+    "FAIL": 0,
+    "INCONCLUSIVE": 0,
+    "NOT_RUN": 1,
+    "PASS": 1
+  },
+  "failedIds": [],
+  "loopId": "loop-000099",
+  "observationsSha256": "b4bb8cea15af46444a72c8821ecefabc35523bd34f1288ce93e52b612f8cdede",
+  "runId": "run-000001",
+  "schemaVersion": 1,
+  "status": "INCOMPLETE",
+  "unresolvedIds": [
+    "check-0002"
+  ]
+}
