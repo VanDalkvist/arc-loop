@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000004",
+  "assignmentSha256": "af22f2131863fa4c0db5e51220df2faf0568771173ddaf5e3245273d837b4b27",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.12.0 ; Git lock и свежие tools/list + tools/call; role guide/semver-change-guide, sensor/git-release-observation, gate/git-release-claim.",
+      "id": "check-0001",
+      "observed": "Новый npm-проект установил публичный Git SemVer 0.12.0 → f5c7e4fce1db02ef2db590ff7a6a59f3c0a8dffe. До tools add и без файла выбора stdio MCP дал три роли; гайд вернул no-release-now на промежуточный коммит. Это подтверждает discovery, но не корректность дерева npm.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.10.0 ; реальный ответ project_git-release-claim, scope=git-source-release, checkedAt=2026-12-23T16:47:46.347Z, verdict=hold.",
+      "id": "check-0002",
+      "observed": "При проверке положительного v0.10.0 из опубликованного 0.12.0 гейт удержал утверждение: статус unavailable, причина remote-snapshot-fetch-failed. Удалённая реклама видела tag → ожидаемый 3db8d14ea3a70ecdd5aa9607a588c97e31b3b9c6 и более поздний main 5c423e3454d19a24f00cb73222f2637f0cb3d68b; проверка manifest и предка не завершилась. Не выдаём эту неопределённость за неправильный тег; после неё этот оператор не проходил остальные проверки по Git.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f5c7e4fce1db02ef2db590ff7a6a59f3c0a8dffe/package.json ; реальная проверка npm 11.21.3, manifest SHA256 085fe7517ccd2841eef20a9937aebfc215ed5257a49dd1a1e07f157c703c8914, standalone tar SHA256 ba91c5babcf258025cb4678668bf50e061d74be86526da6958307772c648a974.",
+      "id": "check-0003",
+      "observed": "Самостоятельный пакет, извлечённый из публично установленного 0.12.0, ответил no-release-now без Arc Loop, имел только semver@7.8.6 и прошёл обе проверки SDK. Полную проверку отзыва этот прогон не закончил. Дополнительно npm ls --all сообщил ELSPROBLEMS invalid для file:src/tools/release-evidence в установленном хосте. Физически работающий вложенный пакет не равен корректному дереву. Требуется исправление.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
