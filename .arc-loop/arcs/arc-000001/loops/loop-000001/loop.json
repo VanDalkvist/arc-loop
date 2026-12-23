@@ -1,7 +1,0 @@
-{
-  "arcId": "arc-000001",
-  "arcSha256": "d306e364ca40c9cd1e1c097257ec2dc304e1bcf0b523faddf217996eb0eb7c7b",
-  "loopId": "loop-000001",
-  "question": "Как из чистой копии восстановить, что Arc Loop проверял на себе и почему изменился?",
-  "schemaVersion": 2
-}

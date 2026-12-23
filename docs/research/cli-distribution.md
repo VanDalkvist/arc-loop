@@ -2,7 +2,7 @@
 
 Этот отчёт фиксирует опыт прототипа 0.4.0. Следующий, отдельный результат — [агентский интерфейс 0.5.0](agent-native-interface.md).
 
-**Рабочая гипотеза для лендинга:** после одной установки пользователь вызывает `arc` из каталога своего проекта. Там появляются его записи; checkout инструмента, его тесты и история разработки для работы не нужны. В [чистом эксперименте](../../.arc-loop/evidence/cli-distribution.json) обычный npm-пакет прошёл этот путь. Это установочный прототип, не выпущенный пакет: в [проверенной 0.4.0](https://github.com/VanDalkvist/arc-loop/blob/8a892cd03dd63fbbefc60bd60626b14709e8e9e6/package.json) по-прежнему `private: true`, нет `bin`, публикации или команды для посетителя лендинга.
+**Рабочая гипотеза для лендинга:** после одной установки пользователь вызывает `arc` из каталога своего проекта. Там появляются его записи; checkout инструмента, его тесты и история разработки для работы не нужны. В [чистом эксперименте](https://github.com/VanDalkvist/arc-loop/blob/a1552b81b60f5e164bd8e2c1d0da995f67935ddd/.arc-loop/evidence/cli-distribution.json) обычный npm-пакет прошёл этот путь. Это установочный прототип, не выпущенный пакет: в [проверенной 0.4.0](https://github.com/VanDalkvist/arc-loop/blob/8a892cd03dd63fbbefc60bd60626b14709e8e9e6/package.json) по-прежнему `private: true`, нет `bin`, публикации или команды для посетителя лендинга.
 
 ## Где проходит граница
 
@@ -15,7 +15,7 @@
 
 ## Что реально установили
 
-[План](../../.arc-loop/arcs/arc-000002/loops/loop-000001/turns/turn-000001/plan.json) появился раньше сборки. Изолированная копия исходников `8a892cd` дала tarball размером 15 237 байт. Его [задание с SHA-256](../../.arc-loop/arcs/arc-000002/loops/loop-000001/turns/turn-000001/runs/run-000001/assignment.json) заморожено до установки. В тесте `npm install --global --prefix <пустой-каталог> <локальный-tarball>` устанавливал архив, не симлинк на checkout.
+[План](https://github.com/VanDalkvist/arc-loop/blob/a1552b81b60f5e164bd8e2c1d0da995f67935ddd/.arc-loop/arcs/arc-000002/loops/loop-000001/turns/turn-000001/plan.json) появился раньше сборки. Изолированная копия исходников `8a892cd` дала tarball размером 15 237 байт. Его [задание с SHA-256](https://github.com/VanDalkvist/arc-loop/blob/a1552b81b60f5e164bd8e2c1d0da995f67935ddd/.arc-loop/arcs/arc-000002/loops/loop-000001/turns/turn-000001/runs/run-000001/assignment.json) заморожено до установки. В тесте `npm install --global --prefix <пустой-каталог> <локальный-tarball>` устанавливал архив, не симлинк на checkout.
 
 - **Дельта упаковки.** TypeScript 5.9.3 с `rewriteRelativeImportExtensions` выпустил только production JS с прежней относительной структурой. Схема осталась рядом с `records`. Поле `bin` указало на `src/composition/arc.js` с Node shebang. Package whitelist пропустил JS, схему и npm-shrinkwrap; с README, LICENSE и package.json это ровно 13 файлов. В архиве самого продукта нет тестов, фикстур и собственной `.arc-loop`. Установленные байты всех 13 файлов совпали с архивом.
 - **Почему не просто `bin → arc.ts`.** Node не снимает типы в TypeScript-файлах внутри `node_modules`. Локальный `npm link` с bin и shebang в отдельной копии открыл арку из чужого каталога, но остался ссылкой на checkout. Это способ разработки, не независимая поставка. [Node 22: TypeScript в зависимостях](https://nodejs.org/docs/latest-v22.x/api/typescript.html#type-stripping-in-dependencies), [npm link](https://docs.npmjs.com/cli/v11/commands/npm-link/).
