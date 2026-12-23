@@ -15,6 +15,7 @@ const lessonId = named("lessonId", fixed(/^lesson-[0-9]{6}$/u, 13));
 const decisionId = named("decisionId", fixed(/^decision-[0-9]{6}$/u, 15));
 const checkId = named("checkId", fixed(/^check-[0-9]{4}$/u, 10));
 const digest = named("digest", fixed(/^[a-f0-9]{64}$/u, 64));
+export const visionId = named("visionId", fixed(/^vision-[0-9]{6}$/u, 13));
 const iscId = named("iscId", S.String.check(S.isPattern(/^ISC-[1-9][0-9]*$/u)));
 // The old wire format did not impose the safe-integer limit. A finite number
 // divisible by one preserves that JSON-integer domain without narrowing it.
@@ -76,10 +77,31 @@ const arcEvidence = named("arcEvidence", S.Struct({
   criterionId: iscId, ...runKey, checkId, resultSha256: digest,
 }));
 
+const visionCriterion = S.Struct({
+  id: iscId, criterion: text,
+  probe: S.Struct({ type: text, check: text, threshold: text, tool: text }),
+  verification: S.optionalKey(text),
+  archive: S.optionalKey(S.Struct({ reason: text })),
+});
+const vision = named("vision", S.Struct({
+  schemaVersion: S.Literal(1), version: visionId,
+  previous: S.optionalKey(S.Struct({ version: visionId, sha256: digest })),
+  name: text, phase: text,
+  idealState: S.Struct({ l3: text, l2: text, l1: text }),
+  jobs: text, problem: text, vision: text, outOfScope: text, language: text,
+  principles: text, constraints: text,
+  criteria: many(visionCriterion),
+  fog: S.Array(text),
+  milestone: S.Struct({ name: text, criteria: uniqueMany(iscId), context: text }),
+  testStrategyContext: text, decisions: S.Array(text),
+  verificationContext: text, references: text,
+}));
+
 export const idSchemas = {
-  arc: arcId, loop: loopId, turn: turnId, run: runId, lesson: lessonId, decision: decisionId,
+  arc: arcId, loop: loopId, turn: turnId, run: runId, lesson: lessonId, decision: decisionId, vision: visionId,
 };
 export const recordSchemas = {
+  vision,
   // Historical records remain readable. Only completeIntent is authored by open.
   arc: named("arc", S.Union([historicalDirection, completeIntent], { mode: "oneOf" })),
   loop: named("loop", S.Struct({ ...schema2, ...loopKey, arcSha256: digest, question: text })),

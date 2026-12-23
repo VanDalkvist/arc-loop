@@ -23,6 +23,15 @@ const fixtures = () => {
   const criteria = { schemaVersion: 3, ...arcKey, criteria: { kind: "declared", items: [criterion] } };
   const link = { criterionId: "ISC-1", ...runKey, checkId: "check-0001", resultSha256: sha };
   return {
+    vision: {
+      schemaVersion: 1, version: "vision-000001", phase: "marking", name: "Fixture",
+      idealState: { l3: "Goal", l2: "Summary", l1: "Detail" }, jobs: "Owner",
+      problem: "Problem", vision: "Outcome", outOfScope: "Other", language: "Words",
+      principles: "Principle", constraints: "Boundary",
+      criteria: [{ ...criterion, probe: {type:"manual",check:"Read",threshold:"Seen",tool:"Receipt"} }],
+      fog: [], milestone:{name:"First",criteria:["ISC-1"],context:"One"},
+      testStrategyContext:"Context",decisions:[],verificationContext:"None",references:"Source",
+    },
     arc, loop: { schemaVersion: 2, ...loopKey, arcSha256: sha, question: "Was the report read?" }, proposal,
     plan: { ...proposal, loopSha256: sha },
     assignment: { schemaVersion: 2, ...runKey, target: "fixture", revision: "x", planSha256: sha, checks },

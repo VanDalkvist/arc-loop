@@ -5,6 +5,9 @@
   "$comment": "Generated from the Effect Schema in schema.ts. At the public root, exactly one current record shape must match. A command selects its specific definition before verifying provenance and cross-record facts.",
   "oneOf": [
     {
+      "$ref": "#/$defs/vision"
+    },
+    {
       "$ref": "#/$defs/arc"
     },
     {
@@ -42,15 +45,236 @@
     }
   ],
   "$defs": {
+    "visionId": {
+      "type": "string",
+      "pattern": "^vision-[0-9]{6}$",
+      "minLength": 7,
+      "maxLength": 13
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 32,
+      "maxLength": 64
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "iscId": {
+      "type": "string",
+      "pattern": "^ISC-[1-9][0-9]*$"
+    },
+    "vision": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "enum": [
+            1
+          ]
+        },
+        "version": {
+          "$ref": "#/$defs/visionId"
+        },
+        "previous": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "$ref": "#/$defs/visionId"
+            },
+            "sha256": {
+              "$ref": "#/$defs/digest"
+            }
+          },
+          "required": [
+            "version",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "phase": {
+          "$ref": "#/$defs/text"
+        },
+        "idealState": {
+          "type": "object",
+          "properties": {
+            "l3": {
+              "$ref": "#/$defs/text"
+            },
+            "l2": {
+              "$ref": "#/$defs/text"
+            },
+            "l1": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "l3",
+            "l2",
+            "l1"
+          ],
+          "additionalProperties": false
+        },
+        "jobs": {
+          "$ref": "#/$defs/text"
+        },
+        "problem": {
+          "$ref": "#/$defs/text"
+        },
+        "vision": {
+          "$ref": "#/$defs/text"
+        },
+        "outOfScope": {
+          "$ref": "#/$defs/text"
+        },
+        "language": {
+          "$ref": "#/$defs/text"
+        },
+        "principles": {
+          "$ref": "#/$defs/text"
+        },
+        "constraints": {
+          "$ref": "#/$defs/text"
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/iscId"
+              },
+              "criterion": {
+                "$ref": "#/$defs/text"
+              },
+              "probe": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "check": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "threshold": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "tool": {
+                    "$ref": "#/$defs/text"
+                  }
+                },
+                "required": [
+                  "type",
+                  "check",
+                  "threshold",
+                  "tool"
+                ],
+                "additionalProperties": false
+              },
+              "verification": {
+                "$ref": "#/$defs/text"
+              },
+              "archive": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "$ref": "#/$defs/text"
+                  }
+                },
+                "required": [
+                  "reason"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "criterion",
+              "probe"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "fog": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "milestone": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "criteria": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/iscId"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "context": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "name",
+            "criteria",
+            "context"
+          ],
+          "additionalProperties": false
+        },
+        "testStrategyContext": {
+          "$ref": "#/$defs/text"
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "verificationContext": {
+          "$ref": "#/$defs/text"
+        },
+        "references": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "version",
+        "name",
+        "phase",
+        "idealState",
+        "jobs",
+        "problem",
+        "vision",
+        "outOfScope",
+        "language",
+        "principles",
+        "constraints",
+        "criteria",
+        "fog",
+        "milestone",
+        "testStrategyContext",
+        "decisions",
+        "verificationContext",
+        "references"
+      ],
+      "additionalProperties": false
+    },
     "arcId": {
       "type": "string",
       "pattern": "^arc-[0-9]{6}$",
       "minLength": 5,
       "maxLength": 10
-    },
-    "text": {
-      "type": "string",
-      "pattern": "\\S"
     },
     "historicalArcDirection": {
       "type": "object",
@@ -74,10 +298,6 @@
         "idealState"
       ],
       "additionalProperties": false
-    },
-    "iscId": {
-      "type": "string",
-      "pattern": "^ISC-[1-9][0-9]*$"
     },
     "arcCriterion": {
       "type": "object",
@@ -145,12 +365,6 @@
       "pattern": "^loop-[0-9]{6}$",
       "minLength": 6,
       "maxLength": 11
-    },
-    "digest": {
-      "type": "string",
-      "pattern": "^[a-f0-9]{64}$",
-      "minLength": 32,
-      "maxLength": 64
     },
     "loop": {
       "type": "object",

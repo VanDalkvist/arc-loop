@@ -29,7 +29,7 @@ function wireInput(kind: Parameters<typeof recordSchema>[0], description: string
     encode: (value) => value,
   }).describe(description);
 }
-function payloadOptions(kind: keyof Records) {
+export function payloadOptions(kind: keyof Records) {
   return z.object({ payload: wireInput(kind, "Structured record object; in CLI supply its JSON text.") });
 }
 const arc = z.string().describe("Arc ID: arc-000001");
@@ -42,7 +42,7 @@ const runKey = (a: {
   turn: string;
   run: string;
 }) => ({ arcId: a.arc, loopId: a.loop, turnId: a.turn, runId: a.run });
-function operation<T>(fn: () => T): T {
+export function operation<T>(fn: () => T): T {
   try {
     return fn();
   } catch (cause) {
