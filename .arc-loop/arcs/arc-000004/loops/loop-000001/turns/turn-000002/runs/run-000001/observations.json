@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000004",
+  "assignmentSha256": "9b020165afe6609a951e521baf3fea7fa6f4a6961313f21564768f23694318f8",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/5c066153e51f70333b819c1f1a9e623a0a20df34/package.json ; пакет consumer archive SHA256 1a2c11de462510cbb86f3d8613f039cc5bc633aed174885c8f857d412aae6a61. Одна физическая копия реализации: package/node_modules/@arc-loop/release-evidence/guide.mjs.",
+      "id": "check-0001",
+      "observed": "Два отдельных проекта: обычный npm install Git #semver:0.13.1 закрепил 5c066153e51f70333b819c1f1a9e623a0a20df34 и установка фактического tarball 0.13.1; npm ls --all в обоих завершился 0 без problems, вложенный @arc-loop/release-evidence 0.1.0 отмечен inBundle. Scope registry направлен на недоступный localhost; tarball также прошёл повторный npm ci --offline. Без tools add и без записи project config по назначению ролей на публичном Git-потребителе найдены project_semver-change-guide, project_git-release-observation, project_git-release-claim; гайд на незавершённое изменение вернул no-release-now.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.10.0 ; https://github.com/VanDalkvist/arc-loop/blob/5c066153e51f70333b819c1f1a9e623a0a20df34/src/tools/release-evidence/remote.mjs ; пути ограничены публичным HTTPS GitHub, чтение состояния origin независимо от его локальной ветки. Задекларированные SHA до прогона: https://github.com/VanDalkvist/arc-loop/blob/9dbe941bf6b1f1b269110e1c629832ffddfd7124/.arc-loop/arcs/arc-000004/loops/loop-000001/turns/turn-000002/plan.json",
+      "id": "check-0002",
+      "observed": "Штатный stdio MCP установленного Git-пакета, origin публичного GitHub, независимый заранее названный tag v0.10.0 / 3db8d14ea3a70ecdd5aa9607a588c97e31b3b9c6; неверное ожидание 7764220a082df451e9a5e58999682b9332fe6083. published: 2026-12-23T17:02:57.114Z; hold; unavailable; remote-advertisement-unavailable / 2026-12-23T17:05:29.719Z; hold; unavailable; remote-snapshot-changed; tag=3db8d14ea3a70ecdd5aa9607a588c97e31b3b9c6; main=6ddf30a59a9c93ed35f60b37987428ccbf59a2bf | wrong: 2026-12-23T17:03:59.534Z; hold; mismatch; remote-tag-commit-mismatch; tag=3db8d14ea3a70ecdd5aa9607a588c97e31b3b9c6; tag manifest=0.10.0; main=a9c4979c0890434f079ef3e8318c23490d807cf9; main manifest=0.14.0 | absent: 2026-12-23T17:05:09.560Z; sensor; unavailable; remote-recheck-unavailable; main=a9c4979c0890434f079ef3e8318c23490d807cf9; main manifest=0.14.0 / 2026-12-23T17:06:02.542Z; sensor; unavailable; remote-snapshot-fetch-failed; main=912ae8065a4a26caf9d5aa60836dff0ec99d96be | controlled unavailable: 2026-12-23T17:05:10.170Z; hold; unavailable; remote-advertisement-unavailable. Граница ответа только git-source-release; подтверждения npm registry, работы приложения или исхода самой арки нет.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/5c066153e51f70333b819c1f1a9e623a0a20df34/src/tools/release-evidence ; standalone tarball SHA256 ba91c5babcf258025cb4678668bf50e061d74be86526da6958307772c648a974; manifest SHA256 085fe7517ccd2841eef20a9937aebfc215ed5257a49dd1a1e07f157c703c8914.",
+      "id": "check-0003",
+      "observed": "После tools disable старая MCP-сессия отклонила вызов сенсора: True; новый список содержит только guide/gate: True; их ответы: no-release-now, hold (unavailable). Удалили пакет: после переоткрытия выбор пуст [], нет проектных действий, core overview доступен: True. Самостоятельный пакет 0.1.0 извлечён из реально установленного публичного Git-пакета; в отдельном проекте без arc-loop/tool-sdk ответил no-release-now, единственная прямая runtime-зависимость semver@7.8.6. Собственный standalone npm install требует semver: без него в локальном кеше --offline вернул ENOTCACHED; обычная штатная установка выполнена. Публичный SDK хоста принял три роли; намеренно неверный publisher отклонил.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}
