@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000004",
+  "checks": [
+    {
+      "criterion": "В disposable Git tag и manifest подтверждаются на фактически полученном main, несмотря на его FF между чтениями; timestamps и SHA различают наблюдение/финальную проверку. Неверный SHA/version, оторванная история, rebind/delete и недоступность никогда не дают eligible.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "В чистой установленной публичной версии штатный обнаруженный гейт для заранее названного v0.10.0 действительно даёт eligible, с точным тегом, ожидаемым SHA, manifest, добытым main и ancestry; утверждение ограничено наблюдаемыми координатами и временем.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Из той же установки неверный SHA даёт mismatch/hold, заведомо отсутствующий тег missing/hold, контролируемый недоступный источник unavailable/hold. Ни один вызов не даёт разрешения утверждать npm-публикацию, установку или outcome арки.",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "d70feb8754a13f419b15cdb784db7668636abcdb0486e28b930d8d73474028e8"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "049b355ea1270840318d9f53443950e9d44fb786f1b65e23925b12739795c1c3",
+  "revision": "7ee5c57c3bd072e134067750655824cd933cf98f",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "Published 0.19.1, installed in independent Git consumer; release gate v0.10.0 and native Git counterexamples",
+  "turnId": "turn-000003"
+}
