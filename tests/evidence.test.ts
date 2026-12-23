@@ -195,6 +195,23 @@ test("checked-in example recomputes the original two-turn ledger", () => {
   assert.deepEqual(JSON.parse(r.stdout), read("expected-ledger.json"));
 });
 
+function recordFromProcess(root: string, input: unknown) {
+  return new Promise<{ status: number | null; out: string }>(
+    (resolve, reject) => {
+      const child = spawn(process.execPath, [cli, "run", "record", "--json"], {
+        cwd: root,
+        stdio: ["pipe", "pipe", "pipe"],
+      });
+      let out = "";
+      child.stdout.on("data", (data) => {
+        out += data;
+      });
+      child.on("error", reject);
+      child.on("close", (status) => resolve({ status, out }));
+      child.stdin.end(JSON.stringify(input));
+    },
+  );
+}
 test("conflicting concurrent returns cannot mix observations with a different result", async (t) => {
   const { root, q, k, o } = fresh(t);
   const variants = [
@@ -209,21 +226,9 @@ test("conflicting concurrent returns cannot mix observations with a different re
       })),
     },
   ];
-  const launch = (input: unknown) =>
-    new Promise<{ status: number | null; out: string }>((resolve, reject) => {
-      const child = spawn(process.execPath, [cli, "run", "record", "--json"], {
-        cwd: root,
-        stdio: ["pipe", "pipe", "pipe"],
-      });
-      let out = "";
-      child.stdout.on("data", (s) => {
-        out += s;
-      });
-      child.on("error", reject);
-      child.on("close", (status) => resolve({ status, out }));
-      child.stdin.end(JSON.stringify(input));
-    });
-  const ends = await Promise.all(variants.map(launch));
+  const ends = await Promise.all(
+    variants.map((input) => recordFromProcess(root, input)),
+  );
   const conflict = ends.filter((x) => x.status === 2),
     success = ends.filter((x) => x.status !== 2);
   assert.equal(conflict.length, 1);
@@ -240,4 +245,52 @@ test("checked-in source-linked interpretations remain reproducible", () => {
   );
   assert.equal(r.status, 0, r.stderr + r.stdout);
   assert.deepEqual(JSON.parse(r.stdout), read("expected-memory.json"));
+});
+
+test("parallel independent loops in one arc may reuse turn and run IDs without sharing history", async (t) => {
+  const { root, q, k, p, o } = fresh(t);
+  const k2 = { ...k, loopId: "loop-000002" };
+  q.openLoop(k2, "Can the recipient still read the report later?");
+  q.propose({
+    ...p,
+    loopId: k2.loopId,
+    goal: "The second reader can return later.",
+  });
+  const a2 = q.start(k2, "second-fixture", "rev2");
+  const o2 = {
+    ...a2.observations,
+    checks: o.checks.map((c: any) => ({
+      id: c.id,
+      outcome: "PASS",
+      observed: "The second reader returned.",
+      evidence: "fixture:second-reader",
+    })),
+  };
+  assert.throws(
+    () => q.record({ ...o, loopId: k2.loopId }),
+    /ASSIGNMENT_MISMATCH/,
+  );
+  const completed = await Promise.all([
+    recordFromProcess(root, o),
+    recordFromProcess(root, o2),
+  ]);
+  assert.deepEqual(
+    completed.map((c) => c.status),
+    [1, 0],
+  );
+  const view = q.ledger(k);
+  assert.deepEqual(
+    view.loops.map((l) => [
+      l.loopId,
+      l.turns[0].turnId,
+      l.turns[0].runs[0].runId,
+    ]),
+    [
+      [k.loopId, k.turnId, k.runId],
+      [k2.loopId, k.turnId, k.runId],
+    ],
+  );
+  assert.equal(q.verify(k).status, "INCOMPLETE");
+  assert.equal(q.verify(k2).status, "SATISFIED");
+  assert.notEqual(q.verify(k).assignmentSha256, q.verify(k2).assignmentSha256);
 });
