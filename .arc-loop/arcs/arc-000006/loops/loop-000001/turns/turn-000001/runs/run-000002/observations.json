@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000006",
+  "assignmentSha256": "aab0e0f48928e95f954e810458429a832f579f4d30ba967708eee21fc82d8339",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.13.0/src/modules/cli/ledger-journey.test.ts",
+      "id": "check-0001",
+      "observed": "{\"awaiting\": {\"observations\": null, \"state\": \"AWAITING_RETURN\"}, \"frozenPlan\": {\"alternative\": \"Only queued.\", \"checks\": [{\"criterion\": \"Response acknowledged.\", \"id\": \"check-0001\"}, {\"criterion\": \"Recipient actually reads the report.\", \"id\": \"check-0002\"}], \"falsifier\": \"Report cannot be read.\", \"goal\": \"Read the report.\", \"hypothesis\": \"Stored output visible.\", \"intervention\": \"Inspect recipient view.\", \"observation\": \"Request accepted.\"}, \"overviewArcIds\": [\"arc-000001\", \"arc-000002\"], \"question\": \"Can the subscriber read the report?\", \"resolved\": \"git+ssh://git@github.com/VanDalkvist/arc-loop.git#095bd06ede44bd9ae54191a2e3f197d1af711e51\"}",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.13.0/src/modules/inquiry/index.ts",
+      "id": "check-0002",
+      "observed": "{\"arcPosition\": \"unknown\", \"run\": {\"observations\": [{\"evidence\": \"fixture:response/202\", \"id\": \"check-0001\", \"observed\": \"Response 202 accepted\", \"outcome\": \"PASS\"}, {\"id\": \"check-0002\", \"outcome\": \"NOT_RUN\", \"reason\": \"No recipient service in the fixture\"}], \"resultSha256\": \"cad5240e2b223fcde3bdcc0631484e454c00613388cdb8130654fab8d341021b\", \"state\": \"HISTORICAL\", \"status\": \"INCOMPLETE\", \"unresolvedIds\": [\"check-0002\"]}}",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.13.0/src/modules/cli/ledger-journey.test.ts",
+      "id": "check-0003",
+      "observed": "{\"ledgerDigest\": \"46f4d4028d582691b95a89c74ad6ce331ae884ac2fb77782ad2e6520bc95a2a3\", \"neighbor\": {\"arcId\": \"arc-000002\", \"idealState\": \"Read a different report.\", \"loops\": []}, \"resolved\": \"git+ssh://git@github.com/VanDalkvist/arc-loop.git#095bd06ede44bd9ae54191a2e3f197d1af711e51\", \"sameCliAndMcp\": true, \"snapshotAfter\": \"493ce2f5890563c0b9985d88bcc2cdea65968636eea2290c41c25a5d0890f47f\", \"snapshotBefore\": \"493ce2f5890563c0b9985d88bcc2cdea65968636eea2290c41c25a5d0890f47f\", \"unchangedFiles\": 9}",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
