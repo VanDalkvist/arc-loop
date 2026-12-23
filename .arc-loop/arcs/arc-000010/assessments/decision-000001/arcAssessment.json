@@ -1,0 +1,54 @@
+{
+  "arcId": "arc-000010",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000010",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "resultSha256": "aee2c26408a0696e7aacee10854a293557bd977658b0b0a00de6b0fc51493229",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000010",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "resultSha256": "aee2c26408a0696e7aacee10854a293557bd977658b0b0a00de6b0fc51493229",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000010",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000002",
+      "resultSha256": "aee2c26408a0696e7aacee10854a293557bd977658b0b0a00de6b0fc51493229",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000010",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "resultSha256": "aee2c26408a0696e7aacee10854a293557bd977658b0b0a00de6b0fc51493229",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000010",
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000002",
+      "resultSha256": "aee2c26408a0696e7aacee10854a293557bd977658b0b0a00de6b0fc51493229",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "В отдельном Effect-проекте из публичного Git-тега 0.18.0 агент после выбора владельца нашёл через MCP официальный floatingEffect (код 3, sample.ts:5:3). После явного исправления yield* тот же файл проверен: 1 из 1, сообщения больше нет. Та же заведомая ошибка без настроенного плагина дала 0 из 1, без установленной службы тоже получена причина недоступности; ни один из этих случаев не признан исправлением. Четыре вызова не меняли байты потребительского проекта. Это достаточные свидетельства для пяти условий данной арки на TypeScript 5.9.3 / Effect 4.2.1 / language-service 0.87.5; полнота обнаружения всех ошибок и поддержка других стеков не оценивались.",
+  "verdict": "reached"
+}
