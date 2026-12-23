@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { JsonSchema, Schema, SchemaRepresentation } from "effect";
 import { z } from "incur";
 import {
@@ -52,6 +53,12 @@ test("SDK exposes inferred role and execution axes, decoder preserves provider J
 test("strict Effect manifest, published JSON and native Zod roundtrip agree on common wire subset", async () => {
   const cases: ReadonlyArray<[string, unknown, boolean]> = [
     ["valid", manifest, true],
+    ["editor URI", { ...manifest, $schema: "https://example.invalid/manifest.schema.json" }, true],
+    ["relative editor pointer", { ...manifest, $schema: "./manifest.schema.json" }, true],
+    ["blank editor pointer", { ...manifest, $schema: " \u2003\n" }, false],
+    ["non-string editor pointer", { ...manifest, $schema: 3 }, false],
+    ["null editor pointer", { ...manifest, $schema: null }, false],
+    ["nested editor pointer is not a descriptor field", withField("$schema", "https://example.invalid/manifest.schema.json"), false],
     ["independent role/execution axes", { tools: [{ ...descriptor, role: "gate", execution: "inferential" }] }, true],
     ["empty", { tools: [] }, false],
     ["outer extra", { ...manifest, extra: true }, false],
@@ -66,8 +73,15 @@ test("strict Effect manifest, published JSON and native Zod roundtrip agree on c
     ["inputSchema wrong type", withField("inputSchema", { type: "string" }), false],
     ["inputSchema array", withField("inputSchema", []), false],
   ];
-  const json = JSON.parse(JSON.stringify(toolManifestJsonSchema));
+  const actual = readFileSync(new URL("./manifest.schema.json", import.meta.url), "utf8");
+  assert.equal(actual, JSON.stringify(toolManifestJsonSchema, null, 2) + "\n",
+    "regenerate the editor-facing artifact with node scripts/emit-tool-manifest.mjs src");
+  const json = JSON.parse(actual);
   assert.equal(json.$schema, "https://json-schema.org/draft/2020-12/schema");
+  assert.equal(json.properties.$schema.type, "string");
+  assert.equal(json.properties.$schema.pattern, "\\S");
+  assert.equal(json.required.includes("$schema"), false);
+  assert.equal(json.additionalProperties, false);
   const emitted = fromPortable(json);
   const converted = z.fromJSONSchema(json);
   const roundtrip = fromPortable(z.toJSONSchema(converted, { io: "input" }));
@@ -81,6 +95,8 @@ test("strict Effect manifest, published JSON and native Zod roundtrip agree on c
     ], Array(5).fill(expected), label);
   }
   assert.deepEqual(converted.parse(manifest), manifest);
+  assert.deepEqual(converted.parse({ ...manifest, $schema: "./editor.json" }),
+    { ...manifest, $schema: "./editor.json" });
 });
 
 test("representation caveat: unsupported refinements are not advertised as exact wire constraints", () => {
@@ -90,4 +106,13 @@ test("representation caveat: unsupported refinements are not advertised as exact
   const utf16Length = Schema.String.check(Schema.isMinLength(2));
   assert.throws(() => Schema.decodeUnknownSync(utf16Length)("x"));
   assert.equal(fromPortable(Schema.toJsonSchemaDocument(utf16Length).schema)("x"), true);
+});
+
+test("editor schema metadata is retained as opaque data and never fetched", t => {
+  const request = t.mock.method(globalThis, "fetch", () => { throw Error("unexpected network lookup"); });
+  const pointer = "https://example.invalid/not-a-runtime-schema";
+  const value = { $schema: pointer, tools: [descriptor] };
+  assert.deepEqual(decodeToolManifest(value), value);
+  assert.throws(() => decodeToolManifest({ ...value, extra: "unsupported" }));
+  assert.equal(request.mock.callCount(), 0);
 });

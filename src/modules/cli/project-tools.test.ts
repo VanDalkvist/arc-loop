@@ -12,17 +12,19 @@ const adapter = new URL("./project-tools.ts", import.meta.url).href;
 // Isolated transport fixture. There is no project configuration, provider installation or arc.
 const fixture = `
 import { Cli } from "incur";
-import { createOwnerTools, createProjectCommands } from ${JSON.stringify(adapter)};
+import { createToolsCommands } from ${JSON.stringify(adapter)};
 let active = process.env.FIXTURE_ACTIVE !== "no";
+const corrupt = process.env.FIXTURE_ACTIVE === "broken";
 const binding = {
   id: "sample-probe", package: "fixture-tools", version: "1.0.0", revision: "0".repeat(64),
   role: "sensor", execution: "computational", purpose: "Measure a fixture",
   inputSchema: { type:"object", properties:{ count:{ type:"integer", minimum:1 } },
     required:["count"], additionalProperties:false },
 };
+const bindings = [binding, ...["list", "add", "call", "rule-source-observation"].map(id => ({ ...binding, id }))];
 const tools = {
   add: (...args) => args, setEnabled: (...args) => args, remove: (...args) => args,
-  archive: (...args) => args, list: () => [binding], available: () => active ? [binding] : [],
+  archive: (...args) => args, list: () => { if (corrupt) throw Error("BROKEN_CONFIG"); return bindings; }, available: () => { if (corrupt) throw Error("BROKEN_CONFIG"); return active ? bindings : []; },
   invoke: async (target, input) => {
     if (!active) throw Error("TOOL_NOT_ACTIVE");
     if (input.count === 2) active = false;
@@ -30,15 +32,15 @@ const tools = {
   }
 };
 const cli = Cli.create("fixture", {format:"json",sync:false,update:false,mcp:{tools:{discovery:"direct"}}});
-const project = createProjectCommands(tools);
-if (project) cli.command(project);
-if (!process.argv.includes("--mcp")) cli.command(createOwnerTools(tools));
+const owner = !["--mcp","--llms","--llms-full"].some(flag => process.argv.includes(flag));
+cli.command(createToolsCommands(tools, {owner}));
+cli.command("core", {run: () => ({core: true})});
 await cli.serve(process.argv.slice(1), {exit: code => { process.exitCode = code; }});
 `;
 
-function shell(args: string[], active = true) {
+function shell(args: string[], active: boolean | "broken" = true) {
   return spawnSync(process.execPath, ["--input-type=module", "-e", fixture, "--", ...args], {
-    encoding: "utf8", env: { ...process.env, FIXTURE_ACTIVE: active ? "yes" : "no" },
+    encoding: "utf8", env: { ...process.env, FIXTURE_ACTIVE: active === "broken" ? "broken" : active ? "yes" : "no" },
   });
 }
 
@@ -46,17 +48,60 @@ test("owner operations delegate typed JSON settings; agent command advertises th
   const owner = shell(["tools", "add", "fixture-tools", "--tool", "sample-probe", "--settings", '{"sample":5}']);
   assert.equal(owner.status, 0, owner.stderr + owner.stdout);
   assert.deepEqual(JSON.parse(owner.stdout), ["fixture-tools", "sample-probe", { sample: 5 }]);
-  const schema = shell(["project", "sample-probe", "--schema", "--json"]);
+  const schema = shell(["tools", "call", "sample-probe", "--schema", "--json"]);
   assert.equal(schema.status, 0, schema.stderr + schema.stdout);
   const input = JSON.parse(schema.stdout).options.properties.payload;
   assert.equal(input.properties.count.type, "integer");
   assert.deepEqual(input.required, ["count"]);
   assert.equal(input.additionalProperties, false);
-  const valid = shell(["project", "sample-probe", "--payload", '{"count":1}']);
+  const valid = shell(["tools", "call", "sample-probe", "--payload", '{"count":1}']);
   assert.equal(valid.status, 0, valid.stderr + valid.stdout);
   assert.deepEqual(JSON.parse(valid.stdout), { id: "sample-probe", input: { count: 1 } });
-  assert.notEqual(shell(["project", "sample-probe", "--payload", '{"count":"wrong"}']).status, 0);
-  assert.notEqual(shell(["project", "sample-probe", "--payload", '{"count":1}'], false).status, 0);
+  assert.notEqual(shell(["tools", "call", "sample-probe", "--payload", '{"count":"wrong"}']).status, 0);
+  assert.notEqual(shell(["tools", "call", "sample-probe", "--payload", '{"count":1}'], false).status, 0);
+});
+
+test("one tools router separates owner verbs and same-named tool IDs; agent manifests exclude owner verbs", () => {
+  const local = shell(["tools", "--help"]);
+  assert.equal(local.status, 0, local.stderr + local.stdout);
+  assert.match(local.stdout, /add\s+Attach/);
+  assert.match(local.stdout, /call\s+Call an active tool/);
+  const calls = shell(["tools", "call", "--help"]);
+  assert.equal(calls.status, 0, calls.stderr + calls.stdout);
+  assert.match(calls.stdout, /rule-source-observation/);
+  for (const id of ["list", "add", "call", "rule-source-observation"]) {
+    const reply = shell(["tools", "call", id, "--payload", '{"count":1}']);
+    assert.equal(reply.status, 0, reply.stderr + reply.stdout);
+    assert.deepEqual(JSON.parse(reply.stdout), {id, input: {count: 1}});
+  }
+  assert.equal(shell(["tools", "list"]).status, 0);
+  assert.notEqual(shell(["project", "sample-probe", "--payload", '{"count":1}']).status, 0);
+  const publicNames = ["tools call add", "tools call call", "tools call list", "tools call rule-source-observation", "tools call sample-probe"];
+  for (const flag of ["--llms", "--llms-full"]) {
+    const manifest = shell([flag, "--json"]);
+    assert.equal(manifest.status, 0, manifest.stderr + manifest.stdout);
+    assert.deepEqual(JSON.parse(manifest.stdout).commands.map((c: {name: string}) => c.name), ["core", ...publicNames]);
+  }
+});
+
+test("empty or unreadable catalog preserves core and owner router without advertising phantom leaves", () => {
+  for (const active of [false, "broken"] as const) {
+    const core = shell(["core", "--json"], active);
+    assert.equal(core.status, 0, core.stderr + core.stdout);
+    assert.deepEqual(JSON.parse(core.stdout), {core: true});
+    const add = shell(["tools", "add", "fixture-tools", "--json"], active);
+    assert.equal(add.status, 0, add.stderr + add.stdout);
+    assert.equal(JSON.parse(add.stdout)[0], "fixture-tools");
+    const help = shell(["tools", "call", "--help"], active);
+    assert.equal(help.status, 0, help.stderr + help.stdout);
+    assert.doesNotMatch(help.stdout, /sample-probe/);
+    const manifest = shell(["--llms", "--json"], active);
+    assert.equal(manifest.status, 0, manifest.stderr + manifest.stdout);
+    assert.deepEqual(JSON.parse(manifest.stdout).commands.map((c: {name: string}) => c.name), ["core"]);
+  }
+  const diagnostics = shell(["tools", "list"], "broken");
+  assert.notEqual(diagnostics.status, 0);
+  assert.match(diagnostics.stdout, /BROKEN_CONFIG/);
 });
 
 test("native MCP exposes structured input and retains domain rejection across the discovery snapshot", { timeout: 10000 }, async (t) => {
@@ -82,8 +127,8 @@ test("native MCP exposes structured input and retains domain rejection across th
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
   const list = await rpc("tools/list", {});
   const available = list.result.tools;
-  assert.equal(available.length, 1);
-  const advertised = available[0];
+  assert.deepEqual(available.map((tool: {name: string}) => tool.name).sort(), ["core", "tools_call_add", "tools_call_call", "tools_call_list", "tools_call_rule-source-observation", "tools_call_sample-probe"]);
+  const advertised = available.find((tool: {name: string}) => tool.name === "tools_call_sample-probe");
   assert.match(advertised.description, /Measure a fixture/);
   assert.match(advertised.description, /sensor.*computational/s);
   const input = advertised.inputSchema.properties.payload.anyOf.find((branch: {type: string}) => branch.type === "object");
@@ -99,9 +144,37 @@ test("native MCP exposes structured input and retains domain rejection across th
   const stale = await call({ count: 1 });
   assert.equal(stale.result.isError, true);
   assert.match(JSON.stringify(stale), /TOOL_NOT_ACTIVE/);
-  assert.equal((await rpc("tools/list", {})).result.tools[0].name, advertised.name);
+  assert.ok((await rpc("tools/list", {})).result.tools.some((tool: {name: string}) => tool.name === advertised.name));
   child.stdin.end();
   assert.deepEqual(await exit, [0, null]);
+});
+
+test("native MCP empty or unreadable tools catalog exposes only core without a generic tool endpoint", { timeout: 10000 }, async (t) => {
+  for (const active of ["no", "broken"]) {
+    const child = spawn(process.execPath, ["--input-type=module", "-e", fixture, "--", "--mcp"], {
+      stdio: ["pipe", "pipe", "pipe"], env: {...process.env, FIXTURE_ACTIVE: active},
+    });
+    const lines = createInterface({input: child.stdout})[Symbol.asyncIterator]();
+    const exit = once(child, "exit");
+    t.after(() => { child.stdin.destroy(); if (child.exitCode === null) child.kill(); });
+    let id = 0;
+    async function rpc(method: string, params: unknown) {
+      const current = ++id;
+      child.stdin.write(JSON.stringify({jsonrpc: "2.0", id: current, method, params}) + "\n");
+      for (;;) {
+        const row = await lines.next();
+        assert.equal(row.done, false);
+        const reply = JSON.parse(row.value!);
+        if (reply.id === current) return reply;
+      }
+    }
+    assert.ok((await rpc("initialize", {protocolVersion: "2025-11-25", capabilities: {}, clientInfo: {name: "fixture", version: "1"}})).result);
+    child.stdin.write(JSON.stringify({jsonrpc: "2.0", method: "notifications/initialized"}) + "\n");
+    const list = await rpc("tools/list", {});
+    assert.deepEqual(list.result.tools.map((tool: {name: string}) => tool.name), ["core"]);
+    child.stdin.end();
+    assert.deepEqual(await exit, [0, null]);
+  }
 });
 
 test("authored native skill remains unchanged through attaching and disabling a project tool", { timeout: 30000 }, (t) => {
@@ -139,12 +212,12 @@ test("authored native skill remains unchanged through attaching and disabling a 
   assert.deepEqual(JSON.parse(run(["overview", "--json"])), { arcs: [] });
   JSON.parse(run(["tools", "add", provider, "--tool", id, "--json"]));
   assertSkill();
-  assert.match(run(["--llms", "--json"]), /project rule-citation-guide/);
-  JSON.parse(run(["project", id, "--payload", '{"rule":"AP-001"}', "--json"]));
+  assert.match(run(["--llms", "--json"]), /tools call rule-citation-guide/);
+  JSON.parse(run(["tools", "call", id, "--payload", '{"rule":"AP-001"}', "--json"]));
   assert.deepEqual(JSON.parse(run(["overview", "--json"])), { arcs: [] });
   assert.match(run(["skills", "list"]), /arc-loop/);
   JSON.parse(run(["tools", "disable", provider, "--tool", id, "--json"]));
-  assert.doesNotMatch(run(["--llms", "--json"]), /project rule-citation-guide/);
+  assert.doesNotMatch(run(["--llms", "--json"]), /tools call rule-citation-guide/);
   assert.deepEqual(JSON.parse(run(["overview", "--json"])), { arcs: [] });
   assertSkill();
   assert.match(run(["--help"]), /skills/);

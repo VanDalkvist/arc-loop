@@ -31,6 +31,11 @@ export const ToolDescriptor = Schema.Struct(ToolDescriptorFields);
 export type ToolDescriptor = typeof ToolDescriptor.Type;
 
 export const ToolManifest = Schema.Struct({
+  // Editor association only. The runtime validates this as data and never
+  // resolves or fetches a schema named by the provider.
+  $schema: Schema.optionalKey(Schema.String.check(Schema.isPattern(/\S/u)).annotate({
+    description: "Optional editor schema locator; never resolved by the Arc Loop runtime.",
+  })),
   tools: Schema.Array(ToolDescriptor).check(Schema.isMinLength(1)),
 });
 export type ToolManifest = typeof ToolManifest.Type;

@@ -1,12 +1,12 @@
 {
   "name": "arc-loop",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
       "name": "arc-loop",
-      "version": "0.14.0",
+      "version": "0.15.0",
       "bundleDependencies": [
         "@arc-loop/release-evidence"
       ],
@@ -14,7 +14,7 @@
         "src/tools/*"
       ],
       "dependencies": {
-        "@arc-loop/release-evidence": "0.1.0",
+        "@arc-loop/release-evidence": "0.2.0",
         "effect": "4.2.1",
         "incur": "0.12.1",
         "jsonc-parser": "3.3.1"
@@ -189,7 +189,7 @@
     },
     "src/tools/release-evidence": {
       "name": "@arc-loop/release-evidence",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "license": "MIT",
       "dependencies": {
         "semver": "7.8.6"

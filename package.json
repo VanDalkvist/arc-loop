@@ -1,6 +1,6 @@
 {
   "name": "arc-loop",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -10,12 +10,13 @@
     "arc-loop": "node src/composition/arc-loop.ts",
     "check": "tsc --noEmit",
     "test": "node --test src/modules/*/*.test.ts src/tools/*/*.test.mjs",
-    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && node scripts/emit-record-schema.mjs dist && tsc -p src/modules/tool-sdk/tsconfig.types.json --outDir dist/modules/tool-sdk && node --input-type=module -e \"import {writeFileSync} from 'node:fs'; import {toolManifestJsonSchema} from './dist/modules/tool-sdk/index.js'; writeFileSync('dist/modules/tool-sdk/manifest.schema.json',JSON.stringify(toolManifestJsonSchema,null,2)+'\\n')\"",
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && node scripts/emit-record-schema.mjs dist && tsc -p src/modules/tool-sdk/tsconfig.types.json --outDir dist/modules/tool-sdk && node scripts/emit-tool-manifest.mjs dist",
     "prepare": "npm run build",
-    "schema:records": "node scripts/emit-record-schema.mjs src"
+    "schema:records": "node scripts/emit-record-schema.mjs src",
+    "schema:tools": "node scripts/emit-tool-manifest.mjs src"
   },
   "dependencies": {
-    "@arc-loop/release-evidence": "0.1.0",
+    "@arc-loop/release-evidence": "0.2.0",
     "effect": "4.2.1",
     "incur": "0.12.1",
     "jsonc-parser": "3.3.1"

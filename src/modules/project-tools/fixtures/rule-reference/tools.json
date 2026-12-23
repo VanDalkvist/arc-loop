@@ -1,4 +1,5 @@
 {
+  "$schema": "https://raw.githubusercontent.com/VanDalkvist/arc-loop/v0.15.0/src/modules/tool-sdk/manifest.schema.json",
   "tools": [
     {
       "id": "rule-citation-guide",

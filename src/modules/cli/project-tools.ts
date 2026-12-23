@@ -63,11 +63,9 @@ const packageArg = z.object({ package: z.string().describe("Installed package na
 const tool = z.string().optional().describe("Select a particular tool ID in the package");
 const select = z.object({ tool });
 
-export function createOwnerTools(tools: ProjectTools) {
+function registerOwnerTools(tools: ProjectTools, commands: ReturnType<typeof Cli.create>) {
   const settings = jsonInput(z.record(z.string(), z.unknown())).optional();
-  return Cli.create("tools", {
-    description: "Owner configuration of the current project's attached tools.",
-  })
+  return commands
     .command("add", {
       description: "Attach an installed package's tool to this project. Inputs outside the portable schema profile are rejected before provider code loads.",
       args: packageArg,
@@ -110,16 +108,17 @@ function description(binding: ToolBinding): string {
 }
 
 /** One native command per active binding; this discovery snapshot grants no execution authority. */
-export function createProjectCommands(tools: ProjectTools) {
-  const project = Cli.create("project", { description: "Active tools attached to this project." });
+export function createToolsCommands(tools: ProjectTools, { owner }: { owner: boolean }) {
+  const commands = Cli.create("tools", { description: "Tools selected for this project: discover and call active tools; owners manage attachments." });
+  if (owner) registerOwnerTools(tools, commands);
+  const calls = Cli.create("call", { description: "Call an active tool selected for this project." });
   let bindings: ToolBinding[];
   try {
     bindings = tools.available();
   } catch {
     // Unavailable project configuration must not block core Arc Loop commands.
-    return undefined;
+    bindings = [];
   }
-  let registered = 0;
   for (const binding of bindings) {
     let shape: z.ZodType;
     try {
@@ -128,14 +127,13 @@ export function createProjectCommands(tools: ProjectTools) {
       // A schema not supported by the native transport is unavailable, not an untyped tool.
       continue;
     }
-    project.command(binding.id, {
+    calls.command(binding.id, {
       description: description(binding),
       options: z.object({
         payload: jsonInput(shape).describe("Structured input defined by the project tool; use JSON text in CLI."),
       }),
       run: ({ options }) => operation(() => tools.invoke(binding, options.payload)),
     });
-    registered++;
   }
-  return registered ? project : undefined;
+  return commands.command(calls);
 }

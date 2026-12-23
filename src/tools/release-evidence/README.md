@@ -12,11 +12,11 @@ Settings come from the owner: `remote` (public `https://github.com/<owner>/<repo
 
 ```sh
 # When your distribution supplies this provider, no manual attachment is needed.
-# For a separately installed provider on 0.9/0.10: arc-loop tools add @arc-loop/release-evidence
-arc-loop tools list --json
-arc-loop project semver-change-guide --payload '{"previousVersion":"0.8.2","stage":"complete","impact":"new-capability"}' --json
-arc-loop project git-release-observation --payload '{"version":"0.9.0","expectedCommit":"9c86e66bc2ea0e24176d5a9d9fe2326d0f17eb75"}' --json
-arc-loop project git-release-claim --payload '{"version":"0.9.0","expectedCommit":"9c86e66bc2ea0e24176d5a9d9fe2326d0f17eb75"}' --json
+# The operator discovers active actions by purpose; the owner configures availability separately.
+arc-loop tools call --help
+arc-loop tools call semver-change-guide --payload '{"previousVersion":"0.8.2","stage":"complete","impact":"new-capability"}' --json
+arc-loop tools call git-release-observation --payload '{"version":"0.9.0","expectedCommit":"9c86e66bc2ea0e24176d5a9d9fe2326d0f17eb75"}' --json
+arc-loop tools call git-release-claim --payload '{"version":"0.9.0","expectedCommit":"9c86e66bc2ea0e24176d5a9d9fe2326d0f17eb75"}' --json
 ```
 
 A project can disable one action with `arc-loop tools disable @arc-loop/release-evidence --tool git-release-observation` or remove the provider with `arc-loop tools remove @arc-loop/release-evidence`. To select an explicit remote or a 0.x convention instead, remove then add with `--settings` in the same project. These choices do not affect its neighbors. The gate independently reads Git when called; disable it as well to remove both remote checks.

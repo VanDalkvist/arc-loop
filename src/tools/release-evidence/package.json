@@ -1,6 +1,6 @@
 {
   "name": "@arc-loop/release-evidence",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Optional Git-backed SemVer release guidance, remote observations, and a publication-claim gate.",
@@ -9,12 +9,12 @@
     "node": ">=22.18.0"
   },
   "exports": {
-    "./arc-loop-tools": "./arc-loop-tools.json",
+    "./arc-loop-tools": "./tools.json",
     "./guide": "./guide.mjs",
     "./remote": "./remote.mjs"
   },
   "files": [
-    "arc-loop-tools.json",
+    "tools.json",
     "guide.mjs",
     "remote.mjs",
     "README.md",
