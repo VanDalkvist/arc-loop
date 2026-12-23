@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000002",
+  "checks": [
+    {
+      "criterion": "Сопоставить закреплённые версии core/skill, безымянное discovery и три реальных возврата с заранее указанными эффектами guide/sensor/gate.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Через CLI выключить и вновь включить один из двух доступных инструментов; сравнить фактические списки, прямые вызовы снятого и соседа, а также сохранённые настройки.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Снять привязку только у одного из двух проектов; архивировать использованную редакцию с причиной, перечитать начальное решение и посимвольно сверить источники без запуска прежнего инструмента.",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "8f0ab2f65f177d3e80353afa48cf9be5b3a19ca359822c8a1ed1e17032f16b7b"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "0be62959fd55cb110b22570f1ae414ecfe5f6869404395d6aa4acadd4a709223",
+  "revision": "9c86e66bc2ea0e24176d5a9d9fe2326d0f17eb75",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "Installed arc-loop in two independent Arch Rules worktrees at 7071d05cb9c099e42f3923111700401cc0dbfe65; separately installed local Git provider tag v1.0.0 (3c09705318a7d9c3f8ccf84585f7f77c8089f512).",
+  "turnId": "turn-000002"
+}
