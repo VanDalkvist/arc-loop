@@ -1,0 +1,108 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { mkdtempSync, rmSync, readdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { openStore } from "../artifact-store/index.ts";
+import { createInquiry } from "../inquiry/index.ts";
+import { createArcOutcomes } from "./index.ts";
+import { digest } from "../records/index.ts";
+
+const cli = fileURLToPath(new URL("../../composition/arc-loop.ts", import.meta.url));
+const arcId = "arc-000001", loopId = "loop-000001", turnId = "turn-000001";
+const ids = { arcId, loopId, turnId };
+function fixture(t: {after: (fn: () => void) => void}) {
+  const cwd = mkdtempSync(join(tmpdir(), "arc-outcome-"));
+  t.after(() => rmSync(cwd, {force:true, recursive:true}));
+  const store = openStore(cwd), inquiry = createInquiry(store, () => ({sourceSha256:"b".repeat(64)}), () => undefined);
+  const api = createArcOutcomes(store, inquiry);
+  const goal = "A subscriber can open the report from the project.";
+  const checks = [
+    {id:"check-0001", criterion:"The opened report displays today's figures."},
+    {id:"check-0002", criterion:"An expired link cannot open a different subscriber's report."},
+  ];
+  const plan = () => inquiry.propose({schemaVersion:2, ...ids, goal, observation:"A request was accepted.",
+    hypothesis:"Reading the report verifies delivery.", alternative:"Only the request was queued.",
+    intervention:"Open the returned locator.", falsifier:"The report cannot be read.", checks});
+  const declared = {schemaVersion:3, arcId, criteria:{kind:"declared",items:[
+    {id:"ISC-1",criterion:"The subscriber reads the returned report from the project."},
+    {id:"ISC-2",criterion:"Unrelated reports remain unavailable."},
+  ]}};
+  return {cwd, inquiry, api, goal, plan, checks, declared};
+}
+
+test("sensor: opening the project shows all promises; a SATISFIED run is not an arc outcome", t => {
+  const {cwd, inquiry, api, goal, plan, checks, declared} = fixture(t);
+  const read = () => {
+    const proc = spawnSync(process.execPath,[cli],{cwd,encoding:"utf8"});
+    assert.equal(proc.status,0,proc.stdout+proc.stderr);
+    return JSON.parse(proc.stdout);
+  };
+  assert.deepEqual(read(), {arcs:[]});
+  assert.deepEqual(readdirSync(cwd), []);
+  inquiry.open(arcId,goal); inquiry.open("arc-000002","A different independently useful outcome.");
+  api.setCriteria(declared);
+  inquiry.openLoop(ids,"Does a subscriber actually receive their report?"); plan();
+  const key = {...ids,runId:"run-000001"};
+  const a = inquiry.start(key,"disposable-subscriber","rev1");
+  const receipt = inquiry.record({...a.observations,checks:checks.map(({id}) => ({
+    id, outcome:"PASS", observed:"Read-back matched the prediction.",evidence:"fixture:subscriber-view",
+  }))});
+  assert.equal(receipt.status,"SATISFIED");
+  // Exercise the PUBLIC, no-argv entry. Inspect neither private state nor ledger to infer success.
+  const [first, second] = read().arcs;
+  assert.equal(first.idealState,goal);
+  assert.deepEqual(first.criteria,declared.criteria.items);
+  assert.notDeepEqual(first.criteria,checks);
+  assert.equal(first.position.verdict,"unknown");
+  assert.match(first.position.summary,/не установлен/);
+  assert.deepEqual(first.position.evidence,[]);
+  assert.equal(second.arcId,"arc-000002");
+  assert.equal(second.position.verdict,"unknown");
+});
+
+test("arc-local gate checks only cited evidence, never completion of unrelated work", t => {
+  const {inquiry, api, goal, plan, checks} = fixture(t);
+  inquiry.open(arcId,goal); inquiry.openLoop(ids,"Can the subscriber open it?");
+  const {planSha256} = plan();
+  const binding = {kind:"turn",loopId,turnId,planSha256,bindings:[
+    {id:"ISC-1",checkId:"check-0001"},{id:"ISC-2",checkId:"check-0002"}]};
+  const write = (criteria: unknown) => api.setCriteria({schemaVersion:3,arcId,criteria});
+  assert.throws(() => write({...binding,planSha256:"1".repeat(64)}),/ARC_CRITERIA_PLAN_MISMATCH/);
+  assert.throws(() => write({...binding,bindings:[{id:"ISC-1",checkId:"check-0999"}]}),/UNKNOWN_CRITERION_CHECK/);
+  assert.throws(() => write({...binding,bindings:[{id:"ISC-1",checkId:"check-0001"},{id:"ISC-1",checkId:"check-0002"}]}),/DUPLICATE_ARC_CRITERION/);
+  write(binding); write(binding);
+  assert.deepEqual(api.overview(arcId).arcs[0]?.criteria.map(x=>x.criterion),checks.map(x=>x.criterion));
+  const other = { ...ids,loopId:"loop-000002",runId:"run-000001" };
+  inquiry.openLoop(other,"A separate unresolved investigation.");
+  inquiry.propose({schemaVersion:2,...ids,loopId:other.loopId,goal,observation:"Initial.",
+    hypothesis:"Independent.",alternative:"Unknown.",intervention:"Read.",falsifier:"Missing.",checks});
+  inquiry.start(other,"unrelated","rev-open");
+  const recordRun = (n: string, last: "NOT_RUN"|"PASS") => {
+    const k={...ids,runId:n}, a=inquiry.start(k,"subscriber-view","rev-"+n);
+    const r=inquiry.record({...a.observations,checks:[
+      {id:checks[0]!.id,outcome:"PASS",observed:"Subscriber viewed the report.",evidence:"fixture:actual"},
+      last==="PASS"? {id:checks[1]!.id,outcome:"PASS",observed:"Expired link exposes no other report.",evidence:"fixture:expired"} :
+      {id:checks[1]!.id,outcome:"NOT_RUN",reason:"Expired link not tried."},
+    ]});
+    return checks.map(({id},i)=>({...k,checkId:id,criterionId:"ISC-"+(i+1),resultSha256:digest(r)}));
+  };
+  const partial=recordRun("run-000001","NOT_RUN"), all=recordRun("run-000002","PASS");
+  const base={schemaVersion:3,arcId,decisionId:"decision-000001",summary:"Subscriber view and expired link inspected."};
+  assert.throws(()=>api.assess({...base,verdict:"reached",evidence:partial}),/ARC_CRITERIA_NOT_EVIDENCED/);
+  assert.throws(()=>api.assess({...base,verdict:"reached",evidence:[all[0]]}),/ARC_CRITERIA_NOT_EVIDENCED/);
+  assert.throws(()=>api.assess({...base,verdict:"open",evidence:[{...all[0],resultSha256:"0".repeat(64)}]}),/ARC_EVIDENCE_RECEIPT_MISMATCH/);
+  assert.throws(()=>api.assess({...base,verdict:"open",evidence:[{...all[0],checkId:"check-0999"}]}),/UNKNOWN_EVIDENCE_CHECK/);
+  assert.throws(()=>api.assess({...base,verdict:"open",evidence:[{...all[0],criterionId:"ISC-42"}]}),/UNKNOWN_ARC_CRITERION/);
+  const open = {...base,verdict:"open",summary:"Expired link not inspected yet.",evidence:partial};
+  api.assess(open); api.assess(open);
+  assert.throws(()=>api.assess({...open,summary:"Changed old decision."}),/CONFLICT/);
+  assert.equal(api.overview(arcId).arcs[0]?.position.verdict,"open");
+  assert.throws(()=>api.assess({...base,decisionId:"decision-000003",verdict:"reached",evidence:all}),/ARC_DECISION_OUT_OF_ORDER/);
+  api.assess({...base,decisionId:"decision-000002",verdict:"reached",evidence:all});
+  const position=api.overview(arcId).arcs[0]?.position;
+  assert.equal(position?.verdict,"reached");
+  assert.equal(position?.decisionId,"decision-000002"); assert.deepEqual(position?.evidence,all);
+});

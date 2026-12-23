@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createCli } from "../modules/cli/index.ts";
 import { openStore } from "../modules/artifact-store/index.ts";
 import { createInquiry } from "../modules/inquiry/index.ts";
+import { createArcOutcomes } from "../modules/arc-outcome/index.ts";
 import { createMemory, readProjectLesson } from "../modules/memory/index.ts";
 import { type Instrument } from "../modules/records/index.ts";
 import { identifyInstrument } from "../modules/instrument/index.ts";
@@ -12,6 +13,7 @@ let identity: Instrument | undefined;
 const inquiry = createInquiry(store, () => identity ??= identifyInstrument(), (id) => readProjectLesson(store, id));
 const cli = createCli({
   inquiry,
+  arcOutcomes: createArcOutcomes(store, inquiry),
   memory: createMemory(store, inquiry.readReceipt),
   version: JSON.parse(
     readFileSync(new URL("../../package.json", import.meta.url), "utf8"),

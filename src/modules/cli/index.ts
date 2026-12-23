@@ -1,10 +1,12 @@
 import { Cli, Errors, z } from "incur";
 import type { Inquiry } from "../inquiry/index.ts";
+import type { createArcOutcomes } from "../arc-outcome/index.ts";
 import type { createMemory } from "../memory/index.ts";
 import { parse, recordSchema, type Records, type Result } from "../records/index.ts";
 
 type CliPorts = {
   inquiry: Inquiry;
+  arcOutcomes: ReturnType<typeof createArcOutcomes>;
   memory: ReturnType<typeof createMemory>;
   outcome: (r: Result) => void;
   version: string;
@@ -55,15 +57,44 @@ function operation<T>(fn: () => T): T {
     });
   }
 }
+type ArcOverview = ReturnType<ReturnType<typeof createArcOutcomes>["overview"]>;
+
+function renderOverview(value: unknown): string {
+  // Incur erases the handler result in its render hook; both registrations call overview().
+  const data = value as ArcOverview;
+  const labels = {
+    unknown: "пока неизвестно",
+    open: "открыта",
+    not_reached: "не достигнут",
+    reached: "достигнут",
+  } as const;
+  if (!data.arcs.length) return "Arc Loop — пока нет арок проекта";
+  return data.arcs.map(({ arcId, idealState, criteria, position }) => [
+    arcId,
+    `  Идеальный результат: ${idealState}`,
+    "  Критерии:",
+    ...(criteria.length ? criteria.map(({ id, criterion }) => `    ${id}: ${criterion}`) : ["    Пока не заданы"]),
+    `  Сейчас: ${labels[position.verdict]}${position.decisionId ? ` (${position.decisionId})` : ""}`,
+    `    ${position.summary}`,
+    `  Основания: ${position.evidence.length}`,
+    ...position.evidence.map(({ criterionId, arcId, loopId, turnId, runId, checkId }) =>
+      `    ${criterionId}: ${arcId}/${loopId}/${turnId}/${runId} • ${checkId}`),
+  ].join("\n")).join("\n\n");
+}
+
 export function createCli({
   inquiry,
+  arcOutcomes,
   memory,
   outcome,
   version,
 }: CliPorts) {
+  const overview = (arcId?: string) => operation(() => arcOutcomes.overview(arcId));
   const cmd = Cli.create("arc-loop", {
     version,
-    description: "Record turns of an inquiry and verify their evidence.",
+    description: "See project arcs, their intended outcomes, criteria and recorded position.",
+    run: () => overview(),
+    render: renderOverview,
     format: "json",
     sync: { depth: 0, include: ["src/skills/arc-loop"] },
     update: false,
@@ -136,6 +167,22 @@ export function createCli({
       run: ({ args, options }) => operation(() => memory.archive(args.lesson, options.reason)),
     });
   return cmd
+    .command("overview", {
+      description: "Read arc outcomes, criteria, and explicit assessment or unknown. Without an ID, read every project arc.",
+      args: z.object({ arc: arc.optional() }),
+      run: ({ args }) => overview(args.arc),
+      render: renderOverview,
+    })
+    .command("criteria", {
+      description: "Record the arc-owned criteria for its intended outcome.",
+      options: payloadOptions("arcCriteria"),
+      run: ({ options }) => operation(() => arcOutcomes.setCriteria(options.payload)),
+    })
+    .command("assess", {
+      description: "Record an explicit, evidence-linked assessment of the whole arc. Does not execute work or infer success from runs.",
+      options: payloadOptions("arcAssessment"),
+      run: ({ options }) => operation(() => arcOutcomes.assess(options.payload)),
+    })
     .command("open", {
       description: "Name an arc by the outcome a person should experience.",
       args: z.object({
