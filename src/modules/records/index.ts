@@ -79,6 +79,20 @@ export type Decision = RunKey &
     readonly decision: string;
     readonly reason: string;
   };
+export type ArcCriterion = { readonly id: string; readonly criterion: string };
+export type ArcCriteria = {
+  readonly schemaVersion: 3; readonly arcId: string;
+  readonly criteria:
+    | { readonly kind: "declared"; readonly items: readonly ArcCriterion[] }
+    | { readonly kind: "turn"; readonly loopId: string; readonly turnId: string; readonly planSha256: string;
+        readonly bindings: readonly { readonly id: string; readonly checkId: string }[] };
+};
+export type ArcEvidence = RunKey & { readonly criterionId: string; readonly checkId: string; readonly resultSha256: string };
+export type ArcAssessment = {
+  readonly schemaVersion: 3; readonly arcId: string; readonly decisionId: string;
+  readonly verdict: "open" | "not_reached" | "reached";
+  readonly summary: string; readonly evidence: readonly ArcEvidence[];
+};
 export type Records = {
   decision: Decision;
   arc: Arc;
@@ -90,6 +104,8 @@ export type Records = {
   result: Result;
   lesson: Lesson;
   archive: Archive;
+  arcCriteria: ArcCriteria;
+  arcAssessment: ArcAssessment;
 };
 export type Artifact = Exclude<keyof Records, "proposal">;
 export type IdKind = "arc" | "loop" | "turn" | "run" | "lesson" | "decision";

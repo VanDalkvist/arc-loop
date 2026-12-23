@@ -16,6 +16,13 @@ test("portable root schema rejects an unrecognized record even when operation va
   assert.equal(validate({ ...lesson, source: { kind: "reference", ref: "not a locator" } }), false);
   assert.equal(validate({ ...archive, reason: " " }), false);
   assert.equal(validate({ ...lesson, arcId: "arc-000001", kind: "LESSON" }), false);
+  const criteria = {schemaVersion:3, arcId:arc.arcId, criteria:{kind:"declared", items:[{id:"ISC-1",criterion:"The recipient reads the result."}]}};
+  const link = {criterionId:"ISC-1",arcId:arc.arcId,loopId:"loop-000001",turnId:"turn-000001",runId:"run-000001",checkId:"check-0001",resultSha256:"b".repeat(64)};
+  const assessment = {schemaVersion:3,arcId:arc.arcId,decisionId:"decision-000001",verdict:"open",summary:"Only a request was observed.",evidence:[link]};
+  assert.equal(validate(criteria),true); assert.equal(validate(assessment),true);
+  assert.equal(validate({...assessment,verdict:"SATISFIED"}),false);
+  assert.equal(validate({...assessment,evidence:[]}),false);
+  assert.equal(validate({...criteria,criteria:{kind:"latest-turn"}}),false);
   for (const other of [{ ...arc, schemaVersion: 1 }, {}, "text"]) {
     assert.equal(validate(other), false, "external consumers must validate the whole envelope");
   }

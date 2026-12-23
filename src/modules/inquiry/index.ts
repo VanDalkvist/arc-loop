@@ -59,7 +59,7 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
   };
   function arc(k: ArcKey) {
     const path = arcPath(k);
-    store.restrict(path, ["arc.json", "loops"]);
+    store.restrict(path, ["arc.json", "loops", "arcCriteria.json", "assessments"]);
     const a = store.read(path, "arc");
     if (a.arcId !== k.arcId) mismatch("ARC_MISMATCH");
     return a;
@@ -111,7 +111,7 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
   function open(arcId: string, idealState: string) {
     const candidate = validate("arc", { schemaVersion: 2, arcId, idealState });
     const p = arcPath(candidate);
-    store.reserve(p, "arc", ["arc.json", "loops"]);
+    store.reserve(p, "arc", ["arc.json", "loops", "arcCriteria.json", "assessments"]);
     return store.put(p, "arc", candidate);
   }
   function openLoop(k: LoopKey, question: string) {
@@ -301,6 +301,8 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
     record,
     verify,
     readReceipt,
+    plan,
+    assignment,
     ledger,
     decide,
     arc,

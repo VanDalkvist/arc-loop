@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:arc-loop:records:3",
-  "title": "Arc Loop inquiry records (v2) and project memory (v3)",
+  "title": "Arc Loop inquiry records, project memory, arc intent and explicit outcome decisions",
   "$comment": "At the public root, exactly one current record shape must match. A command selects its specific definition before verifying provenance and cross-record facts.",
   "oneOf": [
     {
@@ -33,6 +33,12 @@
     },
     {
       "$ref": "#/$defs/archive"
+    },
+    {
+      "$ref": "#/$defs/arcCriteria"
+    },
+    {
+      "$ref": "#/$defs/arcAssessment"
     }
   ],
   "$defs": {
@@ -703,6 +709,194 @@
         },
         "reason": {
           "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "iscId": {
+      "type": "string",
+      "pattern": "^ISC-[1-9][0-9]*$"
+    },
+    "arcCriterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "criterion"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/iscId"
+        },
+        "criterion": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "criteriaSource": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "items"
+          ],
+          "properties": {
+            "kind": {
+              "const": "declared"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/arcCriterion"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "loopId",
+            "turnId",
+            "planSha256",
+            "bindings"
+          ],
+          "properties": {
+            "kind": {
+              "const": "turn"
+            },
+            "loopId": {
+              "$ref": "#/$defs/loopId"
+            },
+            "turnId": {
+              "$ref": "#/$defs/turnId"
+            },
+            "planSha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "bindings": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "checkId"
+                ],
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/iscId"
+                  },
+                  "checkId": {
+                    "$ref": "#/$defs/checkId"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "arcCriteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "arcId",
+        "criteria"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 3
+        },
+        "arcId": {
+          "$ref": "#/$defs/arcId"
+        },
+        "criteria": {
+          "$ref": "#/$defs/criteriaSource"
+        }
+      }
+    },
+    "arcEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "criterionId",
+        "arcId",
+        "loopId",
+        "turnId",
+        "runId",
+        "checkId",
+        "resultSha256"
+      ],
+      "properties": {
+        "criterionId": {
+          "$ref": "#/$defs/iscId"
+        },
+        "arcId": {
+          "$ref": "#/$defs/arcId"
+        },
+        "loopId": {
+          "$ref": "#/$defs/loopId"
+        },
+        "turnId": {
+          "$ref": "#/$defs/turnId"
+        },
+        "runId": {
+          "$ref": "#/$defs/runId"
+        },
+        "checkId": {
+          "$ref": "#/$defs/checkId"
+        },
+        "resultSha256": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "arcAssessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "arcId",
+        "decisionId",
+        "verdict",
+        "summary",
+        "evidence"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": 3
+        },
+        "arcId": {
+          "$ref": "#/$defs/arcId"
+        },
+        "decisionId": {
+          "$ref": "#/$defs/decisionId"
+        },
+        "verdict": {
+          "enum": [
+            "open",
+            "not_reached",
+            "reached"
+          ]
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/arcEvidence"
+          }
         }
       }
     }
