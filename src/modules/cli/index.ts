@@ -214,7 +214,7 @@ export function createCli({
     .command(runs)
     .command("ledger", {
       description:
-        "Read original history; another instrument shows HISTORICAL without replaying its assessment.",
+        "Read one arc's frozen questions, plans, checks, observations and decisions. Missing returns stay visible; another instrument shows HISTORICAL.",
       args: z.object({ arc }),
       run: ({ args }) => operation(() => inquiry.ledger({ arcId: args.arc })),
     })

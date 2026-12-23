@@ -31,7 +31,34 @@
                   "decision": "Keep delivery unresolved; check the recipient's read path in another turn.",
                   "reason": "The acceptance receipt and delivered output are distinct observations."
                 }
+              ],
+              "observations": [
+                {
+                  "evidence": "fixture:response/202",
+                  "id": "check-0001",
+                  "observed": "HTTP 202",
+                  "outcome": "PASS"
+                },
+                {
+                  "id": "check-0002",
+                  "outcome": "NOT_RUN",
+                  "reason": "Synthetic example has no output service."
+                }
               ]
+            }
+          ],
+          "observation": "Only an acknowledgement is available.",
+          "alternative": "The job was queued.",
+          "intervention": "Inspect the sample response and read back output.",
+          "falsifier": "No output was produced.",
+          "checks": [
+            {
+              "criterion": "Response acknowledges the request.",
+              "id": "check-0001"
+            },
+            {
+              "criterion": "The output can be read back.",
+              "id": "check-0002"
             }
           ]
         },
@@ -52,7 +79,35 @@
               "resultSha256": "0b1a149f179f537968b5d3df65403d4c1f6b5f234a3fc80bb82a1c61444eb11c",
               "failedIds": [],
               "unresolvedIds": [],
-              "decisions": []
+              "decisions": [],
+              "observations": [
+                {
+                  "id": "check-0001",
+                  "outcome": "PASS",
+                  "observed": "The fixture acknowledges receipt.",
+                  "evidence": "fixture:202"
+                },
+                {
+                  "id": "check-0002",
+                  "outcome": "PASS",
+                  "observed": "The simulated reader opened the fixture artifact.",
+                  "evidence": "fixture:output"
+                }
+              ]
+            }
+          ],
+          "observation": "The first turn had no readback.",
+          "alternative": "Only the producer can see the output.",
+          "intervention": "Read the fixture with the recipient's read path.",
+          "falsifier": "The locator is absent or unreadable.",
+          "checks": [
+            {
+              "criterion": "Response acknowledges the request.",
+              "id": "check-0001"
+            },
+            {
+              "criterion": "The output can be read back.",
+              "id": "check-0002"
             }
           ]
         }

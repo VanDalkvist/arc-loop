@@ -184,7 +184,7 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
     store.put(p, "result", result);
     return result;
   }
-  function verify(k: RunKey, expect?: string): Result {
+  function verifiedReturn(k: RunKey, expect?: string) {
     const p = runPath(k);
     const obs = store.read(p, "observations");
     const { observation, result } = evaluate(k, obs, expect);
@@ -193,18 +193,21 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
       bytes(store.read(p, "result")) !== bytes(result)
     )
       mismatch("RESULT_MISMATCH");
-    return result;
+    return { result, observations: obs };
+  }
+  function verify(k: RunKey, expect?: string): Result {
+    return verifiedReturn(k, expect).result;
   }
   // Historical receipts are links to original facts, not a replay under today's policy.
   function readReceipt(k: RunKey) {
     const p = runPath(k), a = assignment(k);
-    if (sameInstrument(a)) return { result: verify(k), state: "VERIFIED" as const };
+    if (sameInstrument(a)) return { ...verifiedReturn(k), state: "VERIFIED" as const };
     const o = store.read(p, "observations"), r = store.read(p, "result");
     if (bytes(key(o)) !== bytes(key(k)) || bytes(key(r)) !== bytes(key(k)) ||
         o.assignmentSha256 !== digest(a) || r.assignmentSha256 !== digest(a) ||
         r.observationsSha256 !== digest(o))
       mismatch("RESULT_MISMATCH");
-    return { result: r, state: "HISTORICAL" as const };
+    return { result: r, observations: o, state: "HISTORICAL" as const };
   }
   function decide(input: unknown) {
     const d = validate("decision", input),
@@ -234,7 +237,7 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
     const decisions = store.ids([...p, "decisions"], "decision");
     if (!hasResult && decisions.length) mismatch("MISSING_DECISION_SOURCE");
     if (!hasObs && hasResult) mismatch("MISSING_OBSERVATIONS");
-    if (!hasObs) return { ...row, state: "AWAITING_RETURN" as const };
+    if (!hasObs) return { ...row, state: "AWAITING_RETURN" as const, observations: null };
     if (!hasResult) {
       const o = store.read(p, "observations");
       if (bytes(key(o)) !== bytes(key(k)) || o.assignmentSha256 !== digest(a))
@@ -243,12 +246,13 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
         const { observation } = evaluate(k, o);
         if (bytes(observation) !== bytes(o)) mismatch("OBSERVATIONS_MISMATCH");
       }
-      return { ...row, state: "AWAITING_RESULT" as const };
+      return { ...row, state: "AWAITING_RESULT" as const, observations: o.checks };
     }
-    const { result: r, state } = readReceipt(k);
+    const { result: r, observations, state } = readReceipt(k);
     return {
       ...row,
       state,
+      observations: observations.checks,
       status: r.status,
       resultSha256: digest(r),
       failedIds: r.failedIds,
@@ -282,7 +286,12 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
             turnId,
             goal: p.goal,
             ...(p.lessonRefs ? { lessonRefs: p.lessonRefs } : {}),
+            observation: p.observation,
             hypothesis: p.hypothesis,
+            alternative: p.alternative,
+            intervention: p.intervention,
+            falsifier: p.falsifier,
+            checks: p.checks,
             planSha256: digest(p),
             runs: store
               .ids([...turnPath(tk), "runs"], "run")
