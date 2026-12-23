@@ -1,6 +1,6 @@
 {
   "name": "arc-loop",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -20,7 +20,8 @@
     "effect": "4.2.1",
     "incur": "0.12.1",
     "jsonc-parser": "3.3.1",
-    "@arc-loop/isa-quality": "0.1.0"
+    "@arc-loop/isa-quality": "0.1.0",
+    "@arc-loop/effect-quality": "0.1.0"
   },
   "devDependencies": {
     "@types/node": "22.20.8",
@@ -47,7 +48,8 @@
   },
   "bundleDependencies": [
     "@arc-loop/release-evidence",
-    "@arc-loop/isa-quality"
+    "@arc-loop/isa-quality",
+    "@arc-loop/effect-quality"
   ],
   "arcLoop": {
     "defaultTools": [

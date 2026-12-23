@@ -128,7 +128,7 @@ function inspectError(error: unknown): string {
 export interface ProjectToolOptions {
   presentInputSchema: CheckTransport;
   /** Distribution-owned coordinates; external packages remain unrestricted. */
-  distribution?: { root: string; packages: readonly string[] };
+  distribution?: { root: string; packages: readonly string[]; defaults: readonly string[] };
 }
 export function createProjectTools(projectDir: string, options: ProjectToolOptions) {
   const { presentInputSchema } = options;
@@ -143,6 +143,7 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
   function initial(): Config {
     const rows: Connection[] = [], ids = new Set<string>();
     for (const name of shipped) {
+      if (!options.distribution!.defaults.includes(name)) continue;
       let providers: Provider[];
       try { providers = describe(distributionRoot!, presentInputSchema, name); }
       catch { continue; } // A missing installation cannot supply a tool or suppress a neighbor.

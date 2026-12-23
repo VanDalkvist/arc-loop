@@ -31,6 +31,7 @@ test("two empty reports distinguish one checked file from zero",async t=>{const 
 test("absent tool, unsupported TS, malformed output, mismatched exit and outside files never imply clean",async t=>{
   const f=fixture(t);assert.equal((await f.call()).package,"@effect/language-service");
   f.install("not a JSON report");assert.equal((await f.call()).reason,"invalid-official-report");
+  f.install({diagnostics:[],summary:{...summary(),warnings:1}});assert.equal((await f.call()).reason,"inconsistent-official-report");
   f.install({diagnostics:[],summary:summary()},1);assert.equal((await f.call()).reason,"inconsistent-official-report");
   f.install({diagnostics:[],summary:summary()},7);assert.equal((await f.call()).reason,"official-command-failed");
   put(join(f.root,"node_modules/typescript/package.json"),{name:"typescript",version:"7.0.0"});assert.equal((await f.call()).reason,"unsupported-project-toolchain");

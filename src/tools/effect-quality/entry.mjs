@@ -57,8 +57,8 @@ export async function observe(input, context) {
       { cwd: root, encoding: "utf8", windowsHide: true, timeout: 60_000, maxBuffer: 4 * 1024 * 1024 }));
   } catch (e) {
     // Official CLI returns 1 for diagnostic errors. Discard incomplete output from transport failures.
-    if (e.killed || e.signal) return unavailable("official-command-interrupted", fact);
     if (e.code === "ERR_CHILD_PROCESS_STDIO_MAXBUFFER") return unavailable("official-output-limit", fact);
+    if (e.killed || e.signal) return unavailable("official-command-interrupted", fact);
     if (e.code !== 1) return unavailable("official-command-failed", { ...fact, ...(integer(e.code) ? { exitCode: e.code } : {}) });
     stdout = e.stdout; exitCode = 1;
   }
@@ -70,7 +70,9 @@ export async function observe(input, context) {
   const measured = { ...fact, exitCode, summary: { filesChecked: s.filesChecked, totalFiles: s.totalFiles, errors:s.errors, warnings:s.warnings, messages:s.messages } };
   if (s.filesChecked === 0) return unavailable("file-not-checked", measured);
   if (s.filesChecked !== 1 || s.totalFiles !== 1 || (exitCode === 1) !== (s.errors > 0) ||
-      report.diagnostics.filter(d => d?.severity === "error").length !== s.errors)
+      [["error",s.errors],["warning",s.warnings],["message",s.messages]].some(
+        ([level, n]) => report.diagnostics.filter(d => d?.severity === level).length !== n) ||
+      s.errors + s.warnings + s.messages !== report.diagnostics.length)
     return unavailable("inconsistent-official-report", measured);
   const diagnostics = [];
   for (const d of report.diagnostics) {
