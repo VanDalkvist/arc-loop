@@ -8,6 +8,10 @@ import { createMemory, readProjectLesson } from "../modules/memory/index.ts";
 import { type Instrument } from "../modules/records/index.ts";
 import { identifyInstrument } from "../modules/instrument/index.ts";
 
+// --mcp is Incur's native stdio server mode, not a one-shot shell command.
+// The embedded CLI and persistent server must never change their host's exit status.
+const argv = import.meta.main ? process.argv.slice(2) : [];
+const shellExitPolicy = import.meta.main && !argv.includes("--mcp");
 const store = openStore(process.cwd());
 let identity: Instrument | undefined;
 const inquiry = createInquiry(store, () => identity ??= identifyInstrument(), (id) => readProjectLesson(store, id));
@@ -19,12 +23,12 @@ const cli = createCli({
     readFileSync(new URL("../../package.json", import.meta.url), "utf8"),
   ).version,
   outcome: (result) => {
-    if (result.status !== "SATISFIED") process.exitCode = 1;
+    if (shellExitPolicy && result.status !== "SATISFIED") process.exitCode = 1;
   },
 });
 export default cli;
 if (import.meta.main)
-  await cli.serve(process.argv.slice(2), {
+  await cli.serve(argv, {
     exit: (code) => {
       process.exitCode = code === 0 ? 0 : 2;
     },
