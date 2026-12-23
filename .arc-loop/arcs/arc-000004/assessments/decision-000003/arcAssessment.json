@@ -1,0 +1,54 @@
+{
+  "arcId": "arc-000004",
+  "decisionId": "decision-000003",
+  "evidence": [
+    {
+      "arcId": "arc-000004",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "5fb4be22f0919321b9239019272c4c966ac7ab2dd2f4c0d9a9fc74e68e7fa0a9",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000004",
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "7542b5d59f435087cfb6cbb2db73efcb9ea3161ba7841dae2895e0a86b69d3e7",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    },
+    {
+      "arcId": "arc-000004",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "7542b5d59f435087cfb6cbb2db73efcb9ea3161ba7841dae2895e0a86b69d3e7",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    },
+    {
+      "arcId": "arc-000004",
+      "checkId": "check-0003",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "7542b5d59f435087cfb6cbb2db73efcb9ea3161ba7841dae2895e0a86b69d3e7",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    },
+    {
+      "arcId": "arc-000004",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "5fb4be22f0919321b9239019272c4c966ac7ab2dd2f4c0d9a9fc74e68e7fa0a9",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Достигнут исход трёх исходных критериев. Установленный встроенный пакет штатно обнаруживался, прежние пробы подтвердили отказ от промежуточного релиза, отключение, удаление и самостоятельность коробочки. Пробел ISC-2 устранён новой публичной 0.19.1, без изменения критериев: в отдельной чистой Git-установке один вызов на заранее названный v0.10.0 подтвердил точный удалённый тег, manifest 0.10.0 и ancestry на реально полученном main. За время самого вызова основная ветка продвинулась с 42ed017 на 109e372, один fast-forward по независимому GitHub compare. Гейт eligible/observed после точной повторной сверки тега в 17:45:58 UTC (47.82с). Неверный SHA: hold/mismatch; отсутствующий тег: hold/missing; отказ соединения: hold/unavailable. Локальные нативные контрпримеры включали перепривязку annotated-тега при том же peeled SHA, удаление и FF на обеих границах. Это свидетельство конкретной публикации Git в отмеченном временном интервале, не обещание неизменности remote, не утверждение о npm registry, установке проверяемой версии, deployment или принятии иной арки. Ранее неопределённые факты не переписаны.",
+  "verdict": "reached"
+}
