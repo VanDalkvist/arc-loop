@@ -1,0 +1,20 @@
+{
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Из корня чистого checkout npm run --silent self -- ledger arc-000001 --json с кодом 0 возвращает историю собственной арки проекта.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "В том же checkout npm run --silent self -- memory list arc-000001 --json читает собственную память с кодом 0 без изменений рабочих файлов.",
+      "id": "check-0002"
+    }
+  ],
+  "loopId": "loop-000001",
+  "planSha256": "729ec392128e013926fff8492d53013f2d6c66c303e3d8ae04df7f9c6e3eb4c7",
+  "revision": "e0aed0cff63a9acfa3ee22ee742139b8195a351d",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "VanDalkvist/arc-loop",
+  "turnId": "turn-000001"
+}

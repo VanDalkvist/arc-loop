@@ -1,0 +1,67 @@
+{
+  "loops": {
+    "loop-000001": {
+      "check-0001": {
+        "actual": "Команда ledger завершилась с кодом 1. В package.json опубликованной ревизии нет сценария self. Наличие команды ledger у ядра это не опровергает.",
+        "exit": 1
+      },
+      "check-0002": {
+        "actual": "Команда memory list завершилась с кодом 1. Собственную память стандартным путём прочитать не удалось. Рабочие файлы до и после чтения не изменились.",
+        "exit": 1
+      }
+    },
+    "loop-000002": {
+      "check-0001": {
+        "actual": "При независимой компиляции корня Ajv: {\"current\": true, \"emptyObject\": false, \"otherVersion\": false, \"scalar\": false}",
+        "passed": true
+      },
+      "check-0002": {
+        "actual": "Обычный npm test: 10/10; после удаления только корневого oneOf: exit 0, pass 10, fail 0.",
+        "passed": false
+      }
+    }
+  },
+  "node": "v24.24.0",
+  "npm": "11.21.3",
+  "recipient": {
+    "arcId": null,
+    "cleanAfter": true,
+    "cleanBefore": true,
+    "history": [],
+    "ledgerExit": 1,
+    "lessonIDs": [],
+    "memoryExit": 1,
+    "selfScriptPresent": false
+  },
+  "repository": "VanDalkvist/arc-loop",
+  "sourceRevision": "e0aed0cff63a9acfa3ee22ee742139b8195a351d",
+  "stage": "baseline",
+  "testControl": {
+    "command": "npm test",
+    "normal": {
+      "exit": 0,
+      "failed": 0,
+      "failingTests": [],
+      "passed": 10,
+      "tests": 10
+    },
+    "oneChangedFile": [
+      "schemas/records.schema.json"
+    ],
+    "onlyChange": "Remove root oneOf from schemas/records.schema.json in a disposable copy. No published or working data changed.",
+    "withoutRootSelector": {
+      "exit": 0,
+      "failed": 0,
+      "failingTests": [],
+      "passed": 10,
+      "tests": 10
+    }
+  },
+  "testedTree": "4796ec7910340e27ec19e44247e94ac06f919f2c",
+  "wireBoundary": {
+    "current": true,
+    "emptyObject": false,
+    "otherVersion": false,
+    "scalar": false
+  }
+}
