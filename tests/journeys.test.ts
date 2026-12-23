@@ -52,7 +52,7 @@ const sum = (file: string) =>
   createHash("sha256").update(readFileSync(file)).digest("hex");
 test("native discovery without creating state; no v1 commands", () => {
   assert.match(raw(["--help"]).stdout, /ledger/);
-  assert.match(raw(["--version"]).stdout, /0\.2\.0/);
+  assert.match(raw(["--version"]).stdout, /0\.3\.0/);
   assert.match(raw(["--llms"]).stdout, /run verify/);
   assert.ok(call(["run", "verify", "--schema"]).args.properties.turn);
   assert.equal(raw(["plan"]).status, 2);

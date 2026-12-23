@@ -313,6 +313,22 @@
         },
         "checks": {
           "$ref": "#/$defs/checks"
+        },
+        "instrument": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sourceSha256"
+          ],
+          "properties": {
+            "sourceSha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "gitRevision": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
         }
       }
     },

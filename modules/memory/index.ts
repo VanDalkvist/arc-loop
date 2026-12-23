@@ -16,7 +16,7 @@ const path = (arcId: string, id: string) => [
 // Source-backed, attributed interpretation. A passing run creates no lesson on its own.
 export function createMemory(
   store: Store,
-  source: Pick<Inquiry, "arc" | "verify">,
+  source: Pick<Inquiry, "arc" | "verify" | "readReceipt">,
 ) {
   function evidence(l: Lesson) {
     if (digest(source.verify(l)) !== l.resultSha256)
@@ -28,8 +28,9 @@ export function createMemory(
     const l = store.read(p, "lesson");
     if (l.arcId !== arcId || l.lessonId !== lessonId)
       throw Error("LESSON_MISMATCH");
-    evidence(l);
-    return l;
+    const { result, state } = source.readReceipt(l);
+    if (digest(result) !== l.resultSha256) throw Error("LESSON_SOURCE_MISMATCH");
+    return { ...l, sourceState: state };
   }
   function add(input: unknown) {
     const l = validate("lesson", input);

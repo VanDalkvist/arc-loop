@@ -23,8 +23,10 @@ export type Proposal = TurnKey &
     readonly checks: readonly Check[];
   };
 export type Plan = Proposal & { readonly loopSha256: string };
+export type Instrument = { readonly sourceSha256: string; readonly gitRevision?: string };
 export type Assignment = RunKey &
   Versioned & {
+    readonly instrument?: Instrument;
     readonly target: string;
     readonly revision: string;
     readonly planSha256: string;

@@ -15,6 +15,7 @@ import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { createInquiry } from "../modules/inquiry/index.ts";
 import { openStore } from "../modules/artifact-store/index.ts";
+import { identifyInstrument } from "../modules/instrument/index.ts";
 import { bytes, digest, parse } from "../modules/records/index.ts";
 const sample = new URL("../examples/delivery/", import.meta.url);
 const cli = fileURLToPath(new URL("../composition/arc.ts", import.meta.url));
@@ -23,7 +24,8 @@ const read = (p: string) =>
 function fresh(t: TestContext) {
   const root = mkdtempSync(join(tmpdir(), "arc-fact-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
-  const q = createInquiry(openStore(root)),
+  const identity = identifyInstrument();
+  const q = createInquiry(openStore(root), () => identity),
     p = read("turn-000001/proposal.json");
   const k = {
     arcId: p.arcId,
@@ -192,7 +194,19 @@ test("checked-in example recomputes the original two-turn ledger", () => {
     encoding: "utf8",
   });
   assert.equal(r.status, 0, r.stderr + r.stdout);
-  assert.deepEqual(JSON.parse(r.stdout), read("expected-ledger.json"));
+  const actual = JSON.parse(r.stdout);
+  // A fresh run binds the current instrument, so its derived receipt hashes vary.
+  const expected = read("expected-ledger.json") as typeof actual;
+  for (const [i, t] of actual.loops[0].turns.entries()) {
+    const row = t.runs[0], fixture = expected.loops[0].turns[i].runs[0];
+    assert.match(row.instrument.sourceSha256, /^[0-9a-f]{64}$/);
+    assert.notEqual(row.assignmentSha256, fixture.assignmentSha256);
+    assert.notEqual(row.resultSha256, fixture.resultSha256);
+    delete row.instrument;
+    row.assignmentSha256 = fixture.assignmentSha256;
+    row.resultSha256 = fixture.resultSha256;
+  }
+  assert.deepEqual(actual, expected);
 });
 
 function recordFromProcess(root: string, input: unknown) {
@@ -244,7 +258,16 @@ test("checked-in source-linked interpretations remain reproducible", () => {
     { encoding: "utf8" },
   );
   assert.equal(r.status, 0, r.stderr + r.stdout);
-  assert.deepEqual(JSON.parse(r.stdout), read("expected-memory.json"));
+  const actual = JSON.parse(r.stdout);
+  const expected = read("expected-memory.json") as typeof actual;
+  for (const [i, row] of actual.entries.entries()) {
+    assert.equal(row.sourceState, "VERIFIED");
+    assert.match(row.resultSha256, /^[0-9a-f]{64}$/);
+    assert.notEqual(row.resultSha256, expected.entries[i].resultSha256);
+    delete row.sourceState;
+    row.resultSha256 = expected.entries[i].resultSha256;
+  }
+  assert.deepEqual(actual, expected);
 });
 
 test("parallel independent loops in one arc may reuse turn and run IDs without sharing history", async (t) => {

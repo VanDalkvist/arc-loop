@@ -26,8 +26,16 @@ JS
   code=0; arc run verify "$a" "$l" "$t" "$r" --expect "$expect" > replayed.json || code=$?
   [ "$code" = "$expected" ] || { cat replayed.json >&2; exit 1; }
   cmp produced.json replayed.json
-  if [ -f "$sample/$t/decision.json" ]; then arc decide < "$sample/$t/decision.json" >/dev/null; fi
-  arc memory add < "$sample/$t/lesson.json" >/dev/null
+  # These are fresh synthetic runs: bind the fixture's interpretation to this run's receipt.
+  bind() { node --input-type=module - "$1" ".arc-loop/arcs/$a/loops/$l/turns/$t/runs/$r/result.json" <<'JS'
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const template=JSON.parse(readFileSync(process.argv[2],'utf8'));
+console.log(JSON.stringify({...template,resultSha256:createHash('sha256').update(readFileSync(process.argv[3])).digest('hex')}));
+JS
+  }
+  if [ -f "$sample/$t/decision.json" ]; then bind "$sample/$t/decision.json" | arc decide >/dev/null; fi
+  bind "$sample/$t/lesson.json" | arc memory add >/dev/null
 done
 case "${1:-ledger}" in
   ledger) arc ledger "$a" ;;

@@ -1,0 +1,87 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync, spawnSync } from "node:child_process";
+import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { fileURLToPath } from "node:url";
+
+test("the measuring CLI and subject revision may differ; another CLI must not rejudge a receipt", () => {
+  const root = mkdtempSync(join(tmpdir(), "arc-instrument-"));
+  const source = fileURLToPath(new URL("../", import.meta.url));
+  const A = join(root, "A"), B = join(root, "B"), data = join(root, "subject");
+  mkdirSync(A); mkdirSync(B); mkdirSync(data);
+  const git = (cwd: string, ...args: string[]) =>
+    execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+  const commit = (cwd: string) => {
+    git(cwd, "add", ".");
+    git(cwd, "-c", "user.name=Test", "-c", "user.email=test@example.test", "commit", "-m", "fixture");
+    return git(cwd, "rev-parse", "HEAD");
+  };
+  const id = ["arc-000001", "loop-000001", "turn-000001", "run-000001"];
+  const [arcId, loopId, turnId, runId] = id;
+  const call = (cli: string, args: string[], input?: unknown, code = 0) => {
+    const result = spawnSync(process.execPath, [join(cli, "composition/arc.ts"), ...args, "--json"], {
+      cwd: data, input: input === undefined ? "" : JSON.stringify(input), encoding: "utf8",
+    });
+    assert.equal(result.status, code, result.stdout + result.stderr);
+    return JSON.parse(result.stdout);
+  };
+  try {
+    for (const dir of ["composition", "modules", "schemas", "package.json", "package-lock.json"])
+      cpSync(join(source, dir), join(A, dir), { recursive: true });
+    git(A, "init"); const aRev = commit(A);
+    git(B, "init");
+    for (const dir of ["composition", "modules", "schemas", "package.json", "package-lock.json"])
+      cpSync(join(A, dir), join(B, dir), { recursive: true });
+    const runCode = join(B, "modules/run/index.ts");
+    writeFileSync(runCode, readFileSync(runCode, "utf8").replace('return c.failedIds.length', 'return true || c.failedIds.length'));
+    const bRev = commit(B);
+    symlinkSync(join(source, "node_modules"), join(A, "node_modules"), "dir");
+    symlinkSync(join(source, "node_modules"), join(B, "node_modules"), "dir");
+    git(data, "init");
+    writeFileSync(join(data, "subject.txt"), "subject candidate");
+    const subjectRev = commit(data);
+    // If source scanning were done eagerly, the unsupported symlink would make
+    // even discovery and planning fail. Neither requires Git or instrument bytes.
+    const unsupported = join(A, "modules", "unsupported");
+    symlinkSync(join(A, "package.json"), unsupported);
+    assert.equal(spawnSync(process.execPath, [join(A, "composition/arc.ts"), "--help"], { cwd: data }).status, 0);
+    assert.ok(call(A, ["run", "verify", "--schema"]).args.properties.turn);
+    call(A, ["open", arcId, "A result stays historical"]);
+    call(A, ["loop", arcId, loopId, "Does a new measuring program reinterpret old data?"]);
+    call(A, ["turn"], {
+      schemaVersion: 2, arcId, loopId, turnId,
+      goal: "Keep both results", observation: "Policy may change", hypothesis: "Old result remains",
+      alternative: "New policy rejudges it", intervention: "Separate checkouts", falsifier: "Old result replaced",
+      checks: [{ id: "check-0001", criterion: "Fixture passed" }],
+    });
+    assert.equal(call(A, ["run", "start", ...id, "fixture", subjectRev], undefined, 2).code, "UNSUPPORTED_INSTRUMENT_FILE");
+    rmSync(unsupported);
+    const start = call(A, ["run", "start", ...id, "fixture", subjectRev]);
+    assert.equal(start.assignment.instrument.gitRevision, aRev);
+    assert.equal(start.assignment.revision, subjectRev);
+    assert.notEqual(aRev, bRev);
+    const observations = { ...start.observations, checks: [{ id: "check-0001", outcome: "PASS", observed: "Fixture passed", evidence: "fixture" }] };
+    const result = call(A, ["run", "record"], observations);
+    assert.equal(result.status, "SATISFIED");
+    const original = join(data, ".arc-loop/arcs", arcId, "loops", loopId, "turns", turnId, "runs", runId);
+    const originals = ["assignment.json", "observations.json", "result.json"].map(f => readFileSync(join(original, f)));
+    assert.equal(call(B, ["run", "verify", ...id], undefined, 2).code, "INSTRUMENT_MISMATCH");
+    assert.equal(call(B, ["run", "record"], observations, 2).code, "INSTRUMENT_MISMATCH");
+    const row = call(B, ["ledger", arcId]).loops[0].turns[0].runs[0];
+    assert.equal(row.state, "HISTORICAL");
+    assert.equal(row.status, result.status);
+    assert.equal(row.instrument.gitRevision, aRev);
+    assert.deepEqual(call(A, ["run", "verify", ...id]), result);
+    const second = call(B, ["run", "start", ...id.slice(0, 3), "run-000002", "fixture", subjectRev]);
+    assert.equal(second.assignment.instrument.gitRevision, bRev);
+    assert.equal(call(B, ["run", "record"], { ...observations, ...second.observations }, 1).status, "FAILED");
+    assert.deepEqual(["assignment.json", "observations.json", "result.json"].map(f => readFileSync(join(original, f))), originals);
+    writeFileSync(runCode, readFileSync(runCode, "utf8") + "\n// dirty instrument\n");
+    const dirty = call(B, ["run", "start", ...id.slice(0, 3), "run-000003", "fixture", subjectRev]);
+    assert.equal(dirty.assignment.instrument.gitRevision, undefined);
+    assert.notEqual(dirty.assignment.instrument.sourceSha256, second.assignment.instrument.sourceSha256);
+    assert.equal(call(B, ["run", "verify", ...id.slice(0,3), "run-000002"], undefined, 2).code, "INSTRUMENT_MISMATCH");
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});

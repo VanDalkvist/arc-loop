@@ -10,6 +10,8 @@ import {
   type RunKey,
   type Observations,
   type Result,
+  type Assignment,
+  type Instrument,
 } from "../records/index.ts";
 import { ordered, observeCoverage, assess } from "../run/index.ts";
 import type { Store } from "../artifact-store/index.ts";
@@ -49,7 +51,12 @@ const runFiles = [
 
 // The caller freezes direction and the question; each turn owns its prediction,
 // each distinct run owns an assignment and a return. Nothing here accepts a product.
-export function createInquiry(store: Store) {
+export function createInquiry(store: Store, instrument: () => Instrument) {
+  const sameInstrument = (a: Assignment) =>
+    a.instrument !== undefined && bytes(a.instrument) === bytes(instrument());
+  const requireInstrument = (a: Assignment) => {
+    if (!sameInstrument(a)) mismatch("INSTRUMENT_MISMATCH");
+  };
   function arc(k: ArcKey) {
     const path = arcPath(k);
     store.restrict(path, ["arc.json", "loops", "memory"]);
@@ -139,6 +146,7 @@ export function createInquiry(store: Store) {
       checks: p.checks,
       target,
       revision,
+      instrument: instrument(),
     });
     store.reserve(path, "assignment", runFiles);
     return {
@@ -148,6 +156,7 @@ export function createInquiry(store: Store) {
   }
   function evaluate(k: RunKey, obs: Observations, expect?: string) {
     const a = assignment(k, expect);
+    requireInstrument(a);
     const observation = { ...obs, checks: ordered(obs.checks) };
     const value = Effect.runSync(
       Effect.match(observeCoverage(a, digest(a), observation), {
@@ -185,6 +194,17 @@ export function createInquiry(store: Store) {
       mismatch("RESULT_MISMATCH");
     return result;
   }
+  // Historical receipts are links to original facts, not a replay under today's policy.
+  function readReceipt(k: RunKey) {
+    const p = runPath(k), a = assignment(k);
+    if (sameInstrument(a)) return { result: verify(k), state: "VERIFIED" as const };
+    const o = store.read(p, "observations"), r = store.read(p, "result");
+    if (bytes(key(o)) !== bytes(key(k)) || bytes(key(r)) !== bytes(key(k)) ||
+        o.assignmentSha256 !== digest(a) || r.assignmentSha256 !== digest(a) ||
+        r.observationsSha256 !== digest(o))
+      mismatch("RESULT_MISMATCH");
+    return { result: r, state: "HISTORICAL" as const };
+  }
   function decide(input: unknown) {
     const d = validate("decision", input),
       result = verify(d);
@@ -205,6 +225,7 @@ export function createInquiry(store: Store) {
       source: [".arc-loop", ...p].join("/"),
       target: a.target,
       revision: a.revision,
+      instrument: a.instrument ?? null,
       assignmentSha256: digest(a),
     };
     const hasObs = store.optional(p, "observations"),
@@ -214,15 +235,19 @@ export function createInquiry(store: Store) {
     if (!hasObs && hasResult) mismatch("MISSING_OBSERVATIONS");
     if (!hasObs) return { ...row, state: "AWAITING_RETURN" as const };
     if (!hasResult) {
-      const o = store.read(p, "observations"),
-        { observation } = evaluate(k, o);
-      if (bytes(observation) !== bytes(o)) mismatch("OBSERVATIONS_MISMATCH");
+      const o = store.read(p, "observations");
+      if (bytes(key(o)) !== bytes(key(k)) || o.assignmentSha256 !== digest(a))
+        mismatch("ASSIGNMENT_MISMATCH");
+      if (sameInstrument(a)) {
+        const { observation } = evaluate(k, o);
+        if (bytes(observation) !== bytes(o)) mismatch("OBSERVATIONS_MISMATCH");
+      }
       return { ...row, state: "AWAITING_RESULT" as const };
     }
-    const r = verify(k);
+    const { result: r, state } = readReceipt(k);
     return {
       ...row,
-      state: "VERIFIED" as const,
+      state,
       status: r.status,
       resultSha256: digest(r),
       failedIds: r.failedIds,
@@ -273,6 +298,7 @@ export function createInquiry(store: Store) {
     start,
     record,
     verify,
+    readReceipt,
     ledger,
     decide,
     arc,

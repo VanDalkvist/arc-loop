@@ -3,10 +3,12 @@ import { createCli } from "../modules/cli/index.ts";
 import { openStore } from "../modules/artifact-store/index.ts";
 import { createInquiry } from "../modules/inquiry/index.ts";
 import { createMemory } from "../modules/memory/index.ts";
-import { parse } from "../modules/records/index.ts";
+import { parse, type Instrument } from "../modules/records/index.ts";
+import { identifyInstrument } from "../modules/instrument/index.ts";
 
 const store = openStore(process.cwd());
-const inquiry = createInquiry(store);
+let identity: Instrument | undefined;
+const inquiry = createInquiry(store, () => identity ??= identifyInstrument());
 const cli = createCli({
   inquiry,
   memory: createMemory(store, inquiry),

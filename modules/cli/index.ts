@@ -83,7 +83,7 @@ export function createCli({
     })
     .command("verify", {
       description:
-        "Replay persisted evidence; --expect compares the caller’s independent assignment digest.",
+        "Replay persisted evidence with the original instrument; --expect compares the independent assignment digest.",
       args: z.object({ arc, loop, turn, run }),
       options: z.object({
         expect: z
@@ -142,7 +142,7 @@ export function createCli({
     .command(runs)
     .command("ledger", {
       description:
-        "Rebuild this arc’s history from original records, including unfinished and failed runs.",
+        "Read original history; another instrument shows HISTORICAL without replaying its assessment.",
       args: z.object({ arc }),
       run: ({ args }) => operation(() => inquiry.ledger({ arcId: args.arc })),
     })
