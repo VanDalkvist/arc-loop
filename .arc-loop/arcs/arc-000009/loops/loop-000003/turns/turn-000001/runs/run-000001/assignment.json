@@ -1,0 +1,19 @@
+{
+  "arcId": "arc-000009",
+  "checks": [
+    {
+      "criterion": "После явного отключения коробочки качества её tools недоступны при следующем обнаружении и вызове, а прежние и соседние инструменты остаются доступными.",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "336e3369b910adfa131336acaca441a3469c03befee56e992a3747d295f5e08e"
+  },
+  "loopId": "loop-000003",
+  "planSha256": "aa3cc32bf86dd78288a6489ac8fd9927755809ac458f8dcfd7bd4ffe4bbf7a2f",
+  "revision": "210fc75166b1e340985d3e996ca3b97e4f977c9d",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "Independent installed v0.16.0 micro-ISA draft guide, review or owner composition journey",
+  "turnId": "turn-000001"
+}

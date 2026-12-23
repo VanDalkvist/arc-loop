@@ -1,0 +1,19 @@
+{
+  "arcId": "arc-000009",
+  "checks": [
+    {
+      "criterion": "До записи арки агент получает из штатно обнаруженного guide практический способ составить один наблюдаемый исход, атомарные критерии с проверкой и явно выделенный fog.",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "336e3369b910adfa131336acaca441a3469c03befee56e992a3747d295f5e08e"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "487e176d546978f486a4878a8f82c6de47d41c2093c026fbc3ea6d6922efff80",
+  "revision": "210fc75166b1e340985d3e996ca3b97e4f977c9d",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "Independent installed v0.16.0 micro-ISA draft guide, review or owner composition journey",
+  "turnId": "turn-000001"
+}

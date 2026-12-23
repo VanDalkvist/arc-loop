@@ -1,0 +1,19 @@
+{
+  "arcId": "arc-000009",
+  "checks": [
+    {
+      "criterion": "По черновику с составным критерием inferential sensor возвращает привязанные к его ID вопросы для разделения независимо проверяемых исходов; агент уточняет критерии, объясняя, какой отдельный факт опровергает каждый.",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "336e3369b910adfa131336acaca441a3469c03befee56e992a3747d295f5e08e"
+  },
+  "loopId": "loop-000002",
+  "planSha256": "e5bf311c2e889eaef1ba24dc29e5a960ffeb3181648b2e53ca572d67eba65e67",
+  "revision": "210fc75166b1e340985d3e996ca3b97e4f977c9d",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "Independent installed v0.16.0 micro-ISA draft guide, review or owner composition journey",
+  "turnId": "turn-000001"
+}
