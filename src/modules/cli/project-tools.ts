@@ -2,6 +2,26 @@ import { Cli, Errors, z } from "incur";
 import { parse } from "../records/index.ts";
 import type { ProjectTools, ToolBinding } from "../project-tools/index.ts";
 
+// A JSON Schema default is documentation. Zod's importer normally materializes
+// it as an actual missing input. Remove it only from *schema nodes* when
+// projecting into Incur; a property literally named "default" is still data.
+function withoutTransportDefaults(schema: Record<string, unknown>): Record<string, unknown> {
+  const { default: _annotation, ...out } = schema;
+  const node = (v: unknown) => v && typeof v === "object" && !Array.isArray(v)
+    ? withoutTransportDefaults(v as Record<string, unknown>) : v;
+  for (const k of ["properties", "$defs"]) {
+    if (out[k] && typeof out[k] === "object") out[k] = Object.fromEntries(
+      Object.entries(out[k] as Record<string,unknown>).map(([name,value]) => [name,node(value)]));
+  }
+  for (const k of ["items","additionalProperties"]) if (k in out) out[k]=node(out[k]);
+  for (const k of ["anyOf","oneOf","allOf"]) if (Array.isArray(out[k])) out[k]=(out[k] as unknown[]).map(node);
+  return out;
+}
+/** Native Incur shape for discovery; runtime authority for tool inputs belongs to Effect. */
+export function presentToolInput(input: Record<string, unknown>) {
+  return z.fromJSONSchema(withoutTransportDefaults(input) as Parameters<typeof z.fromJSONSchema>[0]);
+}
+
 // The shell supplies JSON text; native agent clients supply a structured object.
 // The advertised package schema stays the single source of input fields.
 function jsonInput(shape: z.ZodType) {
@@ -49,7 +69,7 @@ export function createOwnerTools(tools: ProjectTools) {
     description: "Owner configuration of the current project's attached tools.",
   })
     .command("add", {
-      description: "Attach an installed package's tool to this project.",
+      description: "Attach an installed package's tool to this project. Inputs outside the portable schema profile are rejected before provider code loads.",
       args: packageArg,
       options: z.object({ tool, settings }),
       mcp: false,
@@ -103,7 +123,7 @@ export function createProjectCommands(tools: ProjectTools) {
   for (const binding of bindings) {
     let shape: z.ZodType;
     try {
-      shape = z.fromJSONSchema(binding.inputSchema as Parameters<typeof z.fromJSONSchema>[0]);
+      shape = presentToolInput(binding.inputSchema);
     } catch {
       // A schema not supported by the native transport is unavailable, not an untyped tool.
       continue;

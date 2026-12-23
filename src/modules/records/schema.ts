@@ -1,0 +1,148 @@
+import { Schema as S } from "effect";
+
+// Effect owns both the record types and the JSON wire contract. Schema patterns
+// use the Unicode flag so the native exporter includes the same constraint.
+const named = <T extends S.Top>(name: string, schema: T) =>
+  schema.annotate({ identifier: name });
+const text = named("text", S.String.check(S.isPattern(/\S/u)));
+const fixed = (pattern: RegExp, length: number) =>
+  S.String.check(S.isPattern(pattern), S.isBetweenLength(length, length));
+const arcId = named("arcId", fixed(/^arc-[0-9]{6}$/u, 10));
+const loopId = named("loopId", fixed(/^loop-[0-9]{6}$/u, 11));
+const turnId = named("turnId", fixed(/^turn-[0-9]{6}$/u, 11));
+const runId = named("runId", fixed(/^run-[0-9]{6}$/u, 10));
+const lessonId = named("lessonId", fixed(/^lesson-[0-9]{6}$/u, 13));
+const decisionId = named("decisionId", fixed(/^decision-[0-9]{6}$/u, 15));
+const checkId = named("checkId", fixed(/^check-[0-9]{4}$/u, 10));
+const digest = named("digest", fixed(/^[a-f0-9]{64}$/u, 64));
+const iscId = named("iscId", S.String.check(S.isPattern(/^ISC-[1-9][0-9]*$/u)));
+// The old wire format did not impose the safe-integer limit. A finite number
+// divisible by one preserves that JSON-integer domain without narrowing it.
+const count = S.Number.check(S.isFinite(), S.isMultipleOf(1), S.isGreaterThanOrEqualTo(0));
+const many = <T extends S.Top>(item: T) => S.Array(item).check(S.isMinLength(1));
+const uniqueMany = <T extends S.Top>(item: T) => many(item).check(S.isUnique());
+
+const arcKey = { arcId };
+const loopKey = { ...arcKey, loopId };
+const turnKey = { ...loopKey, turnId };
+const runKey = { ...turnKey, runId };
+const schema2 = { schemaVersion: S.Literal(2) };
+const schema3 = { schemaVersion: S.Literal(3) };
+
+const check = S.Struct({ id: checkId, criterion: text });
+const checks = named("checks", many(check));
+const proposalFields = {
+  ...schema2, ...turnKey, goal: text, observation: text, hypothesis: text,
+  alternative: text, intervention: text, falsifier: text, checks,
+  lessonRefs: S.optionalKey(uniqueMany(lessonId).annotate({
+    description: "Project lessons consulted for this turn. Referencing does not move a lesson or require following it.",
+  })),
+};
+const instrument = S.Struct({
+  sourceSha256: digest,
+  gitRevision: S.optionalKey(S.String.check(S.isPattern(/^[0-9a-f]{40}$/u))),
+});
+const observed = S.Struct({
+  id: S.String.check(S.isPattern(/^check-[0-9]{4}$/u)),
+  outcome: S.Literals(["PASS", "FAIL", "INCONCLUSIVE"]),
+  evidence: text, observed: text,
+});
+const notObserved = S.Struct({
+  id: S.String.check(S.isPattern(/^check-[0-9]{4}$/u)),
+  outcome: S.Literals(["BLOCKED", "NOT_RUN"]), reason: text,
+});
+const observation = S.Union([observed, notObserved], { mode: "oneOf" });
+const lessonSource = named("lessonSource", S.Union([
+  S.Struct({ kind: S.Literal("run"), ...runKey, resultSha256: digest }),
+  S.Struct({ kind: S.Literal("reference"), ref: S.String.check(
+    S.isPattern(/^[A-Za-z][A-Za-z0-9+.-]*:\S+$/u),
+  ).annotate({ description: "Durable authorized source locator (for example a Git permalink pinned to a commit). Stored verbatim; never fetched or certified by Arc Loop." }) }),
+], { mode: "oneOf" }));
+const arcCriterion = named("arcCriterion", S.Struct({ id: iscId, criterion: text }));
+const criteriaSource = named("criteriaSource", S.Union([
+  S.Struct({ kind: S.Literal("declared"), items: uniqueMany(arcCriterion) }),
+  S.Struct({
+    kind: S.Literal("turn"), loopId, turnId, planSha256: digest,
+    bindings: uniqueMany(S.Struct({ id: iscId, checkId })),
+  }),
+], { mode: "oneOf" }));
+const arcEvidence = named("arcEvidence", S.Struct({
+  criterionId: iscId, ...runKey, checkId, resultSha256: digest,
+}));
+
+export const idSchemas = {
+  arc: arcId, loop: loopId, turn: turnId, run: runId, lesson: lessonId, decision: decisionId,
+};
+export const recordSchemas = {
+  arc: named("arc", S.Struct({ ...schema2, ...arcKey, idealState: text })),
+  loop: named("loop", S.Struct({ ...schema2, ...loopKey, arcSha256: digest, question: text })),
+  proposal: named("proposal", S.Struct(proposalFields)),
+  plan: named("plan", S.Struct({ ...proposalFields, loopSha256: digest })),
+  assignment: named("assignment", S.Struct({
+    ...schema2, ...runKey, target: text, revision: text, planSha256: digest, checks,
+    instrument: S.optionalKey(instrument),
+  })),
+  observations: named("observations", S.Struct({
+    ...schema2, ...runKey, assignmentSha256: digest, checks: many(observation),
+  })),
+  result: named("result", S.Struct({
+    ...schema2, ...runKey, assignmentSha256: digest, observationsSha256: digest,
+    status: S.Literals(["FAILED", "INCOMPLETE", "SATISFIED"]),
+    counts: S.Struct({ PASS: count, FAIL: count, INCONCLUSIVE: count, BLOCKED: count, NOT_RUN: count }),
+    failedIds: S.Array(S.String.check(S.isPattern(/^check-[0-9]{4}$/u))).check(S.isUnique()),
+    unresolvedIds: S.Array(S.String.check(S.isPattern(/^check-[0-9]{4}$/u))).check(S.isUnique()),
+  })),
+  decision: named("decision", S.Struct({
+    ...schema2, ...runKey, resultSha256: digest, decisionId, decision: text, reason: text,
+  })),
+  lesson: named("lesson", S.Struct({
+    ...schema3, lessonId, statement: text, appliesWhen: text, reconsiderWhen: text, source: lessonSource,
+  })),
+  archive: named("archive", S.Struct({ ...schema3, lessonId, lessonSha256: digest, reason: text })),
+  arcCriteria: named("arcCriteria", S.Struct({ ...schema3, arcId, criteria: criteriaSource })),
+  arcAssessment: named("arcAssessment", S.Struct({
+    ...schema3, arcId, decisionId, verdict: S.Literals(["open", "not_reached", "reached"]),
+    summary: text, evidence: uniqueMany(arcEvidence),
+  })),
+};
+export type Records = { [K in keyof typeof recordSchemas]: typeof recordSchemas[K]["Type"] };
+export type Artifact = Exclude<keyof Records, "proposal">;
+export type IdKind = keyof typeof idSchemas;
+export type ArcKey = S.Struct.Type<typeof arcKey>;
+export type LoopKey = S.Struct.Type<typeof loopKey>;
+export type TurnKey = S.Struct.Type<typeof turnKey>;
+export type RunKey = S.Struct.Type<typeof runKey>;
+export type Arc = Records["arc"];
+export type Loop = Records["loop"];
+export type Check = typeof check.Type;
+export type Proposal = Records["proposal"];
+export type Plan = Records["plan"];
+export type Instrument = typeof instrument.Type;
+export type Assignment = Records["assignment"];
+export type Observation = typeof observation.Type;
+export type Observations = Records["observations"];
+export type Result = Records["result"];
+export type LessonSource = typeof lessonSource.Type;
+export type Lesson = Records["lesson"];
+export type Archive = Records["archive"];
+export type Decision = Records["decision"];
+export type ArcCriterion = typeof arcCriterion.Type;
+export type ArcCriteria = Records["arcCriteria"];
+export type ArcEvidence = typeof arcEvidence.Type;
+export type ArcAssessment = Records["arcAssessment"];
+
+export const recordEnvelope = S.Union(Object.values(recordSchemas), { mode: "oneOf" });
+
+export function portableRecordSchema() {
+  const doc = S.toJsonSchemaDocument(recordEnvelope, { onExcessProperty: "error" });
+  return {
+    $schema: "https://json-schema.org/draft/2020-12/schema" as const,
+    $id: "urn:arc-loop:records:3",
+    title: "Arc Loop inquiry records, project memory, arc intent and explicit outcome decisions",
+    $comment: "Generated from the Effect Schema in schema.ts. At the public root, exactly one current record shape must match. A command selects its specific definition before verifying provenance and cross-record facts.",
+    // The Effect exporter simplifies provably disjoint oneOf to anyOf; preserve
+    // the public root's explicit exactly-one contract. All members still derive
+    // from the native union, not a second list of record kinds.
+    oneOf: doc.schema.oneOf ?? doc.schema.anyOf, $defs: doc.definitions,
+  };
+}

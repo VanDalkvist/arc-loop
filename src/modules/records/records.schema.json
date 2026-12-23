@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:arc-loop:records:3",
   "title": "Arc Loop inquiry records, project memory, arc intent and explicit outcome decisions",
-  "$comment": "At the public root, exactly one current record shape must match. A command selects its specific definition before verifying provenance and cross-record facts.",
+  "$comment": "Generated from the Effect Schema in schema.ts. At the public root, exactly one current record shape must match. A command selects its specific definition before verifying provenance and cross-record facts.",
   "oneOf": [
     {
       "$ref": "#/$defs/arc"
@@ -45,104 +45,56 @@
     "arcId": {
       "type": "string",
       "pattern": "^arc-[0-9]{6}$",
-      "minLength": 10,
+      "minLength": 5,
       "maxLength": 10
-    },
-    "loopId": {
-      "type": "string",
-      "pattern": "^loop-[0-9]{6}$",
-      "minLength": 11,
-      "maxLength": 11
-    },
-    "turnId": {
-      "type": "string",
-      "pattern": "^turn-[0-9]{6}$",
-      "minLength": 11,
-      "maxLength": 11
-    },
-    "runId": {
-      "type": "string",
-      "pattern": "^run-[0-9]{6}$",
-      "minLength": 10,
-      "maxLength": 10
-    },
-    "checkId": {
-      "type": "string",
-      "pattern": "^check-[0-9]{4}$",
-      "minLength": 10,
-      "maxLength": 10
-    },
-    "lessonId": {
-      "type": "string",
-      "pattern": "^lesson-[0-9]{6}$",
-      "minLength": 13,
-      "maxLength": 13
-    },
-    "digest": {
-      "type": "string",
-      "pattern": "^[a-f0-9]{64}$",
-      "minLength": 64,
-      "maxLength": 64
     },
     "text": {
       "type": "string",
       "pattern": "\\S"
     },
-    "checks": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "id",
-          "criterion"
-        ],
-        "properties": {
-          "id": {
-            "$ref": "#/$defs/checkId"
-          },
-          "criterion": {
-            "type": "string",
-            "pattern": "\\S"
-          }
-        }
-      }
-    },
     "arc": {
       "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "schemaVersion",
-        "arcId",
-        "idealState"
-      ],
       "properties": {
         "schemaVersion": {
-          "const": 2
+          "type": "number",
+          "enum": [
+            2
+          ]
         },
         "arcId": {
           "$ref": "#/$defs/arcId"
         },
         "idealState": {
-          "type": "string",
-          "pattern": "\\S"
+          "$ref": "#/$defs/text"
         }
-      }
-    },
-    "loop": {
-      "type": "object",
-      "additionalProperties": false,
+      },
       "required": [
         "schemaVersion",
         "arcId",
-        "loopId",
-        "arcSha256",
-        "question"
+        "idealState"
       ],
+      "additionalProperties": false
+    },
+    "loopId": {
+      "type": "string",
+      "pattern": "^loop-[0-9]{6}$",
+      "minLength": 6,
+      "maxLength": 11
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "minLength": 32,
+      "maxLength": 64
+    },
+    "loop": {
+      "type": "object",
       "properties": {
         "schemaVersion": {
-          "const": 2
+          "type": "number",
+          "enum": [
+            2
+          ]
         },
         "arcId": {
           "$ref": "#/$defs/arcId"
@@ -154,14 +106,105 @@
           "$ref": "#/$defs/digest"
         },
         "question": {
-          "type": "string",
-          "pattern": "\\S"
+          "$ref": "#/$defs/text"
         }
-      }
+      },
+      "required": [
+        "schemaVersion",
+        "arcId",
+        "loopId",
+        "arcSha256",
+        "question"
+      ],
+      "additionalProperties": false
+    },
+    "turnId": {
+      "type": "string",
+      "pattern": "^turn-[0-9]{6}$",
+      "minLength": 6,
+      "maxLength": 11
+    },
+    "checkId": {
+      "type": "string",
+      "pattern": "^check-[0-9]{4}$",
+      "minLength": 5,
+      "maxLength": 10
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/checkId"
+          },
+          "criterion": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "required": [
+          "id",
+          "criterion"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "lessonId": {
+      "type": "string",
+      "pattern": "^lesson-[0-9]{6}$",
+      "minLength": 7,
+      "maxLength": 13
     },
     "proposal": {
       "type": "object",
-      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "enum": [
+            2
+          ]
+        },
+        "arcId": {
+          "$ref": "#/$defs/arcId"
+        },
+        "loopId": {
+          "$ref": "#/$defs/loopId"
+        },
+        "turnId": {
+          "$ref": "#/$defs/turnId"
+        },
+        "goal": {
+          "$ref": "#/$defs/text"
+        },
+        "observation": {
+          "$ref": "#/$defs/text"
+        },
+        "hypothesis": {
+          "$ref": "#/$defs/text"
+        },
+        "alternative": {
+          "$ref": "#/$defs/text"
+        },
+        "intervention": {
+          "$ref": "#/$defs/text"
+        },
+        "falsifier": {
+          "$ref": "#/$defs/text"
+        },
+        "checks": {
+          "$ref": "#/$defs/checks"
+        },
+        "lessonRefs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lessonId"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Project lessons consulted for this turn. Referencing does not move a lesson or require following it."
+        }
+      },
       "required": [
         "schemaVersion",
         "arcId",
@@ -175,9 +218,16 @@
         "falsifier",
         "checks"
       ],
+      "additionalProperties": false
+    },
+    "plan": {
+      "type": "object",
       "properties": {
         "schemaVersion": {
-          "const": 2
+          "type": "number",
+          "enum": [
+            2
+          ]
         },
         "arcId": {
           "$ref": "#/$defs/arcId"
@@ -189,46 +239,39 @@
           "$ref": "#/$defs/turnId"
         },
         "goal": {
-          "type": "string",
-          "pattern": "\\S"
+          "$ref": "#/$defs/text"
         },
         "observation": {
-          "type": "string",
-          "pattern": "\\S"
+          "$ref": "#/$defs/text"
         },
         "hypothesis": {
-          "type": "string",
-          "pattern": "\\S"
+          "$ref": "#/$defs/text"
         },
         "alternative": {
-          "type": "string",
-          "pattern": "\\S"
+          "$ref": "#/$defs/text"
         },
         "intervention": {
-          "type": "string",
-          "pattern": "\\S"
+          "$ref": "#/$defs/text"
         },
         "falsifier": {
-          "type": "string",
-          "pattern": "\\S"
+          "$ref": "#/$defs/text"
         },
         "checks": {
           "$ref": "#/$defs/checks"
         },
         "lessonRefs": {
           "type": "array",
-          "minItems": 1,
-          "uniqueItems": true,
           "items": {
             "$ref": "#/$defs/lessonId"
           },
+          "minItems": 1,
+          "uniqueItems": true,
           "description": "Project lessons consulted for this turn. Referencing does not move a lesson or require following it."
+        },
+        "loopSha256": {
+          "$ref": "#/$defs/digest"
         }
-      }
-    },
-    "plan": {
-      "type": "object",
-      "additionalProperties": false,
+      },
       "required": [
         "schemaVersion",
         "arcId",
@@ -243,77 +286,22 @@
         "checks",
         "loopSha256"
       ],
-      "properties": {
-        "schemaVersion": {
-          "const": 2
-        },
-        "arcId": {
-          "$ref": "#/$defs/arcId"
-        },
-        "loopId": {
-          "$ref": "#/$defs/loopId"
-        },
-        "turnId": {
-          "$ref": "#/$defs/turnId"
-        },
-        "goal": {
-          "type": "string",
-          "pattern": "\\S"
-        },
-        "observation": {
-          "type": "string",
-          "pattern": "\\S"
-        },
-        "hypothesis": {
-          "type": "string",
-          "pattern": "\\S"
-        },
-        "alternative": {
-          "type": "string",
-          "pattern": "\\S"
-        },
-        "intervention": {
-          "type": "string",
-          "pattern": "\\S"
-        },
-        "falsifier": {
-          "type": "string",
-          "pattern": "\\S"
-        },
-        "checks": {
-          "$ref": "#/$defs/checks"
-        },
-        "loopSha256": {
-          "$ref": "#/$defs/digest"
-        },
-        "lessonRefs": {
-          "type": "array",
-          "minItems": 1,
-          "uniqueItems": true,
-          "items": {
-            "$ref": "#/$defs/lessonId"
-          },
-          "description": "Project lessons consulted for this turn. Referencing does not move a lesson or require following it."
-        }
-      }
+      "additionalProperties": false
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^run-[0-9]{6}$",
+      "minLength": 5,
+      "maxLength": 10
     },
     "assignment": {
       "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "schemaVersion",
-        "arcId",
-        "loopId",
-        "turnId",
-        "runId",
-        "target",
-        "revision",
-        "planSha256",
-        "checks"
-      ],
       "properties": {
         "schemaVersion": {
-          "const": 2
+          "type": "number",
+          "enum": [
+            2
+          ]
         },
         "arcId": {
           "$ref": "#/$defs/arcId"
@@ -328,12 +316,10 @@
           "$ref": "#/$defs/runId"
         },
         "target": {
-          "type": "string",
-          "pattern": "\\S"
+          "$ref": "#/$defs/text"
         },
         "revision": {
-          "type": "string",
-          "pattern": "\\S"
+          "$ref": "#/$defs/text"
         },
         "planSha256": {
           "$ref": "#/$defs/digest"
@@ -343,10 +329,6 @@
         },
         "instrument": {
           "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "sourceSha256"
-          ],
           "properties": {
             "sourceSha256": {
               "$ref": "#/$defs/digest"
@@ -355,25 +337,34 @@
               "type": "string",
               "pattern": "^[0-9a-f]{40}$"
             }
-          }
+          },
+          "required": [
+            "sourceSha256"
+          ],
+          "additionalProperties": false
         }
-      }
-    },
-    "observations": {
-      "type": "object",
-      "additionalProperties": false,
+      },
       "required": [
         "schemaVersion",
         "arcId",
         "loopId",
         "turnId",
         "runId",
-        "assignmentSha256",
+        "target",
+        "revision",
+        "planSha256",
         "checks"
       ],
+      "additionalProperties": false
+    },
+    "observations": {
+      "type": "object",
       "properties": {
         "schemaVersion": {
-          "const": 2
+          "type": "number",
+          "enum": [
+            2
+          ]
         },
         "arcId": {
           "$ref": "#/$defs/arcId"
@@ -392,24 +383,17 @@
         },
         "checks": {
           "type": "array",
-          "minItems": 1,
           "items": {
             "oneOf": [
               {
                 "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "id",
-                  "outcome",
-                  "evidence",
-                  "observed"
-                ],
                 "properties": {
                   "id": {
                     "type": "string",
                     "pattern": "^check-[0-9]{4}$"
                   },
                   "outcome": {
+                    "type": "string",
                     "enum": [
                       "PASS",
                       "FAIL",
@@ -417,48 +401,50 @@
                     ]
                   },
                   "evidence": {
-                    "type": "string",
-                    "pattern": "\\S"
+                    "$ref": "#/$defs/text"
                   },
                   "observed": {
-                    "type": "string",
-                    "pattern": "\\S"
+                    "$ref": "#/$defs/text"
                   }
-                }
-              },
-              {
-                "type": "object",
-                "additionalProperties": false,
+                },
                 "required": [
                   "id",
                   "outcome",
-                  "reason"
+                  "evidence",
+                  "observed"
                 ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
                 "properties": {
                   "id": {
                     "type": "string",
                     "pattern": "^check-[0-9]{4}$"
                   },
                   "outcome": {
+                    "type": "string",
                     "enum": [
                       "BLOCKED",
                       "NOT_RUN"
                     ]
                   },
                   "reason": {
-                    "type": "string",
-                    "pattern": "\\S"
+                    "$ref": "#/$defs/text"
                   }
-                }
+                },
+                "required": [
+                  "id",
+                  "outcome",
+                  "reason"
+                ],
+                "additionalProperties": false
               }
             ]
-          }
+          },
+          "minItems": 1
         }
-      }
-    },
-    "result": {
-      "type": "object",
-      "additionalProperties": false,
+      },
       "required": [
         "schemaVersion",
         "arcId",
@@ -466,15 +452,18 @@
         "turnId",
         "runId",
         "assignmentSha256",
-        "observationsSha256",
-        "status",
-        "counts",
-        "failedIds",
-        "unresolvedIds"
+        "checks"
       ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
       "properties": {
         "schemaVersion": {
-          "const": 2
+          "type": "number",
+          "enum": [
+            2
+          ]
         },
         "arcId": {
           "$ref": "#/$defs/arcId"
@@ -495,6 +484,7 @@
           "$ref": "#/$defs/digest"
         },
         "status": {
+          "type": "string",
           "enum": [
             "FAILED",
             "INCOMPLETE",
@@ -503,7 +493,33 @@
         },
         "counts": {
           "type": "object",
-          "additionalProperties": false,
+          "properties": {
+            "PASS": {
+              "type": "number",
+              "multipleOf": 1,
+              "minimum": 0
+            },
+            "FAIL": {
+              "type": "number",
+              "multipleOf": 1,
+              "minimum": 0
+            },
+            "INCONCLUSIVE": {
+              "type": "number",
+              "multipleOf": 1,
+              "minimum": 0
+            },
+            "BLOCKED": {
+              "type": "number",
+              "multipleOf": 1,
+              "minimum": 0
+            },
+            "NOT_RUN": {
+              "type": "number",
+              "multipleOf": 1,
+              "minimum": 0
+            }
+          },
           "required": [
             "PASS",
             "FAIL",
@@ -511,28 +527,7 @@
             "BLOCKED",
             "NOT_RUN"
           ],
-          "properties": {
-            "PASS": {
-              "type": "integer",
-              "minimum": 0
-            },
-            "FAIL": {
-              "type": "integer",
-              "minimum": 0
-            },
-            "INCONCLUSIVE": {
-              "type": "integer",
-              "minimum": 0
-            },
-            "BLOCKED": {
-              "type": "integer",
-              "minimum": 0
-            },
-            "NOT_RUN": {
-              "type": "integer",
-              "minimum": 0
-            }
-          }
+          "additionalProperties": false
         },
         "failedIds": {
           "type": "array",
@@ -550,63 +545,36 @@
           },
           "uniqueItems": true
         }
-      }
-    },
-    "lesson": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "schemaVersion",
-        "lessonId",
-        "statement",
-        "appliesWhen",
-        "reconsiderWhen",
-        "source"
-      ],
-      "properties": {
-        "schemaVersion": {
-          "const": 3
-        },
-        "lessonId": {
-          "$ref": "#/$defs/lessonId"
-        },
-        "statement": {
-          "$ref": "#/$defs/text"
-        },
-        "appliesWhen": {
-          "$ref": "#/$defs/text"
-        },
-        "reconsiderWhen": {
-          "$ref": "#/$defs/text"
-        },
-        "source": {
-          "$ref": "#/$defs/lessonSource"
-        }
-      }
-    },
-    "decisionId": {
-      "type": "string",
-      "pattern": "^decision-[0-9]{6}$",
-      "minLength": 15,
-      "maxLength": 15
-    },
-    "decision": {
-      "type": "object",
-      "additionalProperties": false,
+      },
       "required": [
         "schemaVersion",
         "arcId",
         "loopId",
         "turnId",
         "runId",
-        "resultSha256",
-        "decisionId",
-        "decision",
-        "reason"
+        "assignmentSha256",
+        "observationsSha256",
+        "status",
+        "counts",
+        "failedIds",
+        "unresolvedIds"
       ],
+      "additionalProperties": false
+    },
+    "decisionId": {
+      "type": "string",
+      "pattern": "^decision-[0-9]{6}$",
+      "minLength": 8,
+      "maxLength": 15
+    },
+    "decision": {
+      "type": "object",
       "properties": {
         "schemaVersion": {
-          "const": 2
+          "type": "number",
+          "enum": [
+            2
+          ]
         },
         "arcId": {
           "$ref": "#/$defs/arcId"
@@ -632,24 +600,30 @@
         "reason": {
           "$ref": "#/$defs/text"
         }
-      }
+      },
+      "required": [
+        "schemaVersion",
+        "arcId",
+        "loopId",
+        "turnId",
+        "runId",
+        "resultSha256",
+        "decisionId",
+        "decision",
+        "reason"
+      ],
+      "additionalProperties": false
     },
     "lessonSource": {
-      "oneOf": [
+      "anyOf": [
         {
           "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "arcId",
-            "loopId",
-            "turnId",
-            "runId",
-            "resultSha256"
-          ],
           "properties": {
             "kind": {
-              "const": "run"
+              "type": "string",
+              "enum": [
+                "run"
+              ]
             },
             "arcId": {
               "$ref": "#/$defs/arcId"
@@ -666,40 +640,83 @@
             "resultSha256": {
               "$ref": "#/$defs/digest"
             }
-          }
+          },
+          "required": [
+            "kind",
+            "arcId",
+            "loopId",
+            "turnId",
+            "runId",
+            "resultSha256"
+          ],
+          "additionalProperties": false
         },
         {
           "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "ref"
-          ],
           "properties": {
             "kind": {
-              "const": "reference"
+              "type": "string",
+              "enum": [
+                "reference"
+              ]
             },
             "ref": {
               "type": "string",
               "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$",
               "description": "Durable authorized source locator (for example a Git permalink pinned to a commit). Stored verbatim; never fetched or certified by Arc Loop."
             }
-          }
+          },
+          "required": [
+            "kind",
+            "ref"
+          ],
+          "additionalProperties": false
         }
       ]
     },
-    "archive": {
+    "lesson": {
       "type": "object",
-      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "enum": [
+            3
+          ]
+        },
+        "lessonId": {
+          "$ref": "#/$defs/lessonId"
+        },
+        "statement": {
+          "$ref": "#/$defs/text"
+        },
+        "appliesWhen": {
+          "$ref": "#/$defs/text"
+        },
+        "reconsiderWhen": {
+          "$ref": "#/$defs/text"
+        },
+        "source": {
+          "$ref": "#/$defs/lessonSource"
+        }
+      },
       "required": [
         "schemaVersion",
         "lessonId",
-        "lessonSha256",
-        "reason"
+        "statement",
+        "appliesWhen",
+        "reconsiderWhen",
+        "source"
       ],
+      "additionalProperties": false
+    },
+    "archive": {
+      "type": "object",
       "properties": {
         "schemaVersion": {
-          "const": 3
+          "type": "number",
+          "enum": [
+            3
+          ]
         },
         "lessonId": {
           "$ref": "#/$defs/lessonId"
@@ -710,7 +727,14 @@
         "reason": {
           "$ref": "#/$defs/text"
         }
-      }
+      },
+      "required": [
+        "schemaVersion",
+        "lessonId",
+        "lessonSha256",
+        "reason"
+      ],
+      "additionalProperties": false
     },
     "iscId": {
       "type": "string",
@@ -718,11 +742,6 @@
     },
     "arcCriterion": {
       "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "criterion"
-      ],
       "properties": {
         "id": {
           "$ref": "#/$defs/iscId"
@@ -730,44 +749,47 @@
         "criterion": {
           "$ref": "#/$defs/text"
         }
-      }
+      },
+      "required": [
+        "id",
+        "criterion"
+      ],
+      "additionalProperties": false
     },
     "criteriaSource": {
-      "oneOf": [
+      "anyOf": [
         {
           "type": "object",
-          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "declared"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/arcCriterion"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
           "required": [
             "kind",
             "items"
           ],
-          "properties": {
-            "kind": {
-              "const": "declared"
-            },
-            "items": {
-              "type": "array",
-              "minItems": 1,
-              "uniqueItems": true,
-              "items": {
-                "$ref": "#/$defs/arcCriterion"
-              }
-            }
-          }
+          "additionalProperties": false
         },
         {
           "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "kind",
-            "loopId",
-            "turnId",
-            "planSha256",
-            "bindings"
-          ],
           "properties": {
             "kind": {
-              "const": "turn"
+              "type": "string",
+              "enum": [
+                "turn"
+              ]
             },
             "loopId": {
               "$ref": "#/$defs/loopId"
@@ -780,15 +802,8 @@
             },
             "bindings": {
               "type": "array",
-              "minItems": 1,
-              "uniqueItems": true,
               "items": {
                 "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "id",
-                  "checkId"
-                ],
                 "properties": {
                   "id": {
                     "$ref": "#/$defs/iscId"
@@ -796,24 +811,36 @@
                   "checkId": {
                     "$ref": "#/$defs/checkId"
                   }
-                }
-              }
+                },
+                "required": [
+                  "id",
+                  "checkId"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "uniqueItems": true
             }
-          }
+          },
+          "required": [
+            "kind",
+            "loopId",
+            "turnId",
+            "planSha256",
+            "bindings"
+          ],
+          "additionalProperties": false
         }
       ]
     },
     "arcCriteria": {
       "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "schemaVersion",
-        "arcId",
-        "criteria"
-      ],
       "properties": {
         "schemaVersion": {
-          "const": 3
+          "type": "number",
+          "enum": [
+            3
+          ]
         },
         "arcId": {
           "$ref": "#/$defs/arcId"
@@ -821,20 +848,16 @@
         "criteria": {
           "$ref": "#/$defs/criteriaSource"
         }
-      }
+      },
+      "required": [
+        "schemaVersion",
+        "arcId",
+        "criteria"
+      ],
+      "additionalProperties": false
     },
     "arcEvidence": {
       "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "criterionId",
-        "arcId",
-        "loopId",
-        "turnId",
-        "runId",
-        "checkId",
-        "resultSha256"
-      ],
       "properties": {
         "criterionId": {
           "$ref": "#/$defs/iscId"
@@ -857,22 +880,26 @@
         "resultSha256": {
           "$ref": "#/$defs/digest"
         }
-      }
+      },
+      "required": [
+        "criterionId",
+        "arcId",
+        "loopId",
+        "turnId",
+        "runId",
+        "checkId",
+        "resultSha256"
+      ],
+      "additionalProperties": false
     },
     "arcAssessment": {
       "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "schemaVersion",
-        "arcId",
-        "decisionId",
-        "verdict",
-        "summary",
-        "evidence"
-      ],
       "properties": {
         "schemaVersion": {
-          "const": 3
+          "type": "number",
+          "enum": [
+            3
+          ]
         },
         "arcId": {
           "$ref": "#/$defs/arcId"
@@ -881,6 +908,7 @@
           "$ref": "#/$defs/decisionId"
         },
         "verdict": {
+          "type": "string",
           "enum": [
             "open",
             "not_reached",
@@ -892,13 +920,22 @@
         },
         "evidence": {
           "type": "array",
-          "minItems": 1,
-          "uniqueItems": true,
           "items": {
             "$ref": "#/$defs/arcEvidence"
-          }
+          },
+          "minItems": 1,
+          "uniqueItems": true
         }
-      }
+      },
+      "required": [
+        "schemaVersion",
+        "arcId",
+        "decisionId",
+        "verdict",
+        "summary",
+        "evidence"
+      ],
+      "additionalProperties": false
     }
   }
 }

@@ -61,3 +61,6 @@ export const toolManifestJsonSchema: JsonSchema.JsonSchema = {
   ...document.schema,
   ...(Object.keys(document.definitions).length ? { $defs: document.definitions } : {}),
 };
+
+// Public author preflight and host execution share the same data-only input contract.
+export { compileToolInputSchema } from "./input-schema.ts";

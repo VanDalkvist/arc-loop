@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
 import { createCli } from "../modules/cli/index.ts";
-import { createOwnerTools, createProjectCommands } from "../modules/cli/project-tools.ts";
+import { createOwnerTools, createProjectCommands, presentToolInput } from "../modules/cli/project-tools.ts";
 import { createProjectTools } from "../modules/project-tools/index.ts";
 import { openStore } from "../modules/artifact-store/index.ts";
 import { createInquiry } from "../modules/inquiry/index.ts";
@@ -40,7 +40,7 @@ const cli = createCli({
     if (shellExitPolicy && result.status !== "SATISFIED") process.exitCode = 1;
   },
 });
-const projectTools = createProjectTools(process.cwd());
+const projectTools = createProjectTools(process.cwd(), { presentInputSchema: presentToolInput });
 const projectCommands = skillCommand ? undefined : createProjectCommands(projectTools);
 if (projectCommands) cli.command(projectCommands);
 

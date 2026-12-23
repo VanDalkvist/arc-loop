@@ -1,12 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { Schema } from "effect";
-import { Ajv2020 } from "ajv/dist/2020.js";
+import { JsonSchema, Schema, SchemaRepresentation } from "effect";
 import { z } from "incur";
 import {
   ToolRole, ToolExecution, ToolDescriptor, ToolManifest, ToolContext,
   type ToolHandler, type ToolInputSchema, decodeToolManifest, toolManifestJsonSchema,
 } from "./index.ts";
+
+const fromPortable = (document: JsonSchema.JsonSchema) => {
+  const schema = SchemaRepresentation.fromJsonSchemaDocument(JsonSchema.fromSchemaDraft2020_12(document), {patterns:"apply"});
+  const decode = Schema.decodeUnknownResult(Schema.make<Schema.Codec<unknown>>(schema.ast), {onExcessProperty:"error"});
+  return (value: unknown) => decode(value)._tag === "Success";
+};
 
 const inputSchema: ToolInputSchema = {
   type: "object",
@@ -63,10 +68,9 @@ test("strict Effect manifest, published JSON and native Zod roundtrip agree on c
   ];
   const json = JSON.parse(JSON.stringify(toolManifestJsonSchema));
   assert.equal(json.$schema, "https://json-schema.org/draft/2020-12/schema");
-  const ajv = new Ajv2020({ strict: true, addUsedSchema: false });
-  const emitted = ajv.compile(json);
+  const emitted = fromPortable(json);
   const converted = z.fromJSONSchema(json);
-  const roundtrip = ajv.compile(z.toJSONSchema(converted, { io: "input" }));
+  const roundtrip = fromPortable(z.toJSONSchema(converted, { io: "input" }));
   const standard = Schema.toStandardSchemaV1(ToolManifest, { parseOptions: { onExcessProperty: "error" } });
   for (const [label, value, expected] of cases) {
     let effect = true;
@@ -80,11 +84,10 @@ test("strict Effect manifest, published JSON and native Zod roundtrip agree on c
 });
 
 test("representation caveat: unsupported refinements are not advertised as exact wire constraints", () => {
-  const ajv = new Ajv2020({ strict: true });
   const noUnicode = Schema.String.check(Schema.isPattern(/^AP-[0-9]{3}$/));
   assert.throws(() => Schema.decodeUnknownSync(noUnicode)("wrong"));
-  assert.equal(ajv.compile(Schema.toJsonSchemaDocument(noUnicode).schema)("wrong"), true);
+  assert.equal(fromPortable(Schema.toJsonSchemaDocument(noUnicode).schema)("wrong"), true);
   const utf16Length = Schema.String.check(Schema.isMinLength(2));
   assert.throws(() => Schema.decodeUnknownSync(utf16Length)("x"));
-  assert.equal(ajv.compile(Schema.toJsonSchemaDocument(utf16Length).schema)("x"), true);
+  assert.equal(fromPortable(Schema.toJsonSchemaDocument(utf16Length).schema)("x"), true);
 });

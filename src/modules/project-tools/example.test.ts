@@ -1,3 +1,4 @@
+import { presentToolInput } from "../cli/project-tools.ts";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -15,7 +16,7 @@ test("the public sample supplies three callable roles without linking any of the
   mkdirSync(join(root, "rules", "example"), { recursive: true });
   writeFileSync(join(root, "index.json"), JSON.stringify({ rules: [{ id: "AP-999", status: "reserved", path: primary }] }));
   writeFileSync(join(root, primary), '---\n{"id":"AP-999","status":"reserved"}\n---\nFixture rule.\n');
-  const project = createProjectTools(root);
+  const project = createProjectTools(root, { presentInputSchema: presentToolInput });
   project.add(name);
   const byRole = (role: string) => project.available().find(x => x.role === role)!;
   const rule = "AP-999";

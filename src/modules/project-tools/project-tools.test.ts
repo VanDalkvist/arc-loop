@@ -1,3 +1,4 @@
+import { presentToolInput } from "../cli/project-tools.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -33,7 +34,7 @@ function fixture(t: { after: (fn: () => void) => void }) {
 }
 
 test("a package supplies multiple independent roles without loading provider code in discovery", async t => {
-  const dir = fixture(t), pkg = provider(dir,"toolbox"), core = createProjectTools(dir);
+  const dir = fixture(t), pkg = provider(dir,"toolbox"), core = createProjectTools(dir, { presentInputSchema: presentToolInput });
   const added = core.add("toolbox", undefined, { scale: 2 });
   assert.equal(added.length, 2);
   assert.deepEqual(core.available().map(b => [b.id,b.role,b.execution]), [["guide-a","guide","inferential"],["sensor-a","sensor","computational"]]);
@@ -57,7 +58,7 @@ test("a package supplies multiple independent roles without loading provider cod
 });
 
 test("archive persists the pinned revision and its reason, while a new revision may be connected", async t => {
-  const dir = fixture(t), pkg = provider(dir,"toolbox",[tool("guide-a","guide")]), core = createProjectTools(dir);
+  const dir = fixture(t), pkg = provider(dir,"toolbox",[tool("guide-a","guide")]), core = createProjectTools(dir, { presentInputSchema: presentToolInput });
   core.add("toolbox","guide-a");
   const [old] = core.available();
   await core.invoke(old,{value:1});
@@ -80,7 +81,7 @@ test("archive persists the pinned revision and its reason, while a new revision 
 
 test("collisions, package names, pin mismatch, missing entry and writer lock are explicit and isolated", async t => {
   const dir = fixture(t), pkg = provider(dir,"toolbox"), other = provider(dir,"other",[tool("other-gate","gate")]), collision = provider(dir,"collision",[tool("guide-a","guide")]);
-  const core = createProjectTools(dir), conf = join(dir,"arc-loop.tools.json");
+  const core = createProjectTools(dir, { presentInputSchema: presentToolInput }), conf = join(dir,"arc-loop.tools.json");
   assert.throws(() => core.add("../toolbox"), /EXPECTED_INSTALLED_PACKAGE_NAME/);
   assert.throws(() => core.add("https://example.test/x"), /EXPECTED_INSTALLED_PACKAGE_NAME/);
   core.add("toolbox");
@@ -108,7 +109,7 @@ test("collisions, package names, pin mismatch, missing entry and writer lock are
 });
 
 test("malformed schemas and JSON Schema constructs unsupported by the native adapter fail explicitly", t => {
-  const dir = fixture(t), core = createProjectTools(dir);
+  const dir = fixture(t), core = createProjectTools(dir, { presentInputSchema: presentToolInput });
   const pkg = provider(dir,"toolbox",[tool("guide-a","guide")]);
   const base = tool("guide-a","guide");
   json(join(pkg,"catalog.json"),{tools:[{...base,inputSchema:{type:"object",properties:{value:{type:"not-a-json-schema-type"}}}}]});
@@ -121,7 +122,7 @@ test("malformed schemas and JSON Schema constructs unsupported by the native ada
 });
 
 test("host retains strict historical config validation and invokes the original JSON payload without transport defaults", async t => {
-  const dir = fixture(t), pkg = provider(dir,"toolbox",[tool("guide-a","guide")]), core = createProjectTools(dir);
+  const dir = fixture(t), pkg = provider(dir,"toolbox",[tool("guide-a","guide")]), core = createProjectTools(dir, { presentInputSchema: presentToolInput });
   const conf = join(dir,"arc-loop.tools.json");
   json(join(pkg,"catalog.json"),{tools:[{
     ...tool("guide-a","guide"), purpose:"  A guide  ",

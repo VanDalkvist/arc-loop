@@ -3,10 +3,8 @@ import { closeSync, fsyncSync, lstatSync, openSync, readFileSync, realpathSync, 
 import { createRequire } from "node:module";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
-import { Ajv2020 } from "ajv/dist/2020.js";
 import { Schema } from "effect";
-import { z } from "incur";
-import { ToolDescriptorFields, ToolId, decodeToolManifest } from "../tool-sdk/index.ts";
+import { ToolDescriptorFields, ToolId, compileToolInputSchema, decodeToolManifest } from "../tool-sdk/index.ts";
 
 type JsonObject = Record<string, unknown>;
 const PackageName = Schema.String.check(Schema.isPattern(/^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/u));
@@ -31,7 +29,6 @@ type Provider = { binding: ToolBinding; target: string; exportName: string };
 type Config = { schemaVersion: (typeof ConfigSchema.Type)["schemaVersion"]; connections: Connection[] };
 const decodeConfig = Schema.decodeUnknownSync(ConfigSchema, { onExcessProperty: "error" });
 const decodeJsonObject = Schema.decodeUnknownSync(Schema.JsonObject, { onExcessProperty: "error" });
-const validator = new Ajv2020({ strict: false, addUsedSchema: false });
 const fail = (code: string): never => { throw Error(code); };
 const hash = (bytes: Uint8Array | string) => createHash("sha256").update(bytes).digest("hex");
 const message = (error: unknown) => error instanceof Error ? error.message : String(error);
@@ -50,20 +47,19 @@ const toolBinding = (row: ToolBinding): ToolBinding => ({
 function validPackage(packageName: string) {
   if (!Schema.is(PackageName)(packageName)) fail("EXPECTED_INSTALLED_PACKAGE_NAME");
 }
-function validSchema(inputSchema: JsonObject) {
-  if (inputSchema.type !== "object" || !validator.validateSchema(inputSchema))
-    fail("INVALID_PROVIDER_INPUT_SCHEMA");
-  try {
-    // The advertised JSON Schema is authoritative for runtime values. Incur uses Zod
-    // for native transport discovery; reject unsupported schemas at attachment.
-    z.fromJSONSchema(inputSchema);
-    return validator.compile(inputSchema);
-  } catch { return fail("INVALID_PROVIDER_INPUT_SCHEMA"); }
+type CheckTransport = (inputSchema: JsonObject) => unknown;
+function validSchema(inputSchema: JsonObject, checkTransport: CheckTransport) {
+  const validate = compileToolInputSchema(inputSchema);
+  // Admission also requires the declared schema to be presentable by Incur.
+  // This is transport compatibility; runtime input authority belongs to Effect.
+  try { checkTransport(inputSchema); }
+  catch (cause) { return fail("INVALID_PROVIDER_INPUT_SCHEMA: unsupported by the Incur transport: " + message(cause)); }
+  return validate;
 }
 
 // Native package exports resolution is anchored to the consumer project. The explicit local
 // installation and realpath check prevent ancestor/global or arbitrary file resolution.
-function describe(projectDir: string, packageName: string, toolId?: string): Provider[] {
+function describe(projectDir: string, checkTransport: CheckTransport, packageName: string, toolId?: string): Provider[] {
   validPackage(packageName);
   const require = createRequire(join(projectDir, "package.json"));
   const packageRoot = realpathSync(join(projectDir, "node_modules", packageName));
@@ -93,7 +89,7 @@ function describe(projectDir: string, packageName: string, toolId?: string): Pro
     ids.add(d.id);
   }
   return parsed.tools.filter(d => toolId === undefined || d.id === toolId).map(d => {
-    validSchema(d.inputSchema);
+    validSchema(d.inputSchema, checkTransport);
     const target = inside(d.entry.slice(2));
     const extension = extname(target);
     // ESM named exports only. The revision-specific import URL can then distinguish
@@ -129,7 +125,7 @@ function inspectError(error: unknown): string {
     ? "PROVIDER_NOT_INSTALLED" : message(error);
 }
 
-export function createProjectTools(projectDir: string) {
+export function createProjectTools(projectDir: string, { presentInputSchema }: { presentInputSchema: CheckTransport }) {
   const root = resolve(projectDir);
   const file = join(root, "arc-loop.tools.json");
   const lock = file + ".lock";
@@ -195,7 +191,7 @@ export function createProjectTools(projectDir: string) {
     return current;
   }
   function checked(row: Connection): Provider {
-    const provider = describe(root, row.package, row.id)[0];
+    const provider = describe(root, presentInputSchema, row.package, row.id)[0];
     if (!provider || canonical(provider.binding) !== canonical(toolBinding(row)))
       return fail("PROVIDER_REVISION_CHANGED");
     return provider;
@@ -206,7 +202,7 @@ export function createProjectTools(projectDir: string) {
     try { settingsValue = decodeJsonObject(settings); }
     catch { return fail("INVALID_TOOL_SETTINGS"); }
     return mutate(config => {
-      const providers = describe(root, packageName, toolId);
+      const providers = describe(root, presentInputSchema, packageName, toolId);
       if (!providers.length) fail("UNKNOWN_PROVIDER_TOOL");
       const rows = providers.map(p => {
         if (config.connections.some(row => row.state === "archived" && key(row) === key(p.binding)))
@@ -262,7 +258,7 @@ export function createProjectTools(projectDir: string) {
       return { row, provider: checked(row) };
     }
     const { provider } = current();
-    const validate = validSchema(provider.binding.inputSchema);
+    const validate = validSchema(provider.binding.inputSchema, presentInputSchema);
     let payload;
     try { payload = decodeJsonObject(input); }
     catch { return fail("INVALID_TOOL_INPUT"); }
