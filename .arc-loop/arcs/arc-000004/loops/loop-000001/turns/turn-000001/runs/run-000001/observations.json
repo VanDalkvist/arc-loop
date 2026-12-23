@@ -1,0 +1,26 @@
+{
+  "arcId": "arc-000004",
+  "assignmentSha256": "d9b86f7d00ced5531bdce0df0fec722c8942165525c23440e7dd2ee1f29bf652",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/3db8d14ea3a70ecdd5aa9607a588c97e31b3b9c6 ; наблюдённый воспроизводимый вход: npm install from Git #semver:0.10.0, arc-loop tools list --json, свежий --mcp tools/list без tools add.",
+      "id": "check-0001",
+      "observed": "В свежей npm-установке arc-loop@0.10.0 из публичного Git (commit 3db8d14ea3a70ecdd5aa9607a588c97e31b3b9c6) ни одно проектное действие не обнаружено: CLI tools list вернул [], MCP tools/list не вернул ни одного project_*; файл выбора отсутствовал.",
+      "outcome": "FAIL"
+    },
+    {
+      "id": "check-0002",
+      "outcome": "NOT_RUN",
+      "reason": "В исходном составе нет датчика или гейта; вручную устанавливать экспериментальный пакет значило бы подменить проверяемый исход."
+    },
+    {
+      "id": "check-0003",
+      "outcome": "NOT_RUN",
+      "reason": "На baseline нечего выключить как встроенное; внешний API, проверенный ранее, не подтверждает этот новый критерий."
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
