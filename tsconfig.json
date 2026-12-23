@@ -9,8 +9,6 @@
     "skipLibCheck": true
   },
   "include": [
-    "composition/arc.ts",
-    "modules/**/*.ts",
-    "tests/**/*.ts"
+    "src/**/*.ts"
   ]
 }

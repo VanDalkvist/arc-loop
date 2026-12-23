@@ -1,2 +1,4 @@
 node_modules/
+# This project tracks its own work at the root; nested consumer workspaces stay local.
 .arc-loop/
+!/.arc-loop/

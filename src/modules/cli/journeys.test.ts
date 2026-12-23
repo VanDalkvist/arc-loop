@@ -1,0 +1,211 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import {
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+const cli = fileURLToPath(new URL("../../composition/arc.ts", import.meta.url));
+const root = mkdtempSync(join(tmpdir(), "arc-journey-"));
+test.after(() => rmSync(root, { recursive: true, force: true }));
+function raw(args: string[], input?: string, cwd = root) {
+  return spawnSync(process.execPath, [cli, ...args], {
+    cwd,
+    input: input ?? "",
+    encoding: "utf8",
+  });
+}
+function call(args: string[], data?: unknown, exit = 0) {
+  const r = raw(
+    [...args, "--json"],
+    data === undefined ? undefined : JSON.stringify(data),
+  );
+  assert.equal(r.status, exit, r.stdout + r.stderr);
+  return JSON.parse(r.stdout);
+}
+const arc = "arc-000001",
+  loop = "loop-000001",
+  turn = "turn-000001",
+  run = "run-000001";
+const ids = { arcId: arc, loopId: loop, turnId: turn };
+const plan = {
+  schemaVersion: 2,
+  ...ids,
+  goal: "A reader can open the returned report.",
+  observation: "A request was accepted.",
+  hypothesis: "Accepted requests produce a result.",
+  alternative: "Queued only.",
+  intervention: "Open the returned locator.",
+  falsifier: "The artifact cannot be found.",
+  checks: [{ id: "check-0001", criterion: "A reader opens the report." }],
+};
+const identity = [arc, loop, turn, run];
+const dir = join(root, ".arc-loop", "arcs", arc, "loops", loop, "turns", turn);
+const sum = (file: string) =>
+  createHash("sha256").update(readFileSync(file)).digest("hex");
+test("native discovery without creating state; no v1 commands", () => {
+  assert.match(raw(["--help"]).stdout, /ledger/);
+  assert.match(raw(["--version"]).stdout, /0\.4\.0/);
+  assert.match(raw(["--llms"]).stdout, /run verify/);
+  assert.ok(call(["run", "verify", "--schema"]).args.properties.turn);
+  assert.equal(raw(["plan"]).status, 2);
+  assert.deepEqual(readdirSync(root), []);
+});
+test("one question, two turns; a retry is neither a run nor a new turn; ledger and memory disagree honestly", () => {
+  call(["open", arc, "People can trust the output they receive."]);
+  call(["loop", arc, loop, "Does the caller receive the finished result?"]);
+  call(["turn"], plan);
+  const a = call(["run", "start", ...identity, "fixture", "rev1"]);
+  const startView = call(["ledger", arc]);
+  assert.equal(startView.loops[0].turns[0].runs[0].state, "AWAITING_RETURN");
+  const o = {
+    ...a.observations,
+    checks: [
+      {
+        id: "check-0001",
+        outcome: "NOT_RUN",
+        reason: "No saved result was inspected.",
+      },
+    ],
+  };
+  const r = call(["run", "record"], o, 1);
+  assert.equal(r.status, "INCOMPLETE");
+  assert.deepEqual(call(["run", "record"], o, 1), r);
+  assert.deepEqual(
+    call(
+      [
+        "run",
+        "verify",
+        ...identity,
+        "--expect",
+        a.observations.assignmentSha256,
+      ],
+      undefined,
+      1,
+    ),
+    r,
+  );
+  assert.equal(
+    call(
+      ["run", "verify", ...identity, "--expect", "0".repeat(64)],
+      undefined,
+      2,
+    ).code,
+    "ANCHOR_MISMATCH",
+  );
+  const receipt = join(dir, "runs", run, "result.json"),
+    hash1 = sum(receipt);
+  const before = statSync(receipt);
+  const choice = {
+    schemaVersion: 2,
+    ...ids,
+    runId: run,
+    decisionId: "decision-000001",
+    resultSha256: hash1,
+    decision: "Try a direct readback in another turn.",
+    reason: "Receipt of the request alone leaves delivery unresolved.",
+  };
+  call(["decide"], { ...choice, resultSha256: "0".repeat(64) }, 2);
+  call(["decide"], choice);
+  call(["decide"], { ...choice, decision: "Pretend it passed." }, 2);
+  assert.equal(
+    call(["ledger", arc]).loops[0].turns[0].runs[0].decisions[0].decision,
+    choice.decision,
+  );
+  call(["turn"], { ...plan, hypothesis: "A new explanation." }, 2);
+  call(["run", "start", ...identity, "fixture", "rev2"], undefined, 2);
+  call(
+    ["run", "record"],
+    {
+      ...o,
+      checks: [
+        {
+          id: "check-0001",
+          outcome: "PASS",
+          observed: "Present",
+          evidence: "fixture:result",
+        },
+      ],
+    },
+    2,
+  );
+  assert.equal(sum(receipt), hash1);
+  assert.equal(before.ino, statSync(receipt).ino);
+  assert.equal(before.mode & 0o222, 0);
+  assert.equal(call(["memory", "list", arc]).entries.length, 0);
+  const first = {
+    schemaVersion: 2,
+    ...ids,
+    runId: run,
+    lessonId: "lesson-000001",
+    kind: "HYPOTHESIS",
+    resultSha256: hash1,
+    statement: "An acknowledgement may refer to a queued request.",
+    appliesWhen: "Only the acceptance response is available.",
+    reconsiderWhen: "An actual readback is available.",
+  };
+  call(["memory", "add"], { ...first, resultSha256: "0".repeat(64) }, 2);
+  call(["memory", "add"], first);
+  call(["memory", "add"], first);
+  call(["memory", "add"], { ...first, statement: "Changed in place." }, 2);
+  const t2 = "turn-000002",
+    id2 = [arc, loop, t2, run];
+  call(["turn"], {
+    ...plan,
+    turnId: t2,
+    hypothesis: "Reading the stored result demonstrates delivery.",
+    falsifier: "The reader cannot open the result.",
+  });
+  const b = call(["run", "start", ...id2, "fixture", "rev2"]);
+  const ok = {
+    ...b.observations,
+    checks: [
+      {
+        id: "check-0001",
+        outcome: "PASS",
+        observed: "Reader opened the fixture.",
+        evidence: "fixture:report",
+      },
+    ],
+  };
+  call(
+    ["run", "record"],
+    { ...ok, assignmentSha256: a.observations.assignmentSha256 },
+    2,
+  );
+  assert.equal(call(["run", "record"], ok).status, "SATISFIED");
+  const second = call(["ledger", arc]).loops[0].turns;
+  assert.deepEqual(
+    second.map((t: any) => [t.turnId, t.runs[0].status]),
+    [
+      [turn, "INCOMPLETE"],
+      [t2, "SATISFIED"],
+    ],
+  );
+  const source2 = second[1].runs[0].resultSha256;
+  const secondLesson = {
+    ...first,
+    lessonId: "lesson-000002",
+    turnId: t2,
+    resultSha256: source2,
+    supersedes: first.lessonId,
+    kind: "LESSON",
+    statement: "A successful readback distinguished delivery in this fixture.",
+  };
+  call(["memory", "add"], secondLesson);
+  const entries = call(["memory", "list", arc]).entries;
+  assert.deepEqual(entries[0].supersededBy, [secondLesson.lessonId]);
+  assert.deepEqual(entries[1].supersededBy, []);
+  assert.equal(sum(receipt), hash1);
+  assert.equal(
+    call(["run", "verify", ...identity], undefined, 1).status,
+    "INCOMPLETE",
+  );
+});
