@@ -12,7 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-const cli = fileURLToPath(new URL("../../composition/arc.ts", import.meta.url));
+const cli = fileURLToPath(new URL("../../composition/arc-loop.ts", import.meta.url));
 const root = mkdtempSync(join(tmpdir(), "arc-journey-"));
 test.after(() => rmSync(root, { recursive: true, force: true }));
 function raw(args: string[], input?: string, cwd = root) {
@@ -53,6 +53,7 @@ test("native discovery without creating state; no v1 commands", () => {
   assert.match(raw(["--help"]).stdout, /ledger/);
   const manifest = JSON.parse(readFileSync(new URL("../../../package.json", import.meta.url), "utf8"));
   assert.equal(raw(["--version"]).stdout.trim(), manifest.version);
+  assert.deepEqual(manifest.bin, { "arc-loop": "dist/composition/arc-loop.js" });
   assert.match(raw(["--llms"]).stdout, /run verify/);
   assert.ok(call(["run", "verify", "--schema"]).args.properties.turn);
   for (const command of [["turn"], ["run", "record"], ["decide"], ["memory", "add"]]) {

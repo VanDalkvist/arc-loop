@@ -17,7 +17,7 @@ import { createInquiry } from "./index.ts";
 import { openStore } from "../artifact-store/index.ts";
 import { identifyInstrument } from "../instrument/index.ts";
 import { bytes, digest, parse } from "../records/index.ts";
-const cli = fileURLToPath(new URL("../../composition/arc.ts", import.meta.url));
+const cli = fileURLToPath(new URL("../../composition/arc-loop.ts", import.meta.url));
 function fresh(t: TestContext) {
   const root = mkdtempSync(join(tmpdir(), "arc-fact-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));

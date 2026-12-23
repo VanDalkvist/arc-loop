@@ -2,17 +2,17 @@
 # Two synthetic returns; no network, agent or actual delivery service.
 set -eu
 sample=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-cli="$sample/../../../../composition/arc.ts"
+cli="$sample/../../../../composition/arc-loop.ts"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 cd "$work"
-arc() { node "$cli" "$@" --json; }
+cli_exec() { node "$cli" "$@" --json; }
 a=arc-000099 l=loop-000001 r=run-000001
-arc open "$a" 'A reader receives an accessible report.' >/dev/null
-arc loop "$a" "$l" 'How can a reader tell acknowledgement from delivery?' >/dev/null
+cli_exec open "$a" 'A reader receives an accessible report.' >/dev/null
+cli_exec loop "$a" "$l" 'How can a reader tell acknowledgement from delivery?' >/dev/null
 for t in turn-000001 turn-000002; do
-  arc turn --payload "$(cat "$sample/$t/proposal.json")" >/dev/null
-  arc run start "$a" "$l" "$t" "$r" synthetic-delivery "fixture-$t" > assignment-output.json
+  cli_exec turn --payload "$(cat "$sample/$t/proposal.json")" >/dev/null
+  cli_exec run start "$a" "$l" "$t" "$r" synthetic-delivery "fixture-$t" > assignment-output.json
   node --input-type=module - "$sample/$t/checks.json" <<'JS' > return.json
 import {readFileSync} from 'node:fs';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
@@ -21,9 +21,9 @@ JS
   expect=$(node -p "require('./assignment-output.json').observations.assignmentSha256")
   expected=0
   [ "$t" != turn-000001 ] || expected=1
-  code=0; arc run record --payload "$(cat return.json)" > produced.json || code=$?
+  code=0; cli_exec run record --payload "$(cat return.json)" > produced.json || code=$?
   [ "$code" = "$expected" ] || { cat produced.json >&2; exit 1; }
-  code=0; arc run verify "$a" "$l" "$t" "$r" --expect "$expect" > replayed.json || code=$?
+  code=0; cli_exec run verify "$a" "$l" "$t" "$r" --expect "$expect" > replayed.json || code=$?
   [ "$code" = "$expected" ] || { cat replayed.json >&2; exit 1; }
   cmp produced.json replayed.json
   # These are fresh synthetic runs: bind the fixture's interpretation to this run's receipt.
@@ -34,11 +34,11 @@ const template=JSON.parse(readFileSync(process.argv[2],'utf8'));
 console.log(JSON.stringify({...template,resultSha256:createHash('sha256').update(readFileSync(process.argv[3])).digest('hex')}));
 JS
   }
-  if [ -f "$sample/$t/decision.json" ]; then arc decide --payload "$(bind "$sample/$t/decision.json")" >/dev/null; fi
-  arc memory add --payload "$(bind "$sample/$t/lesson.json")" >/dev/null
+  if [ -f "$sample/$t/decision.json" ]; then cli_exec decide --payload "$(bind "$sample/$t/decision.json")" >/dev/null; fi
+  cli_exec memory add --payload "$(bind "$sample/$t/lesson.json")" >/dev/null
 done
 case "${1:-ledger}" in
-  ledger) arc ledger "$a" ;;
-  memory) arc memory list "$a" ;;
+  ledger) cli_exec ledger "$a" ;;
+  memory) cli_exec memory list "$a" ;;
   *) printf '%s\n' 'usage: sh replay.sh [ledger|memory]' >&2; exit 2 ;;
 esac

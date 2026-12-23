@@ -61,11 +61,11 @@ export function createCli({
   outcome,
   version,
 }: CliPorts) {
-  const cmd = Cli.create("arc", {
+  const cmd = Cli.create("arc-loop", {
     version,
     description: "Record turns of an inquiry and verify their evidence.",
     format: "json",
-    sync: { depth: 0, include: ["src/skills/arc"], command: "arc" },
+    sync: { depth: 0, include: ["src/skills/arc-loop"] },
     update: false,
     mcp: { tools: { discovery: "direct" } },
   });

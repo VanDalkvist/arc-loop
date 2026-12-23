@@ -21,7 +21,7 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
   const id = ["arc-000001", "loop-000001", "turn-000001", "run-000001"];
   const [arcId, loopId, turnId, runId] = id;
   const call = (cli: string, args: string[], input?: unknown, code = 0) => {
-    const result = spawnSync(process.execPath, [join(cli, "src/composition/arc.ts"), ...args, ...(input === undefined ? [] : ["--payload", JSON.stringify(input)]), "--json"], {
+    const result = spawnSync(process.execPath, [join(cli, "src/composition/arc-loop.ts"), ...args, ...(input === undefined ? [] : ["--payload", JSON.stringify(input)]), "--json"], {
       cwd: data, encoding: "utf8",
     });
     assert.equal(result.status, code, result.stdout + result.stderr);
@@ -51,7 +51,7 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
     // even discovery and planning fail. Neither requires Git or instrument bytes.
     const unsupported = join(A, "src/modules", "unsupported");
     symlinkSync(join(A, "package.json"), unsupported);
-    assert.equal(spawnSync(process.execPath, [join(A, "src/composition/arc.ts"), "--help"], { cwd: data }).status, 0);
+    assert.equal(spawnSync(process.execPath, [join(A, "src/composition/arc-loop.ts"), "--help"], { cwd: data }).status, 0);
     assert.ok(call(A, ["run", "verify", "--schema"]).args.properties.turn);
     call(A, ["open", arcId, "A result stays historical"]);
     call(A, ["loop", arcId, loopId, "Does a new measuring program reinterpret old data?"]);
@@ -79,7 +79,7 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
     assert.equal(row.status, result.status);
     assert.equal(row.instrument.gitRevision, aRev);
     // Local wording and test changes must not change the deterministic evaluator.
-    writeFileSync(join(A, "src/skills/arc/SKILL.md"), "locally edited agent guidance\n");
+    writeFileSync(join(A, "src/skills/arc-loop/SKILL.md"), "locally edited agent guidance\n");
     writeFileSync(testOnly, readFileSync(testOnly, "utf8") + "\n// non-production change\n");
     writeFileSync(fixtureOnly, '{"updated":true}\n');
     writeFileSync(join(fixtures, "untracked.json"), "{}\n");

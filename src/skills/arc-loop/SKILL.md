@@ -1,7 +1,7 @@
 ---
-name: arc
+name: arc-loop
 description: Use Arc Loop to develop a product change from an intended outcome, retain its evidence, and revisit a decision. Use when an agent needs to plan or verify work in a project that owns the records.
-compatibility: Requires the installed arc CLI or its stdio MCP tools and a trusted local project directory.
+compatibility: Requires the installed arc-loop CLI or its stdio MCP tools and a trusted local project directory.
 license: MIT
 ---
 
@@ -9,7 +9,7 @@ license: MIT
 
 **Start with the change a person should experience.** Identify the project that owns it. Use its working directory, not the Arc Loop installation or an unrelated repository. Loading this skill does not start an inquiry; if the request is read-only or the owner has paused runs, do not create or run anything.
 
-**Discover the installed version.** With a shell use `arc --llms`, then `arc <command> --schema --json` for the one operation you need. With MCP, inspect `tools/list` and use the exact advertised name and input schema. For record-shaped operations, send an object in `payload` via MCP; on the CLI pass a JSON string as `--payload`. Do not guess fields or copy schemas from examples.
+**Discover the installed version.** With a shell use `arc-loop --llms`, then `arc-loop <command> --schema --json` for the one operation you need. With MCP, inspect `tools/list` and use the exact advertised name and input schema. For record-shaped operations, send an object in `payload` via MCP; on the CLI pass a JSON string as `--payload`. Do not guess fields or copy schemas from examples.
 
 **Before observing:** recover the relevant question and its history, if they exist. State what should change, an alternative explanation, and what would disprove the current hypothesis. Keep the question when you revise a prediction: this is a new turn, not new history. Start a run only on a real, identifiable target revision. Keep the assignment digest from the start response independently of the return. The target revision describes what is being studied; the instrument identifies what measured it.
 

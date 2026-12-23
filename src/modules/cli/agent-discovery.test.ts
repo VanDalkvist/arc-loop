@@ -7,8 +7,8 @@ import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 
-const entry = fileURLToPath(new URL("../../composition/arc.ts", import.meta.url));
-const skill = fileURLToPath(new URL("../../skills/arc/SKILL.md", import.meta.url));
+const entry = fileURLToPath(new URL("../../composition/arc-loop.ts", import.meta.url));
+const skill = fileURLToPath(new URL("../../skills/arc-loop/SKILL.md", import.meta.url));
 
 // Discovery must not read or write a real project or agent profile.
 test("install exactly the authored skill; discover the ten real MCP tools and reject an empty record", { timeout: 30000 }, async (t) => {
@@ -24,13 +24,13 @@ test("install exactly the authored skill; discover the ten real MCP tools and re
   for (const dir of [project, home, env.CODEX_HOME, env.CLAUDE_CONFIG_DIR, env.TMPDIR])
     mkdirSync(dir, { recursive: true });
   // The consumer may have a same-named skill. Incur must resolve the CLI's copy.
-  mkdirSync(join(project, "src/skills/arc"), { recursive: true });
-  writeFileSync(join(project, "src/skills/arc/SKILL.md"), "consumer file, not the Arc Loop skill");
+  mkdirSync(join(project, "src/skills/arc-loop"), { recursive: true });
+  writeFileSync(join(project, "src/skills/arc-loop/SKILL.md"), "consumer file, not the Arc Loop skill");
   const enable = spawnSync(process.execPath, [entry, "skills", "add", "--no-global", "--json"], { cwd: project, env, encoding: "utf8" });
   assert.equal(enable.status, 0, enable.stdout + enable.stderr);
   const local = join(project, ".agents", "skills");
-  assert.deepEqual(readdirSync(local), ["arc"]);
-  assert.deepEqual(readFileSync(join(local, "arc", "SKILL.md")), readFileSync(skill));
+  assert.deepEqual(readdirSync(local), ["arc-loop"]);
+  assert.deepEqual(readFileSync(join(local, "arc-loop", "SKILL.md")), readFileSync(skill));
 
   const child = spawn(process.execPath, [entry, "--mcp"], { cwd: project, env, stdio: ["pipe", "pipe", "pipe"] });
   const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
@@ -46,8 +46,8 @@ test("install exactly the authored skill; discover the ten real MCP tools and re
       if (reply.id === id) return reply;
     }
   }
-  const init = await rpc("initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "arc-integration-test", version: "1" } });
-  assert.equal(init.result.serverInfo.name, "arc");
+  const init = await rpc("initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "arc-loop-integration-test", version: "1" } });
+  assert.equal(init.result.serverInfo.name, "arc-loop");
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
   const listing = await rpc("tools/list", {});
   const tools = listing.result.tools as { name: string; inputSchema: { properties: Record<string, unknown> } }[];
