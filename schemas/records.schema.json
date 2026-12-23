@@ -2,6 +2,36 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:arc-loop:records:2",
   "title": "Arc Loop immutable records and caller proposal (v2)",
+  "$comment": "At the public root, exactly one current record shape must match. A command selects its specific definition before verifying provenance and cross-record facts.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/arc"
+    },
+    {
+      "$ref": "#/$defs/loop"
+    },
+    {
+      "$ref": "#/$defs/proposal"
+    },
+    {
+      "$ref": "#/$defs/plan"
+    },
+    {
+      "$ref": "#/$defs/assignment"
+    },
+    {
+      "$ref": "#/$defs/observations"
+    },
+    {
+      "$ref": "#/$defs/result"
+    },
+    {
+      "$ref": "#/$defs/decision"
+    },
+    {
+      "$ref": "#/$defs/lesson"
+    }
+  ],
   "$defs": {
     "arcId": {
       "type": "string",
