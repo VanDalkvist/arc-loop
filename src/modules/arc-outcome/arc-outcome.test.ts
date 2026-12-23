@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, readdirSync } from "node:fs";
+import { chmodSync, cpSync, mkdtempSync, readFileSync, rmSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -105,4 +105,57 @@ test("arc-local gate checks only cited evidence, never completion of unrelated w
   const position=api.overview(arcId).arcs[0]?.position;
   assert.equal(position?.verdict,"reached");
   assert.equal(position?.decisionId,"decision-000002"); assert.deepEqual(position?.evidence,all);
+});
+
+test("historical and retried judgements verify source integrity without applying a later admission gate", t => {
+  const {cwd, inquiry, api, goal, plan, checks, declared} = fixture(t);
+  inquiry.open(arcId,goal); inquiry.openLoop(ids,"Can the subscriber open it?"); plan();
+  api.setCriteria({ ...declared, criteria: { kind: "declared", items: [declared.criteria.items[0]] } });
+  const recordRun = (runId: string) => {
+    const k={...ids,runId}, started=inquiry.start(k,"fixture-admission-policy","rev-"+runId);
+    const receipt=inquiry.record({...started.observations,checks:checks.map(({id}) => ({
+      id,outcome:"PASS",observed:"Read-back matched the prediction.",evidence:"fixture:"+runId,
+    }))});
+    return {...k,checkId:checks[0]!.id,criterionId:"ISC-1",resultSha256:digest(receipt)};
+  };
+  const first=recordRun("run-000001"), second=recordRun("run-000002");
+  const accepted={schemaVersion:3,arcId,decisionId:"decision-000001",verdict:"reached",summary:"One confirmed read-back.",evidence:[first]};
+  assert.deepEqual(api.assess(accepted),accepted);
+  const path=join(cwd,".arc-loop","arcs",arcId,"assessments",accepted.decisionId,"arcAssessment.json");
+  const acceptedBytes=readFileSync(path);
+  let calls=0;
+  // Synthetic future policy: two distinct run identities must positively support each ISC.
+  const stricter=createArcOutcomes(openStore(cwd),inquiry,(record,criteria,evidence) => {
+    calls++;
+    if (record.verdict !== "reached") return;
+    for (const c of criteria) {
+      const refs=evidence.filter(f => f.reference.criterionId === c.id && f.observation.outcome === "PASS")
+        .map(f => [f.reference.arcId,f.reference.loopId,f.reference.turnId,f.reference.runId].join("/"));
+      if (new Set(refs).size < 2) throw Error("ARC_TWO_INDEPENDENT_RECEIPTS_REQUIRED");
+    }
+  });
+  assert.equal(stricter.overview(arcId).arcs[0]?.position.verdict,"reached");
+  assert.deepEqual(stricter.assess(accepted),accepted);
+  assert.equal(calls,0,"historical reads and exact retries must not make new admission decisions");
+  assert.throws(()=>stricter.assess({...accepted,summary:"Rewrite history."}),/CONFLICT/);
+  assert.throws(()=>stricter.assess({...accepted,decisionId:"decision-000002"}),/ARC_TWO_INDEPENDENT_RECEIPTS_REQUIRED/);
+  assert.equal(calls,1);
+  assert.deepEqual(readFileSync(path),acceptedBytes);
+  // A deliberately corrupted copy of a historical reference is still rejected on read and retry.
+  const damaged=join(cwd,"damaged"); cpSync(join(cwd,".arc-loop"),join(damaged,".arc-loop"),{recursive:true});
+  const damagedPath=join(damaged,".arc-loop","arcs",arcId,"assessments",accepted.decisionId,"arcAssessment.json");
+  chmodSync(damagedPath,0o600);
+  writeFileSync(damagedPath,acceptedBytes.toString().replace(first.resultSha256,"0".repeat(64)));
+  const damagedStore=openStore(damaged);
+  const damagedInquiry=createInquiry(damagedStore,()=>({sourceSha256:"b".repeat(64)}),()=>undefined);
+  const damagedApi=createArcOutcomes(damagedStore,damagedInquiry,()=>{assert.fail("damaged history cannot reach admission");});
+  assert.throws(()=>damagedApi.overview(arcId),/ARC_EVIDENCE_RECEIPT_MISMATCH/);
+  assert.throws(()=>damagedApi.assess(accepted),/ARC_EVIDENCE_RECEIPT_MISMATCH/);
+  const newDecision={...accepted,decisionId:"decision-000002",summary:"Two confirmed read-backs.",evidence:[first,second]};
+  assert.deepEqual(stricter.assess(newDecision),newDecision);
+  assert.equal(calls,2);
+  assert.equal(stricter.overview(arcId).arcs[0]?.position.decisionId,"decision-000002");
+  assert.deepEqual(stricter.assess(accepted),accepted);
+  assert.equal(calls,2);
+  assert.deepEqual(readFileSync(path),acceptedBytes);
 });
