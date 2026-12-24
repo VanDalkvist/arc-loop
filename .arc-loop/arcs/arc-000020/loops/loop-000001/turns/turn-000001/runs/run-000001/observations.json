@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000020",
+  "assignmentSha256": "b7be66a0dfd492082d9536539fe46fac0c9e70502c5532a9168a3cb64badb0c6",
+  "checks": [
+    {
+      "evidence": "Public tag v0.22.0; independently invoked arc-loop --llms and arc-loop run record --schema; both exited 0.",
+      "id": "check-0001",
+      "observed": "Installed 0.22.0 exposes run start, run record, run verify and separate tools call; run record requires manually prepared full observation. No one-operation binding of tool response to exact assignment.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "arc-loop run record --schema on installed v0.22.0 returned seven mandatory keys and arbitrary evidence and observed strings.",
+      "id": "check-0002",
+      "observed": "Installed run record schema requires arcId/loopId/turnId/runId/assignmentSha256 plus check IDs and agent-supplied outcome; no constrained mapping or manual key derivation operation.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "arc-loop --llms on installed v0.22.0 returned only run start, run record, run verify; see Arc 15 repeat observation.",
+      "id": "check-0003",
+      "observed": "Discovery exposes no delivery of previously obtained raw tool receipt against exact assignment; separate tools call would repeat action, full observations must be authored manually. Exact record replay itself is supported.",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
