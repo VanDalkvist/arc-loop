@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000033",
+  "assignmentSha256": "56667c023aacadbf89b6cb16d345fcd20a64e8fbfdc079a9145e4d19a8807f5d",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/92fe37f29376c6457f2438f6a49e13a58a5cfcb7/src/modules/cli/vision-journey.test.ts ; public Git tag packed and npm12 clean consumer; tar SHA256 81a8a92f1f7773b3b15687012763a1602da8f00ef89f033772bb50a494a88652",
+      "id": "check-0001",
+      "observed": "Public installed CLI/MCP: revise preserved all criteria; replace archived ISC-1 with reason, new ISC-3 unverified; competing add distinct; real copied ISA5 confirm 7/30 and milestone1/3.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/92fe37f29376c6457f2438f6a49e13a58a5cfcb7/src/modules/cli/vision-journey.test.ts ; public Git tag packed and npm12 clean consumer; tar SHA256 81a8a92f1f7773b3b15687012763a1602da8f00ef89f033772bb50a494a88652",
+      "id": "check-0002",
+      "observed": "Public compare pinned vs current: real arc33 ISC-26 archived and four contributions unchanged; fixture original proof and arc bytes unchanged, revise unrelated leaves unchanged.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/92fe37f29376c6457f2438f6a49e13a58a5cfcb7/src/modules/cli/vision-journey.test.ts ; public Git tag packed and npm12 clean consumer; tar SHA256 81a8a92f1f7773b3b15687012763a1602da8f00ef89f033772bb50a494a88652",
+      "id": "check-0003",
+      "observed": "Public fixture denied archive of milestone ISC without explicit update exit2; replacement updated milestone same operation; real copy archived ISC-26 6/31 to 6/30, old version read 6/31.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/92fe37f29376c6457f2438f6a49e13a58a5cfcb7/src/modules/cli/vision-journey.test.ts ; public Git tag packed and npm12 clean consumer; tar SHA256 81a8a92f1f7773b3b15687012763a1602da8f00ef89f033772bb50a494a88652",
+      "id": "check-0004",
+      "observed": "Public fixture MCP revoke reason retained and active criterion unconfirmed, historic proof Receipt A read; copied real ISA5 confirmed and revoked returning 6/30 milestone0/3 with old proof retained.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/92fe37f29376c6457f2438f6a49e13a58a5cfcb7/src/modules/cli/vision-journey.test.ts ; public Git tag packed and npm12 clean consumer; tar SHA256 81a8a92f1f7773b3b15687012763a1602da8f00ef89f033772bb50a494a88652",
+      "id": "check-0005",
+      "observed": "Two concurrent independent CLI editors from same parent: one exit0, one exit2; exact winning retry same version; public CLI/MCP parity; actual 243 historical JSON SHA unchanged and one revision added after archive.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

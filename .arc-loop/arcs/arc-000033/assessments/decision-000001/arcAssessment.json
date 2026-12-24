@@ -1,0 +1,54 @@
+{
+  "arcId": "arc-000033",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000033",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "5ebd850a555bd6e0afbbfe5524ec43235bd62b5c4a6b5504cb2d74fefd79897e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000033",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "5ebd850a555bd6e0afbbfe5524ec43235bd62b5c4a6b5504cb2d74fefd79897e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000033",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "5ebd850a555bd6e0afbbfe5524ec43235bd62b5c4a6b5504cb2d74fefd79897e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000033",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "5ebd850a555bd6e0afbbfe5524ec43235bd62b5c4a6b5504cb2d74fefd79897e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000033",
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "5ebd850a555bd6e0afbbfe5524ec43235bd62b5c4a6b5504cb2d74fefd79897e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Пять критериев доказаны установленным публичным 0.24.0 из точного Git-тега. Точечные change/compare различают изменение направления, добавление, подтверждение, замену, архив и отзыв; старые связи и основания остаются читаемыми. Два конкурентных редактора получили один успех и один конфликт, точный повтор возвращает прежнюю редакцию. Реальная ISA 5 проверена только на одноразовых копиях, 243 прежних JSON неизменны. Глобальный зачёт не менялся. Прямой npm Git install отдельно не проверен: Git tag checkout → npm pack → npm12 clean install подтверждены.",
+  "verdict": "reached"
+}
