@@ -1,0 +1,32 @@
+{
+  "arcId": "arc-000031",
+  "assignmentSha256": "851961c4b983f5d2ea21b61b155e71b184651f87982d4c59a0d908aaa9b7ac1b",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.24.2; actual prepare and separate vision show, memory list, tools list",
+      "id": "check-0001",
+      "observed": "Installed prepare exits 2 UNKNOWN. Separate successful reads yield ISA vision-000005, 11 active lessons and 5 tool rows; no compact preparation, literal filtering or coverage projection.",
+      "outcome": "FAIL"
+    },
+    {
+      "id": "check-0002",
+      "outcome": "NOT_RUN",
+      "reason": "No prepare operation in installed baseline; separate reads available but scoped preparation side effects not yet measurable."
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.24.2; installed tools list rows",
+      "id": "check-0003",
+      "observed": "Built-in cards already declare roles, purpose and limits; no preparation context or controlled two-intent choice was observed.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "id": "check-0004",
+      "outcome": "NOT_RUN",
+      "reason": "Cold independent control requires available preparation projection and agent without named tool."
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

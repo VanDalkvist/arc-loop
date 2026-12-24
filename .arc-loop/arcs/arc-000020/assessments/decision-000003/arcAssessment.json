@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000020",
+  "decisionId": "decision-000003",
+  "evidence": [
+    {
+      "arcId": "arc-000020",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "c4c978a86170e9da1124d5778731ab39cf8dac25651e9ade60e6aed56aae038e",
+      "runId": "run-000002",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000020",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "c4c978a86170e9da1124d5778731ab39cf8dac25651e9ade60e6aed56aae038e",
+      "runId": "run-000002",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000020",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "c4c978a86170e9da1124d5778731ab39cf8dac25651e9ade60e6aed56aae038e",
+      "runId": "run-000002",
+      "turnId": "turn-000002"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Regression corrected by single audited mapper admitting only 0.1.0 and 0.1.1. Installed public 0.24.2 independently measured genuine 0.1.1 analyzer, all three original criteria preserved: exact captured fact, unknown remains unknown, repeat delivery no extra external call. Old acceptance and later failed baseline remain unchanged; verification does not infer a future provider version from SemVer or attest the entire environment.",
+  "verdict": "reached"
+}
