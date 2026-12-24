@@ -75,29 +75,30 @@ test("recording and verification are successful for every valid outcome on both 
     assert.equal(reply.result.isError ?? false, false, JSON.stringify(reply));
     return JSON.parse(reply.result.content[0].text);
   };
-  const recordArgs = (payload: unknown) => ["run", "record", "--payload", JSON.stringify(payload)];
+  const observeInput = (o: any) => ({arc:o.arcId,loop:o.loopId,turn:o.turnId,run:o.runId,expect:o.assignmentSha256,payload:{measurements:[],manual:o.checks}});
+  const recordArgs = (o: any) => ["run","observe",o.arcId??"",o.loopId??"",o.turnId??"",o.runId??"","--expect",o.assignmentSha256??"","--payload",JSON.stringify(observeInput(o).payload)];
   for (const run of runs) {
     // First submission independently exercises each transport, not just a retry.
     const result = run.transport === "cli"
       ? shell(recordArgs(run.payload))
-      : await success("run_record", { payload: run.payload });
+      : await success("run_observe", observeInput(run.payload));
     assert.equal(result.status, run.result);
     assert.equal(child.exitCode, null, "valid domain result must not close server");
     const before = snapshot();
     assert.deepEqual(shell(verifyArgs(run)), result);
     assert.deepEqual(await success("run_verify", verifyInput(run)), result);
     assert.deepEqual(shell(recordArgs(run.payload)), result);
-    assert.deepEqual(await success("run_record", {payload:run.payload}), result);
+    assert.deepEqual(await success("run_observe", observeInput(run.payload)), result);
     const changed = {...run.payload, checks:[{...first,observed:"Conflicting replacement"},run.check]};
     shell(recordArgs(changed),2);
-    await error("run_record",{payload:changed});
+    await error("run_observe",observeInput(changed));
     assert.deepEqual(snapshot(),before,"verify, retry and conflict preserve all record bytes and file identity");
   }
   const before = snapshot();
   for (const payload of [{}, {...pending,checks:[first]}, {...pending,checks:[first,first]},
     {...pending,assignmentSha256:"0".repeat(64),checks:[first,runs[0].check]}]) {
     shell(recordArgs(payload),2);
-    await error("run_record",{payload});
+    await error("run_observe",observeInput(payload));
     assert.deepEqual(snapshot(),before);
   }
   shell(["run","verify",ARC,LOOP,TURN,"run-000007","--expect",pending.assignmentSha256],2);
@@ -112,7 +113,7 @@ test("recording and verification are successful for every valid outcome on both 
   assert.equal(shell(["overview", ARC]).arcs[0].position.verdict,"unknown");
   assert.deepEqual(snapshot(),before);
   const discovery = await rpc("tools/list", {});
-  assert.ok(discovery.result.tools.some((x: { name: string }) => x.name === "run_record"));
+  assert.ok(discovery.result.tools.some((x: { name: string }) => x.name === "run_observe"));
   child.stdin.end();
   assert.deepEqual(await exited, [0, null], stderr);
 

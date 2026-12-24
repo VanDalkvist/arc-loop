@@ -27,6 +27,8 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
     assert.equal(result.status, code, result.stdout + result.stderr);
     return JSON.parse(result.stdout);
   };
+  const observe = (cli: string, o: any, code = 0) =>
+    call(cli,["run","observe",o.arcId,o.loopId,o.turnId,o.runId,"--expect",o.assignmentSha256],{measurements:[],manual:o.checks},code);
   try {
     for (const dir of ["src", "package.json", "package-lock.json"])
       cpSync(join(source, dir), join(A, dir), { recursive: true });
@@ -68,12 +70,12 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
     assert.equal(start.assignment.revision, subjectRev);
     assert.notEqual(aRev, bRev);
     const observations = { ...start.observations, checks: [{ id: "check-0001", outcome: "PASS", observed: "Fixture passed", evidence: "fixture" }] };
-    const result = call(A, ["run", "record"], observations);
+    const result = observe(A,observations);
     assert.equal(result.status, "SATISFIED");
     const original = join(data, ".arc-loop/arcs", arcId, "loops", loopId, "turns", turnId, "runs", runId);
     const originals = ["assignment.json", "observations.json", "result.json"].map(f => readFileSync(join(original, f)));
     assert.equal(call(B, ["run", "verify", ...id], undefined, 2).code, "INSTRUMENT_MISMATCH");
-    assert.equal(call(B, ["run", "record"], observations, 2).code, "INSTRUMENT_MISMATCH");
+    assert.equal(observe(B,observations,2).code, "INSTRUMENT_MISMATCH");
     const row = call(B, ["ledger", arcId]).loops[0].turns[0].runs[0];
     assert.equal(row.state, "HISTORICAL");
     assert.equal(row.status, result.status);
@@ -89,7 +91,7 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
     assert.deepEqual(same.assignment.instrument, start.assignment.instrument);
     const second = call(B, ["run", "start", ...id.slice(0, 3), "run-000002", "fixture", subjectRev]);
     assert.equal(second.assignment.instrument.gitRevision, bRev);
-    assert.equal(call(B, ["run", "record"], { ...observations, ...second.observations }).status, "FAILED");
+    assert.equal(observe(B,{ ...observations, ...second.observations }).status, "FAILED");
     assert.deepEqual(["assignment.json", "observations.json", "result.json"].map(f => readFileSync(join(original, f))), originals);
     writeFileSync(runCode, readFileSync(runCode, "utf8") + "\n// dirty instrument\n");
     const dirty = call(B, ["run", "start", ...id.slice(0, 3), "run-000003", "fixture", subjectRev]);

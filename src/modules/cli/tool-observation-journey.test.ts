@@ -60,7 +60,7 @@ test("the doer discovers an applicable sensor, records what it measured and leav
     { id: checks[0].id, outcome: "PASS", observed: JSON.stringify(observation), evidence: `fixture:rule-reference/${revision}` },
     { id: checks[1].id, outcome: "NOT_RUN", reason: "There was no independent observation of the code." },
   ];
-  assert.equal(body(["run", "record"], { ...assignment.observations, checks: actualChecks }).status, "INCOMPLETE");
+  assert.equal(body(["run","observe",a,l,t1,r,"--expect",assignment.observations.assignmentSha256], {measurements:[],manual:actualChecks}).status, "INCOMPLETE");
   assert.equal(json(["run", "verify", a, l, t1, r, "--expect", assignment.observations.assignmentSha256]).status, "INCOMPLETE");
   const receipt = run();
   assert.deepEqual(receipt.observations, actualChecks);

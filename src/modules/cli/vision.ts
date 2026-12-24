@@ -23,12 +23,12 @@ export function createVisionCommands(vision: ReturnType<typeof createVision>,rea
       run: ({ args }) => operation(() => vision.show(args.version)),
     })
     .command("record", {
-      description: "Record the first or next complete ISA version. Existing criteria and probes are immutable; archive with a reason and add a new ID.",
+      description: "Authorized owner or delegate: record the first or next complete ISA version. Existing criteria and probes are immutable; archive with a reason and add a new ID.",
       options: payloadOptions("vision"),
       run: ({ options }) => operation(() => vision.record(options.payload)),
     })
     .command("change",{
-      description:"Apply one explicit intention to an exact ISA parent: revise direction, add, confirm, archive, replace or revoke. A repeated intention returns its same revision.",
+      description:"Authorized owner or delegate: apply one explicit intention to an exact ISA parent: revise direction, add, confirm, archive, replace or revoke. A repeated intention returns its same revision.",
       options:z.object({payload:changeCodec}),
       run:({options})=>operation(()=>vision.change(options.payload)),
     })

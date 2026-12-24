@@ -207,10 +207,10 @@ test("two processes cannot overwrite the same new identity", async (t) => {
   assert.equal(saved.idealState, winner);
 });
 
-function recordFromProcess(root: string, input: unknown) {
+function recordFromProcess(root: string, input: any) {
   return new Promise<{ status: number | null; out: string }>(
     (resolve, reject) => {
-      const child = spawn(process.execPath, [cli, "run", "record", "--payload", JSON.stringify(input), "--json"], {
+      const child = spawn(process.execPath, [cli,"run","observe",input.arcId,input.loopId,input.turnId,input.runId,"--expect",input.assignmentSha256,"--payload",JSON.stringify({measurements:[],manual:input.checks}),"--json"], {
         cwd: root,
         stdio: ["pipe", "pipe", "pipe"],
       });

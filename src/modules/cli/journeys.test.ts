@@ -21,6 +21,9 @@ function raw(args: string[], input?: string, cwd = root) {
     encoding: "utf8",
   });
 }
+function observe(o: any, exit = 0) {
+  return call(["run","observe",o.arcId,o.loopId,o.turnId,o.runId,"--expect",o.assignmentSha256], {measurements:[],manual:o.checks}, exit);
+}
 function call(args: string[], data?: unknown, exit = 0) {
   const r = raw(
     [...args, "--json"],
@@ -56,13 +59,18 @@ test("native discovery without creating state; no v1 commands", () => {
   assert.deepEqual(manifest.bin, { "arc-loop": "dist/composition/arc-loop.js" });
   assert.match(raw(["--llms"]).stdout, /run verify/);
   assert.ok(call(["run", "verify", "--schema"]).args.properties.turn);
-  for (const command of [["turn"], ["run", "record"], ["decide"], ["memory", "add"]]) {
+  for (const command of [["turn"], ["decide"], ["memory", "add"]]) {
     const schema = call([...command, "--schema"]).options.properties.payload;
     const objectSchema = schema.type === "object" ? schema : schema.anyOf.find((branch: any) => branch.type === "object");
     assert.ok(objectSchema.properties.schemaVersion);
     assert.ok(objectSchema.required.includes(command[0] === "memory" ? "source" : "arcId"));
     assert.equal(raw([...command, "--payload", "{}"]).status, 2);
   }
+  const observeSchema = call(["run","observe","--schema"]);
+  assert.ok(JSON.stringify(observeSchema).includes('"observed"'));
+  assert.ok(JSON.stringify(observeSchema).includes('"measurement"') || JSON.stringify(observeSchema).includes('"measurements"'));
+  assert.equal(raw(["run","record"]).status,2);
+  assert.equal(raw(["run","deliver"]).status,2);
   assert.deepEqual(call(["memory", "list"]).entries, []);
   assert.equal(raw(["memory", "list", arc]).status, 2, "old arc-scoped invocation must not silently return all lessons");
   assert.equal(raw(["plan"]).status, 2);
@@ -85,9 +93,9 @@ test("one question, two turns; a retry is neither a run nor a new turn; ledger a
       },
     ],
   };
-  const r = call(["run", "record"], o);
+  const r = observe(o);
   assert.equal(r.status, "INCOMPLETE");
-  assert.deepEqual(call(["run", "record"], o), r);
+  assert.deepEqual(observe(o), r);
   assert.deepEqual(
     call(
       [
@@ -129,8 +137,7 @@ test("one question, two turns; a retry is neither a run nor a new turn; ledger a
   );
   call(["turn"], { ...plan, hypothesis: "A new explanation." }, 2);
   call(["run", "start", ...identity, "fixture", "rev2"], undefined, 2);
-  call(
-    ["run", "record"],
+  observe(
     {
       ...o,
       checks: [
@@ -181,12 +188,11 @@ test("one question, two turns; a retry is neither a run nor a new turn; ledger a
       },
     ],
   };
-  call(
-    ["run", "record"],
+  observe(
     { ...ok, assignmentSha256: a.observations.assignmentSha256 },
     2,
   );
-  assert.equal(call(["run", "record"], ok).status, "SATISFIED");
+  assert.equal(observe(ok).status, "SATISFIED");
   const second = call(["ledger", arc]).loops[0].turns;
   assert.deepEqual(
     second.map((t: any) => [t.turnId, t.runs[0].status]),

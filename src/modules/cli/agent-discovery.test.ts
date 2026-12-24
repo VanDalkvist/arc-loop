@@ -51,8 +51,8 @@ test("install exactly the authored skill; discover the project MCP tools and rej
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
   const listing = await rpc("tools/list", {});
   const tools = listing.result.tools as { name: string; inputSchema: { properties: Record<string, unknown> } }[];
-  assert.deepEqual(tools.map(x => x.name).sort(), ["assess", "decide", "ledger", "loop", "memory_add", "memory_archive", "memory_list", "open", "overview", "prepare", "run_capture", "run_deliver", "run_record", "run_start", "run_verify", "tools_call_git-release-claim", "tools_call_git-release-observation", "tools_call_isa-draft-guide", "tools_call_isa-draft-review", "tools_call_semver-change-guide", "turn", "vision_change", "vision_compare", "vision_record", "vision_show"]);
-  for (const [name, field] of [["assess", "decisionId"], ["turn", "hypothesis"], ["run_record", "assignmentSha256"], ["decide", "resultSha256"], ["memory_add", "appliesWhen"], ["vision_record", "criteria"]]) {
+  assert.deepEqual(tools.map(x => x.name).sort(), ["assess", "decide", "ledger", "loop", "memory_add", "memory_archive", "memory_list", "open", "overview", "prepare", "run_capture", "run_observe", "run_start", "run_verify", "tools_call_git-release-claim", "tools_call_git-release-observation", "tools_call_isa-draft-guide", "tools_call_isa-draft-review", "tools_call_semver-change-guide", "turn", "vision_change", "vision_compare", "vision_record", "vision_show"]);
+  for (const [name, field] of [["assess", "decisionId"], ["turn", "hypothesis"], ["run_observe", "observed"], ["decide", "resultSha256"], ["memory_add", "appliesWhen"], ["vision_record", "criteria"]]) {
     const tool = tools.find(x => x.name === name)!;
     assert.ok(tool.inputSchema.properties.payload, name);
     assert.ok(JSON.stringify(tool.inputSchema).includes('"' + field + '"'), name + " must expose domain fields");

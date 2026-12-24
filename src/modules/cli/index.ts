@@ -1,4 +1,6 @@
 import { Cli, Errors, z } from "incur";
+import { Schema } from "effect";
+import { ObservationSubmission } from "../records/schema.ts";
 import type { createEvidenceDelivery } from "../evidence-delivery/index.ts";
 import type { Inquiry } from "../inquiry/index.ts";
 import type { createArcOutcomes } from "../arc-outcome/index.ts";
@@ -11,7 +13,7 @@ type CliPorts = {
   memory: ReturnType<typeof createMemory>;
   version: string;
   syncSkills?: boolean;
-  evidenceDelivery?: ReturnType<typeof createEvidenceDelivery>;
+  evidenceDelivery: ReturnType<typeof createEvidenceDelivery>;
 };
 // Incur transports argv as strings and MCP tool parameters as objects.
 // Both enter the same codec, derived from the canonical wire schema.
@@ -118,7 +120,7 @@ export function createCli({
   })
     .command("start", {
       description:
-        "Freeze checks for a target revision; save the returned assignmentSha256 separately.",
+        "Executor: freeze checks for one target revision, no measurement yet. Save assignmentSha256; use run capture for a new supported measurement or run observe for existing facts.",
       args: z.object({
         arc,
         loop,
@@ -132,16 +134,9 @@ export function createCli({
           inquiry.start(runKey(args), args.target, args.revision),
         ),
     })
-    .command("record", {
-      description:
-        "Record observations; run IDs come from the frozen assignment header. Successful recording returns status SATISFIED, FAILED or INCOMPLETE (exit 0); invalid or conflicting submissions are errors.",
-      options: payloadOptions("observations"),
-      run: ({ options }) =>
-        operation(() => inquiry.record(options.payload)),
-    })
     .command("verify", {
       description:
-        "Replay persisted evidence with the original instrument; --expect compares the independent assignment digest. Verified receipts return exit 0 for every status; an unverifiable receipt is an error.",
+        "Reviewer: read and independently verify an existing run receipt (no new measurement or writes). --expect compares the saved assignment digest; exit 0 for every verified status. Inspect ledger for context.",
       args: z.object({ arc, loop, turn, run }),
       options: z.object({
         expect: z
@@ -152,65 +147,66 @@ export function createCli({
       run: ({ args, options }) =>
         operation(() => inquiry.verify(runKey(args), options.expect)),
     });
-  if (evidenceDelivery) {
+  {
     const expected = z.string().regex(/^[0-9a-f]{64}$/);
-    const input = z.object({ measurements: z.array(z.unknown()), manual: z.array(z.unknown()) });
-    const deliveryPayload = z.codec(z.union([input,z.string()]),input,{
+    const doc = Schema.toJsonSchemaDocument(ObservationSubmission, { onExcessProperty: "error" });
+    const input = z.fromJSONSchema({...doc.schema, $defs: doc.definitions});
+    const observationPayload = z.codec(z.union([input,z.string()]),input,{
       decode: (v,ctx) => {
         if(typeof v !== "string") return v;
-        try { return input.parse(parse(Buffer.from(v))); }
+        try { return parse(Buffer.from(v)); }
         catch(error) { ctx.issues.push({code:"custom",input:v,message:String(error)}); return z.NEVER; }
       },
       encode: v=>v,
     });
     runs.command("capture",{
-      description:"Perform one explicitly mapped Effect no-errors measurement for a frozen file SHA-256 assignment. Retain the returned receipt before delivery. This is a new external measurement, not a retry operation.",
+      description:"Executor: perform one new explicitly mapped Effect no-errors measurement for a frozen file SHA-256 assignment. Retain the returned receipt and submit it with run observe; capture does not record observations.",
       args:z.object({arc,loop,turn,run}),
       options:z.object({expect:expected,check:z.string()}),
       run:async ({args,options})=>{
         try { return await evidenceDelivery.capture(runKey(args),options.expect,options.check); }
         catch(cause) { return operation(()=>{throw cause}); }
       }
-    }).command("deliver",{
-      description:"Record retained measurement receipts or agent-authored manual observations against an exact assignment. Does not execute a tool; repeat the same delivery, not capture.",
+    }).command("observe",{
+      description:"Executor: record existing facts from retained measurements or manual observations against the exact run assignment. No new tool execution or decision. Retry with same input; use run verify to read back the receipt. Valid SATISFIED, FAILED, INCOMPLETE all return success; conflicts and invalid inputs are errors.",
       args:z.object({arc,loop,turn,run}),
-      options:z.object({expect:expected,payload:deliveryPayload}),
-      run:({args,options})=>operation(()=>evidenceDelivery.deliver(runKey(args),options.expect,options.payload)),
+      options:z.object({expect:expected,payload:observationPayload}),
+      run:({args,options})=>operation(()=>evidenceDelivery.deliver(runKey(args),options.expect,Schema.decodeUnknownSync(ObservationSubmission,{onExcessProperty:"error"})(options.payload))),
     });
   }
   const lessons = Cli.create("memory", {
     description: "Reusable, source-linked project learning across arcs. Listing never starts work.",
   })
     .command("add", {
-      description: "Record one project lesson with its scope, reconsideration condition and source.",
+      description: "Executor with a reusable finding: record one project lesson with scope, reconsideration condition and source. Read memory list to inspect it.",
       options: payloadOptions("lesson"),
       run: ({ options }) => operation(() => memory.add(options.payload)),
     })
     .command("list", {
-      description: "List active project lessons. Use --archived for retired lessons; --query matches literal text.",
+      description: "Any participant: read active project lessons before work. Use --archived for retired lessons; --query matches literal text. No writes.",
       options: z.object({ archived: z.boolean().optional(), query: z.string().optional() }),
       run: ({ options }) => operation(() => memory.list(options.archived, options.query)),
     })
     .command("archive", {
-      description: "Retire a project lesson with a reason; the original and references remain readable.",
+      description: "Authorized participant: retire a project lesson with a reason. The original and references remain readable with memory list --archived.",
       args: z.object({ lesson: z.string().describe("Stable project lesson ID") }),
       options: z.object({ reason: z.string().regex(/\S/).describe("Why the lesson no longer applies") }),
       run: ({ args, options }) => operation(() => memory.archive(args.lesson, options.reason)),
     });
   return cmd
     .command("overview", {
-      description: "Read arc outcomes, criteria, and explicit assessment or unknown. Without an ID, read every project arc.",
+      description: "Any participant: read arc outcomes, criteria, and explicit assessment or unknown. No writes. Without an ID, read every project arc; inspect ledger for evidence.",
       args: z.object({ arc: arc.optional() }),
       run: ({ args }) => overview(args.arc),
       render: renderOverview,
     })
     .command("assess", {
-      description: "Record an explicit, evidence-linked assessment of the whole arc. Does not execute work or infer success from runs.",
+      description: "Authorized arc evaluator: record an explicit, evidence-linked assessment of the whole arc. Does not execute work or infer success from runs. Read overview to inspect the recorded verdict.",
       options: payloadOptions("arcAssessment"),
       run: ({ options }) => operation(() => arcOutcomes.assess(options.payload)),
     })
     .command("open", {
-      description: "Freeze one complete arc promise: an observable outcome and its ordered criteria. This operation never revises an existing promise.",
+      description: "Executor: freeze a complete arc promise with observable outcome and ordered criteria. Never revises existing promises; read overview, use loop to frame a question.",
       args: z.object({
         arc,
         ideal: z.string().describe("Observable ideal state"),
@@ -223,7 +219,7 @@ export function createCli({
     })
     .command("loop", {
       description:
-        "Open a repeatable question within an arc. One loop can contain many turns.",
+        "Executor: open a repeatable question within an arc; one loop can contain many turns. Read ledger, use turn to freeze a prediction.",
       args: z.object({ arc, loop, question: z.string() }),
       run: ({ args }) =>
         operation(() =>
@@ -235,20 +231,20 @@ export function createCli({
     })
     .command("turn", {
       description:
-        "Freeze a turn proposal. A changed prediction or criterion gets a new turn ID.",
+        "Executor: freeze a turn proposal. A changed prediction or criterion gets a new turn ID. Read ledger, use run start to freeze target checks.",
       options: payloadOptions("proposal"),
       run: ({ options }) => operation(() => inquiry.propose(options.payload)),
     })
     .command(runs)
     .command("ledger", {
       description:
-        "Read one arc's frozen questions, plans, checks, observations and decisions. Missing returns stay visible; another instrument shows HISTORICAL.",
+        "Any participant: read one arc's frozen questions, plans, checks, observations and decisions. No writes; missing returns stay visible; another instrument shows HISTORICAL.",
       args: z.object({ arc }),
       run: ({ args }) => operation(() => inquiry.ledger({ arcId: args.arc })),
     })
     .command("decide", {
       description:
-        "Record an authorized decision and its reason; link to a verified run. No action is executed.",
+        "Authorized decision maker: record the decision and reason for one verified run. No action is executed and the arc is not assessed. Read ledger to inspect the decision.",
       options: payloadOptions("decision"),
       run: ({ options }) => operation(() => inquiry.decide(options.payload)),
     })

@@ -44,14 +44,26 @@ const instrument = S.Struct({
   sourceSha256: digest,
   gitRevision: S.optionalKey(S.String.check(S.isPattern(/^[0-9a-f]{40}$/u))),
 });
-const observed = S.Struct({
-  id: S.String.check(S.isPattern(/^check-[0-9]{4}$/u)),
+const observationId = S.String.check(S.isPattern(/^check-[0-9]{4}$/u));
+const observedFields = {
   outcome: S.Literals(["PASS", "FAIL", "INCONCLUSIVE"]),
-  evidence: text, observed: text, measurement: S.optionalKey(Measurement),
-});
-const notObserved = S.Struct({
-  id: S.String.check(S.isPattern(/^check-[0-9]{4}$/u)),
+  evidence: text, observed: text,
+};
+const notObservedFields = {
   outcome: S.Literals(["BLOCKED", "NOT_RUN"]), reason: text,
+};
+const observed = S.Struct({
+  id: observationId, ...observedFields, measurement: S.optionalKey(Measurement),
+});
+const notObserved = S.Struct({ id: observationId, ...notObservedFields });
+// Submission is narrower than the immutable record: headers are derived,
+// a receipt is supplied separately and a single-check assignment can infer its ID.
+export const ObservationSubmission = S.Struct({
+  measurements: S.Array(Measurement),
+  manual: S.Array(S.Union([
+    S.Struct({ id: S.optionalKey(observationId), ...observedFields }),
+    S.Struct({ id: S.optionalKey(observationId), ...notObservedFields }),
+  ], {mode:"oneOf"})),
 });
 const observation = S.Union([observed, notObserved], { mode: "oneOf" });
 const lessonSource = named("lessonSource", S.Union([

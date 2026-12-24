@@ -16,11 +16,11 @@ for t in turn-000001 turn-000002; do
   node --input-type=module - "$sample/$t/checks.json" <<'JS' > return.json
 import {readFileSync} from 'node:fs';
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
-console.log(JSON.stringify({...read('assignment-output.json').observations,checks:read(process.argv[2])}));
+console.log(JSON.stringify({measurements:[],manual:read(process.argv[2])}));
 JS
   expect=$(node -p "require('./assignment-output.json').observations.assignmentSha256")
   # Shell set -e continues after successful recording and verification of any status.
-  cli_exec run record --payload "$(cat return.json)" > produced.json
+  cli_exec run observe "$a" "$l" "$t" "$r" --expect "$expect" --payload "$(cat return.json)" > produced.json
   cli_exec run verify "$a" "$l" "$t" "$r" --expect "$expect" > replayed.json
   cmp produced.json replayed.json
   # These are fresh synthetic runs: bind the fixture's interpretation to this run's receipt.
