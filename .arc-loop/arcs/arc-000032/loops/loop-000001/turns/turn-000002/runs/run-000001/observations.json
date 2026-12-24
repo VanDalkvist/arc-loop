@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000032",
+  "assignmentSha256": "b65570772a3c7794f28b25fb6ce99985324f7a398dff592fc9d84ccece5e0052",
+  "checks": [
+    {
+      "evidence": "Exact 0.27.0 source 38834c8164215c324089a4044030c212b51e0bad, clean npm consumer and standard CLI/MCP; public schema at https://github.com/VanDalkvist/arc-loop/blob/38834c8164215c324089a4044030c212b51e0bad/src/modules/records/schema.ts#L151-L155",
+      "id": "check-0001",
+      "observed": "Independent a23 review and independent replay on exact installed 0.27.0, newly opened disposable payment arc with no loop/run: explicit open ownerDecision May we spend funds?/Authority required before action, evidence=[] rejected CLI exit2 VALIDATION_ERROR and MCP isError payload.evidence expected>=1. Only arc.json exists, overview unknown/started false/ownerDecision null. No fake run performed.",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}

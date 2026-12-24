@@ -1,0 +1,23 @@
+{
+  "alternative": "Оставить обязательный прогон, вынуждая лишний эксперимент или фиктивное наблюдение; отдельный persisted owner-state создаст второй источник истины.",
+  "arcId": "arc-000032",
+  "checks": [
+    {
+      "criterion": "Явная необходимость решения владельца различима до первого прогона без фиктивного наблюдения; пустое evidence допускается исключительно для open ownerDecision, обычные оценки и история сохраняют контракт.",
+      "id": "check-0001"
+    }
+  ],
+  "falsifier": "До первого run вопрос отклонён, либо пустая оценка без явного open ownerDecision принята, либо вопрос выдаёт разрешение/подтверждение результата, либо прежняя история изменена.",
+  "goal": "Явный вопрос к владельцу о риске или полномочии виден до первого измерения без выдуманного факта.",
+  "hypothesis": "Разрешить пустые факты лишь явному open ownerDecision; readback показывает вопрос, не выдаёт запись за доказательство и не даёт разрешения; оценка без ownerDecision или с другим verdict требует прежнего контракта фактов.",
+  "intervention": "Проверить CLI/MCP на disposable новой арке без loop/run, отдельно reject empty reached/not_reached/open without owner, exact retry/readback/conflict, subsequently actual fact and open/reached assessment on fresh ID, previous bytes intact.",
+  "lessonRefs": [
+    "lesson-000005",
+    "lesson-000008"
+  ],
+  "loopId": "loop-000001",
+  "loopSha256": "7bd1c51045ba64fc60430d84fe3d072f8bc11d85c9cb920c59fb01fc497e1ac7",
+  "observation": "Independent review a23: ownerDecision with evidence=[] rejected before first run in v0.27.0; unknown stays unknown despite genuine question.",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}
