@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000032",
+  "assignmentSha256": "c50bcb955914c6f75bab700075d5be88dbab8c70784d66eaaf1ee6fdadaee1e3",
+  "checks": [
+    {
+      "evidence": "Disposable public installed 0.24.3 exact tag 91295ca255301c721ca5118dff6f0afa3bf4d9e9; fixture created through native CLI and byte readback",
+      "id": "check-0001",
+      "observed": "Mixed three-arc disposable: overview lists promises but --query unsupported (exit2); no-match vs empty lookup not exposed.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "Disposable public installed 0.24.3 exact tag 91295ca255301c721ca5118dff6f0afa3bf4d9e9; fixture created through native CLI and byte readback",
+      "id": "check-0002",
+      "observed": "Overview row contains only promise/criteria/position. Two unknown arcs not distinguished by work trace; structured ownerDecision rejected exit2.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "Disposable public installed 0.24.3 exact tag 91295ca255301c721ca5118dff6f0afa3bf4d9e9; fixture created through native CLI and byte readback",
+      "id": "check-0003",
+      "observed": "Ledger contains arcId, idealState, loops only; current assessment and its selected primary evidence missing; owner must manually join overview and ledger.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "Disposable public installed 0.24.3 exact tag 91295ca255301c721ca5118dff6f0afa3bf4d9e9; fixture created through native CLI and byte readback",
+      "id": "check-0004",
+      "observed": "Actual installed fixture A VERIFIED and B AWAITING_RETURN; open assessment for A available from overview; all JSON hashes unchanged after overview/ledger.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
