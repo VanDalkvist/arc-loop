@@ -1,6 +1,6 @@
 {
   "name": "arc-loop",
-  "version": "0.24.0",
+  "version": "0.24.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -21,7 +21,7 @@
     "incur": "0.12.1",
     "jsonc-parser": "3.3.1",
     "@arc-loop/isa-quality": "0.1.0",
-    "@arc-loop/effect-quality": "0.1.0"
+    "@arc-loop/effect-quality": "0.1.1"
   },
   "devDependencies": {
     "@types/node": "22.20.8",

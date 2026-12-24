@@ -28,6 +28,14 @@ test("two empty reports distinguish one checked file from zero",async t=>{const 
   f.install({diagnostics:[],summary:summary(1)});let r=await f.call();assert.equal(r.status,"observed");assert.deepEqual(r.diagnostics,[]);
   f.install({diagnostics:[],summary:summary(0)});r=await f.call();assert.equal(r.status,"unavailable");assert.equal(r.reason,"file-not-checked");assert.equal(r.summary.filesChecked,0);assert.ok(!("diagnostics" in r));
 });
+test("Effect compatibility is measured in the consumer, not inferred from the provider's installation",async t=>{
+  const f=fixture(t);f.install({diagnostics:[],summary:summary(1)});
+  assert.equal((await f.call()).status,"observed");
+  put(join(f.real,"package.json"),{name:"effect",version:"3.0.0"});
+  assert.equal((await f.call()).reason,"unsupported-project-toolchain");
+  rmSync(f.real,{recursive:true});
+  assert.equal((await f.call()).package,"effect");
+});
 test("absent tool, unsupported TS, malformed output, mismatched exit and outside files never imply clean",async t=>{
   const f=fixture(t);assert.equal((await f.call()).package,"@effect/language-service");
   f.install("not a JSON report");assert.equal((await f.call()).reason,"invalid-official-report");

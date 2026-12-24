@@ -9,14 +9,14 @@
 Нужны Node ≥22.18, npm и локальная POSIX-файловая система. Из каталога **своего npm-проекта** установите совместимый выпуск с GitHub и подключите навык только в этом проекте:
 
 ```sh
-npm install --save-dev 'git+https://github.com/VanDalkvist/arc-loop.git#semver:^0.22.0'
+npm install --save-dev 'git+https://github.com/VanDalkvist/arc-loop.git#semver:^0.24.1'
 npm exec -- arc-loop skills add --no-global
 npm exec -- arc-loop --llms
 ```
 
-npm выбирает Git-тег в диапазоне от 0.22.0 до 0.23.0 (не включая 0.23.0); lock-файл проекта сохраняет конкретную ревизию. Установка пакета сама по себе не меняет профили агентов. Для stdio MCP клиенту нужен исполняемый `node_modules/.bin/arc-loop` этого проекта, аргумент `--mcp` и нужный рабочий каталог. Параметры операций даёт `tools/list` или `arc-loop <команда> --schema --json`.
+npm выбирает Git-тег в диапазоне от 0.24.1 до 0.25.0 (не включая 0.25.0); lock-файл проекта сохраняет конкретную ревизию. Установка пакета сама по себе не меняет профили агентов. Для stdio MCP клиенту нужен исполняемый `node_modules/.bin/arc-loop` этого проекта, аргумент `--mcp` и нужный рабочий каталог. Параметры операций даёт `tools/list` или `arc-loop <команда> --schema --json`.
 
-Для проекта без npm-зависимости можно поставить готовый архив глобально: `npm install --global ./arc-loop-0.22.1.tgz`. Архив также получается напрямую с GitHub: `npm pack 'git+https://github.com/VanDalkvist/arc-loop.git#semver:0.22.1'`. После глобальной установки вызывайте просто `arc-loop`. В npm registry пакет не опубликован.
+Для проекта без npm-зависимости можно поставить готовый архив глобально: `npm install --global ./arc-loop-0.24.1.tgz`. Архив также получается напрямую с GitHub: `npm pack 'git+https://github.com/VanDalkvist/arc-loop.git#semver:0.24.1'`. После глобальной установки вызывайте просто `arc-loop`. В npm registry пакет не опубликован.
 
 Пакет поддерживает npm 11 и npm 12 на Node, совместимом с выбранной версией npm. npm 12 отключает Git-зависимости по умолчанию: для Git-установки из проверенного источника опт-ин `--allow-git=root` и явное разрешение lifecycle scripts Arc Loop в проекте (см. [политику npm](https://docs.npmjs.com/cli/v12/commands/npm-install/)). Готовый локальный архив уже содержит собранный CLI и обязательный вход идентификации `dist/dependency-input.json`. Отпечаток инструмента подтверждает его собственные байты и заявленные входы сборки, не полное дерево установленной среды.
 
