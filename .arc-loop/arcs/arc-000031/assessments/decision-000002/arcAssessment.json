@@ -1,0 +1,18 @@
+{
+  "arcId": "arc-000031",
+  "decisionId": "decision-000002",
+  "evidence": [
+    {
+      "arcId": "arc-000031",
+      "checkId": "check-0001",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "0a994f93eb4d2e7330a09c6af39daeb473fbd10333a7620164cb9a18c1208986",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Post-acceptance independent review confirmed persistent MCP late-attach mismatch on 0.26.0. Original cold acceptance remains historical; current registration distinction is unresolved. No observed authority bypass; narrow correction needed.",
+  "verdict": "open"
+}

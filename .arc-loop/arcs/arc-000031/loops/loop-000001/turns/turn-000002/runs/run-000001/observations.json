@@ -1,0 +1,21 @@
+{
+  "arcId": "arc-000031",
+  "assignmentSha256": "16b6c9c03b3870202cad6efea28d6d9db17f90f0baeca27e50dd74f3ef8e8252",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.26.0; actual installed-built CLI/MCP in controlled late-provider",
+      "id": "check-0001",
+      "observed": "Actual public 0.26 CLI started MCP before late provider added by separate owner command. Before and after owner add tools/list had no late-sensor; prepare query reports ready late-sensor with input.mcp.toolName tools_call_late-sensor; invocation returned JSON-RPC -32602 tool not found. Fresh shell call observed true. Independent a23 runtime port repro agreed.",
+      "outcome": "FAIL"
+    },
+    {
+      "id": "check-0002",
+      "outcome": "NOT_RUN",
+      "reason": "Baseline first control established missing leaf and fresh shell success; reconnected exact registration and revocation need paired run."
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}

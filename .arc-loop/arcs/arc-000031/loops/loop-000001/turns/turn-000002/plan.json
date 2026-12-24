@@ -1,0 +1,27 @@
+{
+  "alternative": "Dynamic MCP server reimplementation, hidden provider execution, globally hiding late tools, or leaving a locator absent from actual session.",
+  "arcId": "arc-000031",
+  "checks": [
+    {
+      "criterion": "Current project tool availability and current MCP registration are accurately distinguished; late tool remains discoverable as reconnect-required without false leaf address.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Fresh CLI/reconnected MCP expose exact active tool schema; old revoked leaf cannot invoke; no hidden execution or config/history mutation.",
+      "id": "check-0002"
+    }
+  ],
+  "falsifier": "Late tool looks invocable in old session, fresh/new session incorrectly hides valid tool, existing enabled exact leaf loses schema locator, revocation can execute, provider imports during prepare, or new server/process runs automatically.",
+  "goal": "Make current configured catalog and current registered transport leaf distinguishable without losing a valid tool after reconnect.",
+  "hypothesis": "Expose exact registration snapshot per current command tree alongside live effective catalog. When active binding differs or is absent from snapshot, report reconnect_required and omit unavailable MCP leaf address. Keep fresh CLI and reconnect discoverable; existing execution-time revocation remains authority.",
+  "intervention": "Compare actual installed long-lived MCP before and after explicit owner attach/disable/re-enable; compare fresh shell and reconnect list/call, marker absent until explicit action. Verify no config/history changes from discovery.",
+  "lessonRefs": [
+    "lesson-000008",
+    "lesson-000009"
+  ],
+  "loopId": "loop-000001",
+  "loopSha256": "b2ce1c33ade442ae6b6e87fd29926bfe289aba880f35b7379b1ad2031d7d0e77",
+  "observation": "Independent a23 and actual persistent MCP reproduction: after owner adds late-provider in another process, current project prepare card advertises tools_call_late-sensor, but running session tools/list lacks it; invocation -32602. Fresh shell succeeds. No evidence of revocation bypass.",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}
