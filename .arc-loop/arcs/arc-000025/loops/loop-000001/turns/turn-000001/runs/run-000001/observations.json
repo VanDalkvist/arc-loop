@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000025",
+  "assignmentSha256": "22f869158a08091f4d6fd2f1698085be928a763f626c0f1fdc2b4a039f413e2a",
+  "checks": [
+    {
+      "evidence": "https://github.com/npm/cli/releases/tag/v12.0.0 ; exact baseline source https://github.com/VanDalkvist/arc-loop/tree/v0.22.0 ; actual terminal observations retained in this run.",
+      "id": "check-0001",
+      "observed": "Same exact Git tag v0.22.0 58f59ec, Node 24.24.0, npm 11.21.3 vs 12.2.3 pack --ignore-scripts after same build; npm11 tar includes package/npm-shrinkwrap.json; npm12 tar omits it. Clean local tar installations both added 12 packages. npm11 ledger of prior arc-000031 reads history; npm12 ledger returns ENOENT lstat root npm-shrinkwrap.json. Repeated offline install independently gives same difference.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "Same baseline archive and clean consumer; exact response above.",
+      "id": "check-0002",
+      "observed": "The npm12 installed consumer cannot start the next assignment, because mandatory input is absent. CLI response: {\"code\": \"ENOENT\", \"message\": \"ENOENT: no such file or directory, lstat '/workspace/scratch/3e82a316a57f/a19-baseline/npm12-consumer/node_modules/arc-loop/npm-shrinkwrap.json'\\n\\nDetails: ENOENT: no such file or directory, lstat '/workspace/scratch/3e82a316a57f/a19-baseline/npm12-consumer/node_modules/arc-loop/npm-shrinkwrap.json'\", \"retryable\": false}",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
