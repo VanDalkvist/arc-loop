@@ -89,7 +89,7 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
     assert.deepEqual(same.assignment.instrument, start.assignment.instrument);
     const second = call(B, ["run", "start", ...id.slice(0, 3), "run-000002", "fixture", subjectRev]);
     assert.equal(second.assignment.instrument.gitRevision, bRev);
-    assert.equal(call(B, ["run", "record"], { ...observations, ...second.observations }, 1).status, "FAILED");
+    assert.equal(call(B, ["run", "record"], { ...observations, ...second.observations }).status, "FAILED");
     assert.deepEqual(["assignment.json", "observations.json", "result.json"].map(f => readFileSync(join(original, f))), originals);
     writeFileSync(runCode, readFileSync(runCode, "utf8") + "\n// dirty instrument\n");
     const dirty = call(B, ["run", "start", ...id.slice(0, 3), "run-000003", "fixture", subjectRev]);

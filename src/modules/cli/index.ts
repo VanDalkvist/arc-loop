@@ -2,13 +2,12 @@ import { Cli, Errors, z } from "incur";
 import type { Inquiry } from "../inquiry/index.ts";
 import type { createArcOutcomes } from "../arc-outcome/index.ts";
 import type { createMemory } from "../memory/index.ts";
-import { parse, recordSchema, type Records, type Result } from "../records/index.ts";
+import { parse, recordSchema, type Records } from "../records/index.ts";
 
 type CliPorts = {
   inquiry: Inquiry;
   arcOutcomes: ReturnType<typeof createArcOutcomes>;
   memory: ReturnType<typeof createMemory>;
-  outcome: (r: Result) => void;
   version: string;
   syncSkills?: boolean;
 };
@@ -97,7 +96,6 @@ export function createCli({
   inquiry,
   arcOutcomes,
   memory,
-  outcome,
   version,
   syncSkills = true,
 }: CliPorts) {
@@ -133,18 +131,14 @@ export function createCli({
     })
     .command("record", {
       description:
-        "Record observations; the run IDs come from the frozen assignment header.",
+        "Record observations; run IDs come from the frozen assignment header. Successful recording returns status SATISFIED, FAILED or INCOMPLETE (exit 0); invalid or conflicting submissions are errors.",
       options: payloadOptions("observations"),
       run: ({ options }) =>
-        operation(() => {
-          const result = inquiry.record(options.payload);
-          outcome(result);
-          return result;
-        }),
+        operation(() => inquiry.record(options.payload)),
     })
     .command("verify", {
       description:
-        "Replay persisted evidence with the original instrument; --expect compares the independent assignment digest.",
+        "Replay persisted evidence with the original instrument; --expect compares the independent assignment digest. Verified receipts return exit 0 for every status; an unverifiable receipt is an error.",
       args: z.object({ arc, loop, turn, run }),
       options: z.object({
         expect: z
@@ -153,11 +147,7 @@ export function createCli({
           .optional(),
       }),
       run: ({ args, options }) =>
-        operation(() => {
-          const r = inquiry.verify(runKey(args), options.expect);
-          outcome(r);
-          return r;
-        }),
+        operation(() => inquiry.verify(runKey(args), options.expect)),
     });
   const lessons = Cli.create("memory", {
     description: "Reusable, source-linked project learning across arcs. Listing never starts work.",

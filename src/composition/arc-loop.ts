@@ -16,7 +16,7 @@ import { identifyInstrument } from "../modules/instrument/index.ts";
 // --mcp is Incur's native stdio server mode, not a one-shot shell command.
 // The embedded CLI and persistent server must never change their host's exit status.
 const argv = import.meta.main ? process.argv.slice(2) : [];
-const shellExitPolicy = import.meta.main && !argv.includes("--mcp");
+const oneShotShell = import.meta.main && !argv.includes("--mcp");
 // Incur hashes the entire command tree for skill staleness, not the authored
 // SKILL.md. Skill installation/listing therefore uses a stable core-only view.
 // Ordinary compositions have project-specific commands and must not emit sync CTAs.
@@ -42,16 +42,13 @@ const cli = createCli({
   arcOutcomes: createArcOutcomes(store, inquiry),
   memory: createMemory(store, inquiry.readReceipt),
   version: ownerPackage.version,
-  outcome: (result) => {
-    if (shellExitPolicy && result.status !== "SATISFIED") process.exitCode = 1;
-  },
 });
 const projectTools = createProjectTools(process.cwd(), {
   presentInputSchema: presentToolInput,
   distribution: { root: fileURLToPath(new URL("../../", import.meta.url)), packages: ownerPackage.bundleDependencies, defaults: ownerPackage.arcLoop.defaultTools },
 });
 // Owner verbs are not part of the embedded instance or agent-facing discovery.
-const ownerShell = shellExitPolicy && !agentDiscovery && !skillCommand && command !== "mcp";
+const ownerShell = oneShotShell && !agentDiscovery && !skillCommand && command !== "mcp";
 if (!skillCommand) {
   cli.command(createToolsCommands(projectTools, { owner: ownerShell }));
   cli.command(createVisionCommands(vision));

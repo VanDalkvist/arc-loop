@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
@@ -13,7 +13,7 @@ const entry = fileURLToPath(entryUrl);
 const proposal = JSON.parse(readFileSync(new URL("./fixtures/delivery/turn-000001/proposal.json", import.meta.url), "utf8"));
 const ARC = proposal.arcId, LOOP = proposal.loopId, TURN = proposal.turnId;
 
-test("domain outcomes are shell exit policy, not MCP server exit status", { timeout: 30000 }, async (t) => {
+test("recording and verification are successful for every valid outcome on both transports", { timeout: 60000 }, async (t) => {
   const project = mkdtempSync(join(tmpdir(), "arc-transport-"));
   t.after(() => rmSync(project, { recursive: true, force: true }));
   function shell(args: string[], code = 0) {
@@ -30,7 +30,19 @@ test("domain outcomes are shell exit policy, not MCP server exit status", { time
     { id: "run-000001", result: "FAILED", check: { id: "check-0002", outcome: "FAIL", observed: "Fixture absence", evidence: "fixture:absent" } },
     { id: "run-000002", result: "INCOMPLETE", check: { id: "check-0002", outcome: "NOT_RUN", reason: "Synthetic case intentionally unobserved" } },
     { id: "run-000003", result: "SATISFIED", check: { id: "check-0002", outcome: "PASS", observed: "Fixture presence", evidence: "fixture:present" } },
-  ].map(run => ({ ...run, payload: { ...start(run.id), checks: [first, run.check] } }));
+  ].flatMap((run, i) => [
+    { ...run, transport: "cli" },
+    { ...run, id: `run-${String(i+4).padStart(6,"0")}`, transport: "mcp" },
+  ]).map(run => ({ ...run, payload: { ...start(run.id), checks: [first, run.check] } }));
+  const pending = start("run-000007");
+  const snapshot = () => Object.fromEntries(readdirSync(join(project,".arc-loop"),{recursive:true}).map(String).sort().flatMap(name => {
+    const file = join(project,".arc-loop",name), stat = statSync(file);
+    return stat.isFile() ? [[name, [readFileSync(file).toString("base64"), stat.ino, stat.mtimeMs]]] : [];
+  }));
+  const verifyArgs = (run: typeof runs[number], expect = run.payload.assignmentSha256) =>
+    ["run", "verify", ARC, LOOP, TURN, run.id, "--expect", expect];
+  const verifyInput = (run: typeof runs[number], expect = run.payload.assignmentSha256) =>
+    ({ arc: ARC, loop: LOOP, turn: TURN, run: run.id, expect });
 
   const child = spawn(process.execPath, [entry, "--mcp"], { cwd: project, stdio: ["pipe", "pipe", "pipe"] });
   let stderr = "";
@@ -54,28 +66,56 @@ test("domain outcomes are shell exit policy, not MCP server exit status", { time
   assert.ok(init.result, JSON.stringify(init));
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
   const tool = async (name: string, args: unknown) => rpc("tools/call", { name, arguments: args });
-  // Invalid requests stay protocol errors; valid negative outcomes are ordinary data.
-  const invalid = await tool("run_record", { payload: {} });
-  assert.ok(invalid.error || invalid.result?.isError, "invalid observations must fail validation");
-  for (const run of runs) {
-    const reply = await tool("run_record", { payload: run.payload });
+  const error = async (name:string, args:unknown) => {
+    const reply = await tool(name, args);
+    assert.ok(reply.error || reply.result?.isError, JSON.stringify(reply));
+  };
+  const success = async (name:string, args:unknown) => {
+    const reply = await tool(name, args);
     assert.equal(reply.result.isError ?? false, false, JSON.stringify(reply));
-    assert.equal(JSON.parse(reply.result.content[0].text).status, run.result);
+    return JSON.parse(reply.result.content[0].text);
+  };
+  const recordArgs = (payload: unknown) => ["run", "record", "--payload", JSON.stringify(payload)];
+  for (const run of runs) {
+    // First submission independently exercises each transport, not just a retry.
+    const result = run.transport === "cli"
+      ? shell(recordArgs(run.payload))
+      : await success("run_record", { payload: run.payload });
+    assert.equal(result.status, run.result);
     assert.equal(child.exitCode, null, "valid domain result must not close server");
+    const before = snapshot();
+    assert.deepEqual(shell(verifyArgs(run)), result);
+    assert.deepEqual(await success("run_verify", verifyInput(run)), result);
+    assert.deepEqual(shell(recordArgs(run.payload)), result);
+    assert.deepEqual(await success("run_record", {payload:run.payload}), result);
+    const changed = {...run.payload, checks:[{...first,observed:"Conflicting replacement"},run.check]};
+    shell(recordArgs(changed),2);
+    await error("run_record",{payload:changed});
+    assert.deepEqual(snapshot(),before,"verify, retry and conflict preserve all record bytes and file identity");
   }
-  const failureVerification = await tool("run_verify", { arc: ARC, loop: LOOP, turn: TURN, run: runs[0].id });
-  assert.equal(failureVerification.result.isError ?? false, false);
-  assert.equal(JSON.parse(failureVerification.result.content[0].text).status, "FAILED");
+  const before = snapshot();
+  for (const payload of [{}, {...pending,checks:[first]}, {...pending,checks:[first,first]},
+    {...pending,assignmentSha256:"0".repeat(64),checks:[first,runs[0].check]}]) {
+    shell(recordArgs(payload),2);
+    await error("run_record",{payload});
+    assert.deepEqual(snapshot(),before);
+  }
+  shell(["run","verify",ARC,LOOP,TURN,"run-000007","--expect",pending.assignmentSha256],2);
+  await error("run_verify",{arc:ARC,loop:LOOP,turn:TURN,run:"run-000007",expect:pending.assignmentSha256});
+  assert.equal(shell(verifyArgs(runs[0],"0".repeat(64)),2).code,"ANCHOR_MISMATCH");
+  await error("run_verify",verifyInput(runs[0],"0".repeat(64)));
+  const ledger = shell(["ledger",ARC]);
+  assert.deepEqual(await success("ledger",{arc:ARC}),ledger);
+  const rows = ledger.loops[0].turns[0].runs;
+  assert.equal(rows.length,7);
+  assert.equal(rows.find((r:{runId:string})=>r.runId==="run-000007").state,"AWAITING_RETURN");
+  assert.equal(shell(["overview", ARC]).arcs[0].position.verdict,"unknown");
+  assert.deepEqual(snapshot(),before);
   const discovery = await rpc("tools/list", {});
   assert.ok(discovery.result.tools.some((x: { name: string }) => x.name === "run_record"));
   child.stdin.end();
   assert.deepEqual(await exited, [0, null], stderr);
 
-  // One-shot shell calls through a pipe keep their distinct exit-code contract.
-  for (const run of runs) {
-    const result = shell(["run", "verify", ARC, LOOP, TURN, run.id], run.result === "SATISFIED" ? 0 : 1);
-    assert.equal(result.status, run.result);
-  }
   // Embedded CLI use has no ownership of its caller's process exit code.
   const embedded = spawnSync(process.execPath, ["--input-type=module", "-e", `
     import assert from "node:assert/strict";

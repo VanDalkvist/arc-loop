@@ -19,12 +19,9 @@ const read=p=>JSON.parse(readFileSync(p,'utf8'));
 console.log(JSON.stringify({...read('assignment-output.json').observations,checks:read(process.argv[2])}));
 JS
   expect=$(node -p "require('./assignment-output.json').observations.assignmentSha256")
-  expected=0
-  [ "$t" != turn-000001 ] || expected=1
-  code=0; cli_exec run record --payload "$(cat return.json)" > produced.json || code=$?
-  [ "$code" = "$expected" ] || { cat produced.json >&2; exit 1; }
-  code=0; cli_exec run verify "$a" "$l" "$t" "$r" --expect "$expect" > replayed.json || code=$?
-  [ "$code" = "$expected" ] || { cat replayed.json >&2; exit 1; }
+  # Shell set -e continues after successful recording and verification of any status.
+  cli_exec run record --payload "$(cat return.json)" > produced.json
+  cli_exec run verify "$a" "$l" "$t" "$r" --expect "$expect" > replayed.json
   cmp produced.json replayed.json
   # These are fresh synthetic runs: bind the fixture's interpretation to this run's receipt.
   bind() { node --input-type=module - "$1" ".arc-loop/arcs/$a/loops/$l/turns/$t/runs/$r/result.json" <<'JS'

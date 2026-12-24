@@ -85,9 +85,9 @@ test("one question, two turns; a retry is neither a run nor a new turn; ledger a
       },
     ],
   };
-  const r = call(["run", "record"], o, 1);
+  const r = call(["run", "record"], o);
   assert.equal(r.status, "INCOMPLETE");
-  assert.deepEqual(call(["run", "record"], o, 1), r);
+  assert.deepEqual(call(["run", "record"], o), r);
   assert.deepEqual(
     call(
       [
@@ -97,8 +97,6 @@ test("one question, two turns; a retry is neither a run nor a new turn; ledger a
         "--expect",
         a.observations.assignmentSha256,
       ],
-      undefined,
-      1,
     ),
     r,
   );
@@ -213,7 +211,7 @@ test("one question, two turns; a retry is neither a run nor a new turn; ledger a
   assert.deepEqual(call(["ledger", arc]).loops[0].turns[1].lessonRefs, [first.lessonId]);
   assert.equal(sum(receipt), hash1);
   assert.equal(
-    call(["run", "verify", ...identity], undefined, 1).status,
+    call(["run", "verify", ...identity]).status,
     "INCOMPLETE",
   );
 });

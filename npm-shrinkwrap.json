@@ -1,12 +1,12 @@
 {
   "name": "arc-loop",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
       "name": "arc-loop",
-      "version": "0.21.0",
+      "version": "0.22.0",
       "bundleDependencies": [
         "@arc-loop/release-evidence",
         "@arc-loop/isa-quality",

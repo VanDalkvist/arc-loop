@@ -247,7 +247,7 @@ test("conflicting concurrent returns cannot mix observations with a different re
   assert.equal(JSON.parse(conflict[0].out).code, "CONFLICT");
   assert.equal(success.length, 1);
   assert.deepEqual(JSON.parse(success[0].out), q.verify(k));
-  assert.equal(success[0].status, q.verify(k).status === "SATISFIED" ? 0 : 1);
+  assert.equal(success[0].status, 0);
 });
 
 test("parallel independent loops in one arc may reuse turn and run IDs without sharing history", async (t) => {
@@ -279,7 +279,7 @@ test("parallel independent loops in one arc may reuse turn and run IDs without s
   ]);
   assert.deepEqual(
     completed.map((c) => c.status),
-    [1, 0],
+    [0, 0],
   );
   const view = q.ledger(k);
   assert.deepEqual(
