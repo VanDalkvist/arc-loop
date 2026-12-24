@@ -1,0 +1,19 @@
+{
+  "arcId": "arc-000033",
+  "checks": [
+    {
+      "criterion": "Новый ISC не наследует зачёт ни через change, ни через full snapshot record; исходные версии остаются читаемы, отдельное подтверждение работает.",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "72816bbfaa4155061fcfbc540c3b23fee310ee8800c5bf88a7f3e2e93a9b7bfd"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "06b9b7d52fc7d4ddf88723978c5f94b1386f1f545f0b5bd60804ccef8d1eb1b3",
+  "revision": "e5465dadd2643567ab50d73cd0087ae247db5348",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "installed-v0.24.1",
+  "turnId": "turn-000002"
+}

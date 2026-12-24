@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000033",
+  "assignmentSha256": "6d7e71fd0f3b9b72ef75fab668df9e15e4ea326edf0ed1f68728a4e93c378268",
+  "checks": [
+    {
+      "evidence": "Disposable 0.24.1 source build at published tag e5465dadd2643567ab50d73cd0087ae247db5348; independent review and native process readback",
+      "id": "check-0001",
+      "observed": "On disposable exact ISA5, real MCP vision_record accepted archiving verified ISC-8 plus new ISC-99 with changed criterion/probe and copied verification. Progress stayed 6/31. Published history not edited.",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}

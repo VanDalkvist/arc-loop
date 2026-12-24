@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000033",
+  "assignmentSha256": "3d51df8f552c77543e1a393790752f11b15f3ec96e15f2d032c0355f62372961",
+  "checks": [
+    {
+      "evidence": "Disposable 0.24.1 source build at published tag e5465dadd2643567ab50d73cd0087ae247db5348; independent review and native process readback",
+      "id": "check-0001",
+      "observed": "On real disposable POSIX store with five valid revisions, created expected empty vision-000006. Prior/latest vision show and change all returned exit2 ENOENT. No actual process crash induced; reproduced its exact post-mkdir pre-link state.",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000003"
+}
