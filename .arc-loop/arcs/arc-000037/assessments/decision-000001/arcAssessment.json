@@ -1,0 +1,243 @@
+{
+  "arcId": "arc-000037",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0002",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0003",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0004",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0005",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0006",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0007",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0008",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0009",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0010",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0011",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0012",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0013",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0014",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0015",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0016",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0017",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0018",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0019",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0020",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0021",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0022",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0023",
+      "criterionId": "ISC-7",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0024",
+      "criterionId": "ISC-7",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0025",
+      "criterionId": "ISC-7",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000037",
+      "checkId": "check-0026",
+      "criterionId": "ISC-7",
+      "loopId": "loop-000001",
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "0.29.0: установленный CLI, MCP и skill проводят арку от обещания до оценки. Реальная локальная диагностика, внешний возврат, разрывы процесса и восстановление прежней истории проверены раздельно. Граница: один поддержанный локальный сценарий, не exactly-once внешнего мира и не смысловая сертификация обещания. 26 оснований, без автоматического изменения ISA.",
+  "verdict": "reached"
+}
