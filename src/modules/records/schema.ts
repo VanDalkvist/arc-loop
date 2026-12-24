@@ -1,3 +1,4 @@
+import { Measurement } from "../evidence-delivery/schema.ts";
 import { Schema as S } from "effect";
 
 // Effect owns both the record types and the JSON wire contract. Schema patterns
@@ -46,7 +47,7 @@ const instrument = S.Struct({
 const observed = S.Struct({
   id: S.String.check(S.isPattern(/^check-[0-9]{4}$/u)),
   outcome: S.Literals(["PASS", "FAIL", "INCONCLUSIVE"]),
-  evidence: text, observed: text,
+  evidence: text, observed: text, measurement: S.optionalKey(Measurement),
 });
 const notObserved = S.Struct({
   id: S.String.check(S.isPattern(/^check-[0-9]{4}$/u)),

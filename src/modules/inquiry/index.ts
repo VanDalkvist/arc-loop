@@ -62,6 +62,7 @@ export function createInquiry(
   instrument: () => Instrument,
   readLesson: (id: string) => unknown,
   readVisionVersion?: ReadVisionVersion,
+  verifyMeasurements?: (a: Assignment, o: Observations) => void,
 ) {
   function verifyVision(a: Arc) {
     if (a.schemaVersion !== 4 || !a.vision) return;
@@ -160,6 +161,11 @@ export function createInquiry(
       mismatch("ANCHOR_MISMATCH");
     return a;
   }
+  function writableAssignment(k: RunKey, expect: string) {
+    const a = assignment(k, expect);
+    requireInstrument(a);
+    return a;
+  }
   function open(arcId: string, idealState: string, criteria: unknown, vision?: unknown) {
     // One writer freezes the local promise and any declared contribution together.
     const candidate = validate("arc", { schemaVersion: 4, arcId, idealState, criteria, ...(vision === undefined ? {} : { vision }) });
@@ -216,6 +222,10 @@ export function createInquiry(
   function evaluate(a: Assignment, obs: Observations) {
     requireInstrument(a);
     const observation = { ...obs, checks: ordered(obs.checks) };
+    if (observation.checks.some(c => 'measurement' in c && c.measurement !== undefined)) {
+      if (!verifyMeasurements) mismatch('MEASUREMENT_VERIFIER_UNAVAILABLE');
+      verifyMeasurements!(a, observation);
+    }
     const assignmentSha256 = digest(a);
     const value = EffectResult.getOrThrowWith(observeCoverage(a, assignmentSha256, observation), code => Error(code));
     const result = validate("result", {
@@ -373,6 +383,7 @@ export function createInquiry(
     readReceipt,
     plan,
     assignment,
+    writableAssignment,
     ledger,
     decide,
     arc: readIntent,

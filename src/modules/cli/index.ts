@@ -1,4 +1,5 @@
 import { Cli, Errors, z } from "incur";
+import type { createEvidenceDelivery } from "../evidence-delivery/index.ts";
 import type { Inquiry } from "../inquiry/index.ts";
 import type { createArcOutcomes } from "../arc-outcome/index.ts";
 import type { createMemory } from "../memory/index.ts";
@@ -10,6 +11,7 @@ type CliPorts = {
   memory: ReturnType<typeof createMemory>;
   version: string;
   syncSkills?: boolean;
+  evidenceDelivery?: ReturnType<typeof createEvidenceDelivery>;
 };
 // Incur transports argv as strings and MCP tool parameters as objects.
 // Both enter the same codec, derived from the canonical wire schema.
@@ -98,6 +100,7 @@ export function createCli({
   memory,
   version,
   syncSkills = true,
+  evidenceDelivery,
 }: CliPorts) {
   const overview = (arcId?: string) => operation(() => arcOutcomes.overview(arcId));
   const cmd = Cli.create("arc-loop", {
@@ -149,6 +152,32 @@ export function createCli({
       run: ({ args, options }) =>
         operation(() => inquiry.verify(runKey(args), options.expect)),
     });
+  if (evidenceDelivery) {
+    const expected = z.string().regex(/^[0-9a-f]{64}$/);
+    const input = z.object({ measurements: z.array(z.unknown()), manual: z.array(z.unknown()) });
+    const deliveryPayload = z.codec(z.union([input,z.string()]),input,{
+      decode: (v,ctx) => {
+        if(typeof v !== "string") return v;
+        try { return input.parse(parse(Buffer.from(v))); }
+        catch(error) { ctx.issues.push({code:"custom",input:v,message:String(error)}); return z.NEVER; }
+      },
+      encode: v=>v,
+    });
+    runs.command("capture",{
+      description:"Perform one explicitly mapped Effect no-errors measurement for a frozen file SHA-256 assignment. Retain the returned receipt before delivery. This is a new external measurement, not a retry operation.",
+      args:z.object({arc,loop,turn,run}),
+      options:z.object({expect:expected,check:z.string()}),
+      run:async ({args,options})=>{
+        try { return await evidenceDelivery.capture(runKey(args),options.expect,options.check); }
+        catch(cause) { return operation(()=>{throw cause}); }
+      }
+    }).command("deliver",{
+      description:"Record retained measurement receipts or agent-authored manual observations against an exact assignment. Does not execute a tool; repeat the same delivery, not capture.",
+      args:z.object({arc,loop,turn,run}),
+      options:z.object({expect:expected,payload:deliveryPayload}),
+      run:({args,options})=>operation(()=>evidenceDelivery.deliver(runKey(args),options.expect,options.payload)),
+    });
+  }
   const lessons = Cli.create("memory", {
     description: "Reusable, source-linked project learning across arcs. Listing never starts work.",
   })

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { createEvidenceDelivery, verifyMeasuredObservations } from "../modules/evidence-delivery/index.ts";
 import { createVision } from "../modules/vision/index.ts";
 import { createVisionCommands } from "../modules/cli/vision.ts";
 import { createCli } from "../modules/cli/index.ts";
@@ -32,20 +33,21 @@ const store = openStore(process.cwd());
 const vision = createVision(store);
 let identity: Instrument | undefined;
 const inquiry = createInquiry(store, () => identity ??= identifyInstrument(), (id) => readProjectLesson(store, id),
-  version => vision.show(version));
+  version => vision.show(version), verifyMeasuredObservations);
 const ownerPackage = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")) as {
   version: string; bundleDependencies: string[]; arcLoop: { defaultTools: string[] };
 };
+const projectTools = createProjectTools(process.cwd(), {
+  presentInputSchema: presentToolInput,
+  distribution: { root: fileURLToPath(new URL("../../", import.meta.url)), packages: ownerPackage.bundleDependencies, defaults: ownerPackage.arcLoop.defaultTools },
+});
 const cli = createCli({
   inquiry,
+  evidenceDelivery: createEvidenceDelivery(process.cwd(), projectTools, inquiry.writableAssignment, inquiry.record),
   syncSkills: skillCommand || help,
   arcOutcomes: createArcOutcomes(store, inquiry),
   memory: createMemory(store, inquiry.readReceipt),
   version: ownerPackage.version,
-});
-const projectTools = createProjectTools(process.cwd(), {
-  presentInputSchema: presentToolInput,
-  distribution: { root: fileURLToPath(new URL("../../", import.meta.url)), packages: ownerPackage.bundleDependencies, defaults: ownerPackage.arcLoop.defaultTools },
 });
 // Owner verbs are not part of the embedded instance or agent-facing discovery.
 const ownerShell = oneShotShell && !agentDiscovery && !skillCommand && command !== "mcp";
