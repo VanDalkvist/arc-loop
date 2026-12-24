@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000045",
+  "decisionId": "decision-000002",
+  "evidence": [
+    {
+      "arcId": "arc-000045",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "da6562d2b8961160ee04b54bba51a610901b42d1743d36c80528565c4186a394",
+      "runId": "run-000002",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000045",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "da6562d2b8961160ee04b54bba51a610901b42d1743d36c80528565c4186a394",
+      "runId": "run-000002",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000045",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "da6562d2b8961160ee04b54bba51a610901b42d1743d36c80528565c4186a394",
+      "runId": "run-000002",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000045",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "da6562d2b8961160ee04b54bba51a610901b42d1743d36c80528565c4186a394",
+      "runId": "run-000002",
+      "turnId": "turn-000002"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "После ревью P3 воспроизведено ложное показание 0.1.0. В 0.1.1 сенсор исключает async-стрелку под прямым отрицанием: Promise не отбрасывает версию. На a32efc0 сохранён синхронный сигнал, проверены семь контролей и отзыв с сохранением ответа в отдельном 0.28.0. Достаточно для узкого пилота. Разбор await и произвольного потока данных вне охвата. Исправление общего сценария остаётся в 39.",
+  "verdict": "reached"
+}

@@ -1,0 +1,31 @@
+{
+  "arcId": "arc-000045",
+  "checks": [
+    {
+      "criterion": "ISC-1 · Установленный вызов на a32efc0 находит синхронный выбор версий и решение по диагностике с точными координатами.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "ISC-2 · В before с async accepts без await нет находки; синхронный вариант сохраняет сигнал, роли и исправленный пример различены.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "ISC-3 · Автономный npm-архив подключается только по явному выбору в отдельном 0.28.0 и возвращает неблокирующий sensor.",
+      "id": "check-0003"
+    },
+    {
+      "criterion": "ISC-4 · Отключение сохраняет остальных, после удаления обработчика ledger читает прежний ответ точно.",
+      "id": "check-0004"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "7602b049e38799e61a0a3a88723da8f3c0990611ddaca9e26d64b854588a3610"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "c9c7228e5ee386e53b092fa535b48ef5f4a91e290f043e0f98274ec2962200f2",
+  "revision": "560e34bca04e033d63c2d6a35e81c058ed6b6b45d337008efb2bc5d5a4702ff9",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "target": "integrations/arch-boundary npm archive 0.1.1 × git archive a32efc0",
+  "turnId": "turn-000002"
+}

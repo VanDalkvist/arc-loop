@@ -1,0 +1,31 @@
+{
+  "arcId": "arc-000045",
+  "assignmentSha256": "9819a0357d612f6c47cc04e7838e7a7db7809e830d4d62a705fbca8cb4351847",
+  "checks": [
+    {
+      "id": "check-0001",
+      "outcome": "NOT_RUN",
+      "reason": "До изменения выполнялась только локальная проба регрессии. Установка назначается отдельному прогону patch."
+    },
+    {
+      "evidence": "70da6c3 @arc-loop/arch-boundary 0.1.0 с новой пробой boundary.test.mjs:25-33, Node 26.15.1. https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function",
+      "id": "check-0002",
+      "observed": "До исправления npm test 3/4: async-замена в before дала review вместо pattern-not-found, boundary.test.mjs:31. На 9.9.9 оба значения !accepts и await accepts равны false: отрицание Promise пропускает версию.",
+      "outcome": "FAIL"
+    },
+    {
+      "id": "check-0003",
+      "outcome": "NOT_RUN",
+      "reason": "До изменения выполнялась только локальная проба регрессии. Установка назначается отдельному прогону patch."
+    },
+    {
+      "id": "check-0004",
+      "outcome": "NOT_RUN",
+      "reason": "До изменения выполнялась только локальная проба регрессии. Установка назначается отдельному прогону patch."
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}

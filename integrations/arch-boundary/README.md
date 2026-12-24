@@ -1,4 +1,4 @@
-# @arc-loop/arch-boundary · 0.1.0
+# @arc-loop/arch-boundary · 0.1.1
 
 Optional computational sensor for one [AP-020](https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/modularity/AP-020.md) question: does the application decide which Effect diagnostics packages to accept **and** what the provider's error count means? This package owns the pattern, manifest and controls. The consumer owns role classification, activation and judgement. No rule catalogue, Arc Loop runtime dependency or default installation.
 
@@ -7,7 +7,7 @@ Optional computational sensor for one [AP-020](https://github.com/ai-meatbags/ar
 Pack here with `npm pack --pack-destination "$OUT"`. In a disposable project with the reviewed host installed, using its local `arc-loop` executable:
 
 ```sh
-npm install --ignore-scripts "$OUT/arc-loop-arch-boundary-0.1.0.tgz"
+npm install --ignore-scripts "$OUT/arc-loop-arch-boundary-0.1.1.tgz"
 arc-loop tools add @arc-loop/arch-boundary --tool effect-boundary
 file=src/modules/evidence-delivery/index.ts
 payload=$(jq -n --arg file "$file" --rawfile source "$ARCHIVE_ROOT/$file" '{file:$file,source:$source,role:"application"}')
@@ -20,11 +20,11 @@ Save the full response, including tool revision, in a manual observation via `ru
 
 ## Limits
 
-`review` gives 1-based positions for the package guard, version predicate, its use and the result branch, plus the input SHA-256. It is advisory. The TypeScript AST pattern targets a top-level function with an early rejection by package and local arrow version allowlist, followed by local aliases of the same receipt's response summary and a returned call mapping zero errors to PASS, otherwise FAIL. No provider import is needed. No symbol resolution, control-flow proof, runtime reachability, alias reassignment analysis or cross-file tracking. Shadowing or dead code can mislead it. Other encodings and capture-only selection can be missed. `pattern-not-found` says only that this shape was absent. `unknown-role`, `outside-application` (composition, adapter, history) and `unparsed` give no compliance conclusion.
+`review` gives 1-based positions for the package guard, version predicate, its use and the result branch, plus the input SHA-256. It is advisory. The TypeScript AST pattern targets a top-level function with an early rejection by package and a local synchronous arrow version allowlist, followed by local aliases of the same receipt's response summary and a returned call mapping zero errors to PASS, otherwise FAIL. Since 0.1.1 the pattern excludes async predicates: negating an unawaited Promise cannot reject a version. Awaited calls are outside the pattern. No provider import is needed. No symbol resolution, control-flow proof, runtime reachability, alias reassignment analysis or cross-file tracking. Shadowing or dead code can mislead it. Other encodings and capture-only selection can be missed. `pattern-not-found` says only that this shape was absent. `unknown-role`, `outside-application` (composition, adapter, history) and `unparsed` give no compliance conclusion.
 
 ## Reproduce from this package directory
 
-Use Node 26, npm 12, an absolute `ARC_TGZ` pointing to the reviewed Arc Loop 0.28.0 tarball, and a fresh output directory. The opt-in test installs both archives only inside a temporary consumer, checks six controls, disables and uninstalls this provider, then reads the exact recorded reply.
+Use Node 26, npm 12, an absolute `ARC_TGZ` pointing to the reviewed Arc Loop 0.28.0 tarball, and a fresh output directory. The opt-in test installs both archives only inside a temporary consumer, checks seven controls, disables and uninstalls this provider, then reads the exact recorded reply.
 
 ```sh
 npm ci --ignore-scripts
@@ -32,5 +32,5 @@ npm test
 OUT=$(mktemp -d)
 git -C "$(git rev-parse --show-toplevel)" archive a32efc0 | tar -x -C "$OUT"
 npm pack --pack-destination "$OUT"
-ARC_TGZ="$ARC_TGZ" SENSOR_TGZ="$OUT/arc-loop-arch-boundary-0.1.0.tgz" ARCHIVE_ROOT="$OUT" node --test consumer.test.mjs
+ARC_TGZ="$ARC_TGZ" SENSOR_TGZ="$OUT/arc-loop-arch-boundary-0.1.1.tgz" ARCHIVE_ROOT="$OUT" node --test consumer.test.mjs
 ```

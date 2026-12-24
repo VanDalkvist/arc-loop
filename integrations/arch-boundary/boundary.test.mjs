@@ -22,6 +22,16 @@ test('provider knowledge moved behind the port, same application role', () => {
   assert.equal(run(before, 'adapter').status, 'outside-application');
 });
 
+test('negating an unawaited async predicate never rejects a version', async () => {
+  const accepts = async v => v === '0.1.1' || v === '0.2.0';
+  const rejectedVersion = accepts('9.9.9');
+  assert.equal(!rejectedVersion, false);
+  assert.equal(await rejectedVersion, false);
+  const unawaited = before.replace('const accepts = v =>', 'const accepts = async v =>');
+  assert.equal(run(unawaited).status, 'pattern-not-found');
+  assert.equal(run(`const unrelated = async v => v;\n${before}`).status, 'review');
+});
+
 test('registration and historical code are outside this application probe', () => {
   assert.equal(run(`register('@arc-loop/effect-quality', accepts);`, 'composition').status, 'outside-application');
   assert.equal(run(before, 'history').status, 'outside-application');

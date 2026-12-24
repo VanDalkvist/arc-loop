@@ -61,7 +61,10 @@ test('installed sensor on a32efc0; receipt survives revocation and uninstall', t
   call('run', 'observe', ...key, '--expect', start.observations.assignmentSha256, '--payload', JSON.stringify({
     measurements: [], manual: [{ outcome: 'PASS', evidence: `a32efc0 ${file} sha256:${revision}`, observed }],
   }));
+  const asyncGuard = source.replace('supportedEffectVersion = (version:', 'supportedEffectVersion = async (version:');
+  assert.notEqual(asyncGuard, source);
   const controls = [
+    ['application', asyncGuard, 'pattern-not-found'],
     ['composition', "register('@arc-loop/effect-quality', adapter);", 'outside-application'],
     ['adapter', source, 'outside-application'], ['history', source, 'outside-application'],
     [undefined, source, 'unknown-role'], ['application', `// ${source.split('\n').join('\n// ')}`, 'pattern-not-found'],

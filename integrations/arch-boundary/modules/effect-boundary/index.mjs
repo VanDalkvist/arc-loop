@@ -33,6 +33,8 @@ function versionGuard(statement, predicates) {
     if (call.arguments.length !== 1 || path(call.arguments[0]) !== `${receipt}.tool.version`) continue;
     const predicate = predicates.find(d => name(d.name) === name(call.expression))?.initializer;
     if (!predicate || !ts.isArrowFunction(predicate) || predicate.parameters.length !== 1) continue;
+    // This guard negates the call directly. A Promise is truthy even when it resolves to false.
+    if (ts.getModifiers(predicate)?.some(m => m.kind === K.AsyncKeyword)) continue;
     const parameter = name(predicate.parameters[0].name);
     const comparisons = alternatives(predicate.body);
     if (parameter && comparisons.every(c => binary(c, K.EqualsEqualsEqualsToken) &&
