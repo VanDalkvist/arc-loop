@@ -1,0 +1,35 @@
+{
+  "alternative": "Agent must infer available names or treat absence/error as no opportunities; hidden execution or a universal semantic selector.",
+  "arcId": "arc-000031",
+  "checks": [
+    {
+      "criterion": "Current ISA, milestone, lesson and available actions with distinct no ISA/no match/error/pagination",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "CLI/MCP read only, no provider import, full source address",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Agent distinguishes draft assistance from changed-artifact checking and stale tool revocation",
+      "id": "check-0003"
+    },
+    {
+      "criterion": "Cold control agent finds useful signal before handoff without name; signal is not permission",
+      "id": "check-0004"
+    }
+  ],
+  "falsifier": "Read mutates records or config, imports provider, misses allowed source or hides error/truncation, guesses task without topic, confuses draft with changed artifact, invokes stale tool or claims signal authorizes acceptance.",
+  "goal": "Read compact current project context and tool affordances before selection",
+  "hypothesis": "One read-only preparation projection over existing context owners with explicit query/ISC filters, source addresses, coverage and current tool cards supports independent tool choice without new process.",
+  "intervention": "Compare installed baseline and prepared context in clean, configured, empty, corrupt and paginated cases. Inspect two simultaneous intentions, read allowed tool cards, execute only explicitly chosen sensor after preparation and confirm old persistent caller rejected when revoked.",
+  "lessonRefs": [
+    "lesson-000008",
+    "lesson-000009"
+  ],
+  "loopId": "loop-000001",
+  "loopSha256": "b2ce1c33ade442ae6b6e87fd29926bfe289aba880f35b7379b1ad2031d7d0e77",
+  "observation": "Current discovery, VISION and memory reads are separately available; lesson 008 distinguishes lookup with known ID from cold entry; lesson 009 distinguishes empty from unobserved.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

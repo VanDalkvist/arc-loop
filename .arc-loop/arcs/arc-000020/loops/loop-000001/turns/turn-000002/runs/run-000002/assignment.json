@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000020",
+  "checks": [
+    {
+      "criterion": "Exact 0.1.1 compatible provider capture and independent readback",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Known old mapping retained and unsupported version rejected; scope/revision controls unchanged",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Delivery replay makes no second measurement and preserves prior history",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "abef17dad54728044c26740c23704b1c990233ab4a5a02f3360877e5b0a11821"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "41366d2a6f07c44f00080a54acead8d266ac1308eb8b265debf0f0c63002db27",
+  "revision": "f6582fb863b5cbd50bc78b16c64f77a759212d03",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "target": "public 0.24.2 audited Effect delivery compatibility",
+  "turnId": "turn-000002"
+}

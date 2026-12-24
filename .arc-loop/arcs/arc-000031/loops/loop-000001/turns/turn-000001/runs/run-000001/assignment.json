@@ -1,0 +1,31 @@
+{
+  "arcId": "arc-000031",
+  "checks": [
+    {
+      "criterion": "Current ISA, milestone, lesson and available actions with distinct no ISA/no match/error/pagination",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "CLI/MCP read only, no provider import, full source address",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Agent distinguishes draft assistance from changed-artifact checking and stale tool revocation",
+      "id": "check-0003"
+    },
+    {
+      "criterion": "Cold control agent finds useful signal before handoff without name; signal is not permission",
+      "id": "check-0004"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "abef17dad54728044c26740c23704b1c990233ab4a5a02f3360877e5b0a11821"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "872c3e73d0a88719b1d8da881209ce907c5eb69409021deea464b40d8b8458b2",
+  "revision": "f6582fb863b5cbd50bc78b16c64f77a759212d03",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "installed Arc Loop preparation baseline",
+  "turnId": "turn-000001"
+}

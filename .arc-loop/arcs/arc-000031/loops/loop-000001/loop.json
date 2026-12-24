@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000031",
+  "arcSha256": "fb885747a39dde1a4e7948729377edd4295bb70ab616dfb2cffbe986f11f105b",
+  "loopId": "loop-000001",
+  "question": "Can a fresh agent obtain current project context and permitted tool affordances without knowing names or executing providers?",
+  "schemaVersion": 2
+}
