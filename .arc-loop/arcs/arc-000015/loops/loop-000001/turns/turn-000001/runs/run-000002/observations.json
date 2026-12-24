@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000015",
+  "assignmentSha256": "1a5025451d5e5ef384dceaed3787856b9eec5a797047d5d1ce18a311340faee3",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.22.0 ; https://github.com/VanDalkvist/arc-loop/blob/58f59ec10f16428f78bf07f82ac13cf11524a340/src/modules/cli/transport.test.ts ; full public Git consumer raw receipt SHA-256 0d3655c4731f42dc0c64330e4e00c12de86129e970c91b2136dc240811fadf5a",
+      "id": "check-0001",
+      "observed": "Новая отдельная npm Git SemVer 0.22.0 реально разрешилась в 58f59ec10f16428f78bf07f82ac13cf11524a340; CLI --version 0.22.0. В том же независимом внешнем fixture три первых CLI record с PASS+PASS, PASS+FAIL, PASS+NOT_RUN вернули SATISFIED, FAILED, INCOMPLETE и exit0. POSIX shell set -e во всех трёх случаях сразу продолжил до verify и ledger. Три отдельных первых MCP record вернули success с теми же тремя корректными status; server exit0. Первые наблюдения не повторялись в shell chain, точный retry проверялся отдельно. Семь run в ledger, седьмой AWAITING_RETURN; overview арки unknown. Содержательная отрицательность не потерялась.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/58f59ec10f16428f78bf07f82ac13cf11524a340/src/modules/cli/index.ts ; https://github.com/VanDalkvist/arc-loop/blob/58f59ec10f16428f78bf07f82ac13cf11524a340/src/modules/instrument/instrument.test.ts ; raw receipt SHA-256 0d3655c4731f42dc0c64330e4e00c12de86129e970c91b2136dc240811fadf5a",
+      "id": "check-0002",
+      "observed": "На той же публичной установке отдельный CLI run verify с assignmentSha256, полученным на start до наблюдения, вернул exit0 для всех 6 сохранённых квитанций (три CLI, три MCP). MCP по тем же ID/digest вернул success и ровно идентичную структурированную квитанцию. Неверный независимый digest и отсутствующий возврат получили CLI exit2 и MCP error. Ledger всё ещё показывает NOT_RUN с причиной, AWAITING_RETURN отдельно. Проверка не выполняла продуктовый тест заново и не устанавливала arc verdict. Нативный тест иной measuring instrument по-прежнему проверяет отказ INSTRUMENT_MISMATCH. Полный suite 65/65, в нём сохранён этот тест.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/58f59ec10f16428f78bf07f82ac13cf11524a340/src/skills/arc-loop/SKILL.md ; https://github.com/VanDalkvist/arc-loop/commit/58f59ec10f16428f78bf07f82ac13cf11524a340 ; https://github.com/VanDalkvist/arc-loop/blob/58f59ec10f16428f78bf07f82ac13cf11524a340/src/modules/cli/fixtures/delivery/replay.sh ; raw receipt SHA-256 0d3655c4731f42dc0c64330e4e00c12de86129e970c91b2136dc240811fadf5a",
+      "id": "check-0003",
+      "observed": "Точный повтор через CLI вернул 0 и прежний result для каждого из трёх status; MCP success. Три конфликтных замены и четыре невалидных payload (missing, duplicate, неверный digest, пустой объект) отвергнуты CLI 2 и MCP error. После повторов, отказов, verify и ledger совпадают все 22 относительных пути, SHA-256, inode и mtime. CLI --llms, MCP descriptions и установленный SKILL.md прямо объясняют status и код завершения. Проверенный до публикации локальный 0.22 tarball SHA-256 7b93cb287165d5d8231bbed7929655ae4e7b2ca5606dc9b9f182bfa341e89b72; все 20 установленных dist файлов и skill побайтно совпали с заново Git-установленным пакетом. Из реальных core deps обе установки используют Incur 0.12.1, Effect 4.2.1, Zod 4.6.7; transitive @cfworker/json-schema 4.2.0 (в исходной 0.19.1 фактически 4.1.9). Никаких изменений .arc-loop в продуктовом commit, ровно 12 изменённых blobs, доменные records/source и VISION сохранены.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
