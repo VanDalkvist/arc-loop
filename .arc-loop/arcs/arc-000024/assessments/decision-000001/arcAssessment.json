@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000024",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000024",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "081a8a6b104ad6318895cb636dfb3cbede135a0f4d972ebf9a432b80f208d656",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000024",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "081a8a6b104ad6318895cb636dfb3cbede135a0f4d972ebf9a432b80f208d656",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000024",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "081a8a6b104ad6318895cb636dfb3cbede135a0f4d972ebf9a432b80f208d656",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Installed v0.26.0 demonstrates distinct factual recording, run-specific decision and whole-arc assessment through independent operational actor, with separate strictly cold read-only discovery, one typed observation choice and consistent CLI/MCP roles. Historical results remain readable. Authorization is supplied by the owning task, not runtime authentication. All three arc criteria verified; parent VISION is not automatically changed.",
+  "verdict": "reached"
+}

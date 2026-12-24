@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000024",
+  "assignmentSha256": "61974cc62d18a2a831cd1458c17f1ef93d23140c435b3d0eaa681b401f30c9cb",
+  "checks": [
+    {
+      "evidence": "Public installed v0.26.0 exact tag c59b32043e4aed49dfc270b41ad1d02d1ca82ffd https://github.com/VanDalkvist/arc-loop/tree/v0.26.0; independent strictly cold actor a27 fork-none received bare fixture and binary paths only; native installed help/schema/skill/MCP tools/list; own real Effect installed replay",
+      "id": "check-0001",
+      "observed": "Strictly cold reviewer independently selected open to freeze new recipient promise, overview for current outcomes, ledger for detailed history, prepare for context, loop/turn to frame next question; start on changed target/revision, capture only for available explicitly mapped Effect no-errors file SHA check, then retain receipt and observe, or observe existing external fact without new measurement; verify independently reads prior receipt (actually read fixture, SATISFIED exit 0). Authorized decide for specific run, assess whole arc, read back ledger/overview. No mutation or new measurement by cold actor. Role/object/effect and safe continuation distinguishable. Frictions: capture is narrow Effect-only despite broad name; expect/payload require schema/skill; bundled skill must be installed separately in project. Own exact release actual clean/floatingEffect/uncovered captures yielded SATISFIED/FAILED/INCOMPLETE, three invocations; retry and verification did not invoke analyzer again. MCP independently matched CLI receipt and fourth fresh invocation.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "Public installed v0.26.0 exact tag c59b32043e4aed49dfc270b41ad1d02d1ca82ffd https://github.com/VanDalkvist/arc-loop/tree/v0.26.0; independent operational reviewer a25 (saw earlier help during setup, not strictly blind); synthetic recipient fixture source SHA ba0306bcb6deec3abcd10cd62746a39c957e84be45fca81f572544830d103e7e, assignment 1d75052aff9bbacdb2373637e5eac6a103868d43bc42c9636de9c983b416e9c7; result 6fa21ca4405faa6f801cf2edcf5dcb19564ee4c75048a002aa14685c4a17fa14, decision ef74a22074ec2cd38b44aba0426b0a07997db1e4797550447845814fb9ceb889, assessment b14f0c94b10ffad9d510c72c1e6b3d8f81c03478edad7e730b9631b4e577e109",
+      "id": "check-0002",
+      "observed": "Independent actor selected run observe (CLI) for retained synthetic recipient report total 17; exit 0 SATISFIED, only observations/result added, arc unknown. run verify identical, ledger VERIFIED and no decisions. decide (MCP) wrote only decision.json for authorized decision of this run; arc remained unknown. assess (CLI) cited precise result/check and sole criterion, only arcAssessment.json added; overview reached. All four original records and recipient readback unchanged. No provider execution, extra action, automatic verdict or other write. 3/3 distinct intents. This verifies operational consequences, while a27 separately verified truly cold discovery.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "Public installed v0.26.0 exact tag c59b32043e4aed49dfc270b41ad1d02d1ca82ffd https://github.com/VanDalkvist/arc-loop/tree/v0.26.0; exact installed skill SHA 301d582f8382976eba58775f65b484503dfa3826e36adc7f141d53bf1b6a751f; CLI --llms, MCP native tools/list, run observe --schema and old invocation rejection; previous baseline run historical ledger",
+      "id": "check-0003",
+      "observed": "One writer run observe advertised with both typed manual branches and measurement provenance/response contract; CLI and MCP exact actual payloads match. Old run record and run deliver rejected COMMAND_NOT_FOUND exit 2, no aliases in discovery or active consumers (except deliberate negative tests). Owner tool attachment/enable/disable/remove/archive omitted from agent surface; owner shell still exposes. ISA mutation marked authorized owner or delegate, installed skill separates authorization. Documentation is role guidance, not authenticated ACL, which this project does not claim. prepare remains present. 0.24.1 prior run remains HISTORICAL and its bytes unchanged; full combined suite 73/73. Independent reviewer observed no material ambiguity; ledger required for result digest as documented.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
