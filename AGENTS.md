@@ -1,5 +1,7 @@
 # Developing Arc Loop
 
+For an existing development arc 16–30, look up its number in the [research and ownership index](docs/research/2026-12-24/README.md). Read both the current ISA and the pinned version. The original promise governs acceptance; the index is context, not extra criteria.
+
 This is the source map for developing Arc Loop. For using the installed product in a consuming project, open the [agent skill](src/skills/arc-loop/SKILL.md).
 
 - **What we are building:** read the current [versioned project ISA](.arc-loop/vision/versions/) using `arc-loop vision show`, especially language, constraints and criteria. On context recovery, use [Miessler’s ISAFormat v2.30.0](https://github.com/danielmiessler/LifeOS/blob/b0f3e2457e94c15e747c1f5bc0167ee46e916c66/LifeOS/install/LIFEOS/DOCUMENTATION/ISA/ISAFormat.md), not a local template. A particular arc has its own intent, criteria and decision.
