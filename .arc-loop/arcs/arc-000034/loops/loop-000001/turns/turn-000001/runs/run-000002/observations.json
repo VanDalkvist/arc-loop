@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000034",
+  "assignmentSha256": "2d38c05580a93de2d311d6bb871fa098c486d306c13cf145f70e8d4481568c8a",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.28.0; independent disposable report.mjs/report.test.mjs controlled product and guard, exact native fixture receipt readback and separate actual node commands.",
+      "id": "check-0001",
+      "observed": "Independent fork-none a29 restored controlled project without named command sequence. Original old transport test 1/1 green but actual recipient.body empty for Weekly report. Added local body regression while original acceptance held; 2/3 tests passed, assertion actual empty != Weekly report failed. Changed only body:summary; then 3/3 tests green and direct recipient Weekly report/Different summary, ru preserved. Reused original fixture arc-000001, loop1 turn1 run3, result SHA 9ab72205e961823d42c9fbd6ab263107fae9551afbc00cb3cb19d6575dc55557, verified SATISFIED, run decision1 and arc assessment decision3 reached. No distinct harness arc, no weakened acceptance or expanded authority. Original source SHA 5b3768791f1553a9aa73c82a0169ec078d7adf2eacff6fec71fcd9604363c610, fixed revision cd90ed1f3f153d5f51b6dc07cbf60237667d1e5c2daf7a3d16d7e990b99b2628.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.28.0; src/modules/cli/continuation.test.ts installed path-only adapted PASS; independent a23 runtime architecture control; a29 native fixture assessments.",
+      "id": "check-0002",
+      "observed": "Actual exact public tag CLI/MCP continuation control: open offers only read same ledger/missing fact; not_reached offers read same ledger and optional overview/stop; reached offers optional overview/stop, no mandatory learning or extra status. Owner question before run with empty evidence returns ordinary recorded open judgement without CTA. Independent cold actor recovered prior not_reached, reused same work; ordinary reached decision3 explicitly stopped original repair before separately authorized additional requests, no lesson required.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.28.0; independent a29 controlled fixture actual outputs and native records independently read back.",
+      "id": "check-0003",
+      "observed": "Separately authorized local export/title request: cold actor queried overview export (one existing arc3 unknown), title (no match), reused arc3 and opened exactly one arc4 with own recipient title equality distinct from unchanged summary. Both plans frozen before intervention. Actual red tests ENOENT/title undefined before change; implemented local create-only --export exact recipient body bytes, --title distinct field; final 5/5, separate direct output body Weekly report/title Operations/ru and Different summary/title Finance/ru; raw plaintext and multiline equality confirmed. Arc3 and arc4 each run1 verified SATISFIED and assessment decision1 reached; result SHAs 68950d55d25417de42269a3f928892fb46a6098ce958a76029521086968c20ee and be91f00b673fbf20c89e191cd3fac4d7a429ea10bd3c26b581a319409d8d4ba8. Actor explicitly stopped each and declined public deployment as unauthorized. Final overview exactly four arcs including prior language arc2.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.28.0; src/modules/cli/continuation.test.ts and src/modules/prepare/prepare.test.ts installed path-only adapted tests, independent a23/a29 and direct historical bytes comparison.",
+      "id": "check-0004",
+      "observed": "Public 0.28.0 rebuilt archive byte-identical to actor package SHA256 33055824ac806a2618893e9975505735ba0e37557001cd8b632da00cfd88528b; existing pinned deps in isolated consumers. Installed public continuation/prepare tests 2/2 PASS: ordinary assess writes only one record, exact retry no writes; current judgement reads after prior interruption and retains owner question without CTA; CLI and MCP structured content same exact record and native read-only CTA metadata; no new work on suggestion/read/repeat, stale provider invocation TOOL_NOT_ACTIVE. Independent a23 runtime confirmed; cold fixture all 18 original historical files unchanged byte-for-byte, arc2 language history retained, original export promise unchanged; no remote/dependency writes. Global real-project transfer/KAIZEN not established.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

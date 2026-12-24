@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000034",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000034",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "b559a19c103f4cf258958f0eb04ed60604b58640f77262cf60da95dd909313b1",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000034",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "b559a19c103f4cf258958f0eb04ed60604b58640f77262cf60da95dd909313b1",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000034",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "b559a19c103f4cf258958f0eb04ed60604b58640f77262cf60da95dd909313b1",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000034",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "b559a19c103f4cf258958f0eb04ed60604b58640f77262cf60da95dd909313b1",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Public 0.28.0 confirmed all four local criteria in an independently executed controlled journey and installed CLI/MCP negative controls. Agent fixed local protection and product in original promise; ordinary judgement offered optional read-only continuation and stopped; separate authorized export reused existing promise, title opened one independently useful promise, no authority expansion. Exact tag package unpacked with existing pinned dependencies; fresh npm install not independently repeated here. This synthetic controlled fixture does not establish global real-project Kaizen or VISION credit.",
+  "verdict": "reached"
+}
