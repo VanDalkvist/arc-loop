@@ -1,0 +1,31 @@
+{
+  "arcId": "arc-000034",
+  "checks": [
+    {
+      "criterion": "Controlled product outcome and local guard fixed in same arc; broken and correct differentiated separately; no weakened acceptance or authority.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Ordinary reached/not_reached assessment gives explained stop/continue/separate choice; open missing fact stays in current work; no mandatory lesson.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Agent examines existing promises and deliberately acts only with independent recipient/criterion and authority/resource; continuation or new exactly once; scope/risk change refused.",
+      "id": "check-0003"
+    },
+    {
+      "criterion": "Assess and CTA/read never execute; interrupted assessment read back, exact retry no effects, stale tool revoked, no mandatory inapplicable option.",
+      "id": "check-0004"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "7602b049e38799e61a0a3a88723da8f3c0990611ddaca9e26d64b854588a3610"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "5beaf3a2d7cfa76596702e4c8165abe84a85558cd58d36183811b9a35f89ef5c",
+  "revision": "395afe8ecfa30daad10fe9516c16d3c707c66a73",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "target": "public 0.28.0 ordinary assessment and independent controlled product+harness journey",
+  "turnId": "turn-000001"
+}
