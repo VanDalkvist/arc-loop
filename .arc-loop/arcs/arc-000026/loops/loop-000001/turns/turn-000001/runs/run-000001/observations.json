@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000026",
+  "assignmentSha256": "ac31ebd83a9fe31df784a0369a21a55bc19fcae15d6243badd6525f1640a1032",
+  "checks": [
+    {
+      "evidence": "Abstract authorized receipt of distinct real task. Immutable private owning-project result sha256:cf44e1763623f07c3cbcc3707685c30c4cc622d4bb87de1f3e140fcf59002973; assessment sha256:1953e87968bd10cc9d6cec74fd00c67af0a1f1c6cef5c74e8379937c4c4c77be. Exact primary material stays with its producing project.",
+      "id": "check-0001",
+      "observed": "Earlier actual cases established ambiguity between available/settled evidence and current incomplete coverage, with an existing correction to report delivery. The subsequent separate authorized diagnostic task had the same general risk of false certainty, but not the same demonstrated mechanism: the existing test already reported that it had not executed before the preceding correction to another diagnostic failure. Exact recurrent cause, comparable verification environment and repeated owner correction not established. No new rule catalog or intervention invented.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "evidence": "Abstract authorized receipt of distinct real task. Immutable private owning-project result sha256:cf44e1763623f07c3cbcc3707685c30c4cc622d4bb87de1f3e140fcf59002973; assessment sha256:1953e87968bd10cc9d6cec74fd00c67af0a1f1c6cef5c74e8379937c4c4c77be. Exact primary material stays with its producing project.",
+      "id": "check-0002",
+      "observed": "New independent executor selected the unresolved native validation from the actual report without a defect hint from the owner. Used installed Arc Loop 0.28.0 preparation and discovered standard ISA draft guide 0.1.0; its actual missing-probe-fields response caused explicit probes and separation of local execution from CI before freezing. This is adjacent authentic drafting behavior, not proof of the frozen audit causal claim. In separate real work executor executed the unchanged previously blocked test using 35/35 exact source blobs, 1 PASS, 0 FAIL/SKIP; independent recipient checked all hashes and reran same test. Correct control within original test passed. Different runtime from CI; actual CI remains blocked. No source/workflow/auth/production or model calls. Narrow evidence accepted and wider acceptance withheld. Existing report signal was already present; cannot attribute this choice or correction to prior environment change.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "evidence": "Abstract authorized receipt of distinct real task. Immutable private owning-project result sha256:cf44e1763623f07c3cbcc3707685c30c4cc622d4bb87de1f3e140fcf59002973; assessment sha256:1953e87968bd10cc9d6cec74fd00c67af0a1f1c6cef5c74e8379937c4c4c77be. Exact primary material stays with its producing project.",
+      "id": "check-0003",
+      "observed": "One real new independent task is observed (one native local test executed and passed; original CI target still unexecuted). No comparable before/after population with known owner corrections, missed defects and validated false-stop denominators. Trend remains unknown; local correct example was not blocked, but this is not false-stop-rate evidence. Retain the existing diagnostic and guide provisionally; no demonstrated basis to change/remove it or claim improved owner-correction frequency. Need a naturally requested subsequent task in which that same prior failure and correction mechanism is present, with primary before/after owner intervention and correct control. No such next task established; avoid fabricating one.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
