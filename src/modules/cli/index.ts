@@ -207,9 +207,33 @@ export function createCli({
       render: renderOverview,
     })
     .command("assess", {
-      description: "Authorized arc evaluator: record an explicit, evidence-linked assessment of the whole arc. Does not execute work or infer success from runs. Read overview to inspect the recorded verdict.",
+      description: "Authorized arc evaluator: record an explicit, evidence-linked assessment of the whole arc. Optional read-only continuation suggestions are not execution, a new outcome or authority.",
       options: payloadOptions("arcAssessment"),
-      run: ({ options }) => operation(() => arcOutcomes.assess(options.payload)),
+      // Both canonical union branches are objects. Native Incur only publishes MCP
+      // structuredContent for a root object schema; annotate, do not flatten the union.
+      output: z.fromJSONSchema(recordSchema("arcAssessment")).meta({type:"object"}),
+      run: c => {
+        const record=operation(() => arcOutcomes.assess(c.options.payload));
+        // A question reserved for the owner is already explicit in the assessment.
+        // Do not suggest starting work to answer it.
+        if ("ownerDecision" in record) return c.ok(record);
+        const recover={command:"ledger",args:{arc:record.arcId},description:"Read current facts and question in the same promise."};
+        const compare={command:"overview",description:"Compare existing promises before choosing any independent next outcome."};
+        // These are optional read operations only. The recorded verdict is not a mandate;
+        // it may also be a replay of an older decision. The agent makes the semantic choice.
+        if (record.verdict==="open") return c.ok(record,{cta:{
+          description:"If the same result is unresolved, recover its current question and missing fact; continue only within authority. No separate work is required.",
+          commands:[recover]
+        }});
+        if (record.verdict==="not_reached") return c.ok(record,{cta:{
+          description:"Stop with the negative result, or continue the same promise if justified. A separate outcome needs independent value, authority and resources; check existing promises first.",
+          commands:[recover,compare]
+        }});
+        return c.ok(record,{cta:{
+          description:"The recorded outcome is reached. Stop if no useful authorized work remains; otherwise compare existing promises before any separate action. A suggestion grants no authority.",
+          commands:[compare]
+        }});
+      },
     })
     .command("open", {
       description: "Executor: freeze a complete arc promise with observable outcome and ordered criteria. Never revises existing promises; read overview, use loop to frame a question.",

@@ -133,7 +133,7 @@ test("return without ID separates selection, owner question, historical basis an
   assert.deepEqual(oldDecision.position.ownerDecision,question.ownerDecision);
   const reservedBefore=snapshot();assert.deepEqual(await mcp("ledger",{arc:e}),oldDecision);assert.deepEqual(snapshot(),reservedBefore);
   writeFileSync(join(assessDir,"unexpected"),"not a reservation");cli(["ledger",e],2);unlinkSync(join(assessDir,"unexpected"));
-  assert.deepEqual(submit(["assess"],eAssess),eAssess);assert.equal(cli(["ledger",e]).position.verdict,"reached");
+  const response=cli(["assess","--payload",JSON.stringify(eAssess),"--full-output"]);assert.deepEqual(response.data,eAssess);assert.equal(response.meta.cta.commands[0].command,"arc-loop overview");assert.equal(cli(["ledger",e]).position.verdict,"reached");
   for(const [name,value] of Object.entries(reservedBefore))assert.equal(snapshot()[name],value,name);
   const wrongDecision=join(cwd,".arc-loop","arcs",e,"assessments","decision-000004");mkdirSync(wrongDecision);cli(["ledger",e],2);rmdirSync(wrongDecision);
   // Same publication boundary for an unrelated run: literal selection does not read all detailed traces.
