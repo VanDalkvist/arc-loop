@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {spawn,spawnSync} from "node:child_process";
-import {mkdtempSync,rmSync,readFileSync} from "node:fs";
+import {mkdtempSync,rmSync,readFileSync,mkdirSync,existsSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {fileURLToPath} from "node:url";
@@ -41,6 +41,19 @@ test("owner evolves one ISA via CLI and MCP without changing earlier arc promise
   const callMcp=async(name:string,args:unknown)=>{
     const r=await rpc("tools/call",{name,arguments:args});assert.equal(r.result?.isError??false,false,JSON.stringify(r));assert.ok(r.result);return JSON.parse(r.result.content[0].text);
   };
+  const candidate={...first.vision,version:"vision-000002",previous:pin,
+    criteria:[{...first.vision.criteria[0],archive:{reason:"Replacement"}},first.vision.criteria[1],
+      {...first.vision.criteria[0],id:"ISC-3",criterion:"A different promise"}],
+    milestone:{...first.vision.milestone,criteria:["ISC-3"]}};
+  const reservation=join(project,".arc-loop/vision/versions/vision-000002");
+  assert.equal(shell(["vision","record","--payload",JSON.stringify(candidate)],2).code,"NEW_VISION_CRITERION_VERIFIED");
+  const invalid=await rpc("tools/call",{name:"vision_record",arguments:{payload:candidate}});
+  assert.ok(invalid.error||invalid.result?.isError,JSON.stringify(invalid));
+  assert.equal(existsSync(reservation),false);
+  assert.deepEqual(shell(["vision","show"]),first);
+  mkdirSync(reservation);
+  assert.deepEqual(shell(["vision","show"]),first);
+  assert.deepEqual(await callMcp("vision_show",{}),first);
   const execute=(payload:unknown,code=0)=>shell(["vision","change","--payload",JSON.stringify(payload)],code);
   const revise={base:pin,reason:"Clarify overall goal",operation:{kind:"revise",idealState:{l1:ctx,l2:ctx,l3:"New overall direction"}}};
   const second=execute(revise);

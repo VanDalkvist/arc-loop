@@ -40,8 +40,19 @@ function projection(vision: Vision) {
 export function createVision(store: Store) {
   function history() {
     const values: Vision[] = [];
-    for (const id of store.ids(parent, "vision")) {
-      const value = store.read(location(id), "vision");
+    const ids = store.ids(parent, "vision");
+    for (const id of ids) {
+      const path = location(id);
+      // A directory reservation precedes the atomic record link. Only the empty
+      // next trailing slot can be unpublished; never skip a gap or unknown data.
+      if (!store.optional(path, "vision")) {
+        assert(id === ids.at(-1) && id === next(values.length + 1),
+          "MISSING_VISION_REVISION:" + id);
+        try { store.restrict(path, []); }
+        catch (error) { if (!store.optional(path, "vision")) throw error; }
+        if (!store.optional(path, "vision")) continue;
+      }
+      const value = store.read(path, "vision");
       assert(id === value.version, "VISION_PATH_MISMATCH");
       transition(value, values.at(-1));
       values.push(value);
@@ -55,6 +66,14 @@ export function createVision(store: Store) {
     if(existing){assert(same(existing,value),"CONFLICT:vision");return projection(existing);}
     const previous=values.at(-1);
     transition(value,previous);
+    // Apply current admission only to new writes. Earlier snapshots, including
+    // bootstrap imports, retain their historical verification claims.
+    if (previous) {
+      const priorIds = new Set(previous.criteria.map(c => c.id));
+      for (const current of value.criteria)
+        assert(priorIds.has(current.id) || current.verification === undefined,
+          "NEW_VISION_CRITERION_VERIFIED:" + current.id);
+    }
     // Historical snapshots remain readable; new revocation must include an explicit reason.
     if(previous) for(const old of previous.criteria){
       const current=value.criteria.find(c=>c.id===old.id);

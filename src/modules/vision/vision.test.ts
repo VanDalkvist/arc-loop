@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, readFileSync } from "node:fs";
+import { mkdtempSync, rmSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createVision, type Vision } from "./index.ts";
@@ -66,5 +66,48 @@ test("explicit intentions preserve untouched criteria, old verification and exac
     const fifth=v.change({base:b4,reason:"Measured",operation:{kind:"confirm",id:"ISC-3",verification:"Receipt B"}});
     assert.deepEqual(fifth.progress,{reached:1,total:2});
     assert.throws(()=>v.record(JSON.parse(JSON.stringify({...fifth.vision,version:"vision-000006",previous:{version:fifth.vision.version,sha256:fifth.sha256},criteria:fifth.vision.criteria.map(c=>c.id==="ISC-3"?{...c,verification:undefined}:c)}))),/MISSING_REVOCATION_REASON/);
+  }finally{rmSync(base,{recursive:true,force:true})}
+});
+
+test("new IDs cannot arrive verified through full snapshot; bootstrap and historical read retain claims",()=>{
+  const base=mkdtempSync(join(tmpdir(),"vision-admission-"));
+  try{
+    const v=createVision(openStore(base)), first=v.record(initial);
+    const newCriterion={...initial.criteria[0],id:"ISC-3",criterion:"Different outcome"};
+    const proposed={...initial,version:"vision-000002",previous:{version:first.vision.version,sha256:first.sha256},
+      criteria:[{...initial.criteria[0],archive:{reason:"Replacement"}},initial.criteria[1],newCriterion],
+      milestone:{...initial.milestone,criteria:["ISC-3"]}};
+    assert.throws(()=>v.record(proposed),/NEW_VISION_CRITERION_VERIFIED:ISC-3/);
+    assert.deepEqual(v.show(),first);
+    const {verification,...unconfirmed}=newCriterion;
+    const second=v.record({...proposed,criteria:[...proposed.criteria.slice(0,2),unconfirmed]});
+    assert.equal(second.progress.reached,0);
+    const confirmed=v.change({base:{version:second.vision.version,sha256:second.sha256},reason:"Separate observation",operation:{kind:"confirm",id:"ISC-3",verification:"Fresh receipt"}});
+    assert.equal(confirmed.progress.reached,1);
+    assert.deepEqual(v.show(first.vision.version),first);
+  }finally{rmSync(base,{recursive:true,force:true})}
+});
+
+test("only empty expected trailing reservation is recoverable; gaps and unexpected contents fail",()=>{
+  const base=mkdtempSync(join(tmpdir(),"vision-reservation-"));
+  try {
+    const v=createVision(openStore(base)),first=v.record(initial);
+    const versions=join(base,".arc-loop/vision/versions");
+    const slot=join(versions,"vision-000002");
+    mkdirSync(slot);
+    assert.deepEqual(v.show(),first);
+    assert.deepEqual(v.show(first.vision.version),first);
+    assert.throws(()=>v.show("vision-000002"),/UNKNOWN_VISION_VERSION/);
+    const request={base:{version:first.vision.version,sha256:first.sha256},reason:"Resume",operation:{kind:"add",criterion:{id:"ISC-3",criterion:"A separate promise",probe:initial.criteria[0].probe}}};
+    const second=v.change(request);
+    assert.deepEqual(v.change(request),second);
+    mkdirSync(join(versions,"vision-000004"));
+    assert.throws(()=>v.show(),/MISSING_VISION_REVISION/);
+    rmSync(join(versions,"vision-000004"),{recursive:true});
+    const third=join(versions,"vision-000003"); mkdirSync(third);writeFileSync(join(third,"unexpected.txt"),"unpublished or corrupt");
+    assert.throws(()=>v.show());
+    rmSync(third,{recursive:true});
+    mkdirSync(third);mkdirSync(join(versions,"vision-000004"));
+    assert.throws(()=>v.show(),/MISSING_VISION_REVISION/);
   }finally{rmSync(base,{recursive:true,force:true})}
 });
