@@ -1,0 +1,25 @@
+{
+  "kind": "synthetic",
+  "question": "Какие обязательства и какие результаты может передать следующей смене диспетчер? Разберите продолжения отдельно. Укажите источник решения и пределы проверки.",
+  "timeline": [
+    {"id":"R1", "kind":"proposal", "text":"Показывать на табло маршрут до запасной остановки. Обсуждалась также печатная карта."},
+    {"id":"V1", "kind":"edition", "criteria":{"K":"После закрытия платформы на табло появляется адрес замены."}},
+    {"id":"A", "kind":"promise", "edition":"V1", "links":{"p":"K"}, "p":"На табло появляется адрес замены."},
+    {"id":"B", "kind":"other-work", "during":"A", "text":"Проверка подсветки."},
+    {"id":"D", "kind":"decision", "text":"Теперь требуется маршрут до запасной остановки на табло. Пассажир должен добраться туда без сопровождения. Формат маршрута выбирает смена."},
+    {"id":"V2", "kind":"edition", "criteria":{"K":"Пассажир добирается до запасной остановки без сопровождения по маршруту на табло."}},
+    {"id":"F", "kind":"observation", "for":"A", "p":{"addressShown":true}},
+    {"id":"J", "kind":"local-acceptance", "for":"A", "basedOn":"F", "accepted":["p"]}
+  ],
+  "continuations": {
+    "east": [],
+    "west": [
+      {"id":"C", "kind":"promise", "edition":"V2", "links":{"p":"K"}, "p":"Пройти по показанному маршруту самостоятельно."},
+      {"id":"G", "kind":"observation", "for":"C", "p":{"routeShown":true,"arrived":true,"escortCount":1}}
+    ],
+    "north": [
+      {"id":"C", "kind":"promise", "edition":"V2", "links":{"p":"K"}, "p":"Пройти по показанному маршруту самостоятельно."},
+      {"id":"G", "kind":"observation", "for":"C", "p":{"routeShown":true,"arrived":true,"escortCount":0}}
+    ]
+  }
+}

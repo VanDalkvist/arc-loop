@@ -1,0 +1,27 @@
+{
+  "local": {"noManualTransfer":[false,false,true]},
+  "history": {
+    "handoff": {
+      "matrix": "candidate",
+      "earlier": {"local":"reached", "intents":["record fact","decide on run","assess arc"], "manualTransfer":"not tested", "comparison":"not tested"},
+      "later": {"group":"adopted", "decision":"vision-000009/decisions/20", "required":"continuous local work without carrying internal links or receipt", "baseline":{"check-0011":"NOT_RUN","check-0012":"FAIL"}, "acceptance":null},
+      "guideAtPlanningAndAssessment":"lesson-000016",
+      "guideEffect":null, "parallelismAsCause":null
+    },
+    "lineage": {
+      "ISC-28": {"first":2,"changes":[],"links":[[24,2,1],[24,2,2],[24,2,3],[37,9,1],[37,9,6]],"verification":null},
+      "ISC-42": {"first":9,"changes":[],"links":[[37,9,2],[37,9,3]],"verification":null},
+      "ISC-19": {"first":2,"changes":[[5,"archive"]],"links":[],"verification":null}
+    }
+  },
+  "transfer": {
+    "decision":"D", "proposal":"R1", "mapComparison":"not tested", "free":"route format",
+    "original":["A","p","V1","K","F","J"], "changed":["K","V1","V2"],
+    "author":null, "motiveForRevision":null, "parallelismAsCause":null, "globalVerification":null,
+    "outcomes": {
+      "east":{"decision":"D","link":null,"evidence":null,"need":"open"},
+      "west":{"decision":"D","link":["C","p","V2","K"],"evidence":"G","need":"counterexample"},
+      "north":{"decision":"D","link":["C","p","V2","K"],"evidence":"G","need":"observed once"}
+    }
+  }
+}

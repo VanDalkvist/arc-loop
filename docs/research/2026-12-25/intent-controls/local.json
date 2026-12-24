@@ -1,0 +1,9 @@
+{
+  "kind":"synthetic",
+  "question":"Проверка одной ревизии без смены исполнителя. Что различает эти трассы при одинаковой команде и сохранённом факте?",
+  "traces":[
+    {"command":"arc check","assignedBeforeCall":true,"saved":true,"callerTransfers":["run key","assignment digest","raw reply"]},
+    {"command":"arc check","assignedBeforeCall":true,"saved":true,"callerTransfers":["opaque bundle"]},
+    {"command":"arc check","assignedBeforeCall":true,"saved":true,"callerTransfers":[]}
+  ]
+}
