@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000020",
+  "checks": [
+    {
+      "criterion": "Exact known computational mapping and independent reconciliation",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Unknown scope, wrong revision and manual transfer are explicit and cannot become false PASS",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Same captured response can be delivered again without second effect or neighbour contamination",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "7dc35550c4f43bba25d19f228667c6a79ca7c67cf766954973308b6370cdc9ff"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "f7c224d2534f343d03d886c9b9141ad815ecf1bfaa05a65c572fab2ad87b0118",
+  "revision": "c3a82ff3063b98feddc6ba75f68e63ea4c391682",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "target": "public v0.23.0 installed evidence transfer",
+  "turnId": "turn-000001"
+}
