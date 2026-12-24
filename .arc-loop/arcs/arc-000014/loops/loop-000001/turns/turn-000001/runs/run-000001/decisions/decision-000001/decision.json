@@ -1,0 +1,11 @@
+{
+  "arcId": "arc-000014",
+  "decision": "Проверить минимальную связь внутри единого arc intent.",
+  "decisionId": "decision-000001",
+  "loopId": "loop-000001",
+  "reason": "Существующая версия не представляет declared contribution; требуем точный parent pin без копии или автозакрытия.",
+  "resultSha256": "62e69940b284f35d76667f3b86cc30b32d807a8232890a8120b5a3f04f106716",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
