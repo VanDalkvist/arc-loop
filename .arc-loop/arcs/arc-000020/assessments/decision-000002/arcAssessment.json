@@ -1,0 +1,18 @@
+{
+  "arcId": "arc-000020",
+  "decisionId": "decision-000002",
+  "evidence": [
+    {
+      "arcId": "arc-000020",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "dde64ae459e9fbcf2cd3fe0daadd983a148a5bd553632a6518e08f6c88c5309d",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Independent review and clean installed 0.24.1 confirmed the published distribution's compatible Effect Quality 0.1.1 cannot capture because mapper version admission accepts only 0.1.0; original 0.23.0 acceptance is historical and unchanged. Repair and remeasurement pending.",
+  "verdict": "open"
+}

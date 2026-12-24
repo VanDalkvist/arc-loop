@@ -8,6 +8,11 @@ import { decodeMeasurement, type Measurement } from "./schema.ts";
 
 export const effectCriterion = "Effect diagnostics report no errors for the assigned file.";
 const mapping = "effect-file-no-errors" as const;
+// Reviewed v0.24.1 distribution change removed an unused peer dependency.
+// 0.1.0 and 0.1.1 have identical entry.mjs and tools.json, and the same
+// diagnostic response contract. Do not infer this from future SemVer alone.
+const supportedEffectVersion = (version: string) => version === "0.1.0" || version === "0.1.1";
+
 const sourceScope = "configured-effect-diagnostics-for-one-file";
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 const count = (v: unknown): v is number => typeof v === "number" && Number.isSafeInteger(v) && v >= 0;
@@ -23,7 +28,7 @@ function checkFor(a: Assignment, id: string) {
 export function mappedObservation(a: Assignment, input: unknown): Observation {
   const receipt = decodeMeasurement(input);
   if (receipt.mapping !== mapping || receipt.tool.id !== "effect-file-diagnostics" ||
-      receipt.tool.package !== "@arc-loop/effect-quality" || receipt.tool.version !== "0.1.0")
+      receipt.tool.package !== "@arc-loop/effect-quality" || !supportedEffectVersion(receipt.tool.version))
     return fail("UNKNOWN_MEASUREMENT_MAPPING");
   const c = checkFor(a, receipt.checkId);
   if (receipt.assignmentSha256 !== digest(a) || receipt.target !== a.target ||
@@ -78,7 +83,7 @@ export function createEvidenceDelivery(projectDir: string, tools: Port, readAssi
     const before = fileRevision(projectDir,a.target);
     if (before !== a.revision) return fail("MEASUREMENT_REVISION_MISMATCH");
     const matches = tools.available().filter(t=>t.id === "effect-file-diagnostics" && t.package === "@arc-loop/effect-quality" &&
-      t.version === "0.1.0" && t.role === "sensor" && t.execution === "computational");
+      supportedEffectVersion(t.version) && t.role === "sensor" && t.execution === "computational");
     if (matches.length !== 1) return fail("MEASUREMENT_TOOL_NOT_AVAILABLE");
     const binding = matches[0]!;
     const response = await tools.invoke(binding,{file:a.target});

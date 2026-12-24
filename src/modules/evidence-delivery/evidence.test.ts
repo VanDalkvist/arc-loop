@@ -9,7 +9,7 @@ import { openStore } from "../artifact-store/index.ts";
 import { digest } from "../records/index.ts";
 import { createEvidenceDelivery, effectCriterion, mappedObservation, verifyMeasuredObservations } from "./index.ts";
 import type { ToolBinding } from "../project-tools/index.ts";
-test("capture once, replay delivery without new measurement, reject foreign assignment and dishonest mapping",async t=>{
+for (const providerVersion of ["0.1.0","0.1.1"]) test(`capture ${providerVersion} once, replay delivery, reject foreign assignment and unknown versions`,async t=>{
   const root=mkdtempSync(join(tmpdir(),"arc-measurement-"));
   t.after(()=>rmSync(root,{recursive:true,force:true}));
   writeFileSync(join(root,"f.ts"),"const x=1;");
@@ -21,11 +21,12 @@ test("capture once, replay delivery without new measurement, reject foreign assi
   const {runId:_,...turn}=k;
   q.propose({...turn,schemaVersion:2,goal:"Measure",observation:"No receipt yet",hypothesis:"One response",alternative:"Another response",intervention:"capture",falsifier:"two calls",checks:[{id:"check-0001",criterion:effectCriterion}]});
   const first=q.start(k,"f.ts",revision), next={...k,runId:"run-000002"}, neighbour=q.start(next,"f.ts",revision);
-  const binding:ToolBinding={id:"effect-file-diagnostics",package:"@arc-loop/effect-quality",version:"0.1.0",revision:"2".repeat(64),role:"sensor",execution:"computational",purpose:"diagnostics",inputSchema:{type:"object"}};
+  const binding:ToolBinding={id:"effect-file-diagnostics",package:"@arc-loop/effect-quality",version:providerVersion,revision:"2".repeat(64),role:"sensor",execution:"computational",purpose:"diagnostics",inputSchema:{type:"object"}};
   let calls=0;
   const report={status:"observed",scope:"configured-effect-diagnostics-for-one-file",file:"f.ts",versions:{effect:"4",typescript:"5","@effect/language-service":"0.87.5"},exitCode:0,summary:{filesChecked:1,totalFiles:1,errors:0,warnings:0,messages:0},diagnostics:[]};
   const api=createEvidenceDelivery(root,{available:()=>[binding],invoke:async()=>{calls++;return {tool:{id:binding.id,package:binding.package,version:binding.version,revision:binding.revision,role:binding.role,execution:binding.execution},result:report};}},q.assignment,q.record);
   const receipt=await api.capture(k,first.observations.assignmentSha256,"check-0001");
+  assert.equal(receipt.tool.version,providerVersion);
   assert.equal(q.ledger(k).loops[0]!.turns[0]!.runs[0]!.state,"AWAITING_RETURN");
   assert.equal(calls,1);
   const delivered=api.deliver(k,digest(first.assignment),{measurements:[receipt],manual:[]});
@@ -34,6 +35,11 @@ test("capture once, replay delivery without new measurement, reject foreign assi
   assert.equal(calls,1);
   assert.throws(()=>api.deliver(next,digest(neighbour.assignment),{measurements:[receipt],manual:[]}),/MEASUREMENT_ASSIGNMENT_MISMATCH/);
   assert.equal(q.ledger(k).loops[0]!.turns[0]!.runs[1]!.state,"AWAITING_RETURN");
+  assert.throws(()=>mappedObservation(first.assignment,{...receipt,tool:{...receipt.tool,version:"0.1.2"}}),/UNKNOWN_MEASUREMENT_MAPPING/);
+  const unsupported=createEvidenceDelivery(root,{available:()=>[{...binding,version:"0.1.2"}],invoke:async()=>assert.fail("unreviewed provider invoked")},q.assignment,q.record);
+  await assert.rejects(unsupported.capture(next,digest(neighbour.assignment),"check-0001"),/MEASUREMENT_TOOL_NOT_AVAILABLE/);
+  const anotherRevision=createEvidenceDelivery(root,{available:()=>[binding],invoke:async()=>({tool:{...receipt.tool,revision:"3".repeat(64)},result:report})},q.assignment,q.record);
+  await assert.rejects(anotherRevision.capture(next,digest(neighbour.assignment),"check-0001"),/MEASUREMENT_TOOL_MISMATCH/);
   assert.equal(mappedObservation(first.assignment,{...receipt,after:null}).outcome,"INCONCLUSIVE");
   assert.equal(mappedObservation(first.assignment,{...receipt,response:{...report,summary:{...report.summary,filesChecked:0}}}).outcome,"INCONCLUSIVE");
   assert.equal(mappedObservation(first.assignment,{...receipt,response:{...report,file:"wrong.ts"}}).outcome,"INCONCLUSIVE");
