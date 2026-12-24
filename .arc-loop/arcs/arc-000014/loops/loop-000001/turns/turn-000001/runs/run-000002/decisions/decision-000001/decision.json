@@ -1,0 +1,11 @@
+{
+  "arcId": "arc-000014",
+  "decision": "Передать исходный замысел №14 на отдельную оценку арки.",
+  "decisionId": "decision-000001",
+  "loopId": "loop-000001",
+  "reason": "Поставляемая операция фиксирует заявленное соответствие одному VISION snapshot; history, archive/add и standalone проверены. Этот вывод не доказывает полезность любой произвольной local→global semantic связи и не подтверждает глобальный ISC автоматически.",
+  "resultSha256": "da56eb044924029f4345d13765d82105550863ddf0f237d4737406a2424b70d3",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

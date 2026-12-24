@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000014",
+  "assignmentSha256": "c96f5308a6620b392055ec392a366e53aa0035bfeab8f1a9c1c9ae75e77e8abe",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/012f6ad5603059ec7499046b8fd64e50d288519e/src/modules/inquiry/vision-binding.test.ts — проверенная реализация контрпримеров и public CLI/MCP regression; фактический возврат опубликованного package приведён в observed.",
+      "id": "check-0001",
+      "observed": "Отдельная чистая Git install #semver:0.21.0 разрешила 012f6ad5603059ec7499046b8fd64e50d288519e, CLI 0.21.0, npm ls --all=0. В disposable проекте native vision record вернул vision-000001 с SHA 3e871348864ba13427e736dfb981f83ce738f4651e87ca01d6185576830d46bf; автор одной CLI open записал исход, два локальных ISC и точные пары ISC-1→ISC-12, ISC-2→ISC-14. В arc.json единственный canonical fact, SHA 08c5530da612f8ec5eff4c4f43ffea69a6d53b03fc7ac8e2969e522d9625a27d. Свежие процессы overview/ledger показали тот же pin, vision show <version> вернул исходное определение. Шесть попыток перед записью (unknown version, wrong SHA, local/global ID, пустые/повторные pairs) дали exit [2,2,2,2,2,2] и не создали арку. Native MCP объявил optional structured vision, в новой сессии из 20 инструментов open принял точную новую связь. Effect/portable schema проверили также отсутствие forged status.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/012f6ad5603059ec7499046b8fd64e50d288519e/src/modules/inquiry/vision-binding.test.ts — сохранность exact parent и отсутствие global update; независимый Git consumer прошёл реальные native операции archive/add, local assessment и MCP open.",
+      "id": "check-0002",
+      "observed": "В том же внешнем примере были полностью записаны локальные loop/turn/run record/verify/decide и assess reached. VISION после локальной оценки сохранил точный прежний snapshot и progress 0/2. Штатный vision record создал vision-000002 SHA a962f7c0dcc3117b92d8d0e35c362527693dc008bdb1fd38875715eb89589b33: первый глобальный ISC архивирован, добавлен ISC-15. Свежий читатель прежней арки увидел оригинальный pin и прежний reached, digest 08c553… не изменился; exact retry не переписал. Новая ссылка на уже archived ISC в selected v2 отвергнута; новая арка через MCP закрепилась за v2/ISC-15. Все 9 первоначальных JSON из связанного workflow включая решения и VISION побайтно сохранились; local reached не установил global reached (0/2 до/после). Текст, probe, verification и статус глобального критерия не копировались в arc.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/012f6ad5603059ec7499046b8fd64e50d288519e/.arc-loop — фактический immutable snapshot; https://github.com/VanDalkvist/arc-loop/blob/012f6ad5603059ec7499046b8fd64e50d288519e/AGENTS.md — локальное правило развития; https://github.com/VanDalkvist/arc-loop/blob/012f6ad5603059ec7499046b8fd64e50d288519e/src/skills/arc-loop/SKILL.md — optional generic capability.",
+      "id": "check-0003",
+      "observed": "В другом изолированном проекте без VISION новый CLI завершил полный локальный open/loop/turn/start/record/verify/decide/assess; reached читается, поле vision отсутствует, каталог VISION не создан. На точном публичном 0.21.0 source snapshot прежний установленный 0.20.0 и новая версия воспроизвели одинаковые overview/ledger/memory для 15 арок, 20 loops, 23 turns, 31 runs, 17 run decisions; лишь один VERIFIED→HISTORICAL закономерно сменился из-за инструмента. Все 200 исходных JSON сохранились, ни один старый arc не получил pin. Настоящий project VISION всё ещё vision-000001 SHA 4cf25ac260804bcc483a5d7afc9a9dff3506cff01abd60ed4908e952a0cf8a4a, progress 8/15. Независимый Git tree readback также подтвердил неизменность всех 200 .arc-loop blobs. Точный tarball из опубликованного тега и clean install продемонстрировали тот же external journey. 65/65 тестов. AGENTS разработчика теперь требует exact VISION link на последующие новые арки; frozen arc14 существовал до интерфейса и его отсутствие structured link не было ретроспективно переписано.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
