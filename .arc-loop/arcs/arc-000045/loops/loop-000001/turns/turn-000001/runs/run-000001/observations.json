@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000045",
+  "assignmentSha256": "3470b2cef92c8131ed082b632735673a290c5270338b9e473b5b567e5d2e9a93",
+  "checks": [
+    {
+      "evidence": "a32efc0 src/modules/evidence-delivery/index.ts; git archive, Arc Loop 0.28.0 tools call",
+      "id": "check-0001",
+      "observed": "{\"tool\":{\"id\":\"effect-boundary\",\"package\":\"@arc-loop/arch-boundary\",\"version\":\"0.1.0\",\"revision\":\"b8ef2e25e6d6897d68c22fc5834f3601c95c2dcfee1c782489b08dba92f5e995\",\"role\":\"sensor\",\"execution\":\"computational\"},\"result\":{\"rule\":\"https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/modularity/AP-020.md\",\"file\":\"src/modules/evidence-delivery/index.ts\",\"role\":\"application\",\"sha256\":\"77092d11f8d2468a3cd189e6fb940514901a75aa36c2964f898388485040dbee\",\"scope\":\"One supplied TypeScript module and declared role. Local syntax only; no runtime, cross-file or full AP-020 verdict.\",\"status\":\"review\",\"findings\":[{\"function\":\"mappedObservation\",\"provider\":{\"line\":31,\"column\":7},\"versionCheck\":{\"line\":31,\"column\":63},\"allowedVersions\":[\"0.1.0\",\"0.1.1\"],\"versionPolicy\":{\"line\":14,\"column\":32},\"decision\":{\"line\":56,\"column\":15},\"reason\":\"Application restricts @arc-loop/effect-quality versions and maps response.summary.errors === 0 to PASS, otherwise FAIL. Repackaging or changing the diagnostic shape can require use-case edits. Review the adapter boundary.\"}]}}",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "consumer.test.mjs controls; installed @arc-loop/arch-boundary 0.1.0, same revision as check-0001",
+      "id": "check-0002",
+      "observed": "6 controls verified before disable: composition, adapter and history outside-application, missing role unknown-role, commented source and port delegation pattern-not-found.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "consumer.test.mjs, Arc Loop 0.28.0 tgz SHA256 33055824ac806a2618893e9975505735ba0e37557001cd8b632da00cfd88528b",
+      "id": "check-0003",
+      "observed": "Absent before npm install; install left five actions unchanged; tools add exposed one computational sensor; advisory review allowed run observe.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "Node 26.15.1 consumer.test.mjs:70 ERR_ASSERTION deepStrictEqual, first row isa-draft-guide vs semver-change-guide. https://nodejs.org/api/assert.html",
+      "id": "check-0004",
+      "observed": "After disable, same five IDs in different order. Ordered assertion failed before uninstall and ledger. Need to compare all descriptors by ID and test history in a fresh run.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

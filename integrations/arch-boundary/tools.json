@@ -1,0 +1,20 @@
+{
+  "tools": [{
+    "id": "effect-boundary",
+    "role": "sensor",
+    "execution": "computational",
+    "purpose": "Inspect one supplied TypeScript module for AP-020: does shared measurement code select Effect versions and interpret diagnostics? Advisory; supply the owner's role or omit it for unknown.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "file": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "source": { "type": "string", "minLength": 1, "maxLength": 64000 },
+        "role": { "type": "string", "enum": ["application", "composition", "adapter", "history", "unknown"] }
+      },
+      "required": ["file", "source"],
+      "additionalProperties": false
+    },
+    "entry": "./sensor",
+    "export": "inspect"
+  }]
+}

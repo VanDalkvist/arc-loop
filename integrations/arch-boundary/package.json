@@ -1,0 +1,13 @@
+{
+  "name": "@arc-loop/arch-boundary",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": ["tools.json", "modules/effect-boundary/index.mjs"],
+  "exports": {
+    "./arc-loop-tools": "./tools.json",
+    "./sensor": "./modules/effect-boundary/index.mjs"
+  },
+  "dependencies": { "typescript": "^5.9.3" },
+  "scripts": { "test": "node --test boundary.test.mjs" }
+}

@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000045",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000045",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "c24edb6566b8a3f4ed04092f7dc613c047a088f18bcacdfa72aac39651616558",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000045",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "c24edb6566b8a3f4ed04092f7dc613c047a088f18bcacdfa72aac39651616558",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000045",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "c24edb6566b8a3f4ed04092f7dc613c047a088f18bcacdfa72aac39651616558",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000045",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "c24edb6566b8a3f4ed04092f7dc613c047a088f18bcacdfa72aac39651616558",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "На a32efc0 отдельно установленный сенсор указал, где общий сценарий ограничивает версии Effect и переводит число ошибок в PASS/FAIL. Шесть контролей отделяют роли, комментарий и исправленное делегирование. В первом прогоне сравнение порядка остановило проверку истории; во втором сверены целые записи по ID. После отключения сохранились пять соседей, после удаления пакета прочитан тот же ответ. Границы: явно заданная роль и локальная форма TypeScript; без общей оценки AP-020 и без исправления ядра. Исправление принадлежит 39, отдельного продолжения пилота нет.",
+  "verdict": "reached"
+}
