@@ -11,7 +11,10 @@ test("the packed host declares its bundled provider's real version, not a local-
   const folder=mkdtempSync(join(tmpdir(),"arc-bundle-")); t.after(()=>rmSync(folder,{recursive:true,force:true}));
   // A deterministic artifact check. Full Git/tarball consumer installation and npm ls
   // are separately exercised on the release, without making unit tests query a registry.
-  const [packed]=JSON.parse(execFileSync("npm",["pack","--offline","--ignore-scripts","--pack-destination",folder,"--json"],{cwd:root,encoding:"utf8"}));
+  const report=JSON.parse(execFileSync("npm",["pack","--offline","--ignore-scripts","--pack-destination",folder,"--json"],{cwd:root,encoding:"utf8"}));
+  // npm 11 returns an array; npm 12 keys the report by package name.
+  const [packed] = Object.values<{ filename:string; bundled:string[]; files:{path:string}[] }>(report);
+  assert.equal(Object.keys(report).length,1,"expected one packed project");
   const inspect=(name:string)=>JSON.parse(execFileSync("tar",["-xOzf",join(folder,packed.filename),"package/"+name],{encoding:"utf8"}));
   const owner=inspect("package.json");
   const source=JSON.parse(readFileSync(join(root,"src/tools/release-evidence/package.json"),"utf8"));

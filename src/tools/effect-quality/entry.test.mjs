@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync, readFileSync, symlinkSync } from "node:fs";
+import { mkdtempSync, realpathSync, mkdirSync, rmSync, writeFileSync, readFileSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { observe } from "./entry.mjs";
@@ -19,7 +19,7 @@ function fixture(t) {
 }
 const summary = (filesChecked=1,errors=0)=>({filesChecked,totalFiles:1,errors,warnings:0,messages:0});
 test("official exit 1 can be measured evidence; diagnostic identity and path are preserved",async t=>{
-  const f=fixture(t),path=join(f.root,"sample.ts");const bytes=readFileSync(path);
+  const f=fixture(t),path=realpathSync(join(f.root,"sample.ts"));const bytes=readFileSync(path);
   const diagnostic={file:path,start:125,length:21,line:5,column:3,endLine:5,endColumn:24,severity:"error",code:3,name:"floatingEffect",message:"This Effect value is neither yielded nor used in an assignment."};
   f.install({diagnostics:[diagnostic],summary:summary(1,1)},1);const r=await f.call();
   assert.equal(r.status,"observed");assert.equal(r.exitCode,1);assert.deepEqual(r.diagnostics,[{...diagnostic,file:"sample.ts"}]);assert.equal(r.versions["@effect/language-service"],"0.87.5");assert.deepEqual(readFileSync(path),bytes);
