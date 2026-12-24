@@ -1315,6 +1315,22 @@
           },
           "minItems": 1,
           "uniqueItems": true
+        },
+        "ownerDecision": {
+          "type": "object",
+          "properties": {
+            "question": {
+              "$ref": "#/$defs/text"
+            },
+            "reason": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "question",
+            "reason"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [

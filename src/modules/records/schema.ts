@@ -151,6 +151,7 @@ export const recordSchemas = {
   arcAssessment: named("arcAssessment", S.Struct({
     ...schema3, arcId, decisionId, verdict: S.Literals(["open", "not_reached", "reached"]),
     summary: text, evidence: uniqueMany(arcEvidence),
+    ownerDecision: S.optionalKey(S.Struct({ question: text, reason: text })),
   })),
 };
 export type Records = { [K in keyof typeof recordSchemas]: typeof recordSchemas[K]["Type"] };

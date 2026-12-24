@@ -74,12 +74,12 @@ function renderOverview(value: unknown): string {
     not_reached: "не достигнут",
     reached: "достигнут",
   } as const;
-  if (!data.arcs.length) return "Arc Loop — пока нет арок проекта";
+  if (!data.arcs.length) return data.selection?.kind === "no-match" ? "Arc Loop — запросу не соответствует ни одна арка" : "Arc Loop — пока нет арок проекта";
   const originLabels = {
     "at-open": "зафиксированы при открытии", "separately-declared": "объявлены отдельно",
     "separately-bound-to-turn": "связаны с прежним витком", "not-recorded": "не зафиксированы",
   } as const;
-  return data.arcs.map(({ arcId, idealState, criteria, criteriaOrigin, vision, position }) => [
+  return data.arcs.map(({ arcId, idealState, criteria, criteriaOrigin, vision, position, work, matches }) => [
     arcId,
     `  Идеальный результат: ${idealState}`,
     ...(vision ? [
@@ -90,6 +90,11 @@ function renderOverview(value: unknown): string {
     ...(criteria.length ? criteria.map(({ id, criterion }) => `    ${id}: ${criterion}`) : ["    Пока не заданы"]),
     `  Сейчас: ${labels[position.verdict]}${position.decisionId ? ` (${position.decisionId})` : ""}`,
     `    ${position.summary}`,
+    `  Работу начали: ${work.started ? "да" : "нет"}`,
+    ...(work.ownerDecision ? [`  Требуется решение владельца: ${work.ownerDecision.question} (${work.ownerDecision.reason})`] : ["  Необходимость решения владельца не установлена"]),
+    ...work.questions.flatMap(q => [`    ${q.loopId}: ${q.question}`, ...q.turns.flatMap(t => t.runs.filter(r => r.state !== "RETURN_RECORDED").map(r => `      ${t.turnId}/${r.runId}: ${r.state}`))]),
+    ...(matches ?? []).map(m => `  Совпадение ${m.field}: ${m.text}`),
+    `  Подробнее: arc-loop ${work.nextRead}`,
     `  Основания: ${position.evidence.length}`,
     ...position.evidence.map(({ criterionId, arcId, loopId, turnId, runId, checkId }) =>
       `    ${criterionId}: ${arcId}/${loopId}/${turnId}/${runId} • ${checkId}`),
@@ -104,7 +109,7 @@ export function createCli({
   syncSkills = true,
   evidenceDelivery,
 }: CliPorts) {
-  const overview = (arcId?: string) => operation(() => arcOutcomes.overview(arcId));
+  const overview = (arcId?: string, query?:string) => operation(() => arcOutcomes.overview(arcId, query));
   const cmd = Cli.create("arc-loop", {
     version,
     description: "See project arcs, their intended outcomes, criteria and recorded position.",
@@ -195,9 +200,10 @@ export function createCli({
     });
   return cmd
     .command("overview", {
-      description: "Any participant: read arc outcomes, criteria, and explicit assessment or unknown. No writes. Without an ID, read every project arc; inspect ledger for evidence.",
+      description: "Any participant: find work by its recorded promise, criteria or question; optional literal query returns every match with reasons. No writes. Read explicit position and pending work, not an inferred owner task.",
       args: z.object({ arc: arc.optional() }),
-      run: ({ args }) => overview(args.arc),
+      options: z.object({ query: z.string().regex(/\S/).optional().describe("Literal search in promise, criteria and question; not a semantic selector.") }),
+      run: ({ args, options }) => overview(args.arc, options.query),
       render: renderOverview,
     })
     .command("assess", {
@@ -238,9 +244,9 @@ export function createCli({
     .command(runs)
     .command("ledger", {
       description:
-        "Any participant: read one arc's frozen questions, plans, checks, observations and decisions. No writes; missing returns stay visible; another instrument shows HISTORICAL.",
+        "Any participant: read one arc's frozen questions, plans, checks, observations and decisions, plus its current assessment and exact cited primary facts. No writes; missing returns stay visible; another instrument shows HISTORICAL.",
       args: z.object({ arc }),
-      run: ({ args }) => operation(() => inquiry.ledger({ arcId: args.arc })),
+      run: ({ args }) => operation(() => arcOutcomes.ledger(args.arc)),
     })
     .command("decide", {
       description:

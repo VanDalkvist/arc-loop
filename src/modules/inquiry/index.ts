@@ -338,6 +338,32 @@ export function createInquiry(
       }),
     };
   }
+  // Root navigation only needs the recorded work structure and pending returns.
+  // Never claim that presence of a result file means it is a verified receipt.
+  function trace(k: ArcKey) {
+    return store.ids([...arcPath(k), "loops"], "loop").map(loopId => {
+      const lk = { ...k, loopId }, l = loop(lk);
+      return {
+        loopId, question: l.question,
+        turns: store.ids([...loopPath(lk), "turns"], "turn").map(turnId => {
+          const tk = { ...lk, turnId };
+          plan(tk);
+          return {
+            turnId,
+            runs: store.ids([...turnPath(tk), "runs"], "run").map(runId => {
+              const rk = { ...tk, runId }, path = runPath(rk);
+              const a = assignment(rk);
+              const observations = store.optional(path, "observations"), result = store.optional(path, "result");
+              if (!observations && result) mismatch("MISSING_OBSERVATIONS");
+              return { runId, target: a.target, revision: a.revision,
+                assignmentSha256: digest(a),
+                state: !observations ? "AWAITING_RETURN" as const : !result ? "AWAITING_RESULT" as const : "RETURN_RECORDED" as const };
+            }),
+          };
+        }),
+      };
+    });
+  }
   function ledger(k: ArcKey) {
     const a = readIntent(k);
     const loops = store.ids([...arcPath(k), "loops"], "loop").map((loopId) => {
@@ -385,6 +411,7 @@ export function createInquiry(
     assignment,
     writableAssignment,
     ledger,
+    trace,
     decide,
     arc: readIntent,
     arcIds,

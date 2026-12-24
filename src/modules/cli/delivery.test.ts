@@ -34,6 +34,16 @@ test("checked-in example recomputes the original two-turn ledger", () => {
     row.assignmentSha256 = fixture.assignmentSha256;
     row.resultSha256 = fixture.resultSha256;
   }
+  // The old fixed fixture remains byte-identical. New ledger projections
+  // explicitly expose an unknown assessment, not a synthetic conclusion.
+  assert.equal(actual.position.verdict,"unknown");
+  assert.deepEqual(actual.assessmentBasis,[]);
+  assert.equal(actual.criteriaOrigin.kind,"at-open");
+  assert.ok(actual.criteria.length > 0);
+  delete actual.position;
+  delete actual.assessmentBasis;
+  delete actual.criteriaOrigin;
+  delete actual.criteria;
   assert.deepEqual(actual, expected);
 });
 

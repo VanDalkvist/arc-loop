@@ -23,10 +23,10 @@ type CriteriaBasis = { criteria: readonly ArcCriterion[]; criteriaOrigin: Criter
 
 type Position = {
   verdict: "unknown" | ArcAssessment["verdict"]; summary: string;
-  evidence: readonly ArcEvidence[]; decisionId?: string;
+  evidence: readonly ArcEvidence[]; decisionId?: string; ownerDecision?: ArcAssessment["ownerDecision"];
 };
 
-type VerifiedEvidence = { readonly reference: ArcEvidence; readonly observation: Observation };
+type VerifiedEvidence = { readonly reference: ArcEvidence; readonly observation: Observation; readonly state: "VERIFIED" | "HISTORICAL" };
 type Admission = (record: ArcAssessment, criteria: readonly ArcCriterion[], evidence: readonly VerifiedEvidence[]) => void;
 
 // A negative control can support acceptance: give it an explicit expectation
@@ -42,7 +42,7 @@ const admitNew: Admission = (record, criteria, evidence) => {
 // of time can supply a missing judgement. Read only the cited facts.
 export function createArcOutcomes(
   store: Store,
-  inquiry: Pick<Inquiry, "arc" | "arcIds" | "plan" | "readReceipt">,
+  inquiry: Pick<Inquiry, "arc" | "arcIds" | "plan" | "readReceipt" | "trace" | "ledger">,
   admit: Admission = admitNew,
 ) {
   function resolve(record: ArcCriteria): readonly ArcCriterion[] {
@@ -86,11 +86,11 @@ export function createArcOutcomes(
     // Read each distinct receipt exactly once for this decision (never cache across calls).
     const receipts = Rec.map(Arr.groupBy(record.evidence, runIdentity), refs => inquiry.readReceipt(refs[0]));
     return record.evidence.map(ref => {
-      const { result, assignment, observations } = receipts[runIdentity(ref)] ?? fail("MISSING_EVIDENCE_RECEIPT");
+      const { result, assignment, observations, state } = receipts[runIdentity(ref)] ?? fail("MISSING_EVIDENCE_RECEIPT");
       if (digest(result) !== ref.resultSha256) fail("ARC_EVIDENCE_RECEIPT_MISMATCH");
       if (!assignment.checks.some(c => c.id === ref.checkId)) fail("UNKNOWN_EVIDENCE_CHECK");
       const observed = observations.checks.find(c => c.id === ref.checkId);
-      return { reference: ref, observation: observed ?? fail("MISSING_EVIDENCE_OBSERVATION") };
+      return { reference: ref, observation: observed ?? fail("MISSING_EVIDENCE_OBSERVATION"), state };
     });
   }
   function readAssessment(arcId: string, decisionId: string, criteria: readonly ArcCriterion[]) {
@@ -98,8 +98,8 @@ export function createArcOutcomes(
     store.restrict(path, ["arcAssessment.json"]);
     const record = store.read(path, "arcAssessment");
     if (record.arcId !== arcId || record.decisionId !== decisionId) fail("ARC_ASSESSMENT_MISMATCH");
-    verifyBasis(record, criteria);
-    return record;
+    const facts = verifyBasis(record, criteria);
+    return { record, facts };
   }
   function assess(input: unknown) {
     const record = validate("arcAssessment", input);
@@ -108,11 +108,12 @@ export function createArcOutcomes(
     // Historical reads and exact retries verify the sealed record and its cited facts;
     // today's acceptance policy governs new decisions only.
     if (store.optional(path, "arcAssessment")) {
-      const existing = readAssessment(record.arcId, record.decisionId, criteria);
+      const { record: existing } = readAssessment(record.arcId, record.decisionId, criteria);
       if (bytes(existing) !== bytes(record)) fail("CONFLICT:arcAssessment");
       return existing;
     }
     const evidence = verifyBasis(record, criteria);
+    if (record.ownerDecision && record.verdict !== "open") fail("OWNER_DECISION_REQUIRES_OPEN_ARC");
     admit(record, criteria, evidence);
     // Order belongs only to judgements of this arc. Retries cannot rewrite history.
     const previous = store.ids(parent, "decision");
@@ -121,23 +122,56 @@ export function createArcOutcomes(
     store.reserve(path, "arcAssessment", ["arcAssessment.json"]);
     return store.put(path, "arcAssessment", record);
   }
-  function positionFor(arcId: string, criteria: readonly ArcCriterion[]): Position {
+  function positionFor(arcId: string, criteria: readonly ArcCriterion[]): { position: Position; facts: readonly VerifiedEvidence[] } {
     const parent = assessments(arcId), decisionId = store.ids(parent, "decision").at(-1);
-    if (!decisionId) return {
+    if (!decisionId) return { position: {
       verdict: "unknown", summary: "Фактический результат арки пока не установлен.", evidence: [],
-    };
-    const record = readAssessment(arcId, decisionId, criteria);
-    return { decisionId, verdict: record.verdict, summary: record.summary, evidence: record.evidence };
+    }, facts: [] };
+    const { record, facts } = readAssessment(arcId, decisionId, criteria);
+    return { position: { decisionId, verdict: record.verdict, summary: record.summary,
+      evidence: record.evidence, ...(record.ownerDecision ? { ownerDecision: record.ownerDecision } : {}) }, facts };
   }
-  function overview(arcId?: string) {
-    return { arcs: (arcId === undefined ? inquiry.arcIds() : [arcId]).map(id => {
+  function overview(arcId?: string, query?: string) {
+    if (arcId !== undefined && query !== undefined) fail("AMBIGUOUS_WORK_SELECTOR");
+    if (query !== undefined && !query.trim()) fail("EMPTY_WORK_QUERY");
+    const needle = query?.trim().toLowerCase();
+    const ids = arcId === undefined ? inquiry.arcIds() : [arcId];
+    const arcs = ids.flatMap(id => {
       const arc = inquiry.arc({ arcId: id }), basis = criteriaFor(arc);
-      return {
+      const questions = inquiry.trace({ arcId: id });
+      // Literal search reports the actual field and text; no latest-ID ranking
+      // or semantic inference of which promise the owner intended.
+      const fields = [
+        { field: "idealState", text: arc.idealState },
+        ...basis.criteria.map(c => ({ field: c.id, text: c.criterion })),
+        ...questions.map(q => ({ field: q.loopId, text: q.question })),
+      ];
+      const matches = needle === undefined ? undefined : fields.filter(f => f.text.toLowerCase().includes(needle));
+      if (matches && !matches.length) return [];
+      const { position } = positionFor(id, basis.criteria);
+      return [{
         arcId: id, idealState: arc.idealState, ...basis,
         ...(arc.schemaVersion === 4 && arc.vision ? { vision: arc.vision } : {}),
-        position: positionFor(id, basis.criteria),
-      };
-    }) };
+        position,
+        work: {
+          started: questions.length > 0,
+          questions,
+          ownerDecision: position.ownerDecision ?? null,
+          nextRead: "ledger " + id,
+        },
+        ...(matches ? { matches } : {}),
+      }];
+    });
+    const selection = query === undefined ? {} : { selection: { query,
+      kind: ids.length === 0 ? "empty-project" as const : arcs.length === 0 ? "no-match" as const :
+        arcs.length === 1 ? "one-match" as const : "multiple-matches" as const } };
+    return { arcs, ...selection };
   }
-  return { assess, overview };
+  function ledger(arcId: string) {
+    const arc = inquiry.arc({ arcId }), basis = criteriaFor(arc);
+    const { position, facts } = positionFor(arcId, basis.criteria);
+    const history = inquiry.ledger({ arcId });
+    return { ...history, ...basis, position, assessmentBasis: facts };
+  }
+  return { assess, overview, ledger };
 }
