@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000025",
+  "assignmentSha256": "b977643f476f89e37cd62d3a7a354668cba87576a8dbb98b47f9423a9291aa09",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.22.1 ; https://github.com/npm/cli/issues/7355 ; https://github.com/npm/cli/releases/tag/v12.0.0",
+      "id": "check-0001",
+      "observed": "Official v0.22.1 exact d04175f: both npm11.21.3 and npm12.2.3 independently packed from rebuilt Git tag include mandatory dist/dependency-input.json. Clean direct Git installations by npm11 and npm12 resolved exact tag, read 7 prior runs. However global install in disposable prefix both versions returned 0 while leaving the effect package directory empty; CLI fails ERR_MODULE_NOT_FOUND. Online installs reproduced; exact baseline v0.22.0 npm11 global also fails. Therefore not all declared delivery routes pass.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.22.1 ; actual isolated npm11 and npm12 consumer observations retained in this run.",
+      "id": "check-0002",
+      "observed": "Two clean direct Git consumers verified lock resolved d04175fcbea26b387e524e30be5df979c93d3655; each read 7 prior runs, started own run, recorded SATISFIED and independently verified exact saved assignment digest; appending a byte to installed instrument rejected INSTRUMENT_MISMATCH and removing dist/dependency-input.json rejected verification. No source checkout at consumer. Global path separately failed check-0001.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
