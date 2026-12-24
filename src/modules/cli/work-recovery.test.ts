@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {spawn,spawnSync} from "node:child_process";
 import {once} from "node:events";
-import {mkdtempSync,rmSync,readdirSync,statSync,readFileSync} from "node:fs";
+import {mkdtempSync,rmSync,readdirSync,statSync,readFileSync,mkdirSync,rmdirSync,writeFileSync,unlinkSync} from "node:fs";
 import {join} from "node:path";
 import {tmpdir} from "node:os";
 import {fileURLToPath} from "node:url";
@@ -11,7 +11,7 @@ import {createInquiry} from "../inquiry/index.ts";
 import {openStore} from "../artifact-store/index.ts";
 import {digest} from "../records/index.ts";
 const entry=fileURLToPath(new URL("../../composition/arc-loop.ts",import.meta.url));
-test("return without ID separates selection, owner question, historical basis and independent pending work",{timeout:60000},async t=>{
+test("return without ID separates selection, owner question, historical basis and independent pending work",{timeout:120000},async t=>{
   const cwd=mkdtempSync(join(tmpdir(),"arc-work-recovery-"));
   t.after(()=>rmSync(cwd,{recursive:true,force:true}));
   const cli=(argv:string[],code=0)=>{
@@ -97,5 +97,60 @@ test("return without ID separates selection, owner question, historical basis an
   const after=snapshot();
   for(const [name,value] of Object.entries(before))assert.equal(after[name],value,name);
   assert.equal(Object.keys(after).length,Object.keys(before).length+2);
+  // An owner question about authority precedes (and is not evidence of) execution.
+  const e="arc-000005";
+  cli(["open",e,"External payment","--criteria",JSON.stringify([{id:"ISC-1",criterion:"Payment accepted"}])]);
+  const question={schemaVersion:3,arcId:e,decisionId:"decision-000001",verdict:"open",summary:"Authorization not established",evidence:[],ownerDecision:{question:"May we spend funds?",reason:"Authority required before action"}};
+  const qBefore=snapshot();
+  const ordinary={...question}; delete (ordinary as Partial<typeof question>).ownerDecision;
+  for(const payload of [ordinary,{...ordinary,verdict:"reached"},{...ordinary,verdict:"not_reached"},{...question,verdict:"reached"},{...question,verdict:"not_reached"}]){
+    submit(["assess"],payload,2);
+    const rejected=await rpc("tools/call",{name:"assess",arguments:{payload}});assert.equal(rejected.result?.isError,true);
+  }
+  assert.deepEqual(snapshot(),qBefore);
+  assert.deepEqual(await mcp("assess",{payload:question}),question);
+  assert.deepEqual(submit(["assess"],question),question);
+  const own=cli(["ledger",e]);assert.deepEqual(own.loops,[]);assert.deepEqual(own.assessmentBasis,[]);
+  assert.equal(own.position.verdict,"open");assert.deepEqual(own.position.ownerDecision,question.ownerDecision);
+  assert.equal(cli(["overview",e]).arcs[0].work.started,false);
+  assert.equal(Object.keys(snapshot()).length,Object.keys(qBefore).length+1);
+  submit(["assess"],{...question,summary:"Conflicting edit"},2);
+  // A later explicit assessment is based on actual new evidence, not the question.
+  const ei={...ids,arcId:e};cli(["loop",e,ei.loopId,"Did recipient accept?"]);submit(["turn"],plan(ei,"Payment accepted"));
+  const erun={...ei,runId:"run-000001"};
+  const eStart=cli(["run","start",e,ei.loopId,ei.turnId,erun.runId,"payment","rev1"]).observations;
+  const eResult=submit(["run","observe",e,ei.loopId,ei.turnId,erun.runId,"--expect",eStart.assignmentSha256],{measurements:[],manual:[{outcome:"PASS",observed:"Fixture receipt accepted",evidence:"fixture:payment/receipt"}]});
+  const eRef={...erun,criterionId:"ISC-1",checkId:"check-0001",resultSha256:digest(eResult)};
+  const eAssess={...ordinary,decisionId:"decision-000002",verdict:"reached",summary:"Fixture receipt confirms result",evidence:[eRef]};
+  for(const verdict of ["reached","not_reached"]){
+    const invalid={...eAssess,verdict,ownerDecision:question.ownerDecision};
+    submit(["assess"],invalid,2);
+    assert.equal((await rpc("tools/call",{name:"assess",arguments:{payload:invalid}})).result?.isError,true);
+  }
+  const assessDir=join(cwd,".arc-loop","arcs",e,"assessments",eAssess.decisionId);
+  mkdirSync(assessDir);
+  const oldDecision=cli(["ledger",e]);assert.equal(oldDecision.position.decisionId,question.decisionId);
+  assert.deepEqual(oldDecision.position.ownerDecision,question.ownerDecision);
+  const reservedBefore=snapshot();assert.deepEqual(await mcp("ledger",{arc:e}),oldDecision);assert.deepEqual(snapshot(),reservedBefore);
+  writeFileSync(join(assessDir,"unexpected"),"not a reservation");cli(["ledger",e],2);unlinkSync(join(assessDir,"unexpected"));
+  assert.deepEqual(submit(["assess"],eAssess),eAssess);assert.equal(cli(["ledger",e]).position.verdict,"reached");
+  for(const [name,value] of Object.entries(reservedBefore))assert.equal(snapshot()[name],value,name);
+  const wrongDecision=join(cwd,".arc-loop","arcs",e,"assessments","decision-000004");mkdirSync(wrongDecision);cli(["ledger",e],2);rmdirSync(wrongDecision);
+  // Same publication boundary for an unrelated run: literal selection does not read all detailed traces.
+  const ci={...ids,arcId:c};submit(["turn"],plan(ci,"Compression works"));
+  const runs=join(cwd,".arc-loop","arcs",c,"loops",ci.loopId,"turns",ci.turnId,"runs");mkdirSync(runs,{recursive:true});
+  const reserved=join(runs,"run-000001");mkdirSync(reserved);
+  const preRead=snapshot();assert.equal(cli(["overview","--query","subscriber"]).selection.kind,"one-match");
+  assert.deepEqual(cli(["ledger",c]).loops[0].turns[0].runs,[]);
+  assert.deepEqual(cli(["overview"]).arcs.find((x:any)=>x.arcId===c).work.questions[0].turns[0].runs,[]);
+  assert.deepEqual(snapshot(),preRead);
+  writeFileSync(join(reserved,"unexpected"),"damage");
+  assert.equal(cli(["overview","--query","subscriber"]).selection.kind,"one-match");cli(["ledger",c],2);cli(["overview"],2);
+  unlinkSync(join(reserved,"unexpected"));
+  const crun=cli(["run","start",c,ci.loopId,ci.turnId,"run-000001","archive","rev1"]);assert.ok(crun.assignment);
+  const wrong=join(runs,"run-000003");mkdirSync(wrong);cli(["ledger",c],2);rmdirSync(wrong);
+  const interior=join(runs,"run-000002");mkdirSync(interior);
+  cli(["run","start",c,ci.loopId,ci.turnId,"run-000003","archive","rev2"]);cli(["ledger",c],2);
+  assert.equal(cli(["overview","--query","subscriber"]).selection.kind,"one-match");
   child.stdin.end();assert.deepEqual(await done,[0,null]);
 });

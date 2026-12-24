@@ -75,6 +75,8 @@ test("the distributed Draft document is derived from the canonical Effect schema
   }
   // Alternate legal branches: an actual observation, a run lesson, and turn-bound criteria.
   const alternatives = [
+    { ...input.arcAssessment, evidence: [], ownerDecision: {question:"May we proceed?",reason:"Authority required"} },
+    { ...input.arcAssessment, ownerDecision: {question:"May we proceed?",reason:"Authority required"} },
     { ...input.arc, schemaVersion: 4, criteria: input.arcCriteria.criteria.items },
     { ...input.arc, schemaVersion: 4, criteria: input.arcCriteria.criteria.items, vision: {
       version: "vision-000001", sha256: "a".repeat(64), contributions: [{ arcCriterionId: "ISC-1", visionCriterionId: "ISC-12" }],
@@ -129,6 +131,9 @@ test("strict records reject malformed branches, bad patterns, duplicate array it
     { ...x.result, counts: { ...x.result.counts, PASS: "1" } },
     { ...x.result, unresolvedIds: ["check-0001", "check-0001"] },
     { ...x.arcAssessment, verdict: "SATISFIED" }, { ...x.arcAssessment, evidence: [] },
+    { ...x.arcAssessment, verdict: "reached", ownerDecision: {question:"May we proceed?",reason:"Authority required"} },
+    { ...x.arcAssessment, verdict: "not_reached", ownerDecision: {question:"May we proceed?",reason:"Authority required"} },
+    { ...x.arcAssessment, evidence: [], ownerDecision: {question:" ",reason:"Authority required"} },
     { ...x.arcAssessment, evidence: [x.arcAssessment.evidence[0], { ...x.arcAssessment.evidence[0] }] },
     { ...x.arcCriteria, criteria: { kind: "latest-turn" } },
     { ...x.arcCriteria, criteria: { kind: "declared", items: [

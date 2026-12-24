@@ -1283,65 +1283,112 @@
       "additionalProperties": false
     },
     "arcAssessment": {
-      "type": "object",
-      "properties": {
-        "schemaVersion": {
-          "type": "number",
-          "enum": [
-            3
-          ]
-        },
-        "arcId": {
-          "$ref": "#/$defs/arcId"
-        },
-        "decisionId": {
-          "$ref": "#/$defs/decisionId"
-        },
-        "verdict": {
-          "type": "string",
-          "enum": [
-            "open",
-            "not_reached",
-            "reached"
-          ]
-        },
-        "summary": {
-          "$ref": "#/$defs/text"
-        },
-        "evidence": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/arcEvidence"
-          },
-          "minItems": 1,
-          "uniqueItems": true
-        },
-        "ownerDecision": {
+      "anyOf": [
+        {
           "type": "object",
           "properties": {
-            "question": {
+            "schemaVersion": {
+              "type": "number",
+              "enum": [
+                3
+              ]
+            },
+            "arcId": {
+              "$ref": "#/$defs/arcId"
+            },
+            "decisionId": {
+              "$ref": "#/$defs/decisionId"
+            },
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "open",
+                "not_reached",
+                "reached"
+              ]
+            },
+            "summary": {
               "$ref": "#/$defs/text"
             },
-            "reason": {
-              "$ref": "#/$defs/text"
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/arcEvidence"
+              },
+              "minItems": 1,
+              "uniqueItems": true
             }
           },
           "required": [
-            "question",
-            "reason"
+            "schemaVersion",
+            "arcId",
+            "decisionId",
+            "verdict",
+            "summary",
+            "evidence"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schemaVersion": {
+              "type": "number",
+              "enum": [
+                3
+              ]
+            },
+            "arcId": {
+              "$ref": "#/$defs/arcId"
+            },
+            "decisionId": {
+              "$ref": "#/$defs/decisionId"
+            },
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "open"
+              ]
+            },
+            "summary": {
+              "$ref": "#/$defs/text"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/arcEvidence"
+              },
+              "uniqueItems": true
+            },
+            "ownerDecision": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "$ref": "#/$defs/text"
+                },
+                "reason": {
+                  "$ref": "#/$defs/text"
+                }
+              },
+              "required": [
+                "question",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "arcId",
+            "decisionId",
+            "verdict",
+            "summary",
+            "evidence",
+            "ownerDecision"
           ],
           "additionalProperties": false
         }
-      },
-      "required": [
-        "schemaVersion",
-        "arcId",
-        "decisionId",
-        "verdict",
-        "summary",
-        "evidence"
-      ],
-      "additionalProperties": false
+      ]
     }
   }
 }

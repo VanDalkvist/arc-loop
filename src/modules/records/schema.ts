@@ -148,11 +148,17 @@ export const recordSchemas = {
   })),
   archive: named("archive", S.Struct({ ...schema3, lessonId, lessonSha256: digest, reason: text })),
   arcCriteria: named("arcCriteria", S.Struct({ ...schema3, arcId, criteria: criteriaSource })),
-  arcAssessment: named("arcAssessment", S.Struct({
-    ...schema3, arcId, decisionId, verdict: S.Literals(["open", "not_reached", "reached"]),
-    summary: text, evidence: uniqueMany(arcEvidence),
-    ownerDecision: S.optionalKey(S.Struct({ question: text, reason: text })),
-  })),
+  arcAssessment: named("arcAssessment", S.Union([
+    S.Struct({
+      ...schema3, arcId, decisionId, verdict: S.Literals(["open", "not_reached", "reached"]),
+      summary: text, evidence: uniqueMany(arcEvidence),
+    }),
+    S.Struct({
+      ...schema3, arcId, decisionId, verdict: S.Literal("open"),
+      summary: text, evidence: S.Array(arcEvidence).check(S.isUnique()),
+      ownerDecision: S.Struct({ question: text, reason: text }),
+    }),
+  ], { mode: "oneOf" })),
 };
 export type Records = { [K in keyof typeof recordSchemas]: typeof recordSchemas[K]["Type"] };
 export type Artifact = Exclude<keyof Records, "proposal">;

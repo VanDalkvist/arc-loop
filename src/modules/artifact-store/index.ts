@@ -117,6 +117,22 @@ export function openStore(base: string) {
         throw Error("UNEXPECTED_ENTRY:" + entry.name);
     }
   }
+  // Only an empty, immediately next trailing directory can be an
+  // unpublished reservation. Read no fact from it; a racing publication
+  // is rechecked. Never suppress a missing interior or wrong-number record.
+  function publishedIds(parts: readonly string[], kind: IdKind, artifact: Artifact): string[] {
+    const found = ids(parts, kind);
+    return found.filter((id, i) => {
+      const path = [...parts, id];
+      if (optional(path, artifact)) return true;
+      const previous = i ? Number(found[i - 1].slice(-6)) : 0;
+      if (i !== found.length - 1 || Number(id.slice(-6)) !== previous + 1)
+        throw Error("MISSING_" + artifact.toUpperCase());
+      try { restrict(path, []); }
+      catch (error) { if (!optional(path, artifact)) throw error; }
+      return optional(path, artifact);
+    });
+  }
   function reserve(
     parts: readonly string[],
     kind: Artifact,
@@ -131,6 +147,6 @@ export function openStore(base: string) {
     )
       throw Error("MISSING_" + kind.toUpperCase());
   }
-  return { read, put, optional, ids, restrict, reserve };
+  return { read, put, optional, ids, publishedIds, restrict, reserve };
 }
 export type Store = ReturnType<typeof openStore>;

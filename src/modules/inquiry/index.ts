@@ -338,19 +338,25 @@ export function createInquiry(
       }),
     };
   }
+  function questions(k: ArcKey) {
+    return store.ids([...arcPath(k), "loops"], "loop").map(loopId => {
+      const l = loop({ ...k, loopId });
+      return { loopId, question: l.question };
+    });
+  }
   // Root navigation only needs the recorded work structure and pending returns.
   // Never claim that presence of a result file means it is a verified receipt.
   function trace(k: ArcKey) {
-    return store.ids([...arcPath(k), "loops"], "loop").map(loopId => {
-      const lk = { ...k, loopId }, l = loop(lk);
+    return questions(k).map(q => {
+      const {loopId, question} = q, lk = {...k, loopId};
       return {
-        loopId, question: l.question,
+        loopId, question,
         turns: store.ids([...loopPath(lk), "turns"], "turn").map(turnId => {
           const tk = { ...lk, turnId };
           plan(tk);
           return {
             turnId,
-            runs: store.ids([...turnPath(tk), "runs"], "run").map(runId => {
+            runs: store.publishedIds([...turnPath(tk), "runs"], "run", "assignment").map(runId => {
               const rk = { ...tk, runId }, path = runPath(rk);
               const a = assignment(rk);
               const observations = store.optional(path, "observations"), result = store.optional(path, "result");
@@ -387,7 +393,7 @@ export function createInquiry(
             checks: p.checks,
             planSha256: digest(p),
             runs: store
-              .ids([...turnPath(tk), "runs"], "run")
+              .publishedIds([...turnPath(tk), "runs"], "run", "assignment")
               .map((runId) => runRow({ ...tk, runId })),
           };
         }),
@@ -411,6 +417,7 @@ export function createInquiry(
     assignment,
     writableAssignment,
     ledger,
+    questions,
     trace,
     decide,
     arc: readIntent,

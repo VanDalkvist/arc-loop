@@ -23,7 +23,7 @@ type CriteriaBasis = { criteria: readonly ArcCriterion[]; criteriaOrigin: Criter
 
 type Position = {
   verdict: "unknown" | ArcAssessment["verdict"]; summary: string;
-  evidence: readonly ArcEvidence[]; decisionId?: string; ownerDecision?: ArcAssessment["ownerDecision"];
+  evidence: readonly ArcEvidence[]; decisionId?: string; ownerDecision?: Extract<ArcAssessment, {ownerDecision: unknown}>["ownerDecision"];
 };
 
 type VerifiedEvidence = { readonly reference: ArcEvidence; readonly observation: Observation; readonly state: "VERIFIED" | "HISTORICAL" };
@@ -42,7 +42,7 @@ const admitNew: Admission = (record, criteria, evidence) => {
 // of time can supply a missing judgement. Read only the cited facts.
 export function createArcOutcomes(
   store: Store,
-  inquiry: Pick<Inquiry, "arc" | "arcIds" | "plan" | "readReceipt" | "trace" | "ledger">,
+  inquiry: Pick<Inquiry, "arc" | "arcIds" | "plan" | "readReceipt" | "questions" | "trace" | "ledger">,
   admit: Admission = admitNew,
 ) {
   function resolve(record: ArcCriteria): readonly ArcCriterion[] {
@@ -113,23 +113,22 @@ export function createArcOutcomes(
       return existing;
     }
     const evidence = verifyBasis(record, criteria);
-    if (record.ownerDecision && record.verdict !== "open") fail("OWNER_DECISION_REQUIRES_OPEN_ARC");
     admit(record, criteria, evidence);
     // Order belongs only to judgements of this arc. Retries cannot rewrite history.
-    const previous = store.ids(parent, "decision");
+    const previous = store.publishedIds(parent, "decision", "arcAssessment");
     const next = "decision-" + String(Number(previous.at(-1)?.slice(9) ?? 0) + 1).padStart(6, "0");
     if (!previous.includes(record.decisionId) && record.decisionId !== next) fail("ARC_DECISION_OUT_OF_ORDER");
     store.reserve(path, "arcAssessment", ["arcAssessment.json"]);
     return store.put(path, "arcAssessment", record);
   }
   function positionFor(arcId: string, criteria: readonly ArcCriterion[]): { position: Position; facts: readonly VerifiedEvidence[] } {
-    const parent = assessments(arcId), decisionId = store.ids(parent, "decision").at(-1);
+    const parent = assessments(arcId), decisionId = store.publishedIds(parent, "decision", "arcAssessment").at(-1);
     if (!decisionId) return { position: {
       verdict: "unknown", summary: "Фактический результат арки пока не установлен.", evidence: [],
     }, facts: [] };
     const { record, facts } = readAssessment(arcId, decisionId, criteria);
     return { position: { decisionId, verdict: record.verdict, summary: record.summary,
-      evidence: record.evidence, ...(record.ownerDecision ? { ownerDecision: record.ownerDecision } : {}) }, facts };
+      evidence: record.evidence, ...("ownerDecision" in record ? { ownerDecision: record.ownerDecision } : {}) }, facts };
   }
   function overview(arcId?: string, query?: string) {
     if (arcId !== undefined && query !== undefined) fail("AMBIGUOUS_WORK_SELECTOR");
@@ -138,7 +137,7 @@ export function createArcOutcomes(
     const ids = arcId === undefined ? inquiry.arcIds() : [arcId];
     const arcs = ids.flatMap(id => {
       const arc = inquiry.arc({ arcId: id }), basis = criteriaFor(arc);
-      const questions = inquiry.trace({ arcId: id });
+      const questions = inquiry.questions({ arcId: id });
       // Literal search reports the actual field and text; no latest-ID ranking
       // or semantic inference of which promise the owner intended.
       const fields = [
@@ -155,7 +154,7 @@ export function createArcOutcomes(
         position,
         work: {
           started: questions.length > 0,
-          questions,
+          questions: inquiry.trace({ arcId: id }),
           ownerDecision: position.ownerDecision ?? null,
           nextRead: "ledger " + id,
         },
