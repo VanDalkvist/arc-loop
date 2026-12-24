@@ -1,0 +1,33 @@
+{
+  "arcId": "arc-000034",
+  "assignmentSha256": "3b2f28b7fed8ec83b828b6c9862a82abf140852931680ca560c189dda9f6d2a2",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/38834c8164215c324089a4044030c212b51e0bad; native fixture arc-000001 explicit NOT_RUN then actual FAIL, result 18c197fa61d67927758b403d8d6a23bc4f589c98d6aed4e5c284fd83d5b09f34; actual node --test and command output.",
+      "id": "check-0001",
+      "observed": "Disposable controlled recipient fixture: old test transport accepts request PASS; actual node report.mjs Weekly report returned {accepted:true,recipient:{body:'',language:'ru'}}. Frozen recipient body criterion failed; old guard did not distinguish. No correction yet.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/38834c8164215c324089a4044030c212b51e0bad; actual fixture native assessment controls",
+      "id": "check-0002",
+      "observed": "Actual public 0.27.0 native assess --full-output --json returned three ordinary verdicts (open from NOT_RUN; not_reached from empty recipient body; reached from independently observed language=ru). All envelopes contained only command/duration metadata, no continuation CTA or explicit ordinary stopping guidance in response.",
+      "outcome": "FAIL"
+    },
+    {
+      "id": "check-0003",
+      "outcome": "NOT_RUN",
+      "reason": "No continuation cues in baseline; independent actor choice and explicit existing/new/stop actions require paired candidate test."
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/38834c8164215c324089a4044030c212b51e0bad; native ordinary assessment controls",
+      "id": "check-0004",
+      "observed": "Three assessments saved ordinary results; absence of CTA cannot prove CTA has no side effects or stale revocation behavior.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

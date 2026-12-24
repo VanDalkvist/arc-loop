@@ -1,0 +1,36 @@
+{
+  "alternative": "Mandatory learn status, automatic new arc, generic lesson quality system or unconditional next-command list.",
+  "arcId": "arc-000034",
+  "checks": [
+    {
+      "criterion": "Controlled product outcome and local guard fixed in same arc; broken and correct differentiated separately; no weakened acceptance or authority.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Ordinary reached/not_reached assessment gives explained stop/continue/separate choice; open missing fact stays in current work; no mandatory lesson.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Agent examines existing promises and deliberately acts only with independent recipient/criterion and authority/resource; continuation or new exactly once; scope/risk change refused.",
+      "id": "check-0003"
+    },
+    {
+      "criterion": "Assess and CTA/read never execute; interrupted assessment read back, exact retry no effects, stale tool revoked, no mandatory inapplicable option.",
+      "id": "check-0004"
+    }
+  ],
+  "falsifier": "Product proof depends on weakened guard; harness improvement only suggested; same outcome duplicated; missing fact moves away; reached/not_reached lacks understandable stop/continuation choice; CTA executes/writes, implies authority, stale provider runs, repeat changes records, or interrupted decision disappears.",
+  "goal": "An ordinary authorized product arc improves its local protection and ends in a reasoned stop or continuation, with no second process or autoexecution.",
+  "hypothesis": "A concise ordinary workflow guide plus native read-only CTA attached to successful assess supports separate, deliberate action without changing stored outcomes; local controlled product/harness intervention can prove the distinction.",
+  "intervention": "Freeze actual baseline of installed assess and a disposable recipient-delivery case. Implement only guidance and native CTA. Independently run controlled product fix plus guard discriminating identical broken/good forms; record separate recipient behavior. Exercise reached/not_reached/open, observe accepted result and optional action, read existing promises, existing/new/stop/out-of-scope choices, stale provider and exact retry. No global proof from synthetic case.",
+  "lessonRefs": [
+    "lesson-000003",
+    "lesson-000005",
+    "lesson-000009"
+  ],
+  "loopId": "loop-000001",
+  "loopSha256": "46a01e83d243881793efbac9dcf72b1e37dcb72639f82950cf7177b3b9f357d5",
+  "observation": "Installed 0.27 assessment persists explicit verdict, but research calls for a timely harness question and optional continuation cue. Local product and local guard may have same promise; separate proof needed.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

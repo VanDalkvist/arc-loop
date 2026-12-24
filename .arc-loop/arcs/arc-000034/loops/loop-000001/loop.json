@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000034",
+  "arcSha256": "7e46873379f1342778ee9ed6f343e98c7197664a0c127c11b7ac3e1d92b6f23a",
+  "loopId": "loop-000001",
+  "question": "Can ordinary arc assessment support an agent-owned stop or continuation, while local harness correction stays within the product promise?",
+  "schemaVersion": 2
+}
