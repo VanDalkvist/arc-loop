@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000025",
+  "assignmentSha256": "d03c2d91c8a6fdb6c822eebbc42b2fd98f9848003b897d820432cc1388444216",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.24.1 ; https://github.com/VanDalkvist/arc-loop/blob/b4c8b49f876f39aa4331549e9f9b6d8d6263a7d5/.arc-loop/arcs/arc-000025/loops/loop-000001/turns/turn-000001/runs/run-000001/observations.json ; https://github.com/npm/cli/releases/tag/v12.0.0",
+      "id": "check-0001",
+      "observed": "Node 24.24.0, npm 11.21.3/12.2.3. Baseline 0.22.0 exact tag npm11 pack retained shrinkwrap, npm12 omitted it; global also failed empty effect even on 0.22.1. Final exact public v0.24.1 e5465dadd2643567ab50d73cd0087ae247db5348: npm11 and npm12 local checkout pack and direct Git pack emitted four byte-identical ~99KB archives SHA256 9d97cd5953df9f2ed38adcdaad006a923e25f7695e32e33474705c46fa80e3f1 with dist/dependency-input.json. npm12 standalone Git pack --allow-git=root returned EALLOWGIT; one scoped command --allow-git=all on this reviewed exact tag succeeded; alternatively exact checkout local pack uses no Git opt-in. Actual direct Git installs npm11 and npm12 (--allow-git=root on latter) resolved exact revision. 8/8 archive routes (2 packers×2 installers×local/global disposable prefix) and 2/2 direct Git consumers each read 7 prior runs. No source recovery was needed. No claim about other Node versions/platforms or full installed tree; no persistent policy change.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/e5465dadd2643567ab50d73cd0087ae247db5348/src/tools/effect-quality/entry.test.mjs ; https://github.com/VanDalkvist/arc-loop/blob/5bf6fe7cb665254bf5033bdd4bab5977a00b2d90/.arc-loop/arcs/arc-000025/loops/loop-000001/turns/turn-000001/runs/run-000002/observations.json",
+      "id": "check-0002",
+      "observed": "Each of 10 independent installed consumer paths recorded its own assignment/check return and verified SATISFIED using saved assignment digest; appended byte to installed runtime produced INSTRUMENT_MISMATCH, removing dist/dependency-input.json produced explicit missing input error. Historical source records retained. Removing redundant optional peer effect from opt-in effect-quality 0.1.1 fixed global resolver without adding another dependency or bundling Effect (15MB alternative not chosen); provider reads consumer project versions at call time. Full candidate suite 69/69; exact public tag source npm12 ci and 4/4 provider tests pass, including Effect 4 observed, Effect 3 unsupported, missing Effect unavailable.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}

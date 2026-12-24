@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000025",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000025",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "f705cdc0c599c84ac45a2e9f19c02c4c92575e6e33b7ba3cae43a251f75c732b",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000025",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "f705cdc0c599c84ac45a2e9f19c02c4c92575e6e33b7ba3cae43a251f75c732b",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "ISC-1: native npm 11/12 package difference reproduced and global resolver defect retained in failed baselines. Exact public v0.24.1 installed from Git and archive across declared local/global modes; 10 independent consumers read actual prior history. npm12 direct Git pack requires scoped --allow-git=all on reviewed exact tag or pack from exact checkout; no persistent settings. ISC-2: all installed consumers wrote and verified own assignment; altered/missing mandatory input rejected. Effect provider still explicitly checks the consumer version, observed in exact tag tests. Scope Node 24.24.0 and named npm11/12 versions, local POSIX; not full installed dependency attestation, not automatic global ISA credit.",
+  "verdict": "reached"
+}
