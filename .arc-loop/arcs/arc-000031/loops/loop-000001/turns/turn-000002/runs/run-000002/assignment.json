@@ -1,0 +1,23 @@
+{
+  "arcId": "arc-000031",
+  "checks": [
+    {
+      "criterion": "Current project tool availability and current MCP registration are accurately distinguished; late tool remains discoverable as reconnect-required without false leaf address.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Fresh CLI/reconnected MCP expose exact active tool schema; old revoked leaf cannot invoke; no hidden execution or config/history mutation.",
+      "id": "check-0002"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "a92806fadb3c9a8011fa991869e37ddff77caecf0f4df5441052752ce42df620"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "7e6a4fab5a89990e7f360843e1ed6dc275c6d7f36e97a0cda586cccb4e0b19d2",
+  "revision": "8b9b667c6f59ab38dfae643d7afb3cb3d230325b",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "target": "public 0.27.1 persistent MCP actual owner changes",
+  "turnId": "turn-000002"
+}
