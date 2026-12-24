@@ -76,6 +76,9 @@ test("the distributed Draft document is derived from the canonical Effect schema
   // Alternate legal branches: an actual observation, a run lesson, and turn-bound criteria.
   const alternatives = [
     { ...input.arc, schemaVersion: 4, criteria: input.arcCriteria.criteria.items },
+    { ...input.arc, schemaVersion: 4, criteria: input.arcCriteria.criteria.items, vision: {
+      version: "vision-000001", sha256: "a".repeat(64), contributions: [{ arcCriterionId: "ISC-1", visionCriterionId: "ISC-12" }],
+    } },
     { ...input.observations, checks: [{ id: "check-0001", outcome: "PASS", observed: "Seen", evidence: "fixture:receipt" }] },
     { ...input.lesson, source: { kind: "run", arcId: input.arc.arcId, loopId: input.loop.loopId,
       turnId: input.plan.turnId, runId: input.result.runId, resultSha256: "a".repeat(64) } },
@@ -98,6 +101,21 @@ test("strict records reject malformed branches, bad patterns, duplicate array it
     { ...x.arc, schemaVersion: 4 }, { ...x.arc, schemaVersion: 4, criteria: [] },
     { ...x.arc, schemaVersion: 4, criteria: [{ id: "ISC-0", criterion: "Invalid id" }] },
     { ...x.arc, criteria: x.arcCriteria.criteria.items },
+    { ...x.arc, schemaVersion: 4, criteria: x.arcCriteria.criteria.items, vision: {
+      version: "vision-1", sha256: "a".repeat(64), contributions: [{ arcCriterionId: "ISC-1", visionCriterionId: "ISC-12" }],
+    } },
+    { ...x.arc, schemaVersion: 4, criteria: x.arcCriteria.criteria.items, vision: {
+      version: "vision-000001", sha256: "a".repeat(64), contributions: [],
+    } },
+    { ...x.arc, schemaVersion: 4, criteria: x.arcCriteria.criteria.items, vision: {
+      version: "vision-000001", sha256: "a".repeat(64), contributions: [
+        { arcCriterionId: "ISC-1", visionCriterionId: "ISC-12" },
+        { visionCriterionId: "ISC-12", arcCriterionId: "ISC-1" },
+      ],
+    } },
+    { ...x.arc, schemaVersion: 4, criteria: x.arcCriteria.criteria.items, vision: {
+      version: "vision-000001", sha256: "a".repeat(64), contributions: [{ arcCriterionId: "ISC-1", visionCriterionId: "ISC-12" }], verdict:"reached",
+    } },
     { ...x.lesson, source: { kind: "reference", ref: "not a locator" } },
     { ...x.lesson, source: { kind: "reference", ref: "git:source", runId: "run-000001" } },
     { ...x.archive, reason: " " }, { ...x.lesson, arcId: x.arc.arcId, kind: "LESSON" },

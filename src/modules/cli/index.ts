@@ -76,9 +76,13 @@ function renderOverview(value: unknown): string {
     "at-open": "зафиксированы при открытии", "separately-declared": "объявлены отдельно",
     "separately-bound-to-turn": "связаны с прежним витком", "not-recorded": "не зафиксированы",
   } as const;
-  return data.arcs.map(({ arcId, idealState, criteria, criteriaOrigin, position }) => [
+  return data.arcs.map(({ arcId, idealState, criteria, criteriaOrigin, vision, position }) => [
     arcId,
     `  Идеальный результат: ${idealState}`,
+    ...(vision ? [
+      `  VISION: ${vision.version} @ ${vision.sha256}`,
+      ...vision.contributions.map(({arcCriterionId, visionCriterionId}) => `    Заявленный вклад: ${arcCriterionId} → VISION ${visionCriterionId}`),
+    ] : []),
     `  Критерии (${originLabels[criteriaOrigin.kind]}):`,
     ...(criteria.length ? criteria.map(({ id, criterion }) => `    ${id}: ${criterion}`) : ["    Пока не заданы"]),
     `  Сейчас: ${labels[position.verdict]}${position.decisionId ? ` (${position.decisionId})` : ""}`,
@@ -192,8 +196,11 @@ export function createCli({
         arc,
         ideal: z.string().describe("Observable ideal state"),
       }),
-      options: z.object({ criteria: wireInput("arcCriteriaItems", "Ordered, nonempty list of {id, criterion} items. In CLI supply its JSON text.").nonoptional() }),
-      run: ({ args, options }) => operation(() => inquiry.open(args.arc, args.ideal, options.criteria)),
+      options: z.object({
+        criteria: wireInput("arcCriteriaItems", "Ordered, nonempty list of {id, criterion} items. In CLI supply its JSON text.").nonoptional(),
+        vision: wireInput("arcVisionBinding", "Optional exact project VISION revision/digest and local-to-parent ISC contributions; no parent assessment. In CLI supply JSON text.").optional(),
+      }),
+      run: ({ args, options }) => operation(() => inquiry.open(args.arc, args.ideal, options.criteria, options.vision)),
     })
     .command("loop", {
       description:

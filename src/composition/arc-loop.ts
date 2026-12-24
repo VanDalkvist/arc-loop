@@ -29,8 +29,10 @@ const skillCommand = command === "skills" || command === "skill";
 const help = argv.includes("--help") || argv.includes("-h");
 const agentDiscovery = argv.includes("--llms") || argv.includes("--llms-full");
 const store = openStore(process.cwd());
+const vision = createVision(store);
 let identity: Instrument | undefined;
-const inquiry = createInquiry(store, () => identity ??= identifyInstrument(), (id) => readProjectLesson(store, id));
+const inquiry = createInquiry(store, () => identity ??= identifyInstrument(), (id) => readProjectLesson(store, id),
+  version => vision.show(version));
 const ownerPackage = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")) as {
   version: string; bundleDependencies: string[]; arcLoop: { defaultTools: string[] };
 };
@@ -52,7 +54,7 @@ const projectTools = createProjectTools(process.cwd(), {
 const ownerShell = shellExitPolicy && !agentDiscovery && !skillCommand && command !== "mcp";
 if (!skillCommand) {
   cli.command(createToolsCommands(projectTools, { owner: ownerShell }));
-  cli.command(createVisionCommands(createVision(store)));
+  cli.command(createVisionCommands(vision));
 }
 
 export default cli;

@@ -63,8 +63,14 @@ const arcCriterion = named("arcCriterion", S.Struct({ id: iscId, criterion: text
 // The opening operation and the sealed record share one public list contract.
 const arcCriteriaItems = named("arcCriteriaItems", uniqueMany(arcCriterion));
 const historicalDirection = named("historicalArcDirection", S.Struct({ ...schema2, ...arcKey, idealState: text }));
+// A contribution names an intended relationship, not a parent-level assessment.
+const arcVisionBinding = named("arcVisionBinding", S.Struct({
+  version: visionId, sha256: digest,
+  contributions: uniqueMany(S.Struct({ arcCriterionId: iscId, visionCriterionId: iscId })),
+}));
 const completeIntent = named("completeArcIntent", S.Struct({
   schemaVersion: S.Literal(4), ...arcKey, idealState: text, criteria: arcCriteriaItems,
+  vision: S.optionalKey(arcVisionBinding),
 }));
 const criteriaSource = named("criteriaSource", S.Union([
   S.Struct({ kind: S.Literal("declared"), items: arcCriteriaItems }),

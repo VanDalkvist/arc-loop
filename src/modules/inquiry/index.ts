@@ -4,6 +4,7 @@ import {
   checkId,
   digest,
   validate,
+  type Arc,
   type ArcKey,
   type LoopKey,
   type TurnKey,
@@ -15,6 +16,7 @@ import {
 } from "../records/index.ts";
 import { ordered, observeCoverage, assess } from "../run/index.ts";
 import type { Store } from "../artifact-store/index.ts";
+import type { Vision } from "../vision/index.ts";
 
 const arcPath = (k: ArcKey) => ["arcs", checkId("arc", k.arcId)];
 const loopPath = (k: LoopKey) => [
@@ -54,7 +56,32 @@ const runFiles = [
 
 // The caller freezes direction and the question; each turn owns its prediction,
 // each distinct run owns an assignment and a return. Nothing here accepts a product.
-export function createInquiry(store: Store, instrument: () => Instrument, readLesson: (id: string) => unknown) {
+type ReadVisionVersion = (version: string) => { readonly vision: Vision; readonly sha256: string };
+export function createInquiry(
+  store: Store,
+  instrument: () => Instrument,
+  readLesson: (id: string) => unknown,
+  readVisionVersion?: ReadVisionVersion,
+) {
+  function verifyVision(a: Arc) {
+    if (a.schemaVersion !== 4 || !a.vision) return;
+    if (!readVisionVersion) return mismatch("VISION_READ_UNAVAILABLE");
+    const pin = a.vision;
+    const source = readVisionVersion(pin.version);
+    if (source.vision.version !== pin.version || source.sha256 !== pin.sha256) mismatch("VISION_PIN_MISMATCH");
+    for (const link of pin.contributions) {
+      const criterion = source.vision.criteria.find(c => c.id === link.visionCriterionId);
+      if (!criterion) return mismatch("UNKNOWN_VISION_ISC");
+      if (criterion.archive) return mismatch("VISION_ISC_ARCHIVED_AT_PIN");
+    }
+  }
+  function verifyLocalIntent(a: Arc) {
+    if (a.schemaVersion !== 4) return;
+    requireDistinctCriteria(a.criteria);
+    const localIds = new Set(a.criteria.map(c => c.id));
+    if (a.vision?.contributions.some(link => !localIds.has(link.arcCriterionId)))
+      mismatch("UNKNOWN_LOCAL_ISC");
+  }
   const sameInstrument = (a: Assignment) =>
     a.instrument !== undefined && bytes(a.instrument) === bytes(instrument());
   const requireInstrument = (a: Assignment) => {
@@ -67,8 +94,15 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
     if (a.arcId !== k.arcId) mismatch("ARC_MISMATCH");
     if (a.schemaVersion === 4) {
       if (store.optional(path, "arcCriteria")) mismatch("MIXED_ARC_INTENT");
-      requireDistinctCriteria(a.criteria);
+      verifyLocalIntent(a);
     }
+    return a;
+  }
+  // Public intent reads verify the exact parent once. Local descendant hash
+  // checks use arc() directly; they never reinterpret historical evidence.
+  function readIntent(k: ArcKey) {
+    const a = arc(k);
+    verifyVision(a);
     return a;
   }
   function arcIds(): string[] {
@@ -126,11 +160,12 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
       mismatch("ANCHOR_MISMATCH");
     return a;
   }
-  function open(arcId: string, idealState: string, criteria: unknown) {
-    // The host stamps the wire version. There is no separate criteria writer.
-    const candidate = validate("arc", { schemaVersion: 4, arcId, idealState, criteria });
+  function open(arcId: string, idealState: string, criteria: unknown, vision?: unknown) {
+    // One writer freezes the local promise and any declared contribution together.
+    const candidate = validate("arc", { schemaVersion: 4, arcId, idealState, criteria, ...(vision === undefined ? {} : { vision }) });
     if (candidate.schemaVersion !== 4) return mismatch("INCOMPLETE_ARC_INTENT");
-    requireDistinctCriteria(candidate.criteria);
+    verifyLocalIntent(candidate);
+    verifyVision(candidate);
     const path = arcPath(candidate);
     store.reserve(path, "arc", ["arc.json", "loops", "arcCriteria.json", "assessments"]);
     // Validate any existing envelope before an idempotent retry; put never replaces it.
@@ -294,7 +329,7 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
     };
   }
   function ledger(k: ArcKey) {
-    const a = arc(k);
+    const a = readIntent(k);
     const loops = store.ids([...arcPath(k), "loops"], "loop").map((loopId) => {
       const lk = { arcId: k.arcId, loopId },
         l = loop(lk);
@@ -322,7 +357,11 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
         }),
       };
     });
-    return { arcId: a.arcId, idealState: a.idealState, loops };
+    return {
+      arcId: a.arcId, idealState: a.idealState,
+      ...(a.schemaVersion === 4 && a.vision ? { criteria: a.criteria, vision: a.vision } : {}),
+      loops,
+    };
   }
   return {
     open,
@@ -336,7 +375,7 @@ export function createInquiry(store: Store, instrument: () => Instrument, readLe
     assignment,
     ledger,
     decide,
-    arc,
+    arc: readIntent,
     arcIds,
   };
 }

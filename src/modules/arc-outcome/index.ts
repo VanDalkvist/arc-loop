@@ -132,7 +132,11 @@ export function createArcOutcomes(
   function overview(arcId?: string) {
     return { arcs: (arcId === undefined ? inquiry.arcIds() : [arcId]).map(id => {
       const arc = inquiry.arc({ arcId: id }), basis = criteriaFor(arc);
-      return { arcId: id, idealState: arc.idealState, ...basis, position: positionFor(id, basis.criteria) };
+      return {
+        arcId: id, idealState: arc.idealState, ...basis,
+        ...(arc.schemaVersion === 4 && arc.vision ? { vision: arc.vision } : {}),
+        position: positionFor(id, basis.criteria),
+      };
     }) };
   }
   return { assess, overview };

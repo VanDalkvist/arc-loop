@@ -323,6 +323,44 @@
       "minItems": 1,
       "uniqueItems": true
     },
+    "arcVisionBinding": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "$ref": "#/$defs/visionId"
+        },
+        "sha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "contributions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "arcCriterionId": {
+                "$ref": "#/$defs/iscId"
+              },
+              "visionCriterionId": {
+                "$ref": "#/$defs/iscId"
+              }
+            },
+            "required": [
+              "arcCriterionId",
+              "visionCriterionId"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "version",
+        "sha256",
+        "contributions"
+      ],
+      "additionalProperties": false
+    },
     "completeArcIntent": {
       "type": "object",
       "properties": {
@@ -340,6 +378,9 @@
         },
         "criteria": {
           "$ref": "#/$defs/arcCriteriaItems"
+        },
+        "vision": {
+          "$ref": "#/$defs/arcVisionBinding"
         }
       },
       "required": [
