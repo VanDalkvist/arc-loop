@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000024",
+  "checks": [
+    {
+      "criterion": "По описаниям установленной версии новый участник без знания старых команд выбирает создание, чтение, проверку и безопасное продолжение; каждый public action объясняет самостоятельного инициатора, предмет и эффект.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Три независимых поручения на одних фактах дают три корректных выбора внешнего наблюдения, решения прогона и оценки всей арки, не подменяют смысл и не пишут побочные записи.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "CLI/MCP/installed skill согласованы по ролям и именам; agent surface не включает owner tool mutations, старые записи доступны, вытеснённые способы вызова убраны.",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "72816bbfaa4155061fcfbc540c3b23fee310ee8800c5bf88a7f3e2e93a9b7bfd"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "a8d667ce303b4d59e61a0f803efd07e322fdd78504aac0a67dfbc434cd28cdf5",
+  "revision": "e5465dadd2643567ab50d73cd0087ae247db5348",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "installed release v0.24.1 command and role surface",
+  "turnId": "turn-000001"
+}
