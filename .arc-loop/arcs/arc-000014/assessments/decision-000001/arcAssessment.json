@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000014",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000014",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "da56eb044924029f4345d13765d82105550863ddf0f237d4737406a2424b70d3",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000014",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "da56eb044924029f4345d13765d82105550863ddf0f237d4737406a2424b70d3",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000014",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "da56eb044924029f4345d13765d82105550863ddf0f237d4737406a2424b70d3",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Заявленная локальная арка может теперь закрепить точный version/digest общего VISION и связи local→global ISC одним immutable open. На опубликованном 0.21.0 отдельные CLI/MCP потребители прочитали исходный pin, ошибочные открытия не создали фактов, archive/add не изменили прежнюю арку или решения. Local reached оставил global progress прежним. Generic проект без VISION полностью прошёл собственный локальный workflow, и 200 прежних записей сохранились без ретроспективных связей. Локальный AGENTS требует pin для последующих development arc. Достигнут именно исход №14: достоверная явная связь замысла с конкретной версией. Семантическое доказательство каждого произвольного вклада и глобальная готовность продукта остаются самостоятельными решениями.",
+  "verdict": "reached"
+}
