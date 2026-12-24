@@ -1,0 +1,149 @@
+{
+  "arcId": "arc-000037",
+  "assignmentSha256": "67e8b5fe6234d2d2749fa1c3538dabccf6bca13e2c4296a113f7a53606f7ca58",
+  "checks": [
+    {
+      "evidence": "v0.28.0@395afe8 installed npm tarball SHA256 33055824ac806a2618893e9975505735ba0e37557001cd8b632da00cfd88528b; --llms, --schema --json, stdio tools/list, installed skill; Node 26.15.1 npm 12.2.3",
+      "id": "check-0001",
+      "observed": "В установленном 0.28.0 --llms содержит 24 действия без arc; arc list --json → exit 2 UNKNOWN: Unexpected argument: arc.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "v0.28.0@395afe8 installed npm tarball SHA256 33055824ac806a2618893e9975505735ba0e37557001cd8b632da00cfd88528b; --llms, --schema --json, stdio tools/list, installed skill; Node 26.15.1 npm 12.2.3",
+      "id": "check-0002",
+      "observed": "Настоящий stdio initialize 2025-11-25 → tools/list: 24 имени, есть run_start, run_capture, run_observe, нет arc_create и arc_check. Вызовы новых действий недоступны.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "v0.28.0@395afe8 installed npm tarball SHA256 33055824ac806a2618893e9975505735ba0e37557001cd8b632da00cfd88528b; --llms, --schema --json, stdio tools/list, installed skill; Node 26.15.1 npm 12.2.3",
+      "id": "check-0003",
+      "observed": "Установленный .agents/skills/arc-loop/SKILL.md инструктирует run capture, не содержит arc check.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "v0.28.0@395afe8 installed npm tarball SHA256 33055824ac806a2618893e9975505735ba0e37557001cd8b632da00cfd88528b; --llms, --schema --json, stdio tools/list, installed skill; Node 26.15.1 npm 12.2.3",
+      "id": "check-0004",
+      "observed": "В CLI и MCP одновременно наблюдаются старые open, loop, turn, run start, ledger, assess; это исходная поверхность до миграции.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "v0.28.0@395afe8 installed npm tarball SHA256 33055824ac806a2618893e9975505735ba0e37557001cd8b632da00cfd88528b; --llms, --schema --json, stdio tools/list, installed skill; Node 26.15.1 npm 12.2.3",
+      "id": "check-0005",
+      "observed": "В пустой директории prepare вернул vision absent; --llms и MCP показывают vision, memory, tools call, не предлагают owner mutations. После ориентации и отклонения arc list директория пуста.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "git:8c36484:src/modules/project-tools/onboarding.test.ts:6-16; README.md:45",
+      "id": "check-0006",
+      "observed": "Контроль 8c36484 в одноразовой копии: подмена arc-loop overview --query на arc-loop NO_SUCH_COMMAND --query после блока установки не обнаружена — node --test src/modules/project-tools/onboarding.test.ts 2/2. Это пробел защиты, не отказ реального overview.",
+      "outcome": "FAIL"
+    },
+    {
+      "id": "check-0007",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    },
+    {
+      "evidence": "v0.28.0@395afe8 installed npm tarball SHA256 33055824ac806a2618893e9975505735ba0e37557001cd8b632da00cfd88528b; --llms, --schema --json, stdio tools/list, installed skill; Node 26.15.1 npm 12.2.3",
+      "id": "check-0008",
+      "observed": "Нет arc plan. Два самостоятельных вызова loop и turn, публичная схема turn содержит loopId и turnId.",
+      "outcome": "FAIL"
+    },
+    {
+      "id": "check-0009",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    },
+    {
+      "id": "check-0010",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    },
+    {
+      "id": "check-0011",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    },
+    {
+      "evidence": "v0.28.0@395afe8 installed npm tarball SHA256 33055824ac806a2618893e9975505735ba0e37557001cd8b632da00cfd88528b; --llms, --schema --json, stdio tools/list, installed skill; Node 26.15.1 npm 12.2.3",
+      "id": "check-0012",
+      "observed": "Для run observe публичный вызов требует arc, loop, turn, run, а схема содержит expect и measurements. Skill требует удерживать ответ capture до observe.",
+      "outcome": "FAIL"
+    },
+    {
+      "id": "check-0013",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    },
+    {
+      "id": "check-0014",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    },
+    {
+      "id": "check-0015",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    },
+    {
+      "id": "check-0016",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    },
+    {
+      "id": "check-0017",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    },
+    {
+      "id": "check-0018",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    },
+    {
+      "id": "check-0019",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    },
+    {
+      "id": "check-0020",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    },
+    {
+      "evidence": "v0.28.0@395afe8 installed npm tarball SHA256 33055824ac806a2618893e9975505735ba0e37557001cd8b632da00cfd88528b; --llms, --schema --json, stdio tools/list, installed skill; Node 26.15.1 npm 12.2.3",
+      "id": "check-0021",
+      "observed": "Нет arc assess. В assess --schema --json основание включает loopId, turnId и resultSha256; техническая связка остаётся у вызывающего.",
+      "outcome": "FAIL"
+    },
+    {
+      "id": "check-0022",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    },
+    {
+      "id": "check-0023",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    },
+    {
+      "id": "check-0024",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    },
+    {
+      "id": "check-0025",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    },
+    {
+      "id": "check-0026",
+      "outcome": "NOT_RUN",
+      "reason": "Проверка поведения нового маршрута arc не проводилась: группа отсутствует у 0.28.0. Не экстраполировать на старые операции. Повторить на установленном кандидате."
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
