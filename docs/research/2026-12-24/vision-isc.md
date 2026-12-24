@@ -1,5 +1,7 @@
 # Редакция Vision, актуальность условия и старение свидетельства · 23, 29
 
+> [ISA 5 · актуальная карта](README.md). 23 и 29 объединены в 33. Номера в исходном разборе ниже исторические.
+
 **Курсора в конфиге нет.** [Vision](../../../src/modules/vision/index.ts) перечисляет версии через [Store.ids](../../../src/modules/artifact-store/index.ts), получает отсортированные ID фиксированной ширины, читает и проверяет цепочку от 1, выбирает `values.at(-1)` или указанную версию. Не mtime, не последняя арка. Поломка цепочки не разрешает искать удобную старую версию. У арки свой закреплённый адрес: версия + digest + пары локального и проектного ISC. Это ссылка, не глобальный курсор.
 
 У [Мисслера](https://github.com/danielmiessler/LifeOS/blob/b0f3e2457e94c15e747c1f5bc0167ee46e916c66/LifeOS/install/LIFEOS/DOCUMENTATION/ISA/ISAFormat.md#L298-L312) «There is no per-ISA version». Его [правило стабильных ID](https://github.com/danielmiessler/LifeOS/blob/b0f3e2457e94c15e747c1f5bc0167ee46e916c66/LifeOS/install/LIFEOS/DOCUMENTATION/ISA/ISAFormat.md#L670-L672) оставляет след исключённого условия. Наш JSON строже: новый смысл либо новая проба требуют нового ID. Никакого физического удаления. Точечное API не требует физически отделять ISC от Vision.

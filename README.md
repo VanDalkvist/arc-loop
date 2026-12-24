@@ -2,7 +2,7 @@
 
 Инструмент для агента, который ведёт проверяемую работу над изменением продукта. Пакет даёт одну команду `arc-loop`, [один авторский skill](src/skills/arc-loop/SKILL.md) и MCP-инструменты. [Зачем это нужно](https://github.com/VanDalkvist/arc-loop/tree/main/.arc-loop/vision/versions) (текущая версия: `arc-loop vision show`) · [Исследования](https://github.com/VanDalkvist/arc-loop/tree/main/docs/research).
 
-Разрабатываете сам Arc Loop? [Найдите арку 16–30 по номеру: постановка, исследование и границы работы](docs/research/2026-12-24/README.md).
+Разрабатываете сам Arc Loop? [Найдите открытую арку по номеру: постановка, исследование и границы работы](docs/research/2026-12-24/README.md).
 
 ### Подключение
 
