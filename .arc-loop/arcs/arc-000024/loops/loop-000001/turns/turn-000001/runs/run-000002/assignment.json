@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000024",
+  "checks": [
+    {
+      "criterion": "По описаниям установленной версии новый участник без знания старых команд выбирает создание, чтение, проверку и безопасное продолжение; каждый public action объясняет самостоятельного инициатора, предмет и эффект.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Три независимых поручения на одних фактах дают три корректных выбора внешнего наблюдения, решения прогона и оценки всей арки, не подменяют смысл и не пишут побочные записи.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "CLI/MCP/installed skill согласованы по ролям и именам; agent surface не включает owner tool mutations, старые записи доступны, вытеснённые способы вызова убраны.",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "af2192b202d5f07af347d38c28ab248727ea8bfa19e705205a4e5de29f650255"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "a8d667ce303b4d59e61a0f803efd07e322fdd78504aac0a67dfbc434cd28cdf5",
+  "revision": "c59b32043e4aed49dfc270b41ad1d02d1ca82ffd",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "target": "public installed CLI/MCP and independent cold reviewer",
+  "turnId": "turn-000001"
+}
