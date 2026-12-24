@@ -64,6 +64,37 @@ test("prepare is a bounded read-only projection of real project owners, not hidd
   const m=await rpc("tools/call",{name:"prepare",arguments:{query:"fixture"}});
   assert.deepEqual(JSON.parse(m.result.content[0].text),call("prepare","--query","fixture"));
   assert.equal(existsSync(marker),false);assert.deepEqual(readFileSync(config),before);assert.deepEqual(history(),beforeHistory);
+  // An owner can attach a new binding after this MCP tree was registered.
+  const newer=join(root,"node_modules/late-tools");mkdirSync(newer,{recursive:true});
+  writeFileSync(join(newer,"package.json"),JSON.stringify({name:"late-tools",version:"1.0.0",type:"module",exports:{"./arc-loop-tools":"./tools.json","./entry":"./entry.mjs"}}));
+  writeFileSync(join(newer,"tools.json"),JSON.stringify({tools:[{id:"late-sensor",role:"sensor",execution:"computational",purpose:"Read a late fixture.",inputSchema:{type:"object",properties:{},additionalProperties:false},entry:"./entry",export:"probe"}]}));
+  const lateMarker=join(root,"late-provider-executed");
+  writeFileSync(join(newer,"entry.mjs"),`import{appendFileSync}from"node:fs";appendFileSync(${JSON.stringify(lateMarker)},"import");export function probe(){appendFileSync(${JSON.stringify(lateMarker)},"call");return {seen:true};}`);
+  call("tools","add","late-tools");
+  const attached=readFileSync(config);
+  const live=await rpc("tools/call",{name:"prepare",arguments:{query:"late-sensor"}});
+  const card=JSON.parse(live.result.content[0].text).tools.items[0];
+  assert.equal(card.id,"late-sensor");assert.equal(card.input.mcp.status,"reconnect_required");
+  assert.equal("toolName" in card.input.mcp,false);
+  assert.ok(!(await rpc("tools/list",{})).result.tools.some((x:{name:string})=>x.name==="tools_call_late-sensor"));
+  assert.equal(existsSync(lateMarker),false);
+  assert.equal(call("prepare","--query","late-sensor").tools.items[0].input.mcp.status,"registered");
+  assert.equal(existsSync(lateMarker),false);
+  assert.deepEqual(readFileSync(config),attached);assert.deepEqual(history(),beforeHistory);
+  const resumed=spawnSync(process.execPath,[cli,"--mcp"],{cwd:root,encoding:"utf8",input:[
+    {jsonrpc:"2.0",id:1,method:"initialize",params:{protocolVersion:"2025-11-25",capabilities:{},clientInfo:{name:"late-control",version:"1"}}},
+    {jsonrpc:"2.0",method:"notifications/initialized"},
+    {jsonrpc:"2.0",id:2,method:"tools/list",params:{}},
+    {jsonrpc:"2.0",id:3,method:"tools/call",params:{name:"prepare",arguments:{query:"late-sensor"}}}
+  ].map(x=>JSON.stringify(x)).join("\n")+"\n"});
+  assert.equal(resumed.status,0,resumed.stderr);
+  const responses=resumed.stdout.trim().split("\n").map(line=>JSON.parse(line));
+  assert.ok(responses.find(r=>r.id===2).result.tools.some((x:{name:string})=>x.name==="tools_call_late-sensor"));
+  assert.equal(JSON.parse(responses.find(r=>r.id===3).result.content[0].text).tools.items[0].input.mcp.status,"registered");
+  assert.equal(existsSync(lateMarker),false);
+  assert.deepEqual(call("tools","call","late-sensor","--payload","{}").result,{seen:true});
+  assert.equal(readFileSync(lateMarker,"utf8"),"importcall");
+  call("tools","remove","late-tools");
   // One owner action changes availability; the old MCP leaf must still reject.
   call("tools","disable","fixture-tools");
   const late=await rpc("tools/call",{name:"prepare",arguments:{query:"fixture"}});

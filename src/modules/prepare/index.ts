@@ -1,6 +1,6 @@
 import type { createVision } from "../vision/index.ts";
 import type { createMemory } from "../memory/index.ts";
-import type { ProjectTools } from "../project-tools/index.ts";
+import type { ProjectTools, ToolBinding } from "../project-tools/index.ts";
 import type { Arc } from "../records/index.ts";
 
 type VisionRead = ReturnType<typeof createVision>["show"];
@@ -30,7 +30,14 @@ function page<T>(all:readonly unknown[], selected:readonly T[], limit:number, of
     nextOffset,items,fullIndex };
 }
 
-export function createPrepare(projectDir: string, vision: VisionRead, memory: MemoryRead, catalog: CatalogRead, arcs: ArcIndex) {
+export function createPrepare(projectDir: string, vision: VisionRead, memory: MemoryRead, catalog: CatalogRead, arcs: ArcIndex, registered: ReadonlyMap<string, ToolBinding>) {
+  function inputAddress(t: ToolBinding) {
+    const r=registered.get(t.id);
+    const same=r?.package===t.package && r.version===t.version && r.revision===t.revision;
+    return {cli:"arc-loop tools call "+t.id+" --schema",mcp:same
+      ? {status:"registered" as const,method:"tools/list",toolName:"tools_call_"+t.id}
+      : {status:"reconnect_required" as const,reason:"Current project tool is active but this command tree has no matching registered binding. Reconnect MCP, then discover via tools/list."}};
+  }
   return ({query,isc,limit=defaultLimit,offset=0}:Options={})=>{
     if(!Number.isSafeInteger(limit)||limit<1||limit>maxLimit||!Number.isSafeInteger(offset)||offset<0)
       throw Error("INVALID_PREPARE_PAGE");
@@ -66,7 +73,7 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
       judgement:t.execution==="inferential" ? "Agent interprets the returned help; not acceptance or authorization." :
         t.role==="gate" ? "Only the provider's declared claim is checked; never authorizes other work." :
           "Interpret the measured fact and its coverage; not acceptance or authorization.",
-      input:{cli:"arc-loop tools call "+t.id+" --schema",mcp:{method:"tools/list",toolName:"tools_call_"+t.id}},
+      input:inputAddress(t),
       availableOnlyAtRead:true
     })),limit,offset,c.value.issues.length>0),issues:c.value.issues,disabled:c.value.disabled,
       source:{cli:"arc-loop --llms",mcp:{method:"tools/list"}}};
@@ -83,7 +90,7 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
     })():{status:"not_requested"};
     return {project:projectDir,mode:needle||isc?"explicit_filter":"orientation",query:query?.trim()||null,isc:isc||null,
       scope:"Read-only index. No inferred task, semantic relevance, tool execution, acceptance or authorization.",
-      selection:"Agent chooses or rejects a candidate by its purpose and current work; refresh discovery before explicit invocation.",
+      selection:"Agent chooses or rejects a candidate by its purpose and current work; refresh discovery before explicit invocation. MCP registration is the current command tree snapshot; reconnect for a changed binding.",
       page:{limit,offset,continuation:"Repeat prepare with same filters, limit and the section nextOffset; all sections use this offset."},
       vision:visionSection,lessons,tools,contributions,actions:[fullIndex,source("arc-loop overview --json","overview"),source("arc-loop memory list","memory_list")]};
   };

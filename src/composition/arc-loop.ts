@@ -8,7 +8,7 @@ import { createVision } from "../modules/vision/index.ts";
 import { createVisionCommands } from "../modules/cli/vision.ts";
 import { createCli } from "../modules/cli/index.ts";
 import { createToolsCommands, presentToolInput } from "../modules/cli/project-tools.ts";
-import { createProjectTools } from "../modules/project-tools/index.ts";
+import { createProjectTools, type ToolBinding } from "../modules/project-tools/index.ts";
 import { openStore } from "../modules/artifact-store/index.ts";
 import { createInquiry } from "../modules/inquiry/index.ts";
 import { createArcOutcomes } from "../modules/arc-outcome/index.ts";
@@ -55,8 +55,9 @@ const cli = createCli({
 // Owner verbs are not part of the embedded instance or agent-facing discovery.
 const ownerShell = oneShotShell && !agentDiscovery && !skillCommand && command !== "mcp";
 if (!skillCommand) {
-  cli.command(createToolsCommands(projectTools, { owner: ownerShell }));
-  cli.command(createPrepareCommand(createPrepare(process.cwd(),vision.show,memory.list,projectTools.catalog,()=>inquiry.arcIds().map(arcId=>inquiry.arc({arcId})))));
+  const registered = new Map<string, ToolBinding>();
+  cli.command(createToolsCommands(projectTools, { owner: ownerShell, onRegistered: binding => registered.set(binding.id, binding) }));
+  cli.command(createPrepareCommand(createPrepare(process.cwd(),vision.show,memory.list,projectTools.catalog,()=>inquiry.arcIds().map(arcId=>inquiry.arc({arcId})),registered)));
   cli.command(createVisionCommands(vision, arcId => inquiry.arc({arcId})));
 }
 

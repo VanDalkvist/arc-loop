@@ -108,7 +108,7 @@ function description(binding: ToolBinding): string {
 }
 
 /** One native command per active binding; this discovery snapshot grants no execution authority. */
-export function createToolsCommands(tools: ProjectTools, { owner }: { owner: boolean }) {
+export function createToolsCommands(tools: ProjectTools, { owner, onRegistered }: { owner: boolean; onRegistered?: (binding: ToolBinding) => void }) {
   const commands = Cli.create("tools", { description: "Tools selected for this project: discover and call active tools; owners manage attachments." });
   if (owner) registerOwnerTools(tools, commands);
   const calls = Cli.create("call", { description: "Call an active tool selected for this project." });
@@ -134,6 +134,7 @@ export function createToolsCommands(tools: ProjectTools, { owner }: { owner: boo
       }),
       run: ({ options }) => operation(() => tools.invoke(binding, options.payload)),
     });
+    onRegistered?.(binding);
   }
   return commands.command(calls);
 }
