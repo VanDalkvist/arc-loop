@@ -1,0 +1,19 @@
+{
+  "arcId": "arc-000013",
+  "checks": [
+    {
+      "criterion": "Владелец штатно архивирует критерий с причиной и добавляет новый; попытки изменить формулировку, пробу, удалить или повторно использовать прежний ID отвергаются без изменения записей.",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "d70feb8754a13f419b15cdb784db7668636abcdb0486e28b930d8d73474028e8"
+  },
+  "loopId": "loop-000003",
+  "planSha256": "6f048f6038a6aacb34678d3e9b96679eb6047f45896af23c792fd03100cdcd45",
+  "revision": "2e5dc277b55191dbaa9a9572bfb642ff31392fbd",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "Clean consumer of public Git v0.20.0",
+  "turnId": "turn-000001"
+}

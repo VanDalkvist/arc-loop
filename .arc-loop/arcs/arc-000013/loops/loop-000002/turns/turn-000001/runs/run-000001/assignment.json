@@ -1,0 +1,19 @@
+{
+  "arcId": "arc-000013",
+  "checks": [
+    {
+      "criterion": "В другом процессе агент по штатному чтению получает точный закреплённый JSON прежней версии и текущую версию с их идентификаторами и хэшами.",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "d70feb8754a13f419b15cdb784db7668636abcdb0486e28b930d8d73474028e8"
+  },
+  "loopId": "loop-000002",
+  "planSha256": "be5f67d8684453762c00099051094339f176d16eff386c836fd5c3e3c85b4377",
+  "revision": "2e5dc277b55191dbaa9a9572bfb642ff31392fbd",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "Clean consumer of public Git v0.20.0",
+  "turnId": "turn-000001"
+}

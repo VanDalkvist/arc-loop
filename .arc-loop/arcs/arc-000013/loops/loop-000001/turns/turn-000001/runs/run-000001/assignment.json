@@ -1,0 +1,19 @@
+{
+  "arcId": "arc-000013",
+  "checks": [
+    {
+      "criterion": "При переходе на JSON владелец видит весь прежний замысел, 15 критериев с пробами, 8 подтверждений с исходными ссылками и рубеж 0/3 без второго источника истины.",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "d70feb8754a13f419b15cdb784db7668636abcdb0486e28b930d8d73474028e8"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "7de66b434ae591e0e9bc384cbae48101e339ffead8ccdbf14c03207f0b51ef22",
+  "revision": "2e5dc277b55191dbaa9a9572bfb642ff31392fbd",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "Clean consumer of public Git v0.20.0",
+  "turnId": "turn-000001"
+}
