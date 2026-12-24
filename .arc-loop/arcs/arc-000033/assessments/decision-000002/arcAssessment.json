@@ -1,0 +1,72 @@
+{
+  "arcId": "arc-000033",
+  "decisionId": "decision-000002",
+  "evidence": [
+    {
+      "arcId": "arc-000033",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "5ebd850a555bd6e0afbbfe5524ec43235bd62b5c4a6b5504cb2d74fefd79897e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000033",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "5ebd850a555bd6e0afbbfe5524ec43235bd62b5c4a6b5504cb2d74fefd79897e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000033",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "5ebd850a555bd6e0afbbfe5524ec43235bd62b5c4a6b5504cb2d74fefd79897e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000033",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "5ebd850a555bd6e0afbbfe5524ec43235bd62b5c4a6b5504cb2d74fefd79897e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000033",
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "5ebd850a555bd6e0afbbfe5524ec43235bd62b5c4a6b5504cb2d74fefd79897e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000033",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "17b35e6926fa170fdc48d2dfd328f7b8b4f75df8826745faf027bf5f9ca5b042",
+      "runId": "run-000002",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000033",
+      "checkId": "check-0001",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "b4e1432913d9e6678b1523651a8e9f3bdfef2ff1f9b56045beabc314653a308f",
+      "runId": "run-000002",
+      "turnId": "turn-000003"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Независимое ревью выявило два контрпримера 0.24.1. В установленном 0.24.3 исправлены оба: общий допуск записи отклоняет новые заранее подтверждённые ID после bootstrap, а пустая ожидаемая хвостовая резервация допускает продолжение без сокрытия неверного номера, непустого слота или внутреннего пропуска. Повторные фактические CLI/MCP пробы и независимый агент a22 подтвердили; исторические ISA1–5 и прежние оценки сохранены. Граница доверенной локальной FS: внешнее удаление последней записи без иных доказательств неотличимо от незавершённой резервации. Остальные первоначальные критерии сохраняют свои подтверждённые основания; 72/72 integrated suite прошла. Глобальный VISION не менялся.",
+  "verdict": "reached"
+}

@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000033",
+  "assignmentSha256": "146633ed01e0a4298ad942753b4197004496f0325cb070e26d783595cf224501",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/91295ca255301c721ca5118dff6f0afa3bf4d9e9/src/modules/cli/vision-journey.test.ts ; clean package SHA256 91ca26cc502b4e163a9a76475025abe1d0113bb01b989e2e94d21672a14e072f",
+      "id": "check-0001",
+      "observed": "Public exact 0.24.3 built and packed, installed npm12 independent. CLI/MCP rejected new verified ID before directory creation. Actual ISA5 MCP archived ISC-8 + changed ISC-99 with copied evidence rejected NEW_VISION_CRITERION_VERIFIED; file hashes unchanged. Add unverified with distinct ID, confirm in following version valid; origin and history 1–5 read. Independent a22 reproduced same outcomes.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}

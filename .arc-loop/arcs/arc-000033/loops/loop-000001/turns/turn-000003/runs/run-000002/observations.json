@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000033",
+  "assignmentSha256": "777864f5e9e007b346e22afeec411ef203d64a58669b940abe65fa5200e0b765",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/91295ca255301c721ca5118dff6f0afa3bf4d9e9/src/modules/cli/vision-journey.test.ts ; clean package SHA256 91ca26cc502b4e163a9a76475025abe1d0113bb01b989e2e94d21672a14e072f",
+      "id": "check-0001",
+      "observed": "Actual public installed 0.24.3 on POSIX disposable ISA1–5: expected empty vision-000006 returned last valid revision for latest/prior, missing pinned 6 explicitly UNKNOWN before publication. Add reuses directory, exact repeat same revision; wrong-number empty tail, nonempty expected tail, interior gap error. Original 1–5 hashes unchanged. Independent a22 reproduced controls. Empty trailing slot assumes trusted filesystem; external deletion of last record with no surviving proof is indistinguishable from abandoned reservation.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000003"
+}
