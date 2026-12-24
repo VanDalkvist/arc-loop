@@ -1,6 +1,7 @@
 import { Cli, z } from "incur";
 import { Schema } from "effect";
-import { payloadOptions, operation } from "./index.ts";
+import {operation} from "./operation.ts";
+import { payloadOptions } from "./index.ts";
 import { parse, type Arc } from "../records/index.ts";
 import { changeSchema } from "../vision/change.ts";
 import type { createVision } from "../vision/index.ts";

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import {createActions} from '../modules/arc-actions/index.ts';
+import {createPlanning} from '../modules/arc-actions/planning.ts';
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createEvidenceDelivery, verifyMeasuredObservations } from "../modules/evidence-delivery/index.ts";
@@ -44,11 +46,13 @@ const projectTools = createProjectTools(process.cwd(), {
   distribution: { root: fileURLToPath(new URL("../../", import.meta.url)), packages: ownerPackage.bundleDependencies, defaults: ownerPackage.arcLoop.defaultTools },
 });
 const memory=createMemory(store,inquiry.readReceipt);
+const arcOutcomes=createArcOutcomes(store,inquiry);
+const delivery=createEvidenceDelivery(process.cwd(),projectTools,inquiry.writableAssignment,inquiry.record);
 const cli = createCli({
-  inquiry,
-  evidenceDelivery: createEvidenceDelivery(process.cwd(), projectTools, inquiry.writableAssignment, inquiry.record),
+  planning:createPlanning(inquiry,vision.show),
+  actions:createActions(store,inquiry,arcOutcomes,delivery),
   syncSkills: skillCommand || help,
-  arcOutcomes: createArcOutcomes(store, inquiry),
+  arcOutcomes,
   memory,
   version: ownerPackage.version,
 });

@@ -7,36 +7,24 @@ work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 cd "$work"
 cli_exec() { node "$cli" "$@" --json; }
-a=arc-000099 l=loop-000001 r=run-000001
-cli_exec open "$a" 'A reader receives an accessible report.' --criteria '[{"id":"ISC-1","criterion":"The intended reader can open the completed report."}]' >/dev/null
-cli_exec loop "$a" "$l" 'How can a reader tell acknowledgement from delivery?' >/dev/null
+a=arc-000001 l=loop-000001 r=run-000001
+cli_exec arc create --ideal 'A reader receives an accessible report.' --criteria '[{"id":"ISC-1","criterion":"The intended reader can open the completed report."}]' >/dev/null
 for t in turn-000001 turn-000002; do
-  cli_exec turn --payload "$(cat "$sample/$t/proposal.json")" >/dev/null
-  cli_exec run start "$a" "$l" "$t" "$r" synthetic-delivery "fixture-$t" > assignment-output.json
-  node --input-type=module - "$sample/$t/checks.json" <<'JS' > return.json
-import {readFileSync} from 'node:fs';
-const read=p=>JSON.parse(readFileSync(p,'utf8'));
-console.log(JSON.stringify({measurements:[],manual:read(process.argv[2])}));
-JS
-  expect=$(node -p "require('./assignment-output.json').observations.assignmentSha256")
-  # Shell set -e continues after successful recording and verification of any status.
-  cli_exec run observe "$a" "$l" "$t" "$r" --expect "$expect" --payload "$(cat return.json)" > produced.json
-  cli_exec run verify "$a" "$l" "$t" "$r" --expect "$expect" > replayed.json
+  prediction=$(node -p "const {schemaVersion,arcId,loopId,turnId,checks,...p}=require('$sample/$t/proposal.json'); JSON.stringify({...p,checks:checks.map(c=>c.criterion)})")
+  cli_exec arc plan "$a" --question 'How can a reader tell acknowledgement from delivery?' --prediction "$prediction" >/dev/null
+  hypothesis=$(node -p "require('$sample/$t/proposal.json').hypothesis")
+  cli_exec arc assign "$a" --hypothesis "$hypothesis" --target synthetic-delivery --revision "fixture-$t" >/dev/null
+  cli_exec arc observe "$a" --revision "fixture-$t" --facts "$(cat "$sample/$t/checks.json")" > produced.json
+  cli_exec arc verify "$a" --revision "fixture-$t" > replayed.json
   cmp produced.json replayed.json
-  # These are fresh synthetic runs: bind the fixture's interpretation to this run's receipt.
-  bind() { node --input-type=module - "$1" ".arc-loop/arcs/$a/loops/$l/turns/$t/runs/$r/result.json" <<'JS'
-import {readFileSync} from 'node:fs';
-import {createHash} from 'node:crypto';
-const template=JSON.parse(readFileSync(process.argv[2],'utf8'));
-const resultSha256=createHash('sha256').update(readFileSync(process.argv[3])).digest('hex');
-console.log(JSON.stringify(template.source ? {...template,source:{...template.source,resultSha256}} : {...template,resultSha256}));
-JS
-  }
-  if [ -f "$sample/$t/decision.json" ]; then cli_exec decide --payload "$(bind "$sample/$t/decision.json")" >/dev/null; fi
-  cli_exec memory add --payload "$(bind "$sample/$t/lesson.json")" >/dev/null
+  if [ -f "$sample/$t/decision.json" ]; then
+    cli_exec arc decide "$a" --revision "fixture-$t" --decision "$(node -p "require('$sample/$t/decision.json').decision")" --reason "$(node -p "require('$sample/$t/decision.json').reason")" >/dev/null
+  fi
+  lesson=$(node -p "const l=require('$sample/$t/lesson.json'),r=require('./replayed.json').result; JSON.stringify({...l,source:{...l.source,arcId:r.arcId,resultSha256:require('node:crypto').createHash('sha256').update(require('node:fs').readFileSync('.arc-loop/arcs/$a/loops/$l/turns/$t/runs/$r/result.json')).digest('hex')}})")
+  cli_exec memory add --payload "$lesson" >/dev/null
 done
 case "${1:-ledger}" in
-  ledger) cli_exec ledger "$a" ;;
+  ledger) cli_exec arc show "$a" ;;
   memory) cli_exec memory list ;;
   *) printf '%s\n' 'usage: sh replay.sh [ledger|memory]' >&2; exit 2 ;;
 esac

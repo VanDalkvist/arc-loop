@@ -123,6 +123,12 @@ test("historical and retried judgements verify source integrity without applying
   };
   const first=recordRun("run-000001"), second=recordRun("run-000002");
   const accepted={schemaVersion:3,arcId,decisionId:"decision-000001",verdict:"reached",summary:"One confirmed read-back.",evidence:[first]};
+  assert.throws(()=>api.assess(accepted),/ARC_PLAN_NOT_EVIDENCED/);
+  // Model the earlier admission policy explicitly, then read the sealed judgement under today's rules.
+  const earlier=createArcOutcomes(store,inquiry,(_record,_criteria,facts)=>{
+    assert.equal(facts[0].observation.outcome,"PASS");
+  });
+  assert.deepEqual(earlier.assess(accepted),accepted);
   assert.deepEqual(api.assess(accepted),accepted);
   const path=join(cwd,".arc-loop","arcs",arcId,"assessments",accepted.decisionId,"arcAssessment.json");
   const acceptedBytes=readFileSync(path);

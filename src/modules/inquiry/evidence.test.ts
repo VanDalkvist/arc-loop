@@ -130,7 +130,7 @@ test("input, plan-digest, canonical persisted bytes, and reference identity are 
     '"goal":',
     '"goal":"discarded","goal":',
   );
-  const invalid = spawnSync(process.execPath, [cli, "turn", "--payload", repeated, "--json"], {
+  const invalid = spawnSync(process.execPath, [cli,"arc","plan",k.arcId,"--question","Delivery?","--prediction",repeated, "--json"], {
     encoding: "utf8",
     cwd: root,
   });
@@ -182,7 +182,13 @@ test("two processes cannot overwrite the same new identity", async (t) => {
     new Promise<{ status: number | null; out: string }>((resolve, reject) => {
       const child = spawn(
         process.execPath,
-        [cli, "open", "arc-000007", ideal, "--criteria", JSON.stringify([{ id: "ISC-1", criterion: "The winning intention is persisted without replacement." }]), "--json"],
+        ["--input-type=module","--eval", `
+          import {createInquiry} from "${new URL('./index.ts',import.meta.url).href}";
+          import {openStore} from "${new URL('../artifact-store/index.ts',import.meta.url).href}";
+          const q=createInquiry(openStore(process.cwd()),()=>null,()=>null);
+          try {console.log(JSON.stringify(q.open("arc-000007",process.argv[1],[{id:"ISC-1",criterion:"No replacement"}])))}
+          catch(e){console.log(JSON.stringify({code:e.message.split(':')[0]}));process.exitCode=2}
+        `,ideal],
         { cwd: root, stdio: ["ignore", "pipe", "pipe"] },
       );
       let out = "";
@@ -210,7 +216,7 @@ test("two processes cannot overwrite the same new identity", async (t) => {
 function recordFromProcess(root: string, input: any) {
   return new Promise<{ status: number | null; out: string }>(
     (resolve, reject) => {
-      const child = spawn(process.execPath, [cli,"run","observe",input.arcId,input.loopId,input.turnId,input.runId,"--expect",input.assignmentSha256,"--payload",JSON.stringify({measurements:[],manual:input.checks}),"--json"], {
+      const child = spawn(process.execPath, [cli,"arc","observe",input.arcId,"--address",[input.arcId,input.loopId,input.turnId,input.runId].join("/"),"--facts",JSON.stringify(input.checks),"--json"], {
         cwd: root,
         stdio: ["pipe", "pipe", "pipe"],
       });
@@ -246,7 +252,7 @@ test("conflicting concurrent returns cannot mix observations with a different re
   assert.equal(conflict.length, 1);
   assert.equal(JSON.parse(conflict[0].out).code, "CONFLICT");
   assert.equal(success.length, 1);
-  assert.deepEqual(JSON.parse(success[0].out), q.verify(k));
+  assert.deepEqual(JSON.parse(success[0].out).result, q.verify(k));
   assert.equal(success[0].status, 0);
 });
 

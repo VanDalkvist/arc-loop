@@ -5,6 +5,7 @@ import {
   digest,
   validate,
   type Arc,
+  type Proposal,
   type ArcKey,
   type LoopKey,
   type TurnKey,
@@ -29,7 +30,7 @@ const turnPath = (k: TurnKey) => [
   "turns",
   checkId("turn", k.turnId),
 ];
-const runPath = (k: RunKey) => [
+export const runPath = (k: RunKey) => [
   ...turnPath(k),
   "runs",
   checkId("run", k.runId),
@@ -48,7 +49,7 @@ const requireDistinctCriteria = (items: readonly { readonly id: string }[]) => {
   if (new Set(items.map(item => item.id)).size !== items.length) mismatch("DUPLICATE_ARC_CRITERION");
 };
 const runFiles = [
-  "assignment.json",
+  "assignment.json", "dispatch.json", "response.json",
   "observations.json",
   "result.json",
   "decisions",
@@ -159,6 +160,13 @@ export function createInquiry(
       mismatch("ASSIGNMENT_MISMATCH");
     if (expect !== undefined && digest(a) !== expect)
       mismatch("ANCHOR_MISMATCH");
+    if (store.optional(path,"dispatch")) {
+      if (!a.localCheck || store.read(path,"dispatch").assignmentSha256 !== digest(a)) mismatch("DISPATCH_MISMATCH");
+    }
+    if (store.optional(path,"response")) {
+      const m = store.read(path,"response").measurement;
+      if (!store.optional(path,"dispatch") || m.assignmentSha256 !== digest(a) || m.checkId !== a.localCheck) mismatch("RESPONSE_MISMATCH");
+    }
     return a;
   }
   function writableAssignment(k: RunKey, expect: string) {
@@ -191,18 +199,21 @@ export function createInquiry(
     store.reserve(p, "loop", ["loop.json", "turns"]);
     return store.put(p, "loop", value);
   }
-  function propose(input: unknown) {
-    const p = validate("proposal", input),
-      l = loop(p);
+  function checkProposal(p: Proposal) {
     if (new Set(p.checks.map((c) => c.id)).size !== p.checks.length)
       mismatch("DUPLICATE_CHECK");
     for (const id of p.lessonRefs ?? []) readLesson(id);
+  }
+  function propose(input: unknown) {
+    const p = validate("proposal", input),
+      l = loop(p);
+    checkProposal(p);
     const data = { ...p, checks: ordered(p.checks), loopSha256: digest(l) },
       path = turnPath(p);
     store.reserve(path, "plan", ["plan.json", "runs"]);
     return { plan: store.put(path, "plan", data), planSha256: digest(data) };
   }
-  function start(k: RunKey, target: string, revision: string) {
+  function start(k: RunKey, target: string, revision: string, options: Pick<Assignment,"sample"|"localCheck"> = {}) {
     const p = plan(k),
       path = runPath(k);
     const a = validate("assignment", {
@@ -212,6 +223,8 @@ export function createInquiry(
       target,
       revision,
       instrument: instrument(),
+      ...(options.localCheck ? {localCheck:options.localCheck} : {}),
+      ...(options.sample ? {sample:options.sample} : {}),
     });
     store.reserve(path, "assignment", runFiles);
     return {
@@ -222,6 +235,11 @@ export function createInquiry(
   function evaluate(a: Assignment, obs: Observations) {
     requireInstrument(a);
     const observation = { ...obs, checks: ordered(obs.checks) };
+    if (a.localCheck) {
+      const saved = store.read(runPath(a),"response").measurement;
+      const fact = observation.checks.find(c=>c.id === a.localCheck);
+      if (!fact || !("measurement" in fact) || bytes(fact.measurement)!==bytes(saved)) mismatch("RESPONSE_MISMATCH");
+    }
     if (observation.checks.some(c => 'measurement' in c && c.measurement !== undefined)) {
       if (!verifyMeasurements) mismatch('MEASUREMENT_VERIFIER_UNAVAILABLE');
       verifyMeasurements!(a, observation);
@@ -294,6 +312,10 @@ export function createInquiry(
     const row = {
       runId: k.runId,
       source: [".arc-loop", ...p].join("/"),
+      address: [a.arcId,a.loopId,a.turnId,a.runId].join("/"),
+      ...(a.sample ? {sample:a.sample} : {}),
+      ...(a.localCheck ? {localCheck:a.localCheck, delivery:store.optional(p,"result") ? "RECORDED" :
+        store.optional(p,"response") ? "RESPONSE_AVAILABLE" : store.optional(p,"dispatch") ? "OUTCOME_UNKNOWN" : "NOT_STARTED"} : {}),
       target: a.target,
       revision: a.revision,
       instrument: a.instrument ?? null,
@@ -339,7 +361,7 @@ export function createInquiry(
     };
   }
   function questions(k: ArcKey) {
-    return store.ids([...arcPath(k), "loops"], "loop").map(loopId => {
+    return store.publishedIds([...arcPath(k), "loops"], "loop", "loop").map(loopId => {
       const l = loop({ ...k, loopId });
       return { loopId, question: l.question };
     });
@@ -351,7 +373,7 @@ export function createInquiry(
       const {loopId, question} = q, lk = {...k, loopId};
       return {
         loopId, question,
-        turns: store.ids([...loopPath(lk), "turns"], "turn").map(turnId => {
+        turns: store.publishedIds([...loopPath(lk), "turns"], "turn", "plan").map(turnId => {
           const tk = { ...lk, turnId };
           plan(tk);
           return {
@@ -372,13 +394,13 @@ export function createInquiry(
   }
   function ledger(k: ArcKey) {
     const a = readIntent(k);
-    const loops = store.ids([...arcPath(k), "loops"], "loop").map((loopId) => {
+    const loops = store.publishedIds([...arcPath(k), "loops"], "loop", "loop").map((loopId) => {
       const lk = { arcId: k.arcId, loopId },
         l = loop(lk);
       return {
         loopId,
         question: l.question,
-        turns: store.ids([...loopPath(lk), "turns"], "turn").map((turnId) => {
+        turns: store.publishedIds([...loopPath(lk), "turns"], "turn", "plan").map((turnId) => {
           const tk = { ...lk, turnId },
             p = plan(tk);
           return {
@@ -408,6 +430,7 @@ export function createInquiry(
   return {
     open,
     openLoop,
+    checkProposal,
     propose,
     start,
     record,

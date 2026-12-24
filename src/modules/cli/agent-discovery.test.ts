@@ -51,22 +51,22 @@ test("install exactly the authored skill; discover the project MCP tools and rej
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
   const listing = await rpc("tools/list", {});
   const tools = listing.result.tools as { name: string; inputSchema: { properties: Record<string, unknown> } }[];
-  assert.deepEqual(tools.map(x => x.name).sort(), ["assess", "decide", "ledger", "loop", "memory_add", "memory_archive", "memory_list", "open", "overview", "prepare", "run_capture", "run_observe", "run_start", "run_verify", "tools_call_git-release-claim", "tools_call_git-release-observation", "tools_call_isa-draft-guide", "tools_call_isa-draft-review", "tools_call_semver-change-guide", "turn", "vision_change", "vision_compare", "vision_record", "vision_show"]);
-  for (const [name, field] of [["assess", "decisionId"], ["turn", "hypothesis"], ["run_observe", "observed"], ["decide", "resultSha256"], ["memory_add", "appliesWhen"], ["vision_record", "criteria"]]) {
+  assert.deepEqual(tools.map(x => x.name).sort(), ["arc_assess","arc_assign","arc_check","arc_create","arc_decide","arc_list","arc_observe","arc_plan","arc_show","arc_verify", "memory_add", "memory_archive", "memory_list", "prepare", "tools_call_git-release-claim", "tools_call_git-release-observation", "tools_call_isa-draft-guide", "tools_call_isa-draft-review", "tools_call_semver-change-guide", "vision_change", "vision_compare", "vision_record", "vision_show"]);
+  for (const [name, field] of [["arc_assess", "criterionId"], ["arc_plan", "hypothesis"], ["arc_observe", "observed"], ["arc_decide", "reason"], ["memory_add", "appliesWhen"], ["vision_record", "criteria"]]) {
     const tool = tools.find(x => x.name === name)!;
-    assert.ok(tool.inputSchema.properties.payload, name);
+    assert.ok(tool.inputSchema.properties, name);
     assert.ok(JSON.stringify(tool.inputSchema).includes('"' + field + '"'), name + " must expose domain fields");
   }
-  const rejected = await rpc("tools/call", { name: "turn", arguments: { payload: {} } });
+  const rejected = await rpc("tools/call", { name: "arc_plan", arguments: { prediction: {} } });
   assert.ok(rejected.error || rejected.result?.isError, "empty payload rejected");
   assert.equal(existsSync(join(project, ".arc-loop")), false);
   const listEmpty = await rpc("tools/call", { name: "memory_list", arguments: {} });
   assert.equal(listEmpty.result.isError ?? false, false);
   assert.equal(existsSync(join(project, ".arc-loop")), false);
-  const overview = await rpc("tools/call", { name: "overview", arguments: {} });
+  const overview = await rpc("tools/call", { name: "arc_list", arguments: {} });
   assert.deepEqual(JSON.parse(overview.result.content[0].text), { arcs: [] });
   assert.equal(existsSync(join(project, ".arc-loop")), false);
-  for (const argv of [[], ["--json"], ["overview", "--json"]]) {
+  for (const argv of [[], ["--json"], ["arc","list", "--json"]]) {
     const rootOverview = spawnSync(process.execPath, [entry, ...argv], { cwd: project, env, encoding: "utf8" });
     assert.equal(rootOverview.status, 0, rootOverview.stdout + rootOverview.stderr);
     assert.deepEqual(JSON.parse(rootOverview.stdout), { arcs: [] });
@@ -95,17 +95,17 @@ test("install exactly the authored skill; discover the project MCP tools and rej
   assert.equal(retired.reason, "Surface retired.");
   assert.deepEqual(decode(await rpc("tools/call", { name: "memory_list", arguments: {} })).entries, []);
   assert.equal(decode(await rpc("tools/call", { name: "memory_list", arguments: { archived: true } })).entries[0].lessonId, payload.lessonId);
-  const arcId = "arc-000012", ideal = "Each fixture arc shows a visible outcome.";
+  const arcId = "arc-000001", ideal = "Each fixture arc shows a visible outcome.";
   const criterion = { id: "ISC-1", criterion: "The fixture recipient sees the intended outcome." };
-  const openSchema = tools.find(t => t.name === "open")!.inputSchema;
+  const openSchema = tools.find(t => t.name === "arc_create")!.inputSchema;
   assert.ok(JSON.stringify(openSchema.properties.criteria).includes('"criterion"'));
   assert.ok((openSchema as {required?: string[]}).required?.includes("criteria"));
-  const incomplete = await rpc("tools/call", { name: "open", arguments: { arc: arcId, ideal } });
+  const incomplete = await rpc("tools/call", { name: "arc_create", arguments: { ideal } });
   assert.ok(incomplete.error || incomplete.result?.isError);
-  const opened = await rpc("tools/call", { name: "open", arguments: { arc: arcId, ideal, criteria: [criterion] } });
+  const opened = await rpc("tools/call", { name: "arc_create", arguments: { ideal, criteria: [criterion] } });
   assert.equal(opened.result.isError ?? false, false);
   assert.deepEqual(readdirSync(join(project, ".arc-loop", "arcs", arcId)), ["arc.json"]);
-  const current = decode(await rpc("tools/call", { name: "overview", arguments: { arc: arcId } }));
+  const current = decode(await rpc("tools/call", { name: "arc_list", arguments: {} }));
   assert.equal(current.arcs[0].idealState, ideal);
   assert.deepEqual(current.arcs[0].criteria, [criterion]);
   assert.deepEqual(current.arcs[0].criteriaOrigin, {kind:"at-open"});

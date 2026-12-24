@@ -25,7 +25,7 @@ test("owner evolves one ISA via CLI and MCP without changing earlier arc promise
   const basis=(r:any)=>({version:r.vision.version,sha256:r.sha256});
   const pin=basis(first);
   const local=[{id:"ISC-1",criterion:"A report is visible"}];
-  shell(["open","arc-000001","Report visible","--criteria",JSON.stringify(local),"--vision",JSON.stringify({...pin,contributions:[{arcCriterionId:"ISC-1",visionCriterionId:"ISC-1"}]})]);
+  shell(["arc","create","--ideal","Report visible","--criteria",JSON.stringify(local),"--vision",JSON.stringify({version:pin.version,contributions:[{arcCriterionId:"ISC-1",visionCriterionId:"ISC-1"}]})]);
   const arcFile=join(project,".arc-loop/arcs/arc-000001/arc.json");
   const old=readFileSync(arcFile);
   const child=spawn(process.execPath,[entry,"--mcp"],{cwd:project,stdio:["pipe","pipe","pipe"]});
@@ -83,6 +83,7 @@ test("owner evolves one ISA via CLI and MCP without changing earlier arc promise
   const current=shell(["vision","show"]);assert.equal(current.vision.version,"vision-000005");
   assert.deepEqual(execute(contenders[codes.indexOf(0)]),current);
   assert.deepEqual(shell(["vision","show","vision-000001"]),first);
+  shell(["arc","create","--ideal","Other report","--criteria",JSON.stringify(local),"--vision",JSON.stringify({version:pin.version,contributions:[{arcCriterionId:"ISC-1",visionCriterionId:"ISC-1"}]})],2);
   assert.deepEqual(readFileSync(arcFile),old);
   const exit=once(child,"exit");child.stdin.end();assert.deepEqual(await exit,[0,null]);
 });

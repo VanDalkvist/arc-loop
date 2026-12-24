@@ -77,7 +77,7 @@ function fileRevision(projectDir: string, target: string) {
 
 type Port = Pick<ProjectTools,"available"|"invoke">;
 export function createEvidenceDelivery(projectDir: string, tools: Port, readAssignment: (k: RunKey, expect: string)=>Assignment, record: (o: unknown)=>unknown) {
-  async function capture(k: RunKey, expect: string, checkId: string): Promise<Measurement> {
+  async function capture(k: RunKey, expect: string, checkId: string, claim?:()=>void): Promise<Measurement> {
     const a = readAssignment(k, expect);
     checkFor(a, checkId);
     const before = fileRevision(projectDir,a.target);
@@ -86,6 +86,7 @@ export function createEvidenceDelivery(projectDir: string, tools: Port, readAssi
       supportedEffectVersion(t.version) && t.role === "sensor" && t.execution === "computational");
     if (matches.length !== 1) return fail("MEASUREMENT_TOOL_NOT_AVAILABLE");
     const binding = matches[0]!;
+    claim?.();
     const response = await tools.invoke(binding,{file:a.target});
     let after: string|null;
     try { after = fileRevision(projectDir,a.target); } catch { after = null; }
@@ -109,5 +110,5 @@ export function createEvidenceDelivery(projectDir: string, tools: Port, readAssi
     return record({schemaVersion:2,arcId:a.arcId,loopId:a.loopId,turnId:a.turnId,runId:a.runId,
       assignmentSha256:digest(a),checks:[...measured,...manual]});
   }
-  return {capture,deliver};
+  return {capture,deliver,revision:(target:string)=>fileRevision(projectDir,target)};
 }

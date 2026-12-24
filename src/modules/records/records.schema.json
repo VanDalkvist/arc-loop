@@ -23,6 +23,12 @@
       "$ref": "#/$defs/assignment"
     },
     {
+      "$ref": "#/$defs/dispatch"
+    },
+    {
+      "$ref": "#/$defs/response"
+    },
+    {
       "$ref": "#/$defs/observations"
     },
     {
@@ -662,6 +668,12 @@
             "sourceSha256"
           ],
           "additionalProperties": false
+        },
+        "sample": {
+          "$ref": "#/$defs/text"
+        },
+        "localCheck": {
+          "$ref": "#/$defs/checkId"
         }
       },
       "required": [
@@ -674,6 +686,140 @@
         "revision",
         "planSha256",
         "checks"
+      ],
+      "additionalProperties": false
+    },
+    "dispatch": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "enum": [
+            2
+          ]
+        },
+        "assignmentSha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "attempt": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "assignmentSha256",
+        "attempt"
+      ],
+      "additionalProperties": false
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "enum": [
+            2
+          ]
+        },
+        "measurement": {
+          "type": "object",
+          "properties": {
+            "assignmentSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "checkId": {
+              "type": "string",
+              "pattern": "^check-[0-9]{4}$"
+            },
+            "target": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "mapping": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "tool": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "package": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "version": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "sensor"
+                  ]
+                },
+                "execution": {
+                  "type": "string",
+                  "enum": [
+                    "computational"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "package",
+                "version",
+                "revision",
+                "role",
+                "execution"
+              ],
+              "additionalProperties": false
+            },
+            "before": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "after": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "response": {}
+          },
+          "required": [
+            "assignmentSha256",
+            "checkId",
+            "target",
+            "revision",
+            "mapping",
+            "tool",
+            "before",
+            "after",
+            "response"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "measurement"
       ],
       "additionalProperties": false
     },

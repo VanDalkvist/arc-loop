@@ -27,15 +27,31 @@ type Position = {
 };
 
 type VerifiedEvidence = { readonly reference: ArcEvidence; readonly observation: Observation; readonly state: "VERIFIED" | "HISTORICAL" };
-type Admission = (record: ArcAssessment, criteria: readonly ArcCriterion[], evidence: readonly VerifiedEvidence[]) => void;
+type Receipts = Readonly<Record<string,ReturnType<Inquiry["readReceipt"]>>>;
+type Admission = (record: ArcAssessment, criteria: readonly ArcCriterion[], evidence: readonly VerifiedEvidence[], receipts:Receipts) => void;
 
 // A negative control can support acceptance: give it an explicit expectation
 // and observe it. Absent, blocked or failed checks alone are not positive support.
-const admitNew: Admission = (record, criteria, evidence) => {
+const admitNew: Admission = (record, criteria, evidence, receipts) => {
+  if (record.verdict !== "reached") return;
   const supported = new Set(evidence.filter(fact => fact.observation.outcome === "PASS")
     .map(fact => fact.reference.criterionId));
-  if (record.verdict === "reached" && criteria.some(c => !supported.has(c.id)))
-    fail("ARC_CRITERIA_NOT_EVIDENCED");
+  if (criteria.some(c => !supported.has(c.id))) fail("ARC_CRITERIA_NOT_EVIDENCED");
+  // The evaluator selects the supporting plans, not a subset of a frozen prediction.
+  // Combine explicit citations only for the same plan, subject and revision. Other
+  // work (including negative context) has no bearing on this structural check.
+  const remaining = new Map<string, Set<string>>();
+  for (const {reference,observation} of evidence) {
+    if (observation.outcome !== "PASS") continue;
+    const {assignment} = receipts[runIdentity(reference)];
+    const key = bytes([assignment.planSha256,assignment.target,assignment.revision]);
+    const missing = remaining.get(key) ?? new Set(assignment.checks.map(check=>check.id));
+    missing.delete(reference.checkId);
+    remaining.set(key,missing);
+  }
+  for (const missing of remaining.values()) {
+    if (missing.size) fail("ARC_PLAN_NOT_EVIDENCED: missing positive citations for " + [...missing].join(", "));
+  }
 };
 
 // An arc owns its promise and judgement. No run count, latest turn or passage
@@ -79,26 +95,27 @@ export function createArcOutcomes(
       : { kind: "separately-bound-to-turn", loopId: source.loopId, turnId: source.turnId, planSha256: source.planSha256 };
     return { criteria, criteriaOrigin };
   }
-  function verifyBasis(record: ArcAssessment, criteria: readonly ArcCriterion[]): readonly VerifiedEvidence[] {
+  function verifyBasis(record: ArcAssessment, criteria: readonly ArcCriterion[]) {
     if (!criteria.length) fail("MISSING_ARC_CRITERIA");
     const declared = new Set(criteria.map(c => c.id));
     if (record.evidence.some(ref => !declared.has(ref.criterionId))) fail("UNKNOWN_ARC_CRITERION");
     // Read each distinct receipt exactly once for this decision (never cache across calls).
     const receipts = Rec.map(Arr.groupBy(record.evidence, runIdentity), refs => inquiry.readReceipt(refs[0]));
-    return record.evidence.map(ref => {
+    const facts = record.evidence.map(ref => {
       const { result, assignment, observations, state } = receipts[runIdentity(ref)] ?? fail("MISSING_EVIDENCE_RECEIPT");
       if (digest(result) !== ref.resultSha256) fail("ARC_EVIDENCE_RECEIPT_MISMATCH");
       if (!assignment.checks.some(c => c.id === ref.checkId)) fail("UNKNOWN_EVIDENCE_CHECK");
       const observed = observations.checks.find(c => c.id === ref.checkId);
       return { reference: ref, observation: observed ?? fail("MISSING_EVIDENCE_OBSERVATION"), state };
     });
+    return {facts,receipts};
   }
   function readAssessment(arcId: string, decisionId: string, criteria: readonly ArcCriterion[]) {
     const path = [...assessments(arcId), decisionId];
     store.restrict(path, ["arcAssessment.json"]);
     const record = store.read(path, "arcAssessment");
     if (record.arcId !== arcId || record.decisionId !== decisionId) fail("ARC_ASSESSMENT_MISMATCH");
-    const facts = verifyBasis(record, criteria);
+    const {facts} = verifyBasis(record, criteria);
     return { record, facts };
   }
   function assess(input: unknown) {
@@ -112,8 +129,8 @@ export function createArcOutcomes(
       if (bytes(existing) !== bytes(record)) fail("CONFLICT:arcAssessment");
       return existing;
     }
-    const evidence = verifyBasis(record, criteria);
-    admit(record, criteria, evidence);
+    const {facts,receipts} = verifyBasis(record, criteria);
+    admit(record, criteria, facts, receipts);
     // Order belongs only to judgements of this arc. Retries cannot rewrite history.
     const previous = store.publishedIds(parent, "decision", "arcAssessment");
     const next = "decision-" + String(Number(previous.at(-1)?.slice(9) ?? 0) + 1).padStart(6, "0");
@@ -156,7 +173,7 @@ export function createArcOutcomes(
           started: questions.length > 0,
           questions: inquiry.trace({ arcId: id }),
           ownerDecision: position.ownerDecision ?? null,
-          nextRead: "ledger " + id,
+          nextRead: "arc show " + id,
         },
         ...(matches ? { matches } : {}),
       }];

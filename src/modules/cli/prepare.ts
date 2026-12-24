@@ -1,5 +1,5 @@
 import { Cli, z } from "incur";
-import { operation } from "./index.ts";
+import {operation} from "./operation.ts";
 import type { createPrepare } from "../prepare/index.ts";
 
 export function createPrepareCommand(prepare: ReturnType<typeof createPrepare>) {

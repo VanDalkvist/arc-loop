@@ -28,7 +28,7 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
     return JSON.parse(result.stdout);
   };
   const observe = (cli: string, o: any, code = 0) =>
-    call(cli,["run","observe",o.arcId,o.loopId,o.turnId,o.runId,"--expect",o.assignmentSha256],{measurements:[],manual:o.checks},code);
+    call(cli,["arc","observe",arcId,"--address",o.address,"--facts",JSON.stringify(o.checks)],undefined,code);
   try {
     for (const dir of ["src", "package.json", "package-lock.json"])
       cpSync(join(source, dir), join(A, dir), { recursive: true });
@@ -54,31 +54,28 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
     const unsupported = join(A, "src/modules", "unsupported");
     symlinkSync(join(A, "package.json"), unsupported);
     assert.equal(spawnSync(process.execPath, [join(A, "src/composition/arc-loop.ts"), "--help"], { cwd: data }).status, 0);
-    assert.ok(call(A, ["run", "verify", "--schema"]).args.properties.turn);
-    call(A, ["open", arcId, "A result stays historical", "--criteria", JSON.stringify([{ id: "ISC-1", criterion: "The first result remains readable after the measuring CLI changes." }])]);
-    call(A, ["loop", arcId, loopId, "Does a new measuring program reinterpret old data?"]);
-    call(A, ["turn"], {
-      schemaVersion: 2, arcId, loopId, turnId,
+    assert.ok(call(A, ["arc", "verify", "--schema"]).args.properties.arc);
+    call(A, ["arc","create","--ideal", "A result stays historical", "--criteria", JSON.stringify([{ id: "ISC-1", criterion: "The first result remains readable after the measuring CLI changes." }])]);
+    call(A,["arc","plan",arcId,"--question","Does a new measuring program reinterpret old data?","--prediction",JSON.stringify({
       goal: "Keep both results", observation: "Policy may change", hypothesis: "Old result remains",
       alternative: "New policy rejudges it", intervention: "Separate checkouts", falsifier: "Old result replaced",
-      checks: [{ id: "check-0001", criterion: "Fixture passed" }],
-    });
-    assert.equal(call(A, ["run", "start", ...id, "fixture", subjectRev], undefined, 2).code, "UNSUPPORTED_INSTRUMENT_FILE");
+      checks:["Fixture passed"]})]);
+    assert.equal(call(A, ["arc","assign",arcId,"--target","fixture","--revision",subjectRev], undefined, 2).code, "UNSUPPORTED_INSTRUMENT_FILE");
     rmSync(unsupported);
-    const start = call(A, ["run", "start", ...id, "fixture", subjectRev]);
+    const start = call(A, ["arc","assign",arcId,"--target","fixture","--revision",subjectRev]);
     assert.equal(start.assignment.instrument.gitRevision, aRev);
     assert.equal(start.assignment.revision, subjectRev);
     assert.notEqual(aRev, bRev);
-    const observations = { ...start.observations, checks: [{ id: "check-0001", outcome: "PASS", observed: "Fixture passed", evidence: "fixture" }] };
+    const observations = { address:start.address, checks: [{ id: "check-0001", outcome: "PASS", observed: "Fixture passed", evidence: "fixture" }] };
     const result = observe(A,observations);
-    assert.equal(result.status, "SATISFIED");
+    assert.equal(result.result.status, "SATISFIED");
     const original = join(data, ".arc-loop/arcs", arcId, "loops", loopId, "turns", turnId, "runs", runId);
     const originals = ["assignment.json", "observations.json", "result.json"].map(f => readFileSync(join(original, f)));
-    assert.equal(call(B, ["run", "verify", ...id], undefined, 2).code, "INSTRUMENT_MISMATCH");
+    assert.equal(call(B, ["arc","verify",arcId]).state,"HISTORICAL");
     assert.equal(observe(B,observations,2).code, "INSTRUMENT_MISMATCH");
-    const row = call(B, ["ledger", arcId]).loops[0].turns[0].runs[0];
+    const row = call(B, ["arc","show",arcId]).loops[0].turns[0].runs[0];
     assert.equal(row.state, "HISTORICAL");
-    assert.equal(row.status, result.status);
+    assert.equal(row.status, result.result.status);
     assert.equal(row.instrument.gitRevision, aRev);
     // Local wording and test changes must not change the deterministic evaluator.
     writeFileSync(join(A, "src/skills/arc-loop/SKILL.md"), "locally edited agent guidance\n");
@@ -86,21 +83,21 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
     writeFileSync(fixtureOnly, '{"updated":true}\n');
     writeFileSync(join(fixtures, "untracked.json"), "{}\n");
     writeFileSync(join(A, "src/modules/instrument/new.test.ts"), "// test only\n");
-    assert.deepEqual(call(A, ["run", "verify", ...id]), result);
-    const same = call(A, ["run", "start", ...id.slice(0, 3), "run-000004", "fixture", subjectRev]);
+    assert.deepEqual(call(A, ["arc","verify",arcId]), result);
+    const same = call(A, ["arc","assign",arcId,"--target","fixture","--revision",subjectRev,"--sample","run-000004"]);
     assert.deepEqual(same.assignment.instrument, start.assignment.instrument);
-    const second = call(B, ["run", "start", ...id.slice(0, 3), "run-000002", "fixture", subjectRev]);
+    const second = call(B, ["arc","assign",arcId,"--target","fixture","--revision",subjectRev,"--sample","run-000002"]);
     assert.equal(second.assignment.instrument.gitRevision, bRev);
-    assert.equal(observe(B,{ ...observations, ...second.observations }).status, "FAILED");
+    assert.equal(observe(B,{ ...observations, address:second.address }).result.status, "FAILED");
     assert.deepEqual(["assignment.json", "observations.json", "result.json"].map(f => readFileSync(join(original, f))), originals);
     writeFileSync(runCode, readFileSync(runCode, "utf8") + "\n// dirty instrument\n");
-    const dirty = call(B, ["run", "start", ...id.slice(0, 3), "run-000003", "fixture", subjectRev]);
+    const dirty = call(B, ["arc","assign",arcId,"--target","fixture","--revision",subjectRev,"--sample","run-000003"]);
     assert.equal(dirty.assignment.instrument.gitRevision, undefined);
     assert.notEqual(dirty.assignment.instrument.sourceSha256, second.assignment.instrument.sourceSha256);
-    assert.equal(call(B, ["run", "verify", ...id.slice(0,3), "run-000002"], undefined, 2).code, "INSTRUMENT_MISMATCH");
+    assert.equal(call(B, ["arc","verify",arcId,"--address",second.address]).state,"HISTORICAL");
     const schema = join(B, "src/modules/records/records.schema.json");
     writeFileSync(schema, readFileSync(schema, "utf8") + "\n");
-    const schemaChanged = call(B, ["run", "start", ...id.slice(0, 3), "run-000005", "fixture", subjectRev]);
+    const schemaChanged = call(B, ["arc","assign",arcId,"--target","fixture","--revision",subjectRev,"--sample","run-000005"]);
     assert.equal(schemaChanged.assignment.instrument.gitRevision, undefined);
     assert.notEqual(schemaChanged.assignment.instrument.sourceSha256, dirty.assignment.instrument.sourceSha256);
   } finally { rmSync(root, { recursive: true, force: true }); }

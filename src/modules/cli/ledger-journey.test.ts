@@ -50,10 +50,10 @@ test("an owner and a doer read the same frozen inquiry and exact historical fact
     assert.equal(proc.status,code,proc.stdout+proc.stderr);
     return JSON.parse(proc.stdout);
   };
-  const overview=cli(["overview"]);
+  const overview=cli(["arc","list"]);
   assert.deepEqual(overview.arcs.map((a: any)=>a.arcId),[ids.arcId,"arc-000002"]);
   assert.equal(overview.arcs[0].position.verdict,"unknown");
-  const ledger=cli(["ledger",ids.arcId]), loop=ledger.loops[0], turn=loop.turns[0];
+  const ledger=cli(["arc","show",ids.arcId]), loop=ledger.loops[0], turn=loop.turns[0];
   assert.equal(loop.question,question);
   for (const k of ["goal","observation","hypothesis","alternative","intervention","falsifier","checks"] as const) {
     assert.deepEqual(turn[k],plan[k]);
@@ -63,8 +63,8 @@ test("an owner and a doer read the same frozen inquiry and exact historical fact
   assert.deepEqual(turn.runs[0].observations,checks);
   assert.equal(turn.runs[1].state,"AWAITING_RETURN");
   assert.equal(turn.runs[1].observations,null);
-  assert.deepEqual(cli(["ledger","arc-000002"]).loops,[]);
-  cli(["ledger","arc-999999"],2);
+  assert.deepEqual(cli(["arc","show","arc-000002"]).loops,[]);
+  cli(["arc","show","arc-999999"],2);
   assert.deepEqual(snapshot(),before);
 
   const child=spawn(process.execPath,[entry,"--mcp"],{cwd,stdio:["pipe","pipe","pipe"]});
@@ -85,8 +85,8 @@ test("an owner and a doer read the same frozen inquiry and exact historical fact
   assert.ok((await rpc("initialize",{protocolVersion:"2025-11-25",capabilities:{},clientInfo:{name:"ledger-journey",version:"1"}})).result);
   child.stdin.write(JSON.stringify({jsonrpc:"2.0",method:"notifications/initialized"})+"\n");
   const tools=await rpc("tools/list",{});
-  assert.ok(tools.result.tools.some((x:{name:string})=>x.name==="ledger"));
-  const response=await rpc("tools/call",{name:"ledger",arguments:{arc:ids.arcId}});
+  assert.ok(tools.result.tools.some((x:{name:string})=>x.name==="arc_show"));
+  const response=await rpc("tools/call",{name:"arc_show",arguments:{arc:ids.arcId}});
   assert.equal(response.result.isError??false,false,JSON.stringify(response));
   assert.deepEqual(JSON.parse(response.result.content[0].text),ledger);
   child.stdin.end();

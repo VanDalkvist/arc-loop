@@ -16,8 +16,8 @@ test("checked-in example recomputes the original two-turn ledger", () => {
   // Fresh schema-v4 arcs bind the criteria into the parent chain. Keep the
   // old synthetic receipt fixture untouched, but require the new exact plan hashes.
   const currentPlanHashes = [
-    "e6c1dca6357176c5062679e806be54221b8b2ea4669c22ef26c921d55bbac81a",
-    "0d7926f71927474043d70849bedb062530e16f31c635479643996e25d96fe5cd",
+    "8dce825f94399c83a75f0cda75aeea5a0b2c9109f888d4d8bca6586b2c70deab",
+    "e4aea50bfedb1b8bea8f6e798b0ed7dd4aa8f446ddb0319cc4424b0d69156e45",
   ];
   // A fresh run binds the current instrument, so its derived receipt hashes vary.
   const expected = read("expected-ledger.json") as typeof actual;
@@ -30,6 +30,8 @@ test("checked-in example recomputes the original two-turn ledger", () => {
     assert.match(row.instrument.sourceSha256, /^[0-9a-f]{64}$/);
     assert.notEqual(row.assignmentSha256, fixture.assignmentSha256);
     assert.notEqual(row.resultSha256, fixture.resultSha256);
+    assert.equal(row.address,[actual.arcId,actual.loops[0].loopId,t.turnId,row.runId].join("/"));
+    delete row.address;
     delete row.instrument;
     row.assignmentSha256 = fixture.assignmentSha256;
     row.resultSha256 = fixture.resultSha256;
@@ -44,7 +46,7 @@ test("checked-in example recomputes the original two-turn ledger", () => {
   delete actual.assessmentBasis;
   delete actual.criteriaOrigin;
   delete actual.criteria;
-  assert.deepEqual(actual, expected);
+  assert.deepEqual(actual,JSON.parse(JSON.stringify(expected).replaceAll("arc-000099","arc-000001")));
 });
 
 test("checked-in source-linked interpretations remain reproducible", () => {
@@ -62,5 +64,5 @@ test("checked-in source-linked interpretations remain reproducible", () => {
     assert.notEqual(row.source.resultSha256, expected.entries[i].source.resultSha256);
     row.source.resultSha256 = expected.entries[i].source.resultSha256;
   }
-  assert.deepEqual(actual, expected);
+  assert.deepEqual(actual,JSON.parse(JSON.stringify(expected).replaceAll("arc-000099","arc-000001")));
 });

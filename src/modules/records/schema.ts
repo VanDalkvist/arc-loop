@@ -56,15 +56,6 @@ const observed = S.Struct({
   id: observationId, ...observedFields, measurement: S.optionalKey(Measurement),
 });
 const notObserved = S.Struct({ id: observationId, ...notObservedFields });
-// Submission is narrower than the immutable record: headers are derived,
-// a receipt is supplied separately and a single-check assignment can infer its ID.
-export const ObservationSubmission = S.Struct({
-  measurements: S.Array(Measurement),
-  manual: S.Array(S.Union([
-    S.Struct({ id: S.optionalKey(observationId), ...observedFields }),
-    S.Struct({ id: S.optionalKey(observationId), ...notObservedFields }),
-  ], {mode:"oneOf"})),
-});
 const observation = S.Union([observed, notObserved], { mode: "oneOf" });
 const lessonSource = named("lessonSource", S.Union([
   S.Struct({ kind: S.Literal("run"), ...runKey, resultSha256: digest }),
@@ -129,6 +120,10 @@ export const recordSchemas = {
   assignment: named("assignment", S.Struct({
     ...schema2, ...runKey, target: text, revision: text, planSha256: digest, checks,
     instrument: S.optionalKey(instrument),
+    sample: S.optionalKey(text), localCheck: S.optionalKey(checkId),
+  })),
+  dispatch: named("dispatch", S.Struct({ ...schema2, assignmentSha256:digest, attempt:text })),
+  response: named("response", S.Struct({ ...schema2, measurement:Measurement,
   })),
   observations: named("observations", S.Struct({
     ...schema2, ...runKey, assignmentSha256: digest, checks: many(observation),

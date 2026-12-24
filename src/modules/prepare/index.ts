@@ -84,7 +84,7 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
         arc.vision.contributions.map(link=>({
           arcId:arc.arcId,visionVersion:arc.vision!.version,visionSha256:arc.vision!.sha256,localCriterionId:link.arcCriterionId,
           visionCriterionId:link.visionCriterionId,reason:"declared_contribution_not_assessed",
-          source:source("arc-loop overview "+arc.arcId,"overview",{arc:arc.arcId})
+          source:source("arc-loop arc show "+arc.arcId,"arc_show",{arc:arc.arcId})
         })):[]);
       return {...page(all,all.filter(x=>x.visionCriterionId===isc),limit,offset),unlinkedArcs:a.value.filter(arc=>arc.schemaVersion!==4||!arc.vision).length};
     })():{status:"not_requested"};
@@ -92,6 +92,6 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
       scope:"Read-only index. No inferred task, semantic relevance, tool execution, acceptance or authorization.",
       selection:"Agent chooses or rejects a candidate by its purpose and current work; refresh discovery before explicit invocation. MCP registration is the current command tree snapshot; reconnect for a changed binding.",
       page:{limit,offset,continuation:"Repeat prepare with same filters, limit and the section nextOffset; all sections use this offset."},
-      vision:visionSection,lessons,tools,contributions,actions:[fullIndex,source("arc-loop overview --json","overview"),source("arc-loop memory list","memory_list")]};
+      vision:visionSection,lessons,tools,contributions,actions:[fullIndex,source("arc-loop arc list --json","arc_list"),source("arc-loop memory list","memory_list")]};
   };
 }
