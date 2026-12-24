@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000035",
+  "assignmentSha256": "b7e60fbfff4e261becf0dd1e0ed8d76dfb7fc69be8d1d510b96e578cec73a047",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/02774ade5ab34543ca54ad6d5c36d0d2f595b932/README.md",
+      "id": "check-0001",
+      "observed": "Node 24.24.0, npm 11.21.3. Чистый npm-проект: npm install --save-dev git+https://github.com/VanDalkvist/arc-loop.git#semver:^0.28.0 завершился 0 (12 packages, 2m); lock resolved 395afe8ecfa30daad10fe9516c16d3c707c66a73. npm exec -- arc-loop skills add --no-global: 1 skill synced; --llms 0; --version 0.28.0. В копии истории 658e753, npm exec -- arc-loop overview --query сопоставим --json: selection.kind=one-match, arcs[0].arcId=arc-000026, matches ISC-1, ISC-3, loop-000001. npm11 предупредил о будущем allowScripts; установка и поиск прошли. Само скачивание было начато до run start; чтение с установленным интерфейсом перепроверено после назначения.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.28.0",
+      "id": "check-0002",
+      "observed": "В отдельном чистом каталоге npm pack git+https://github.com/VanDalkvist/arc-loop.git#semver:0.28.0 завершился 0, создал arc-loop-0.28.0.tgz, sha256 33055824ac806a2618893e9975505735ba0e37557001cd8b632da00cfd88528b; archive содержит package/dist/dependency-input.json. npm install --global ./arc-loop-0.28.0.tgz --prefix <isolated> завершился 0 (12 packages); из PATH этого prefix arc-loop --version 0.28.0, arc-loop overview --query сопоставим --json вернул one-match, arc-000026, matches ISC-1, ISC-3, loop-000001 в копии 658e753. npm 12 отдельно не исполнялся; пользовательский или системный глобальный prefix не менялся.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

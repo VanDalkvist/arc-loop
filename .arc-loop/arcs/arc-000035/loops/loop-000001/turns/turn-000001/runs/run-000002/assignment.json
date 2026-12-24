@@ -1,0 +1,23 @@
+{
+  "arcId": "arc-000035",
+  "checks": [
+    {
+      "criterion": "В чистом npm-проекте локальная установка по инструкции и поиск находят нужную арку без ID.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Архив по инструкции и глобальная установка находят ту же арку без ID.",
+      "id": "check-0002"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "7602b049e38799e61a0a3a88723da8f3c0990611ddaca9e26d64b854588a3610"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "a3872af79bf11d05160361da3391b378ed483000c3d62d3494266678931010a7",
+  "revision": "02774ade5ab34543ca54ad6d5c36d0d2f595b932",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "target": "Corrected current README; local and global clean npm11 consumer",
+  "turnId": "turn-000001"
+}

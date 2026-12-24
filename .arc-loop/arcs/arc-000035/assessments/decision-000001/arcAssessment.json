@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000035",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000035",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "7950f34cdf548a4aa13999e01561ffa567a51c5eda2ee6f3c46c66aaffe48768",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000035",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "7950f34cdf548a4aa13999e01561ffa567a51c5eda2ee6f3c46c66aaffe48768",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Текущий README согласован с опубликованным 0.28.0. Два реальных свежих потребителя npm 11 установили его и нашли одну нужную арку без ID; проверены версия и совпадения. README предыдущего immutable тега сохраняет старую инструкцию; npm 12 не повторяли. Это узкая локальная проверка, без автоматического изменения VISION.",
+  "verdict": "reached"
+}
