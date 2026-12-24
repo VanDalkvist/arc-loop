@@ -1,5 +1,7 @@
 import type { Store } from "../artifact-store/index.ts";
-import { bytes, checkId, digest, validate, type Records } from "../records/index.ts";
+import { bytes, checkId, digest, validate, type Arc, type Records } from "../records/index.ts";
+
+import { applyChange, decodeChange } from "./change.ts";
 
 export type Vision = Records["vision"];
 const parent = ["vision", "versions"];
@@ -46,7 +48,44 @@ export function createVision(store: Store) {
     }
     return values;
   }
+  function record(input:unknown) {
+    const value=validate("vision",input);
+    const values=history();
+    const existing=values.find(v=>v.version===value.version);
+    if(existing){assert(same(existing,value),"CONFLICT:vision");return projection(existing);}
+    const previous=values.at(-1);
+    transition(value,previous);
+    // Historical snapshots remain readable; new revocation must include an explicit reason.
+    if(previous) for(const old of previous.criteria){
+      const current=value.criteria.find(c=>c.id===old.id);
+      if(old.verification!==undefined && current?.verification===undefined && !current?.archive)
+        assert(value.decisions.some(d=>!previous.decisions.includes(d)&&d.startsWith("revoke "+old.id+": ")&&d.slice(("revoke "+old.id+": ").length).trim().length>0),"MISSING_REVOCATION_REASON:"+old.id);
+    }
+    return projection(store.put(location(value.version),"vision",value));
+  }
   return {
+    change(input:unknown) {
+      const change=decodeChange(input);
+      const source=history().find(v=>v.version===change.base.version);
+      if(!source || digest(source)!==change.base.sha256)throw Error("INVALID_VISION_PARENT");
+      return record(applyChange(source,change));
+    },
+    compareArc(arc:Arc) {
+      const arcId=arc.arcId;
+      if(arc.schemaVersion!==4||!arc.vision)return {arcId,binding:"not-recorded" as const};
+      const pin=arc.vision, values=history();
+      const pinned=values.find(v=>v.version===pin.version);
+      const latest=values.at(-1);
+      if(!pinned||!latest||digest(pinned)!==pin.sha256)throw Error("VISION_PIN_MISMATCH");
+      return {arcId,binding:"recorded" as const,pinned:{version:pinned.version,sha256:pin.sha256},
+        current:{version:latest.version,sha256:digest(latest)},
+        contributions:pin.contributions.map(link=>{
+          const original=pinned.criteria.find(c=>c.id===link.visionCriterionId);
+          const current=latest.criteria.find(c=>c.id===link.visionCriterionId);
+          if(!original||original.archive||!current)throw Error("VISION_CRITERION_MISMATCH");
+          return {...link,original,current,change:same(original,current)?"unchanged":current.archive?"archived":"verification-changed"};
+        })};
+    },
     show(version?: string) {
       if (version) checkId("vision", version);
       const values = history();
@@ -54,16 +93,6 @@ export function createVision(store: Store) {
       if (!value) throw Error(version ? "UNKNOWN_VISION_VERSION" : "NO_VISION");
       return projection(value);
     },
-    record(input: unknown) {
-      const value = validate("vision", input);
-      const values = history();
-      const existing = values.find(v => v.version === value.version);
-      if (existing) {
-        assert(same(existing, value), "CONFLICT:vision");
-        return projection(existing);
-      }
-      transition(value, values.at(-1));
-      return projection(store.put(location(value.version), "vision", value));
-    },
+    record,
   };
 }

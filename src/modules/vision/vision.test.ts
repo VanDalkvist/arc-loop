@@ -39,3 +39,32 @@ test("versioned ISA retains the original byte-for-byte, rejects reword/delete/re
     assert.deepEqual(readFileSync(file),original);
   } finally {rmSync(base,{recursive:true,force:true});}
 });
+
+test("explicit intentions preserve untouched criteria, old verification and exact parent under competing edits",()=>{
+  const base=mkdtempSync(join(tmpdir(),"vision-change-"));
+  try{
+    const v=createVision(openStore(base));
+    const first=v.record(initial);
+    const pin={version:first.vision.version,sha256:first.sha256};
+    const request={base:pin,reason:"Environment changed",operation:{kind:"revoke",id:"ISC-1"}};
+    const second=v.change(request);
+    assert.deepEqual(second.progress,{reached:0,total:2});
+    assert.equal(second.vision.criteria[0].archive,undefined);
+    assert.equal(v.show(pin.version).vision.criteria[0].verification,"Pinned observation");
+    assert.deepEqual(v.change(request),second);
+    assert.throws(()=>v.change({...request,reason:"Other editor"}),/CONFLICT/);
+    const b={version:second.vision.version,sha256:second.sha256};
+    assert.throws(()=>v.change({base:b,reason:"not sold",operation:{kind:"archive",id:"ISC-1"}}),/INVALID_MILESTONE_CRITERION/);
+    const third=v.change({base:b,reason:"New requirement",operation:{kind:"replace",id:"ISC-1",criterion:{id:"ISC-3",criterion:"User can edit",probe:initial.criteria[0].probe},milestone:{...initial.milestone,criteria:["ISC-3"]}}});
+    assert.equal(third.vision.criteria[0].archive?.reason,"New requirement; replacement: ISC-3");
+    assert.equal(third.vision.criteria[2].verification,undefined);
+    assert.deepEqual(third.vision.criteria[1],initial.criteria[1]);
+    const b3={version:third.vision.version,sha256:third.sha256};
+    const fourth=v.change({base:b3,reason:"Better wording",operation:{kind:"revise",idealState:{...initial.idealState,l3:"New overall direction"}}});
+    assert.deepEqual(fourth.vision.criteria,third.vision.criteria);
+    const b4={version:fourth.vision.version,sha256:fourth.sha256};
+    const fifth=v.change({base:b4,reason:"Measured",operation:{kind:"confirm",id:"ISC-3",verification:"Receipt B"}});
+    assert.deepEqual(fifth.progress,{reached:1,total:2});
+    assert.throws(()=>v.record(JSON.parse(JSON.stringify({...fifth.vision,version:"vision-000006",previous:{version:fifth.vision.version,sha256:fifth.sha256},criteria:fifth.vision.criteria.map(c=>c.id==="ISC-3"?{...c,verification:undefined}:c)}))),/MISSING_REVOCATION_REASON/);
+  }finally{rmSync(base,{recursive:true,force:true})}
+});

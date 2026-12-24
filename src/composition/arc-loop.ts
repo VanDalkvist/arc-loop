@@ -53,7 +53,7 @@ const cli = createCli({
 const ownerShell = oneShotShell && !agentDiscovery && !skillCommand && command !== "mcp";
 if (!skillCommand) {
   cli.command(createToolsCommands(projectTools, { owner: ownerShell }));
-  cli.command(createVisionCommands(vision));
+  cli.command(createVisionCommands(vision, arcId => inquiry.arc({arcId})));
 }
 
 export default cli;
