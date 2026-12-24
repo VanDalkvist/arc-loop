@@ -2,6 +2,8 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createEvidenceDelivery, verifyMeasuredObservations } from "../modules/evidence-delivery/index.ts";
+import { createPrepare } from "../modules/prepare/index.ts";
+import { createPrepareCommand } from "../modules/cli/prepare.ts";
 import { createVision } from "../modules/vision/index.ts";
 import { createVisionCommands } from "../modules/cli/vision.ts";
 import { createCli } from "../modules/cli/index.ts";
@@ -41,18 +43,20 @@ const projectTools = createProjectTools(process.cwd(), {
   presentInputSchema: presentToolInput,
   distribution: { root: fileURLToPath(new URL("../../", import.meta.url)), packages: ownerPackage.bundleDependencies, defaults: ownerPackage.arcLoop.defaultTools },
 });
+const memory=createMemory(store,inquiry.readReceipt);
 const cli = createCli({
   inquiry,
   evidenceDelivery: createEvidenceDelivery(process.cwd(), projectTools, inquiry.writableAssignment, inquiry.record),
   syncSkills: skillCommand || help,
   arcOutcomes: createArcOutcomes(store, inquiry),
-  memory: createMemory(store, inquiry.readReceipt),
+  memory,
   version: ownerPackage.version,
 });
 // Owner verbs are not part of the embedded instance or agent-facing discovery.
 const ownerShell = oneShotShell && !agentDiscovery && !skillCommand && command !== "mcp";
 if (!skillCommand) {
   cli.command(createToolsCommands(projectTools, { owner: ownerShell }));
+  cli.command(createPrepareCommand(createPrepare(process.cwd(),vision.show,memory.list,projectTools.catalog,()=>inquiry.arcIds().map(arcId=>inquiry.arc({arcId})))));
   cli.command(createVisionCommands(vision, arcId => inquiry.arc({arcId})));
 }
 

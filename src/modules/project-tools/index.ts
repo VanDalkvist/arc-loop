@@ -140,13 +140,15 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
   function sources(packageName: string): string[] {
     return shipped.has(packageName) && distributionRoot && distributionRoot !== root ? [distributionRoot, root] : [root];
   }
-  function initial(): Config {
+  type CatalogIssue = { package: string; id?: string; code: string };
+  const issueCode=(e:unknown)=>/^[A-Z_]+(?=:|$)/.exec(message(e))?.[0]??"READ_FAILED";
+  function initial(report?: (issue:CatalogIssue)=>void): Config {
     const rows: Connection[] = [], ids = new Set<string>();
     for (const name of shipped) {
       if (!options.distribution!.defaults.includes(name)) continue;
       let providers: Provider[];
       try { providers = describe(distributionRoot!, presentInputSchema, name); }
-      catch { continue; } // A missing installation cannot supply a tool or suppress a neighbor.
+      catch (error) { report?.({package:name,code:issueCode(error)}); continue; } // A missing installation cannot supply a tool or suppress a neighbor.
       for (const p of providers) {
         if (ids.has(p.binding.id)) fail("DUPLICATE_DISTRIBUTION_TOOL_ID:" + p.binding.id);
         ids.add(p.binding.id);
@@ -155,7 +157,7 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
     }
     return { schemaVersion: 1, connections: rows };
   }
-  function read(): Config {
+  function read(report?: (issue:CatalogIssue)=>void): Config {
     try {
       if (!lstatSync(file).isFile()) return fail("INVALID_PROJECT_TOOLS_FILE");
       const raw = readFileSync(file, "utf8");
@@ -174,7 +176,7 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
       return { ...parsed, connections: [...rows] };
     } catch (error) {
       // No file: inherit the shipped set without writing. An existing empty file is authoritative.
-      if (errorCode(error) === "ENOENT") return initial();
+      if (errorCode(error) === "ENOENT") return initial(report);
       throw error;
     }
   }
@@ -276,16 +278,25 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
       return updated;
     });
   }
-  function list(): ConnectionView[] {
-    return read().connections.map(row => {
+  function list(report?: (issue:CatalogIssue)=>void): ConnectionView[] {
+    return read(report).connections.map(row => {
       if (!selected(row)) return row; // Historical identity, no package inspection.
       try { checked(row); return row; }
       catch (error) { return { ...row, issue: inspectError(error) }; }
     });
   }
-  function available(): ToolBinding[] {
-    return list().flatMap(row => row.state === "active" && !row.issue ? [toolBinding(row)] : []);
+  function catalog() {
+    const issues: CatalogIssue[]=[];
+    const rows=list(issue=>issues.push(issue));
+    for (const row of rows) if(row.state==="active"&&row.issue)
+      issues.push({package:row.package,id:row.id,code:issueCode(row.issue)});
+    return {
+      tools: rows.flatMap(row=>row.state==="active"&&!row.issue?[toolBinding(row)]:[]),
+      disabled:rows.filter(row=>row.state==="disabled").length,
+      issues,
+    };
   }
+  function available(): ToolBinding[] { return catalog().tools; }
   async function invoke(binding: ToolBinding, input: unknown) {
     function current() {
       const row = read().connections.find(row => row.state === "active" &&
@@ -310,6 +321,6 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
     return { tool: { id, package: pkg, version, revision, role, execution },
       result: await fn(payload, { settings: row.settings, projectDir: root }) };
   }
-  return { add, setEnabled, remove, archive, list, available, invoke };
+  return { add, setEnabled, remove, archive, list, available, catalog, invoke };
 }
 export type ProjectTools = ReturnType<typeof createProjectTools>;

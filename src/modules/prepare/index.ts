@@ -1,0 +1,90 @@
+import type { createVision } from "../vision/index.ts";
+import type { createMemory } from "../memory/index.ts";
+import type { ProjectTools } from "../project-tools/index.ts";
+import type { Arc } from "../records/index.ts";
+
+type VisionRead = ReturnType<typeof createVision>["show"];
+type MemoryRead = ReturnType<typeof createMemory>["list"];
+type CatalogRead = ProjectTools["catalog"];
+type ArcIndex = () => readonly Arc[];
+type Options = { query?: string; isc?: string; limit?: number; offset?: number };
+const defaultLimit = 12;
+const maxLimit = 100;
+const errorCode = (error: unknown) =>
+  (error as NodeJS.ErrnoException)?.code ??
+  /^[A-Z_]+(?=:|$)/.exec(error instanceof Error ? error.message : "")?.[0] ??
+  "READ_FAILED";
+const source = (cli: string, mcp: string, args: Record<string,unknown> = {})=>({cli,mcp:{name:mcp,arguments:args}});
+const fullIndex = source("arc-loop prepare", "prepare");
+function read<T>(fn:()=>T) {
+  try { return {status:"read" as const, value:fn()}; }
+  catch(error) { return {status:"error" as const, code:errorCode(error)}; }
+}
+function page<T>(all:readonly unknown[], selected:readonly T[], limit:number, offset:number, incomplete = false) {
+  const items = selected.slice(offset,offset+limit);
+  const remaining = selected.length - Math.min(selected.length,offset+items.length);
+  const nextOffset = remaining > 0 ? offset+items.length : null;
+  const status = incomplete ? "partial" : !all.length ? "empty" : !selected.length ? "no_match" :
+    offset > 0 || remaining > 0 ? "truncated" : "ready";
+  return { status,total:all.length,matched:selected.length,shown:items.length,offset,remaining,
+    nextOffset,items,fullIndex };
+}
+
+export function createPrepare(projectDir: string, vision: VisionRead, memory: MemoryRead, catalog: CatalogRead, arcs: ArcIndex) {
+  return ({query,isc,limit=defaultLimit,offset=0}:Options={})=>{
+    if(!Number.isSafeInteger(limit)||limit<1||limit>maxLimit||!Number.isSafeInteger(offset)||offset<0)
+      throw Error("INVALID_PREPARE_PAGE");
+    if(isc!==undefined&&!/^ISC-[1-9][0-9]*$/.test(isc))throw Error("INVALID_VISION_ISC");
+    const needle=query?.trim().toLowerCase() || "";
+    const literal=(...values:string[])=>!needle || values.some(v=>v.toLowerCase().includes(needle));
+    const reason=needle ? {kind:"literal" as const,query:query!.trim()} : {kind:"available_index" as const};
+    const v=read(()=>vision());
+    const visionSection=v.status==="error" ? {
+      status:v.code==="NO_VISION" ? "absent" : "error",code:v.code,source:source("arc-loop vision show","vision_show"),
+    } : (() => {
+      const current=v.value.vision;
+      const all=current.criteria.filter(c=>!c.archive);
+      const selected=isc ? current.criteria.filter(c=>c.id===isc) : needle ? all.filter(c=>literal(c.id,c.criterion,c.probe.check,c.probe.threshold)) : [];
+      const criteria=selected.map(c=>({id:c.id,criterion:c.criterion,archived:!!c.archive,
+        ...(c.archive?{archive:c.archive}:{}),reason:isc?{kind:"exact_isc",id:isc}:reason}));
+      return { status:"ready",version:current.version,sha256:v.value.sha256,name:current.name,
+        direction:current.idealState.l3, constraints:current.constraints,
+        milestone:{...current.milestone,progress:v.value.milestoneProgress},progress:v.value.progress,
+        source:source("arc-loop vision show "+current.version,"vision_show",{version:current.version}),
+        criteria:isc||needle?page(isc?current.criteria:all,criteria,limit,offset):{status:"not_requested",total:all.length},
+        fullSections:["idealState","jobs","problem","vision","outOfScope","language","principles","constraints","criteria","fog","milestone","testStrategyContext","decisions","verificationContext","references"] };
+    })();
+    const m=read(()=>memory());
+    const lessons=m.status==="error"?m:{ ...page(m.value.entries,m.value.entries.filter(l=>literal(l.lessonId,l.statement,l.appliesWhen,l.reconsiderWhen)).map(l=>({
+      id:l.lessonId,statement:l.statement,appliesWhen:l.appliesWhen,reconsiderWhen:l.reconsiderWhen,reason,
+      source:source("arc-loop memory list --query "+l.lessonId,"memory_list",{query:l.lessonId}),
+      evidence:l.source
+    })),limit,offset), source:source("arc-loop memory list","memory_list") };
+    const c=read(()=>catalog());
+    const tools=c.status==="error"?c:{...page(c.value.tools,c.value.tools.filter(t=>literal(t.id,t.package,t.purpose,t.role,t.execution)).map(t=>({
+      id:t.id,package:t.package,version:t.version,revision:t.revision,role:t.role,execution:t.execution,purpose:t.purpose,reason,
+      judgement:t.execution==="inferential" ? "Agent interprets the returned help; not acceptance or authorization." :
+        t.role==="gate" ? "Only the provider's declared claim is checked; never authorizes other work." :
+          "Interpret the measured fact and its coverage; not acceptance or authorization.",
+      input:{cli:"arc-loop tools call "+t.id+" --schema",mcp:{method:"tools/list",toolName:"tools_call_"+t.id}},
+      availableOnlyAtRead:true
+    })),limit,offset,c.value.issues.length>0),issues:c.value.issues,disabled:c.value.disabled,
+      source:{cli:"arc-loop --llms",mcp:{method:"tools/list"}}};
+    const contributions=isc ? (() => {
+      const a=read(()=>arcs());
+      if(a.status==="error")return a;
+      const all=a.value.flatMap(arc=>arc.schemaVersion===4&&arc.vision?
+        arc.vision.contributions.map(link=>({
+          arcId:arc.arcId,visionVersion:arc.vision!.version,visionSha256:arc.vision!.sha256,localCriterionId:link.arcCriterionId,
+          visionCriterionId:link.visionCriterionId,reason:"declared_contribution_not_assessed",
+          source:source("arc-loop overview "+arc.arcId,"overview",{arc:arc.arcId})
+        })):[]);
+      return {...page(all,all.filter(x=>x.visionCriterionId===isc),limit,offset),unlinkedArcs:a.value.filter(arc=>arc.schemaVersion!==4||!arc.vision).length};
+    })():{status:"not_requested"};
+    return {project:projectDir,mode:needle||isc?"explicit_filter":"orientation",query:query?.trim()||null,isc:isc||null,
+      scope:"Read-only index. No inferred task, semantic relevance, tool execution, acceptance or authorization.",
+      selection:"Agent chooses or rejects a candidate by its purpose and current work; refresh discovery before explicit invocation.",
+      page:{limit,offset,continuation:"Repeat prepare with same filters, limit and the section nextOffset; all sections use this offset."},
+      vision:visionSection,lessons,tools,contributions,actions:[fullIndex,source("arc-loop overview --json","overview"),source("arc-loop memory list","memory_list")]};
+  };
+}
