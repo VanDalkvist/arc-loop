@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000024",
+  "assignmentSha256": "3795e5a3bdad222b6fe6ace4c223c28890f86b638da5ec632bcd8bb06148ddb5",
+  "checks": [
+    {
+      "evidence": "Installed tag e5465dadd2643567ab50d73cd0087ae247db5348; independent cold agent exact --llms, installed skill and schemas; disposable CLI replay",
+      "id": "check-0001",
+      "observed": "Cold agent selected run record for concrete fact but found run deliver promises same intent and its manual/measurement item schemas are empty objects. Own replay delivered a fact and retried via raw record: exact same result. Descriptions omit consistent initiator and continuation.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "Installed v0.24.1 disposable project CLI execution: run deliver, run record exact retry, decide, assess; cold independent reviewer selected run record, decide, assess from discovery",
+      "id": "check-0002",
+      "observed": "Deliver added observations and result only; raw record retry same. Decide added only one decision file; overview arc remained unknown. Assess added only one arc assessment, overview reached. Three distinct semantic consequences confirmed without extra writes.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "Installed 0.24.1 --llms and stdio tools/list; installed skill exact text",
+      "id": "check-0003",
+      "observed": "Tool owner mutations correctly absent from agent tool list; installed skill nevertheless includes lengthy owner connection instructions. Two public fact writers persist, skill advertises both. Vision mutations lack explicit actor in discoverable surface; scope needs clarification. Historical reading not changed in baseline.",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
