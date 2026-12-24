@@ -1,0 +1,63 @@
+{
+  "arcId": "arc-000031",
+  "decisionId": "decision-000003",
+  "evidence": [
+    {
+      "arcId": "arc-000031",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "75503bb1f740155fe96a3da89a01710fea46de44190e9a62aa0e1e5443e1a6ca",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000031",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "75503bb1f740155fe96a3da89a01710fea46de44190e9a62aa0e1e5443e1a6ca",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000031",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "75503bb1f740155fe96a3da89a01710fea46de44190e9a62aa0e1e5443e1a6ca",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000031",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "75503bb1f740155fe96a3da89a01710fea46de44190e9a62aa0e1e5443e1a6ca",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000031",
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "a1ae7712d1f859932ec00f8c1d67ce2d62dad2c6b68e9a0feddb1a62f536aad6",
+      "runId": "run-000002",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000031",
+      "checkId": "check-0002",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "a1ae7712d1f859932ec00f8c1d67ce2d62dad2c6b68e9a0feddb1a62f536aad6",
+      "runId": "run-000002",
+      "turnId": "turn-000002"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Post-acceptance persistent MCP registration mismatch corrected in public 0.27.1. All four original local criteria remain evidenced; second turn demonstrates honest live catalog versus command-tree registration, actual reconnect and explicit invocation, revoked old leaf denied without extra effect. Previous decision and failed baseline retained. No global ISC-4 or VISION claim.",
+  "verdict": "reached"
+}

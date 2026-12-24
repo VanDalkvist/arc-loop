@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000031",
+  "assignmentSha256": "b3f165dd60076a4b439c99dfa76408229ead0ca85441b5e996f5899def93862b",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.27.1; actual persistent CLI/MCP owner attachment control; src/modules/prepare/prepare.test.ts installed path-only adapted 1/1 PASS",
+      "id": "check-0001",
+      "observed": "Actual exact tag rebuilt and dist byte-identical to candidate; packed installation with existing pinned deps. Explicit separate owner add after MCP session began: prepare live catalog retains late-sensor card, input.mcp.status=reconnect_required and no toolName, old tools/list absent; old explicit call -32602. Fresh shell card registered and new MCP session tools/list exact leaf present. Independent a23 reproduced same on installed package with virtual configuration transitions.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.27.1; actual persistent MCP native session tests via owner add/disable/enable",
+      "id": "check-0002",
+      "observed": "Actual reconnected MCP explicit call late-sensor returned {observed:true}; marker importcall exactly once. Owner disable then prior session call TOOL_NOT_ACTIVE, marker unchanged; re-enable restores matching registered session but original pre-attach session still reconnect_required. No marker before explicit invocation, no .arc-loop files created, config bytes unchanged by prepare. Installed CLI/MCP regression repeated PASS, independent a23 confirmed revocation and reconnection. No automatic reconnect or handler execution.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}
