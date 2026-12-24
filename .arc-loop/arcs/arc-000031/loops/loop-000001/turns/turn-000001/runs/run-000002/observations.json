@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000031",
+  "assignmentSha256": "7a65e2113f4eea3bfd445809b0d66e6fe5d8363a27d4673b6e817aac75e183b4",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.25.0/src/modules/prepare/prepare.test.ts; cold actor independent CLI prepare --json and prepare --isc ISC-1 --json",
+      "id": "check-0001",
+      "observed": "Exact public tag b09e2280 rebuilt, installed dist byte-identical to prepublication candidate; CLI prepare without topic gave orientation, no guessed task, actual Receipt Workshop/First report 0/1, active lesson and six cards. Installed adapted blackbox (path-only change) passed absent ISA, empty tools, literal no_match, partial revision issue, invalid config error, limit=1/offset=1 different card, exact ISC contribution and source address.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.25.0/src/modules/prepare/prepare.test.ts; installed CLI/MCP and independent cold read-only acceptance",
+      "id": "check-0002",
+      "observed": "Installed CLI/MCP blackbox 1/1 PASS: prepare output for same query identical; provider marker absent before/after discovery even when revision changed; history bytes/config bytes unchanged, full vision CLI/MCP source address and lesson ID verified. New cold fixture contained only two history records plus config and three source/project files; no modified history, config, or source during independent use.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.25.0/src/modules/prepare/prepare.test.ts; cold actor tools call isa-draft-guide --schema, tools call effect-file-diagnostics --schema and explicit payloads",
+      "id": "check-0003",
+      "observed": "Independent fork-none actor found six cards from public prepare without knowing tool names; before calls chose ISA draft guide for articulating outcome, not draft review (requires draft) or release gates. For changed sample chose computational Effect file sensor, not ISA/release/semver. It inspected schema and applied each explicitly. Guide produced five steps and worked example; actor retained decision authority. Installed MCP control after explicit disable rejected previously advertised fixture leaf TOOL_NOT_ACTIVE, marker still absent.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.25.0; independent cold actor actual tools call effect-file-diagnostics --payload {file:sample.ts} --json; exact public tag source repack SHA256 3940946b93777c8ba0f2bd2517b8e768f650e734cec58013c5acd74ec24f7f4e",
+      "id": "check-0004",
+      "observed": "Independent cold actor invoked discovered effect-file-diagnostics on sample.ts, SHA256 86369c1620f7a4965bf66e6dae866df710c4914c7d9ada0d89b8dbd91d39f113. Real configured analyzer status observed; provider 0.1.1; Effect 4.2.1, TS 5.9.3, language-service 0.87.5; checker exitCode 1, coverage 1/1, errors=1, floatingEffect code3, line2 col44–63 length19. Repeated direct read confirmed exact coordinates. Actor said this permits reporting defect and withholding clean claim, not fix/accept/deploy authority. Synthetic fixture, not evidence for global ISC-4.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

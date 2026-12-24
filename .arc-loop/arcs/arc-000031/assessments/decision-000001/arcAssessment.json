@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000031",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000031",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "75503bb1f740155fe96a3da89a01710fea46de44190e9a62aa0e1e5443e1a6ca",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000031",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "75503bb1f740155fe96a3da89a01710fea46de44190e9a62aa0e1e5443e1a6ca",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000031",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "75503bb1f740155fe96a3da89a01710fea46de44190e9a62aa0e1e5443e1a6ca",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000031",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "75503bb1f740155fe96a3da89a01710fea46de44190e9a62aa0e1e5443e1a6ca",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Exact public 0.25.0 contextual guidance demonstrated local four criteria: current scoped context and distinctions, read-only CLI/MCP, agent-selected draft versus changed-file checks and stale revocation, useful cold diagnostic without acceptance authority. Exact tag was rebuilt and unpacked into fresh consumer with existing pinned dependencies after offline cache loss; fresh npm install not confirmed in this acceptance. Synthetic controlled actor is not global ISC-4 evidence; existing VISION unchanged.",
+  "verdict": "reached"
+}
