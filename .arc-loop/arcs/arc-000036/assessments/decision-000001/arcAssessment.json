@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000036",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000036",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "7559e9ac2aba0c9531c92f76cb002b2addc9b846ad898389e361a21874ee2f2b",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000036",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "7559e9ac2aba0c9531c92f76cb002b2addc9b846ad898389e361a21874ee2f2b",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000036",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "7559e9ac2aba0c9531c92f76cb002b2addc9b846ad898389e361a21874ee2f2b",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "На стабильной паре 26.15.1/12.2.3 оба реальных потребителя одного проверенного архива тега 0.28 находят единственную нужную работу. Штатный набор 77/77 включает отдельные отрицательные примеры расхождения инструкции с пакетом. Изменён путь подключения, не продукт. Статический тест не проверяет публикацию тега и не заменяет установку. Выпуск и глобальная цель автоматически не подтверждались.",
+  "verdict": "reached"
+}

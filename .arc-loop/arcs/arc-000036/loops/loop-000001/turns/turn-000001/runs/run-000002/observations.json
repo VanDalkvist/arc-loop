@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000036",
+  "assignmentSha256": "2655b36e57f849b23bfc16972ca68c6504bc85850e462fd9c479bed0f2d2cab9",
+  "checks": [
+    {
+      "evidence": "git:1f2c5b8:src/modules/project-tools/onboarding.test.ts; git:1f2c5b8:README.md",
+      "id": "check-0001",
+      "observed": "В чистом экспорте тест прочитал настоящий README и package.json, затем различил устаревшие локальную команду, глобальную команду и изменение версии пакета без изменения текста. Ошибки адресованы отдельно local install / global install / source tag. Обе проверки прошли в npm test.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "git:1f2c5b8:README.md; v0.28.0 archive SHA256 33055824ac806a2618893e9975505735ba0e37557001cd8b632da00cfd88528b; .arc-loop/arcs/arc-000026/arc.json",
+      "id": "check-0002",
+      "observed": "macOS arm64 Node 26.15.1 npm 12.2.3. git clone --branch v0.28.0, HEAD 395afe8ecfa30daad10fe9516c16d3c707c66a73, npm ci, npm pack --silent. В пустом проекте установка из vendor, skills add --no-global (1 synced), --llms; отдельно установка того же tgz --global в пустой prefix. Оба package.json 0.28.0; каждый bin вернул ровно [arc-000026] по overview --query сопоставим --json на истории проекта. npm заблокировал повторный prepare архива, без разрешения скриптов работоспособность сохранена.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "git:1f2c5b8:src/modules/project-tools/packed-dependencies.test.ts; git:1f2c5b8:src/tools/effect-quality/entry.test.mjs",
+      "id": "check-0003",
+      "observed": "В свежем дереве стабильные версии Node 26.15.1 и npm 12.2.3: npm ci, npm run check, npm test 77/77, 0 skipped. Включая обе ранее падавшие проверки. Product runtime и проверка границ файлов не изменены.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
