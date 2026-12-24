@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000020",
+  "checks": [
+    {
+      "criterion": "Exact known computational mapping and independent reconciliation",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Unknown scope, wrong revision and manual transfer are explicit and cannot become false PASS",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Same captured response can be delivered again without second effect or neighbour contamination",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "dc018ebb077b92bd3a51dafab4bc7487d40a56aeba29b4f748d66bd5e8553313"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "f7c224d2534f343d03d886c9b9141ad815ecf1bfaa05a65c572fab2ad87b0118",
+  "revision": "0.22.0",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "installed Arc Loop evidence transfer baseline",
+  "turnId": "turn-000001"
+}

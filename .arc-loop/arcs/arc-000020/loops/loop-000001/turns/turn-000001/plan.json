@@ -1,0 +1,31 @@
+{
+  "alternative": "Agent must copy keys and fields, or infer arbitrary successful JSON as PASS.",
+  "arcId": "arc-000020",
+  "checks": [
+    {
+      "criterion": "Exact known computational mapping and independent reconciliation",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Unknown scope, wrong revision and manual transfer are explicit and cannot become false PASS",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Same captured response can be delivered again without second effect or neighbour contamination",
+      "id": "check-0003"
+    }
+  ],
+  "falsifier": "Wrong target/revision/unknown scope yields PASS; second delivery repeats external action; neighbour run changes; original primary evidence cannot be verified.",
+  "goal": "Baseline current installed evidence transfer and evaluate explicit binding",
+  "hypothesis": "Explicit assignment-bound receipt and known computational mapping prevent false PASS and permit repeated delivery without repeating measurement.",
+  "intervention": "Compare installed 0.22.0 workflow to explicit capture and delivery with known sensor, mismatched revisions, manual observations, interruption and neighbouring run IDs.",
+  "lessonRefs": [
+    "lesson-000005",
+    "lesson-000009"
+  ],
+  "loopId": "loop-000001",
+  "loopSha256": "3a80b3796ea23a92716388a812df0c179805da35120824873c65dad65d26c630",
+  "observation": "Current run record accepts already prepared observations. Lesson 005: missing observation is not proof of no execution. Lesson 009: empty diagnostics without coverage is inconclusive.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
