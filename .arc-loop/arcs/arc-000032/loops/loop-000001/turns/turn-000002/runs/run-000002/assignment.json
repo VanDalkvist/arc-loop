@@ -1,0 +1,19 @@
+{
+  "arcId": "arc-000032",
+  "checks": [
+    {
+      "criterion": "Явная необходимость решения владельца различима до первого прогона без фиктивного наблюдения; пустое evidence допускается исключительно для open ownerDecision, обычные оценки и история сохраняют контракт.",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "f401342f959c1fca5cc7adac52f5f4a31ee1f06842d3e323d8b19cfbea077408"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "81fba159491002905722c5f0ba0e900775669e3e11f4957c9635f70ae25037b8",
+  "revision": "81f26be1cc65f1610bda2aaae05e5c411d857333",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "target": "installed-v0.27.2",
+  "turnId": "turn-000002"
+}

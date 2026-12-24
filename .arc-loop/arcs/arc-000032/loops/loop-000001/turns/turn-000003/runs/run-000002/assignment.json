@@ -1,0 +1,19 @@
+{
+  "arcId": "arc-000032",
+  "checks": [
+    {
+      "criterion": "При независимом незаконченно опубликованном B и пустой следующей резервации решения чтение A/прошлого решения доступно без изменения записей; выбранная повреждённая история отвергается.",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "f401342f959c1fca5cc7adac52f5f4a31ee1f06842d3e323d8b19cfbea077408"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "6e7f516a55082bc0ad54a3432e5e64b381bb489d6f66ddb3d67b5903489cd7a7",
+  "revision": "81f26be1cc65f1610bda2aaae05e5c411d857333",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "target": "installed-v0.27.2",
+  "turnId": "turn-000003"
+}
