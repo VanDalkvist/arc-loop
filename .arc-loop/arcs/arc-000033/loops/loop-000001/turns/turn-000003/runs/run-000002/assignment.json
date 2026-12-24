@@ -1,0 +1,19 @@
+{
+  "arcId": "arc-000033",
+  "checks": [
+    {
+      "criterion": "Пустая ожидаемая хвостовая резервная директория не блокирует чтение/повтор; неверный номер, непустой хвост и внутренний пропуск остаются ошибками.",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "2ae4b68e5ad75bdd5c6d258047ebab67f26ab0cf172d083c004a821bc7948128"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "5d9ab1db3fc68bc04b5915a5990263ea129201e267ba6e572fe67e5793cb13dc",
+  "revision": "91295ca255301c721ca5118dff6f0afa3bf4d9e9",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "target": "installed-v0.24.3",
+  "turnId": "turn-000003"
+}
