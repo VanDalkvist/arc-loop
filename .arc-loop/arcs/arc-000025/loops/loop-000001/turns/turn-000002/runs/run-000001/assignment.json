@@ -1,0 +1,23 @@
+{
+  "arcId": "arc-000025",
+  "checks": [
+    {
+      "criterion": "В обеих заявленных npm 11/12 средах официальный архив и Git установка позволяют читать историю прежнего прогона; packer/install версии и точный Git tag зафиксированы.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Чистый потребитель проверяет собственную assignment; altered/missing входы отклонены; опциональная Effect диагностика продолжает читать версию потребляющего проекта и честно сигнализировать неподдерживаемость.",
+      "id": "check-0002"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "dc018ebb077b92bd3a51dafab4bc7487d40a56aeba29b4f748d66bd5e8553313"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "e460d0ad3fbebca808a2789749261022be44b269e6dfd08b903859e307b00e2e",
+  "revision": "e5465dadd2643567ab50d73cd0087ae247db5348",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "public Git tag v0.24.1 distribution",
+  "turnId": "turn-000002"
+}
