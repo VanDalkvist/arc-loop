@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000013",
+  "assignmentSha256": "8a59bb4232abe09d16ae322f9447afa7b8a97a2488f6d9fd1eb976b25d6f9cf6",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/2e5dc277b55191dbaa9a9572bfb642ff31392fbd/.arc-loop/vision/versions/vision-000001/vision.json",
+      "id": "check-0001",
+      "observed": "{\"release\": \"0.20.0\", \"sourceTag\": \"2e5dc277b55191dbaa9a9572bfb642ff31392fbd\", \"install\": \"npm offline upgrade from public 0.19.1 with packed exact public Git tag v0.20.0; fresh registry install pending because registry tar fetch hung.\", \"npmTreeExit\": 0, \"criteriaExact\": 15, \"probesExact\": 15, \"verificationExact\": 8, \"narrativeExact\": true, \"markdownRemoved\": true, \"progress\": {\"reached\": 8, \"total\": 15}, \"milestone\": {\"reached\": 0, \"total\": 3}, \"firstSha\": \"4cf25ac260804bcc483a5d7afc9a9dff3506cff01abd60ed4908e952a0cf8a4a\"}",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

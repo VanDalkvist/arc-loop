@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000013",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000013",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "8c1f93cc2238d55d6a838cb0a24009632c977217ae6bfb0f374a6e805424f541",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000013",
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "resultSha256": "baa3803b46119404a174d07a678872e8a524304564e235aa8afba4dbd0e195bf",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000013",
+      "checkId": "check-0001",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000003",
+      "resultSha256": "d93f8add1c38ba3aa3bdf884b939846262d6386f61a848fd65fb78912e16d394",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Публичный Git-тег 0.20.0 клонирован и собран, пакет установлен штатным npm обновлением предыдущего 0.19.1. Сохранены 15/15 критериев и их проб, все 8/8 исходных подтверждений и narrative; внешняя веха 0/3. Отдельные CLI-процессы прочитали точные версии; archive/add отвергает изменение текста и проб, удаление и повторное использование ID, не переписывая прежние байты. Учебная вторая VISION не записана в рабочий проект. Установка через новый пустой registry cache не доказана из-за сетевой недоступности; npm upgrade и npm ls --all успешны.",
+  "verdict": "reached"
+}

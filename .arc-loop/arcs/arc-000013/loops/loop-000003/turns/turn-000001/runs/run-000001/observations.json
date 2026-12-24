@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000013",
+  "assignmentSha256": "e63588405f37cc7037196b064b09d9876f52cc6e14667dcde92af1ddcec6fd8a",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/2e5dc277b55191dbaa9a9572bfb642ff31392fbd/.arc-loop/vision/versions/vision-000001/vision.json",
+      "id": "check-0001",
+      "observed": "{\"release\": \"0.20.0\", \"sourceTag\": \"2e5dc277b55191dbaa9a9572bfb642ff31392fbd\", \"archiveReason\": \"Disposable lifecycle probe only\", \"newCriterion\": \"ISC-16\", \"rejected\": {\"reword\": {\"code\": 2, \"response\": \"{\\n  \\\"code\\\": \\\"IMMUTABLE_VISION_CRITERION\\\",\\n  \\\"message\\\": \\\"IMMUTABLE_VISION_CRITERION:ISC-1\\\\n\\\\nDetails: IMMUTABLE_VISION_CRITERION:ISC-1\\\",\\n  \\\"retryable\\\": false\\n}\\n\"}, \"probe\": {\"code\": 2, \"response\": \"{\\n  \\\"code\\\": \\\"IMMUTABLE_VISION_CRITERION\\\",\\n  \\\"message\\\": \\\"IMMUTABLE_VISION_CRITERION:ISC-1\\\\n\\\\nDetails: IMMUTABLE_VISION_CRITERION:ISC-1\\\",\\n  \\\"retryable\\\": false\\n}\\n\"}, \"delete\": {\"code\": 2, \"response\": \"{\\n  \\\"code\\\": \\\"INVALID_MILESTONE_CRITERION\\\",\\n  \\\"message\\\": \\\"INVALID_MILESTONE_CRITERION\\\\n\\\\nDetails: INVALID_MILESTONE_CRITERION\\\",\\n  \\\"retryable\\\": false\\n}\\n\"}, \"duplicate\": {\"code\": 2, \"response\": \"{\\n  \\\"code\\\": \\\"DUPLICATE_VISION_CRITERION\\\",\\n  \\\"message\\\": \\\"DUPLICATE_VISION_CRITERION\\\\n\\\\nDetails: DUPLICATE_VISION_CRITERION\\\",\\n  \\\"retryable\\\": false\\n}\\n\"}, \"reuse\": {\"code\": 2, \"response\": \"{\\n  \\\"code\\\": \\\"ARCHIVED_VISION_CRITERION\\\",\\n  \\\"message\\\": \\\"ARCHIVED_VISION_CRITERION:ISC-15\\\\n\\\\nDetails: ARCHIVED_VISION_CRITERION:ISC-15\\\",\\n  \\\"retryable\\\": false\\n}\\n\"}, \"deleteNonMilestone\": {\"code\": 2, \"response\": \"{\\n  \\\"code\\\": \\\"IMMUTABLE_VISION_CRITERION\\\",\\n  \\\"message\\\": \\\"IMMUTABLE_VISION_CRITERION:ISC-5\\\\n\\\\nDetails: IMMUTABLE_VISION_CRITERION:ISC-5\\\",\\n  \\\"retryable\\\": false\\n}\\n\"}}, \"originalUnchanged\": true}",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000003",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
