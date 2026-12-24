@@ -14,13 +14,14 @@ export function identifyInstrument(): Instrument {
   if (runtime !== "src" && runtime !== "dist")
     throw Error("UNSUPPORTED_INSTRUMENT_FILE:" + runtime);
   const directories = [runtime];
-  const files = ["package.json", "npm-shrinkwrap.json"];
+  const dependencyInput = runtime === "src" ? "package-lock.json" : "dist/dependency-input.json";
+  const files = ["package.json"];
   // The same scope applies to the actual checkout and the Git tree. Module tests
   // and fixtures, like the agent's authored skill, do not evaluate receipts.
   const production = (path: string) =>
     !path.startsWith("src/skills/") && !path.split("/").includes("fixtures") &&
     !path.endsWith(".test.ts") && !path.endsWith(".test.js");
-  for (const path of files) {
+  for (const path of [...files, dependencyInput]) {
     if (!lstatSync(join(root, path)).isFile())
       throw Error("UNSUPPORTED_INSTRUMENT_FILE:" + path);
   }
@@ -36,6 +37,7 @@ export function identifyInstrument(): Instrument {
     }
   }
   directories.forEach(walk);
+  if (runtime === "src") files.push(dependencyInput);
   const manifest = files.sort().map((path) => ({
     path,
     sha256: createHash("sha256").update(readFileSync(join(root, path))).digest("hex"),
@@ -49,7 +51,7 @@ export function identifyInstrument(): Instrument {
     if (relative(root, git("rev-parse", "--show-toplevel")) !== "")
       return { sourceSha256 };
     const revision = git("rev-parse", "HEAD");
-    const entries = git("ls-tree", "-r", "-z", revision, "--", ...directories, "package.json", "npm-shrinkwrap.json")
+    const entries = git("ls-tree", "-r", "-z", revision, "--", ...directories, "package.json", "package-lock.json")
       .split("\0").filter(Boolean).map(entry => {
         const tab = entry.indexOf("\t");
         return { mode: entry.slice(0, tab).split(" ")[0], path: entry.slice(tab + 1) };

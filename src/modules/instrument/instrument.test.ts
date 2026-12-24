@@ -28,7 +28,7 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
     return JSON.parse(result.stdout);
   };
   try {
-    for (const dir of ["src", "package.json", "npm-shrinkwrap.json"])
+    for (const dir of ["src", "package.json", "package-lock.json"])
       cpSync(join(source, dir), join(A, dir), { recursive: true });
     const testOnly = join(A, "src/modules/instrument/instrument.test.ts");
     const fixtures = join(A, "src/modules/instrument/fixtures");
@@ -37,7 +37,7 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
     writeFileSync(fixtureOnly, "{}\n");
     git(A, "init"); const aRev = commit(A);
     git(B, "init");
-    for (const dir of ["src", "package.json", "npm-shrinkwrap.json"])
+    for (const dir of ["src", "package.json", "package-lock.json"])
       cpSync(join(A, dir), join(B, dir), { recursive: true });
     const runCode = join(B, "src/modules/run/index.ts");
     writeFileSync(runCode, readFileSync(runCode, "utf8").replace('return c.failedIds.length', 'return true || c.failedIds.length'));
@@ -104,17 +104,18 @@ test("the measuring CLI and subject revision may differ; another CLI must not re
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 
-test("compiled instrument binds emitted bytes and shrinkwrap, never a source Git revision", () => {
+test("compiled instrument binds emitted bytes and declared dependency input, never a source Git revision", () => {
   const root = mkdtempSync(join(tmpdir(), "arc-compiled-instrument-"));
   const source = fileURLToPath(new URL("../../../", import.meta.url));
   try {
-    for (const file of ["package.json", "npm-shrinkwrap.json"])
+    for (const file of ["package.json", "package-lock.json"])
       cpSync(join(source, file), join(root, file));
     execFileSync(process.execPath, [
       join(source, "node_modules/typescript/bin/tsc"), "-p", join(source, "tsconfig.build.json"),
       "--outDir", join(root, "dist"),
     ], { cwd: source, stdio: "pipe" });
     cpSync(join(source, "src/modules/records/records.schema.json"), join(root, "dist/modules/records/records.schema.json"));
+    cpSync(join(source, "package-lock.json"), join(root, "dist/dependency-input.json"));
     symlinkSync(join(source, "node_modules"), join(root, "node_modules"), "dir");
     const identify = () => {
       const result = spawnSync(process.execPath, ["--input-type=module", "-e",
@@ -133,11 +134,18 @@ test("compiled instrument binds emitted bytes and shrinkwrap, never a source Git
     const runtime = join(root, "dist/modules/run/index.js");
     writeFileSync(runtime, readFileSync(runtime, "utf8") + "\n// actual compiled bytes changed\n");
     assert.notEqual(identify().sourceSha256, compiled.sourceSha256);
-    rmSync(join(root, "npm-shrinkwrap.json"));
+    // Root developer lock is not part of a shipped package.
+    const changed = identify();
+    rmSync(join(root, "package-lock.json"));
+    assert.deepEqual(identify(), changed);
+    const dependencyInput = join(root, "dist/dependency-input.json");
+    writeFileSync(dependencyInput, readFileSync(dependencyInput, "utf8") + "\n");
+    assert.notEqual(identify().sourceSha256, changed.sourceSha256);
+    rmSync(dependencyInput);
     const missing = spawnSync(process.execPath, ["--input-type=module", "-e",
       "import {identifyInstrument} from './dist/modules/instrument/index.js'; identifyInstrument();",
     ], { cwd: root, encoding: "utf8" });
     assert.notEqual(missing.status, 0);
-    assert.match(missing.stderr, /npm-shrinkwrap\.json/);
+    assert.match(missing.stderr, /dist\/dependency-input\.json/);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
