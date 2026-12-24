@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000020",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000020",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "ed3b7e0ad5782761990849888d2c32a850cdedb818fa59b44c151327c0b29abb",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000020",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "ed3b7e0ad5782761990849888d2c32a850cdedb818fa59b44c151327c0b29abb",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000020",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "ed3b7e0ad5782761990849888d2c32a850cdedb818fa59b44c151327c0b29abb",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Installed public 0.23.0 verifies all three criteria against a narrowly declared Effect one-file no-errors mapping and manual delivery. Exact captured receipt contains pin and primary report, independent replay uses same result without invoking tool; wrong file SHA and foreign assignment are rejected, uncovered file is INCOMPLETE, observed diagnostic error is FAILED. Four actual external calls for four captures including MCP, no extra calls on retry or verification. Does not infer arbitrary JSON, semantic arc success, exactly-once external execution, or a wider project revision from a file hash. Historical baseline 0.22.0 FAILED unchanged.",
+  "verdict": "reached"
+}

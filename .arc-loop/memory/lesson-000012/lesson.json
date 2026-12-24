@@ -1,0 +1,15 @@
+{
+  "appliesWhen": "A selected tool has already returned an exact receipt, or delivery confirmation is lost. Reuse the reply only against its original assignment and known mapping.",
+  "lessonId": "lesson-000012",
+  "reconsiderWhen": "A fresh source revision requires a new measurement, or the external tool has its own verified idempotent invocation/readback contract. If the external reply is lost and execution is unknown, do not assume retry is safe.",
+  "schemaVersion": 3,
+  "source": {
+    "arcId": "arc-000020",
+    "kind": "run",
+    "loopId": "loop-000001",
+    "resultSha256": "ed3b7e0ad5782761990849888d2c32a850cdedb818fa59b44c151327c0b29abb",
+    "runId": "run-000002",
+    "turnId": "turn-000001"
+  },
+  "statement": "An already captured external measurement and its delivery are different operations: retaining the exact assignment-bound reply allows delivery and verification to repeat without invoking the external tool. A missing reply does not establish that the tool was never invoked."
+}
