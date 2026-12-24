@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000036",
+  "assignmentSha256": "f287aed5ddfa92865ac44fa9d4ee774a498a764bbb3bbab39b5e659a79daad48",
+  "checks": [
+    {
+      "evidence": "git:05d90a4:README.md#L12; docs/research/2026-12-24/delivery-review-028.md",
+      "id": "check-0001",
+      "observed": "В чистом экспорте 05d90a4 заменил только локальный диапазон ^0.28.0 на ^0.26.0. npm run check завершился 0; штатные *.test.* не читают README. Версия 0.26.0 не поддерживает показанный поиск.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "git:05d90a4:README.md#L12-L21; https://docs.npmjs.com/cli/v12/using-npm/config/",
+      "id": "check-0002",
+      "observed": "Node 26.15.1, npm 12.2.3. Первая команда установки из блока README в чистом проекте без изменения политики завершилась EALLOWGIT. Оговорка ниже блока существует, но первый путь по умолчанию не работает. Глобальный путь этим отказом не проверен.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "git:05d90a4:src/modules/project-tools/packed-dependencies.test.ts:14; git:05d90a4:src/tools/effect-quality/entry.test.mjs:21; https://github.com/npm/cli/releases/tag/v12.0.0",
+      "id": "check-0003",
+      "observed": "На стабильной паре 26.15.1/12.2.3 воспроизвёл оба отказа на macOS: два файла тестов 3/5. packed-dependencies пытается разобрать объект npm pack как массив. В Effect фикстура /var при каноническом /private/var даёт unavailable.",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
