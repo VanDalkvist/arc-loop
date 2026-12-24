@@ -1,0 +1,63 @@
+{
+  "arcId": "arc-000032",
+  "decisionId": "decision-000003",
+  "evidence": [
+    {
+      "arcId": "arc-000032",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "2e7a4f4ff1a8d2af3947baa96160431a800a30f366ba137d9711a3643eda46e7",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000032",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "2e7a4f4ff1a8d2af3947baa96160431a800a30f366ba137d9711a3643eda46e7",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000032",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "2e7a4f4ff1a8d2af3947baa96160431a800a30f366ba137d9711a3643eda46e7",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000032",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "2e7a4f4ff1a8d2af3947baa96160431a800a30f366ba137d9711a3643eda46e7",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000032",
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "16759a5f997b508f017e838c41c2308278796180bb013a65ab963644b51cf18d",
+      "runId": "run-000002",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000032",
+      "checkId": "check-0001",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "467b3149f4753ce025b406c529c6e3a1301d99add688559aa2ddc374cfa27d22",
+      "runId": "run-000002",
+      "turnId": "turn-000003"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Первоначальные 4 критерия подтверждены независимым холодным прогоном 0.27.0; два выявленных граничных случая исправлены и подтверждены на точной установленной 0.27.2 и независимым перепроверяющим. Явный вопрос владельцу до прогона записывается без выдуманного факта, прежнее решение и независимый результат доступны при пустой следующей резервации, повреждения выбранной истории отвергаются. Исторический зачёт не переписан, глобальные ISC не зачтены.",
+  "verdict": "reached"
+}

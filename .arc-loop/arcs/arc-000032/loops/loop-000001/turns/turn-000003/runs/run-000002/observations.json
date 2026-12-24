@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000032",
+  "assignmentSha256": "48388f93a12a15c7e2d230d5f08348dc0785284f79f246eb04cd58f03dd5b407",
+  "checks": [
+    {
+      "evidence": "Exact public v0.27.2 81f26be1cc65f1610bda2aaae05e5c411d857333 git checkout/npm ci/pack SHA256 b5b0558a3f7595422a274115244e5c950a556053687113ea95f1d96179f20463, clean offline npm consumer; independent a23 exact runtime/virtual FS reproduction and own real POSIX disposable installed CLI/MCP run. Regression https://github.com/VanDalkvist/arc-loop/blob/81f26be1cc65f1610bda2aaae05e5c411d857333/src/modules/cli/work-recovery.test.ts",
+      "id": "check-0001",
+      "observed": "Real POSIX disposable native CLI/MCP: empty exact next run reservation in unrelated B leaves A literal query, root, B ledger readable; empty next assessment reservation leaves prior question/decision visible; same reserver IDs accepted by subsequent legitimate run and assessment. Reads unchanged hashes. Wrong-number and interior empty run, nonempty unexpected run/assessment and wrong-number empty assessment fail affected ledger/global view. Targeted A query remains available for B damaged run details (no attempt to verify unselected B). All 25 pre-existing fixture file hashes preserved; no automatic deletion/rename, no hidden affected corruption.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000003"
+}

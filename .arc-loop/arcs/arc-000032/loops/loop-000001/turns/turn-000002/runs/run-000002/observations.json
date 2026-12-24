@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000032",
+  "assignmentSha256": "c99d833aa021fbd7edf432d85ce52939f1e3a77b4c2521ea3351d4c1a8577e2a",
+  "checks": [
+    {
+      "evidence": "Exact public v0.27.2 81f26be1cc65f1610bda2aaae05e5c411d857333 git checkout/npm ci/pack SHA256 b5b0558a3f7595422a274115244e5c950a556053687113ea95f1d96179f20463, clean offline npm consumer; independent a23 exact runtime/virtual FS reproduction and own real POSIX disposable installed CLI/MCP run. Regression https://github.com/VanDalkvist/arc-loop/blob/81f26be1cc65f1610bda2aaae05e5c411d857333/src/modules/cli/work-recovery.test.ts",
+      "id": "check-0001",
+      "observed": "New arc without loop/run: explicit open ownerDecision May we spend funds?/Authority required before action with evidence=[] accepted in native MCP, exact CLI retry same assessment; ledger loops=[] assessmentBasis=[]; overview started=false, verdict open, question shown; only assessment file added, no permission grant. Seven rejected forms in CLI and MCP: empty plain open, empty reached/not_reached with or without question, ownerDecision on reached/not_reached with evidence; no writes, conflicting retry rejected. Later real fixture receipt and new assignment gave SATISFIED and explicit reached on a new assessment ID, prior bytes unchanged.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}
