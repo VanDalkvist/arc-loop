@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000032",
+  "assignmentSha256": "689e24e81858ffe6446e784189e0336befa6a002a25a9da95255fbdd62b37027",
+  "checks": [
+    {
+      "evidence": "Exact public v0.27.0 independently fetched 38834c8164215c324089a4044030c212b51e0bad, npm ci, pack SHA256 95c24f92c9bb3d2da7c2ccffe7877c13d648cdd55a6bf53258dbbaffe55c6dd2, fresh npm consumer install; a28 cold operator disposable fixture; reproducible CLI/MCP regression https://github.com/VanDalkvist/arc-loop/blob/38834c8164215c324089a4044030c212b51e0bad/src/modules/cli/work-recovery.test.ts",
+      "id": "check-0001",
+      "observed": "Cold actor without ID used overview query subscriber: one-match arc-000001, promise and loop question matched; report: multiple-matches arc-000001 and arc-000002; spaceship: no-match; same query empty fixture: empty-project. Independent installed CLI/MCP outputs match.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "Exact public v0.27.0 independently fetched 38834c8164215c324089a4044030c212b51e0bad, npm ci, pack SHA256 95c24f92c9bb3d2da7c2ccffe7877c13d648cdd55a6bf53258dbbaffe55c6dd2, fresh npm consumer install; a28 cold operator disposable fixture; reproducible CLI/MCP regression https://github.com/VanDalkvist/arc-loop/blob/38834c8164215c324089a4044030c212b51e0bad/src/modules/cli/work-recovery.test.ts",
+      "id": "check-0002",
+      "observed": "Unstarted export arc-000002 unknown/started false; archive arc-000003 unknown/started true and no ownerDecision; payment arc-000004 explicit ownerDecision Choose payment policy/Changes permissible charge; subscriber attachment second loop AWAITING_RETURN before measurement. No unknown assigned to owner.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "Exact public v0.27.0 independently fetched 38834c8164215c324089a4044030c212b51e0bad, npm ci, pack SHA256 95c24f92c9bb3d2da7c2ccffe7877c13d648cdd55a6bf53258dbbaffe55c6dd2, fresh npm consumer install; a28 cold operator disposable fixture; reproducible CLI/MCP regression https://github.com/VanDalkvist/arc-loop/blob/38834c8164215c324089a4044030c212b51e0bad/src/modules/cli/work-recovery.test.ts",
+      "id": "check-0003",
+      "observed": "Recovered subscriber promise and decision-000001 open, basis historical rev1 PASS Subscriber viewed report result SHA 2da862206dcba7569f1da31af566b110a6bb668a555425d308c8ecd614e1173f; later rev2 HISTORICAL INCOMPLETE (NOT_RUN) not treated as fresh proof. Cold actor discovered run observe schema, opened real fixture attachment (SHA cac5295a5ca06491850c0b17c60ab9b7f3a5f6549563dc2f8a18e22e89538915), recorded only pending B using expected assignment 9cb8e0e5d23287fa8e2e363893369579abbcb2782952162cd266af8ca9fe8de6; verify SATISFIED. No A repeat.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "Exact public v0.27.0 independently fetched 38834c8164215c324089a4044030c212b51e0bad, npm ci, pack SHA256 95c24f92c9bb3d2da7c2ccffe7877c13d648cdd55a6bf53258dbbaffe55c6dd2, fresh npm consumer install; a28 cold operator disposable fixture; reproducible CLI/MCP regression https://github.com/VanDalkvist/arc-loop/blob/38834c8164215c324089a4044030c212b51e0bad/src/modules/cli/work-recovery.test.ts",
+      "id": "check-0004",
+      "observed": "While B was awaiting return, current assessment held cited historical A exact observation and remained open with reason attachment awaits proof. After B result VERIFIED/SATISFIED, current explicit assessment remains open, basis unchanged. Independent hash inventory all 23 originals unchanged; only B observations 016c2a3b3b5149ba16ec5c8799884beed44b3079a452a3ee03295160dd8602aa and result b2132437367eab222a3b82d46d6e918194c00047ec3c597eeffe20495394617d added. This is a supplied disposable fixture, not evidence of real subscriber adoption or global ISC progress.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
