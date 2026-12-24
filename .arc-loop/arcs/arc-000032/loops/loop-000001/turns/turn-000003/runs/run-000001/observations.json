@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000032",
+  "assignmentSha256": "c52c16e1f9f09acc6c3fcab258d1ed24c7e01cd45f9ca888eac46cfbe94a307f",
+  "checks": [
+    {
+      "evidence": "Exact source https://github.com/VanDalkvist/arc-loop/blob/38834c8164215c324089a4044030c212b51e0bad/src/modules/inquiry/index.ts and arc-outcome/index.ts; installed public 0.27.0 fresh consumer, disposable directories.",
+      "id": "check-0001",
+      "observed": "Independent a23 virtual Store finding and real disposable POSIX installed CLI replay: query subscriber returned one-match; mkdir B next run-000001 before assignment link -> same query exit2 ENOENT, B ledger exit2 ENOENT, exact A exit0. Nonempty B unexpected file produced UNEXPECTED_ENTRY. Separate real copy of published assessment decision-000001: mkdir empty next decision-000002 -> exact A overview and ledger exit2 ENOENT; unexpected file produces UNEXPECTED_ENTRY. No rewrite of history.",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000003"
+}

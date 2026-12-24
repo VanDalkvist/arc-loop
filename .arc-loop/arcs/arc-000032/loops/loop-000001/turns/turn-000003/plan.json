@@ -1,0 +1,23 @@
+{
+  "alternative": "Оставить глобальную зависимость от всех незаконченных работ либо игнорировать все ошибки чтения. Первое нарушает независимое получение A, второе скрывает повреждение.",
+  "arcId": "arc-000032",
+  "checks": [
+    {
+      "criterion": "При независимом незаконченно опубликованном B и пустой следующей резервации решения чтение A/прошлого решения доступно без изменения записей; выбранная повреждённая история отвергается.",
+      "id": "check-0001"
+    }
+  ],
+  "falsifier": "Пустая ожидаемая резервация блокирует A/прежний вывод, либо повреждение выбранной истории скрыто, либо чтение создаёт/меняет запись.",
+  "goal": "Независимо доступный исход A и последнее опубликованное решение читаются при пустой незаконченной резервации, не скрывая повреждение истории.",
+  "hypothesis": "Поиск сначала читает обещание, критерии, вопросы, детальную трассу только для совпадений; допустимое пустое следующее резервирование не является опубликованным артефактом, прежние факты остаются доступны. Непустая, неправильная или внутренняя пропажа не маскируется.",
+  "intervention": "На копии exact public fixture создать пустой ожидаемый следующий каталог run и assessment; query A, root/ledger and previous assessment read; next write may occupy reservation. Wrong-number, nonempty, interior missing fail on affected read. Hash existing bytes and check no writes on reads.",
+  "lessonRefs": [
+    "lesson-000006",
+    "lesson-000008"
+  ],
+  "loopId": "loop-000001",
+  "loopSha256": "7bd1c51045ba64fc60430d84fe3d072f8bc11d85c9cb920c59fb01fc497e1ac7",
+  "observation": "Installed 0.27.0 real filesystem: empty next-run reservation in unrelated B causes query A and B ledger ENOENT; empty next-assessment directory hides previously published A decision; exact A by ID works only in first case.",
+  "schemaVersion": 2,
+  "turnId": "turn-000003"
+}
