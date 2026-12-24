@@ -1,0 +1,29 @@
+{
+  "arcId": "arc-000035",
+  "criteria": [
+    {
+      "criterion": "Из чистого локального npm-проекта установка по README и вызов overview --query возвращают нужную арку без её ID.",
+      "id": "ISC-1"
+    },
+    {
+      "criterion": "Глобальная установка архива, полученного указанной в README командой, возвращает ту же нужную арку по буквальному запросу.",
+      "id": "ISC-2"
+    }
+  ],
+  "idealState": "Новый потребитель Arc Loop, следуя текущему README, устанавливает версию с описанным поиском работы без ID и получает точное совпадение.",
+  "schemaVersion": 4,
+  "vision": {
+    "contributions": [
+      {
+        "arcCriterionId": "ISC-1",
+        "visionCriterionId": "ISC-30"
+      },
+      {
+        "arcCriterionId": "ISC-2",
+        "visionCriterionId": "ISC-30"
+      }
+    ],
+    "sha256": "c7f8b4eb5fb36029b5dad7e4815abe212c59be30c17d582b5e488df63e4d0c8d",
+    "version": "vision-000008"
+  }
+}

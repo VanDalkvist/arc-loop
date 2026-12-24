@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000035",
+  "assignmentSha256": "6c8d35176a05dc8028774363964a58a1a911bef409a9d7dd01ae3879f56ed408",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/658e75383902e5dd570fe1a9c853d17253074b51/docs/research/2026-12-24/delivery-review-028.md",
+      "id": "check-0001",
+      "observed": "Независимый обзор опубликованного исходника 0.26.0: overview --query сопоставим --json вернул UNKNOWN: Unknown flag: --query. README текущей ревизии ограничивает выбор ^0.26.0 (исключает 0.27.0 и 0.28.0). Это контрпример версии, а не новый полный install run.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/658e75383902e5dd570fe1a9c853d17253074b51/README.md",
+      "id": "check-0002",
+      "observed": "README той же ревизии предписывает точный архив 0.26.0. Проверка CLI сборки из данного тега отклонила --query; глобальная установка отдельно в этом наблюдении не повторена.",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
