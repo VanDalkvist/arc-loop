@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000033",
+  "assignmentSha256": "cde76830be10116b9fee04a1ace583b41a158aa88dbd6f98eebfa1a52579e28a",
+  "checks": [
+    {
+      "evidence": "Disposable ISA installed 0.22.0 / docs/research/2026-12-24/isc-lifecycle.md",
+      "id": "check-0001",
+      "observed": "Full snapshot only; change not found; current ISA argv exceeded ARG_MAX",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "Disposable ISA installed 0.22.0 / docs/research/2026-12-24/isc-lifecycle.md",
+      "id": "check-0002",
+      "observed": "compare not found; overview exposes pin only",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "Disposable ISA installed 0.22.0 / docs/research/2026-12-24/isc-lifecycle.md",
+      "id": "check-0003",
+      "observed": "Research delivery on isolated ISA confirms INVALID_MILESTONE_CRITERION and archive reason; source-pinned, not new runtime",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "Disposable ISA installed 0.22.0 / docs/research/2026-12-24/isc-lifecycle.md",
+      "id": "check-0004",
+      "observed": "Silent removal verification accepted, reason absent",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "Disposable ISA installed 0.22.0 / docs/research/2026-12-24/isc-lifecycle.md",
+      "id": "check-0005",
+      "observed": "Identical full snapshot repeated exit0; conflicting same version exit2; prior 2/2 read persisted",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
