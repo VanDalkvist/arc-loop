@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000020",
+  "assignmentSha256": "6b4226801c7f3c653fe8b4e58a8db66597a4f2ae338deb8a5b00424136c7860a",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/tree/v0.24.1; native CLI tools list and run capture output.",
+      "id": "check-0001",
+      "observed": "Fresh installed public 0.24.1 exact pack; active effect-file-diagnostics provider version 0.1.1 revision 8fd79d09b19bd66306954a1bb5724d13157335a5b981b96085f3660e4cecfd75. Exact assignment/file SHA capture exited 2 MEASUREMENT_TOOL_NOT_AVAILABLE; actual analyzer invocation count zero. Independent reviewer observed the same.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/compare/v0.23.0...v0.24.1",
+      "id": "check-0002",
+      "observed": "Entry source and tools descriptor byte hashes identical to 0.23.0; provider manifest removed redundant optional effect peer and bumped patch version. Baseline has no verified acceptance of compatible 0.1.1.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "id": "check-0003",
+      "outcome": "NOT_RUN",
+      "reason": "Capture was refused before measurement; no new 0.1.1 receipt exists to replay."
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}

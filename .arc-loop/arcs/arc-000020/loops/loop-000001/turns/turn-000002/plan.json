@@ -1,0 +1,31 @@
+{
+  "alternative": "Leave capture unavailable, or broadly accept unexamined versions.",
+  "arcId": "arc-000020",
+  "checks": [
+    {
+      "criterion": "Exact 0.1.1 compatible provider capture and independent readback",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Known old mapping retained and unsupported version rejected; scope/revision controls unchanged",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Delivery replay makes no second measurement and preserves prior history",
+      "id": "check-0003"
+    }
+  ],
+  "falsifier": "Known 0.1.1 cannot capture, old 0.1.0 receipt meaning changes, unknown provider version accepted, revision or scope mismatch yields false PASS.",
+  "goal": "Restore compatible effect-quality delivery after distribution version bump",
+  "hypothesis": "Explicitly recognize only audited compatible mapping contract versions 0.1.0 and 0.1.1; still pin exact tool version and revision per receipt.",
+  "intervention": "Compare public 0.24.1 baseline and narrow correction using real installed 0.1.1; verify 0.1.0 and 0.1.1 mapping, reject unknown provider versions and mismatch, retain old history.",
+  "lessonRefs": [
+    "lesson-000009",
+    "lesson-000012"
+  ],
+  "loopId": "loop-000001",
+  "loopSha256": "3a80b3796ea23a92716388a812df0c179805da35120824873c65dad65d26c630",
+  "observation": "Independent review found capture and replay literal provider version 0.1.0; public 0.24.1 bundles 0.1.1. Descriptor and entry unchanged; package peer metadata changed.",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}
