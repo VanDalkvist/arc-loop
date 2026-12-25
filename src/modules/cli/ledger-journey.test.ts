@@ -88,7 +88,8 @@ test("an owner and a doer read the same frozen inquiry and exact historical fact
   assert.ok(tools.result.tools.some((x:{name:string})=>x.name==="arc_show"));
   const response=await rpc("tools/call",{name:"arc_show",arguments:{arc:ids.arcId}});
   assert.equal(response.result.isError??false,false,JSON.stringify(response));
-  assert.deepEqual(JSON.parse(response.result.content[0].text),ledger);
+  const shown=response.result.structuredContent??JSON.parse(response.result.content[0].text);
+  assert.deepEqual(response.result._meta?.cta?{...shown,cta:response.result._meta.cta}:shown,ledger);
   child.stdin.end();
   assert.deepEqual(await exited,[0,null],stderr);
   assert.deepEqual(snapshot(),before);

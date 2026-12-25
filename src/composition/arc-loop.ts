@@ -47,7 +47,13 @@ const arcOutcomes=createArcOutcomes(store,inquiry);
 const memory=createMemory(store,inquiry.readReceipt);
 const projectTools = createProjectTools(process.cwd(), {
   readArc: arcOutcomes.ledger,
-  readLessons: options => memory.index(options == null ? {} : { moment: options.moment as LessonMoment }),
+  readLessons: (options) => {
+    if (options !== undefined && (typeof options !== "object" || options === null || Array.isArray(options)))
+      throw Error("INVALID_LESSON_OPTIONS");
+    const moment = options === undefined ? undefined : options.moment;
+    if (moment !== undefined && typeof moment !== "string") throw Error("INVALID_LESSON_MOMENT");
+    return memory.index(moment === undefined ? {} : { moment: moment as LessonMoment });
+  },
   presentInputSchema: presentToolInput,
   distribution: { root: fileURLToPath(new URL("../../", import.meta.url)), packages: ownerPackage.bundleDependencies, defaults: ownerPackage.arcLoop.defaultTools },
 });

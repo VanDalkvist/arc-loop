@@ -1,5 +1,5 @@
 // Node 26, npm 12. Installed acceptance for Arc 41.
-// Usage: node scripts/acceptance/experience.mjs /absolute/path/arc-loop-0.35.1.tgz
+// Usage: node scripts/acceptance/experience.mjs /absolute/path/arc-loop-0.35.2.tgz
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { createInterface } from "node:readline";
@@ -116,7 +116,29 @@ assert.equal(detail.archived, false);
 const oldDetail = call(project, ["memory", "show", "lesson-000017"]);
 assert.equal(oldDetail.statement, oldUnmarked.statement);
 assert.equal(oldDetail.archived, false);
-checks["ISC-1"] = "18/18 compact headings and conditions in prepare without offset; 16th titled lesson visible; old unmarked 17th visible with statement heading; memory show reveals statement, source, reconsiderWhen";
+// readLessons is public only to guide tools and rejects empty, unknown and non-object input.
+const probe = join(project, "node_modules", "port-probe");
+mkdirSync(probe, { recursive: true });
+writeFileSync(join(probe, "package.json"), JSON.stringify({ name: "port-probe", version: "1.0.0", type: "module",
+  exports: { "./arc-loop-tools": "./tools.json", "./entry": "./entry.mjs" } }));
+writeFileSync(join(probe, "tools.json"), JSON.stringify({ tools: [
+  { id: "port-guide", role: "guide", execution: "inferential", purpose: "Fixture lesson port probe for a guide.",
+    inputSchema: { type: "object", properties: { moment: { type: "string" } }, additionalProperties: false },
+    entry: "./entry", export: "guideProbe" },
+  { id: "port-sensor", role: "sensor", execution: "inferential", purpose: "Fixture lesson port probe for a sensor.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false }, entry: "./entry", export: "sensorProbe" },
+  { id: "port-raw", role: "guide", execution: "inferential", purpose: "Fixture non-object lesson port probe.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false }, entry: "./entry", export: "rawProbe" },
+] }));
+writeFileSync(join(probe, "entry.mjs"), "export function guideProbe(input, context) { return { has: typeof context.readLessons === \"function\", index: context.readLessons ? context.readLessons(input) : null }; } export function sensorProbe(input, context) { return { has: typeof context.readLessons === \"function\" }; } export function rawProbe(input, context) { return { value: context.readLessons(\"assessment\") }; }");
+call(project, ["tools", "add", "port-probe"]);
+const portAll = call(project, ["tools", "call", "port-guide", "--payload", "{}"]).result;
+assert.equal(portAll.has, true); assert.equal(portAll.index.total, 18); assert.equal(portAll.index.entries.length, 18);
+assert.equal(call(project, ["tools", "call", "port-guide", "--payload", JSON.stringify({ moment: "assessment" })]).result.index.matched, 16);
+assert.equal(call(project, ["tools", "call", "port-guide", "--payload", JSON.stringify({ moment: "bogus" })], 2).code, "INVALID_LESSON_MOMENT");
+assert.equal(call(project, ["tools", "call", "port-raw", "--payload", "{}"], 2).code, "INVALID_LESSON_OPTIONS");
+assert.deepEqual(call(project, ["tools", "call", "port-sensor", "--payload", "{}"]).result, { has: false });
+checks["ISC-1"] = "18/18 compact headings and conditions in prepare without offset; 16th titled lesson visible; old unmarked 17th visible with statement heading; memory show reveals statement, source, reconsiderWhen; full list keeps metadata; readLessons rejects empty/unknown/non-object and is guide-only";
 
 // ISC-2: multiple moments narrow to tagged + unmarked; after entry a receipt
 // CTA surfaces the matching moment before the next choice; old lessons stay.
@@ -156,6 +178,10 @@ const planned = call(project, ["arc", "plan", arc, "--question", "Did the recipi
   "--prediction", JSON.stringify(prediction)], 0, true);
 assert.deepEqual(momentsOf(planned.meta.cta), ["handover"]);
 const first = call(project, ["arc", "assign", arc, "--target", "report", "--revision", "rev1"]);
+const pendingShow = call(project, ["arc", "show", arc], 0, true);
+assert.ok(pendingShow.meta.cta.commands[0].command.includes("arc observe") && pendingShow.meta.cta.commands[0].command.includes(first.address));
+assert.deepEqual(momentsOf(pendingShow.meta.cta), ["planning"]);
+assert.match(pendingShow.meta.cta.description, /pending return/i);
 const incomplete = call(project, ["arc", "observe", arc, "--address", first.address, "--facts",
   JSON.stringify([{ id: "check-0001", outcome: "NOT_RUN", reason: "Recipient absent" }])], 0, true);
 assert.equal(incomplete.data.result.status, "INCOMPLETE");
@@ -169,6 +195,9 @@ const satisfied = call(project, ["arc", "observe", arc, "--address", second.addr
 assert.equal(satisfied.data.result.status, "SATISFIED");
 assert.deepEqual(momentsOf(satisfied.meta.cta), ["assessment"]);
 assert.deepEqual(call(project, ["arc", "show", arc]).loops[0].turns[1].lessonRefs, ["lesson-000016"]);
+const openStarted = call(project, ["arc", "show", arc], 0, true);
+assert.deepEqual(momentsOf(openStarted.meta.cta), ["planning"]);
+assert.match(openStarted.meta.cta.description, /new question or replan/i);
 // MCP parity: before planning and before transfer only the upcoming moment is named.
 const mcpCta = spawn(exe, ["--mcp"], { cwd: project, env, stdio: ["pipe", "pipe", "pipe"] });
 const mcpCtaExit = new Promise(resolve => mcpCta.once("exit", resolve));
@@ -197,10 +226,13 @@ const mcpPlanned = await ctaRpc("tools/call", { name: "arc_plan", arguments: {
   arc: secondId, question: "Will the second recipient read it?", prediction: { ...prediction, checks: ["Second recipient reads it."] },
 } });
 assert.deepEqual(momentsOf(mcpPlanned.result._meta?.cta), ["handover"]);
+const mcpShownStarted = await ctaRpc("tools/call", { name: "arc_show", arguments: { arc: secondId } });
+assert.deepEqual(momentsOf(mcpShownStarted.result._meta?.cta), ["planning"]);
+assert.equal(mcpShownStarted.result.structuredContent?.loops?.[0]?.turns?.length, 1);
 mcpCta.stdin.end();
 await mcpCtaExit;
 const history = snapshot(project);
-checks["ISC-2"] = "multi-moment lesson tagged tool-choice+assessment; assessment view 16/18 matched with 2 moment omissions; old lessons remain unmarked candidates; full view keeps same metadata; CLI/MCP CTAs name planning before plan, handover before transfer, deviation/assessment after receipts without changing history";
+checks["ISC-2"] = "multi-moment lesson tagged tool-choice+assessment; assessment view 16/18 matched with 2 moment omissions; old lessons remain unmarked candidates; full view keeps same metadata; CLI/MCP CTAs name planning before plan and in an open arc after earlier turns, handover before transfer, deviation/assessment after receipts; pending return comes first without changing history";
 
 // ISC-3: optional guide selects from the project's memory; disable removes its
 // actions while plan/lesson history stays readable; re-enable makes no duplicates;

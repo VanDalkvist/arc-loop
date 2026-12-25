@@ -80,6 +80,11 @@ test("project lessons surface by moment and a detachable experience guide keeps 
   assert.deepEqual(momentsOf(planned.meta.cta), ["handover"]);
   assert.ok(planned.meta.cta.commands.some((c: { command: string }) => /arc assign/.test(c.command)));
   const first = call(root, ["arc", "assign", arc, "--target", "report", "--revision", "rev1"]);
+  const pendingShow = call(root, ["arc", "show", arc], 0, true);
+  assert.ok(pendingShow.meta.cta.commands[0].command.includes("arc observe"));
+  assert.ok(pendingShow.meta.cta.commands[0].command.includes(first.address));
+  assert.deepEqual(momentsOf(pendingShow.meta.cta), ["planning"]);
+  assert.match(pendingShow.meta.cta.description, /pending return/i);
   const incomplete = call(root, ["arc", "observe", arc, "--address", first.address, "--facts",
     JSON.stringify([{ id: "check-0001", outcome: "NOT_RUN", reason: "Recipient absent" }])], 0, true);
   assert.equal(incomplete.data.result.status, "INCOMPLETE");
@@ -97,7 +102,9 @@ test("project lessons surface by moment and a detachable experience guide keeps 
   assert.deepEqual(momentsOf(satisfied.meta.cta), ["assessment"]);
   assert.deepEqual(call(root, ["arc", "show", arc]).loops[0].turns[1].lessonRefs, ["lesson-000002"]);
   const afterTurns = call(root, ["arc", "show", arc], 0, true);
-  assert.equal(afterTurns.meta?.cta, undefined, "an arc with turns does not repeat the planning pointer");
+  assert.deepEqual(momentsOf(afterTurns.meta.cta), ["planning"],
+    "an open arc after earlier turns still offers planning before a new question or replanning");
+  assert.match(afterTurns.meta.cta.description, /new question or replan/i);
 
   // The optional guide selects candidate lessons from the core-owned index.
   call(root, ["tools", "add", "@arc-loop/experience-guide"]);
@@ -115,8 +122,10 @@ test("project lessons surface by moment and a detachable experience guide keeps 
       entry: "./entry", export: "guideProbe" },
     { id: "port-sensor", role: "sensor", execution: "inferential", purpose: "Fixture lesson port probe for a sensor.",
       inputSchema: { type: "object", properties: {}, additionalProperties: false }, entry: "./entry", export: "sensorProbe" },
+    { id: "port-raw", role: "guide", execution: "inferential", purpose: "Fixture non-object lesson port probe.",
+      inputSchema: { type: "object", properties: {}, additionalProperties: false }, entry: "./entry", export: "rawProbe" },
   ] }));
-  writeFileSync(join(probe, "entry.mjs"), "export function guideProbe(input, context) { return { has: typeof context.readLessons === \"function\", index: context.readLessons ? context.readLessons(input) : null }; } export function sensorProbe(input, context) { return { has: typeof context.readLessons === \"function\" }; }");
+  writeFileSync(join(probe, "entry.mjs"), "export function guideProbe(input, context) { return { has: typeof context.readLessons === \"function\", index: context.readLessons ? context.readLessons(input) : null }; } export function sensorProbe(input, context) { return { has: typeof context.readLessons === \"function\" }; } export function rawProbe(input, context) { return { value: context.readLessons(\"assessment\") }; }");
   call(root, ["tools", "add", "port-probe"]);
   const portAll = call(root, ["tools", "call", "port-guide", "--payload", "{}"]).result;
   assert.equal(portAll.has, true); assert.equal(portAll.index.total, 4); assert.equal(portAll.index.entries.length, 4);
@@ -126,6 +135,7 @@ test("project lessons surface by moment and a detachable experience guide keeps 
   assert.equal(call(root, ["tools", "call", "port-guide", "--payload", JSON.stringify({ moment: "" })], 2).code, "INVALID_LESSON_MOMENT");
   assert.equal(call(root, ["tools", "call", "port-guide", "--payload", JSON.stringify({ moment: "bogus" })], 2).code, "INVALID_LESSON_MOMENT");
   assert.deepEqual(call(root, ["tools", "call", "port-sensor", "--payload", "{}"]).result, { has: false });
+  assert.equal(call(root, ["tools", "call", "port-raw", "--payload", "{}"], 2).code, "INVALID_LESSON_OPTIONS");
   const beforeTool = snapshot(root);
   const selected = call(root, ["tools", "call", "experience-guide", "--payload",
     JSON.stringify({ moment: "assessment", situation: "send acknowledgement before accepting delivery" })]).result;
@@ -241,6 +251,51 @@ test("native MCP CTA before planning and before handover names only the upcoming
   } });
   assert.equal(planned.result.isError ?? false, false, JSON.stringify(planned));
   assert.deepEqual(momentsOf(planned.result._meta?.cta), ["handover"]);
+  const shownStarted = await rpc("tools/call", { name: "arc_show", arguments: { arc: "arc-000001" } });
+  assert.equal(shownStarted.result.isError ?? false, false, JSON.stringify(shownStarted));
+  assert.deepEqual(momentsOf(shownStarted.result._meta?.cta), ["planning"],
+    "MCP arc_show offers planning again after the first plan in an open arc");
+  assert.equal(shownStarted.result.structuredContent?.loops?.[0]?.turns?.length, 1);
   child.stdin.end();
   assert.deepEqual(await exited, [0, null]);
+});
+
+test("arc show keeps pending returns first and does not suggest planning for a reached outcome", { timeout: 60000 }, t => {
+  const cwd = mkdtempSync(join(tmpdir(), "arc-show-state-"));
+  t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const call = (args: string[], full = false, status = 0) => {
+    const p = spawnSync(process.execPath, [entry, ...args, ...(full ? ["--full-output"] : []), "--json"], { cwd, encoding: "utf8" });
+    assert.equal(p.status, status, p.stdout + p.stderr);
+    return JSON.parse(p.stdout);
+  };
+  const momentsOf = (cta: { commands: { command: string }[] } | undefined) =>
+    (cta?.commands ?? []).flatMap(c => [...c.command.matchAll(/--moment ([a-z-]+)/g)].map(m => m[1]));
+  const arcId = "arc-000001";
+  call(["arc", "create", "--ideal", "Recipient reads report.", "--criteria",
+    JSON.stringify([{ id: "ISC-1", criterion: "Recipient reads report." }])]);
+  const prediction = { goal: "Recipient reads report", observation: "Initial", hypothesis: "H1",
+    alternative: "A1", intervention: "Read", falsifier: "Missing", checks: ["Recipient reads report."] };
+  call(["arc", "plan", arcId, "--question", "Did the recipient read it?", "--prediction", JSON.stringify(prediction)]);
+  const first = call(["arc", "assign", arcId, "--target", "report", "--revision", "rev1"]);
+  const pending = call(["arc", "show", arcId], true);
+  assert.ok(pending.meta.cta.commands[0].command.includes("arc observe"));
+  assert.ok(pending.meta.cta.commands[0].command.includes(first.address));
+  assert.deepEqual(momentsOf(pending.meta.cta), ["planning"]);
+  call(["arc", "plan", arcId, "--question", "Did the recipient read it?", "--prediction",
+    JSON.stringify({ ...prediction, hypothesis: "H2" })]);
+  const second = call(["arc", "assign", arcId, "--hypothesis", "H2", "--target", "report", "--revision", "rev2"]);
+  call(["arc", "observe", arcId, "--address", second.address, "--facts",
+    JSON.stringify([{ id: "check-0001", outcome: "PASS", observed: "Recipient read it.", evidence: "fixture:report" }])]);
+  const open = call(["arc", "show", arcId], true);
+  assert.deepEqual(momentsOf(open.meta.cta), ["planning"]);
+  call(["arc", "assess", arcId, "--judgement", JSON.stringify({
+    verdict: "reached", summary: "Recipient read the report on the second attempt.", evidence: [{ criterionId: "ISC-1" }],
+  })]);
+  const reached = call(["arc", "show", arcId], true);
+  assert.equal(reached.data.position.verdict, "reached");
+  assert.equal(reached.data.orientation.pendingReturns.length, 1);
+  assert.ok(reached.meta.cta.commands[0].command.includes("arc observe"));
+  assert.ok(reached.meta.cta.commands[0].command.includes(first.address));
+  assert.deepEqual(momentsOf(reached.meta.cta), [], "a reached outcome does not suggest planning");
+  assert.match(reached.meta.cta.description, /reached/i);
 });

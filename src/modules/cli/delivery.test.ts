@@ -36,8 +36,11 @@ test("checked-in example recomputes the original two-turn ledger", () => {
     row.assignmentSha256 = fixture.assignmentSha256;
     row.resultSha256 = fixture.resultSha256;
   }
-  // The old fixed fixture remains byte-identical. New ledger projections
-  // explicitly expose an unknown assessment, not a synthetic conclusion.
+  // The old fixed fixture remains byte-identical. The read-only planning CTA is
+  // a separate optional field, not part of the historical ledger.
+  assert.ok(actual.cta?.commands?.some((c: { command: string }) => /--moment planning/.test(c.command)));
+  delete actual.cta;
+  // New ledger projections explicitly expose an unknown assessment, not a synthetic conclusion.
   assert.equal(actual.position.verdict,"unknown");
   assert.equal(actual.orientation.verdict,"unknown");
   assert.equal(actual.orientation.lastAssessment,null);

@@ -84,7 +84,7 @@ test("return without ID separates selection, owner question, historical basis an
   }
   assert.ok((await rpc("initialize",{protocolVersion:"2025-11-25",capabilities:{},clientInfo:{name:"work-recovery",version:"1"}})).result);
   child.stdin.write(JSON.stringify({jsonrpc:"2.0",method:"notifications/initialized"})+"\n");
-  const mcp=async(name:string,args:unknown)=>{const r=await rpc("tools/call",{name,arguments:args});assert.equal(r.result?.isError??false,false,JSON.stringify(r));assert.ok(r.result);return JSON.parse(r.result.content[0].text)};
+  const mcp=async(name:string,args:unknown)=>{const r=await rpc("tools/call",{name,arguments:args});assert.equal(r.result?.isError??false,false,JSON.stringify(r));assert.ok(r.result);const data=r.result.structuredContent??JSON.parse(r.result.content[0].text);return r.result._meta?.cta?{...data,cta:r.result._meta.cta}:data};
   assert.deepEqual(await mcp("arc_list",{query:"subscriber"}),search);
   assert.deepEqual(await mcp("arc_show",{arc:a}),view);
   assert.deepEqual(snapshot(),before);

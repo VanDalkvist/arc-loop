@@ -231,7 +231,8 @@ test("a returning agent reads compact orientation from prepare without a keyword
   const mcp = async (name: string, args: unknown) => {
     const r = await rpc("tools/call", { name, arguments: args });
     assert.equal(r.result?.isError ?? false, false, JSON.stringify(r));
-    return JSON.parse(r.result.content[0].text);
+    const data = r.result.structuredContent ?? JSON.parse(r.result.content[0].text);
+    return r.result._meta?.cta ? { ...data, cta: r.result._meta.cta } : data;
   };
   assert.deepEqual(await mcp("prepare", {}), orientation);
   assert.deepEqual(await mcp("arc_show", { arc: a }), shown);

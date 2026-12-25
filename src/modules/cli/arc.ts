@@ -6,7 +6,7 @@ import type { createReviews } from "../review/index.ts";
 import { parse, recordSchema } from "../records/index.ts";
 import { operation, failure } from "./operation.ts";
 import type { ToolBinding } from "../project-tools/index.ts";
-import { selectedMeasurement, nextAfterPlan, nextAfterReceipt, momentGuidance } from "./guidance.ts";
+import { selectedMeasurement, nextAfterPlan, nextAfterReceipt, momentGuidance, type SuggestedAction } from "./guidance.ts";
 
 const text = z.string().regex(/\S/);
 const args = z.object({ arc: text.describe("Promise to work on, e.g. arc-000001") });
@@ -129,11 +129,27 @@ export function arcCommands(
           const reassessment = reviews.reassessment(c.args.arc);
           return reassessment ? { ...ledger, reassessment } : ledger;
         });
-        const beforePlanning = value.loops.every(loop => !loop.turns.length);
-        return beforePlanning ? c.ok(value, { cta: {
-          description: "Before fixing a question and prediction for this promise, read applicable lesson headings and conditions for planning. No lesson is applied and no work starts.",
-          commands: [momentGuidance("planning", "Before planning a question and prediction, read applicable experience.")],
-        } }) : value;
+        const reached = value.position.verdict === "reached";
+        const pending = value.orientation.pendingReturns.map(p => p.kind === "local"
+          ? { command: "arc check", args: { arc: c.args.arc }, options: { address: p.address },
+              description: `Continue pending local measurement ${p.address}; it resumes the saved assignment and runs nothing until invoked.` }
+          : { command: "arc observe", args: { arc: c.args.arc }, options: { address: p.address, facts: true },
+              description: `Deliver facts to pending external assignment ${p.address}; this suggestion submits nothing.` });
+        // Open arcs can always need another question or replanning, including
+        // after earlier turns. Keep pending returns first; never force planning
+        // on an ordinary read or on a reached outcome.
+        const commands: SuggestedAction[] = [...pending];
+        if (!reached) commands.push(momentGuidance("planning",
+          "If you are about to add a new question or replan in this open arc, read applicable experience."));
+        if (!commands.length) return value;
+        return c.ok(value, { cta: {
+          description: reached
+            ? "This promise is recorded as reached. Pending returns stay listed here if any remain; no further planning is suggested."
+            : pending.length
+              ? "Continue any pending return at its exact address first. If you are about to ask a new question or replan in this open arc, read applicable planning experience; suggestions are optional and start no work."
+              : "If you are about to ask a new question or replan in this open arc, read applicable planning experience; reading the arc does not require it and nothing starts.",
+          commands,
+        } });
       },
     })
     .command("create", {
