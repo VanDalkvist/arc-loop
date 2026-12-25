@@ -11,7 +11,7 @@
 В отдельном временном каталоге, в одной POSIX-оболочке:
 
 ```sh
-git clone --depth 1 --branch v0.30.0 https://github.com/VanDalkvist/arc-loop.git arc-loop-release
+git clone --depth 1 --branch v0.31.0 https://github.com/VanDalkvist/arc-loop.git arc-loop-release
 cd arc-loop-release
 git rev-parse HEAD
 ```
@@ -27,8 +27,8 @@ archive="$PWD/$(npm pack --silent)"
 
 ```sh
 mkdir -p vendor
-cp -n "$archive" vendor/arc-loop-0.30.0.tgz
-cmp "$archive" vendor/arc-loop-0.30.0.tgz && npm install --save-dev ./vendor/arc-loop-0.30.0.tgz
+cp -n "$archive" vendor/arc-loop-0.31.0.tgz
+cmp "$archive" vendor/arc-loop-0.31.0.tgz && npm install --save-dev ./vendor/arc-loop-0.31.0.tgz
 ```
 
 Только после успешной установки:
@@ -50,6 +50,8 @@ npm exec -- arc-loop arc show arc-000001 --json
 ```
 
 Вместо `report` подставьте фрагмент текста, вместо `arc-000001` — адрес из списка. В пустом проекте сначала создайте арку. Поиск буквальный: команда показывает все совпадения и не выбирает работу за вас. `arc show` возвращает и новые факты, и именно те наблюдения, на которых основана оценка.
+
+После паузы без ID и ключевого слова `prepare` без темы даёт краткую постраничную ориентацию `arcs`: обещание, критерии, последнюю оценку с проверенным основанием, факты вне неё, ожидаемый возврат с адресом и недостающими проверками и явный вопрос владельца. Границы выборки (`total`, `matched`, `shown`, `offset`, `nextOffset`, `status`) видны, у карточки и фактов есть точный источник `arc show`/файл записи. Ориентация ничего не пишет и не запускает обработчики; ноль буквальных совпадений не создаёт арку.
 
 ### Переоценка вклада · 0.30.0
 

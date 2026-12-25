@@ -2,6 +2,7 @@ import type { createVision } from "../vision/index.ts";
 import type { createMemory } from "../memory/index.ts";
 import type { ProjectTools, ToolBinding } from "../project-tools/index.ts";
 import type { Arc } from "../records/index.ts";
+import type { ArcWorkCard } from "../arc-outcome/index.ts";
 
 type VisionRead = ReturnType<typeof createVision>["show"];
 type MemoryRead = ReturnType<typeof createMemory>["list"];
@@ -30,7 +31,7 @@ function page<T>(all:readonly unknown[], selected:readonly T[], limit:number, of
     nextOffset,items,fullIndex };
 }
 
-export function createPrepare(projectDir: string, vision: VisionRead, memory: MemoryRead, catalog: CatalogRead, arcs: ArcIndex, registered: ReadonlyMap<string, ToolBinding>) {
+export function createPrepare(projectDir: string, vision: VisionRead, memory: MemoryRead, catalog: CatalogRead, arcs: ArcIndex, workCard: (arcId: string) => ArcWorkCard, registered: ReadonlyMap<string, ToolBinding>) {
   function inputAddress(t: ToolBinding) {
     const r=registered.get(t.id);
     const same=r?.package===t.package && r.version===t.version && r.revision===t.revision;
@@ -67,6 +68,21 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
       source:source("arc-loop memory list --query "+l.lessonId,"memory_list",{query:l.lessonId}),
       evidence:l.source
     })),limit,offset), source:source("arc-loop memory list","memory_list") };
+    const a=read(()=>arcs());
+    const arcsSection=a.status==="error"?{status:"error" as const,code:a.code,source:source("arc-loop arc list","arc_list")}:(()=>{
+      const all=a.value;
+      const matchedArcs=needle?all.filter(arc=>literal(arc.arcId,arc.idealState,
+        ...(arc.schemaVersion===4?arc.criteria.flatMap(c=>[c.id,c.criterion]):[]))):all;
+      const from=offset, to=Math.min(matchedArcs.length,offset+limit);
+      const built=from<to?read(()=>matchedArcs.slice(from,to).map(arc=>({...workCard(arc.arcId),reason}))):{status:"read" as const,value:[] as (ReturnType<typeof workCard>&{reason:typeof reason})[]};
+      if(built.status==="error")return {status:"error" as const,code:built.code,source:source("arc-loop arc list","arc_list")};
+      const items=built.value;
+      const remaining=matchedArcs.length-Math.min(matchedArcs.length,from+items.length);
+      const nextOffset=remaining>0?from+items.length:null;
+      const status=!all.length?"empty":!matchedArcs.length?"no_match":offset>0||remaining>0?"truncated":"ready";
+      return {status,total:all.length,matched:matchedArcs.length,shown:items.length,offset,remaining,nextOffset,items,
+        fullIndex:source("arc-loop arc list","arc_list")};
+    })();
     const c=read(()=>catalog());
     const tools=c.status==="error"?c:{...page(c.value.tools,c.value.tools.filter(t=>literal(t.id,t.package,t.purpose,t.role,t.execution)).map(t=>({
       id:t.id,package:t.package,version:t.version,revision:t.revision,role:t.role,execution:t.execution,purpose:t.purpose,reason,
@@ -89,9 +105,9 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
       return {...page(all,all.filter(x=>x.visionCriterionId===isc),limit,offset),unlinkedArcs:a.value.filter(arc=>arc.schemaVersion!==4||!arc.vision).length};
     })():{status:"not_requested"};
     return {project:projectDir,mode:needle||isc?"explicit_filter":"orientation",query:query?.trim()||null,isc:isc||null,
-      scope:"Read-only index. No inferred task, semantic relevance, tool execution, acceptance or authorization.",
+      scope:"Read-only index. Arcs list the promise, last assessment with verified basis, facts not cited by it, pending returns and explicit owner question; no inferred task, semantic ranking, handler execution, acceptance or authorization.",
       selection:"Agent chooses or rejects a candidate by its purpose and current work; refresh discovery before explicit invocation. MCP registration is the current command tree snapshot; reconnect for a changed binding.",
       page:{limit,offset,continuation:"Repeat prepare with same filters, limit and the section nextOffset; all sections use this offset."},
-      vision:visionSection,lessons,tools,contributions,actions:[fullIndex,source("arc-loop arc list --json","arc_list"),source("arc-loop memory list","memory_list")]};
+      vision:visionSection,arcs:arcsSection,lessons,tools,contributions,actions:[fullIndex,source("arc-loop arc list --json","arc_list"),source("arc-loop memory list","memory_list")]};
   };
 }

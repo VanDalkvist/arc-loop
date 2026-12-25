@@ -10,6 +10,90 @@ const directory = (arcId: string) => ["arcs", checkId("arc", arcId)];
 const runIdentity = (key: RunKey) => [key.arcId, key.loopId, key.turnId, key.runId].join("/");
 const assessments = (arcId: string) => [...directory(arcId), "assessments"];
 const fail = (reason: string): never => { throw Error(reason); };
+export type ArcOrientationSource = {
+  readonly cli: string;
+  readonly mcp: { readonly name: string; readonly arguments: Record<string, unknown> };
+};
+type FactDetail =
+  | { readonly outcome: "PASS" | "FAIL" | "INCONCLUSIVE"; readonly observed: string;
+      readonly evidence: string; readonly observedTruncated?: true }
+  | { readonly outcome: "BLOCKED" | "NOT_RUN"; readonly reason: string; readonly observedTruncated?: true };
+export type ArcBasisFact = FactDetail & {
+  readonly criterionId: string;
+  readonly loopId: string;
+  readonly turnId: string;
+  readonly runId: string;
+  readonly checkId: string;
+  readonly resultSha256: string;
+  readonly receipt: "VERIFIED" | "HISTORICAL";
+  readonly source: string;
+};
+export type ArcUnassessedFact = FactDetail & {
+  readonly loopId: string;
+  readonly turnId: string;
+  readonly runId: string;
+  readonly checkId: string;
+  readonly criterion: string | null;
+  readonly resultSha256: string;
+  readonly receipt: "VERIFIED" | "HISTORICAL";
+  readonly address: string;
+  readonly source: string;
+};
+export type ArcPendingReturn = {
+  readonly address: string;
+  readonly state: "AWAITING_RETURN" | "AWAITING_RESULT";
+  readonly kind: "local" | "external";
+  readonly target: string;
+  readonly revision: string;
+  readonly sample?: string;
+  readonly localCheck?: string;
+  readonly delivery?: string;
+  readonly missing: readonly { readonly id: string; readonly criterion: string }[];
+  readonly source: string;
+  readonly continueWith: ArcOrientationSource;
+};
+export type ArcOrientation = {
+  readonly verdict: "unknown" | "open" | "not_reached" | "reached";
+  readonly lastAssessment: null | {
+    readonly decisionId: string;
+    readonly verdict: "open" | "not_reached" | "reached";
+    readonly summary: string;
+    readonly basis: readonly ArcBasisFact[];
+    readonly source: ArcOrientationSource;
+  };
+  readonly unassessedFacts: readonly ArcUnassessedFact[];
+  readonly pendingReturns: readonly ArcPendingReturn[];
+  readonly ownerDecision: { readonly question: string; readonly reason: string } | null;
+  readonly nextRead: string;
+  readonly source: ArcOrientationSource;
+};
+export type ArcWorkCard = {
+  readonly arcId: string;
+  readonly idealState: string;
+  readonly criteria: readonly ArcCriterion[];
+  readonly vision?: { readonly version: string; readonly sha256: string;
+    readonly contributions: readonly { readonly arcCriterionId: string; readonly visionCriterionId: string }[] };
+  readonly questions: readonly { readonly loopId: string; readonly question: string }[];
+  readonly orientation: ArcOrientation;
+  readonly source: ArcOrientationSource;
+};
+const arcShowSource = (arcId: string): ArcOrientationSource =>
+  ({ cli: "arc-loop arc show " + arcId, mcp: { name: "arc_show", arguments: { arc: arcId } } });
+const runSource = (arcId: string, loopId: string, turnId: string, runId: string, file: string) =>
+  [".arc-loop", "arcs", arcId, "loops", loopId, "turns", turnId, "runs", runId, file].join("/");
+const short = (text: string, limit = 200) => text.length <= limit ? { text } : { text: text.slice(0, limit - 1) + "…", truncated: true as const };
+const factDetail = (observation: Observation): FactDetail => {
+  if ("observed" in observation) {
+    const observed = short(observation.observed);
+    return { outcome: observation.outcome, observed: observed.text, evidence: observation.evidence,
+      ...("truncated" in observed ? { observedTruncated: true as const } : {}) };
+  }
+  const reason = short(observation.reason);
+  return { outcome: observation.outcome, reason: reason.text,
+    ...("truncated" in reason ? { observedTruncated: true as const } : {}) };
+};
+const citationKey = (f: { loopId: string; turnId: string; runId: string; checkId: string; resultSha256: string }) =>
+  [f.loopId, f.turnId, f.runId, f.checkId, f.resultSha256].join("/");
 const unique = (ids: readonly string[], code: string) => {
   if (new Set(ids).size !== ids.length) fail(code);
 };
@@ -147,6 +231,94 @@ export function createArcOutcomes(
     return { position: { decisionId, verdict: record.verdict, summary: record.summary,
       evidence: record.evidence, ...("ownerDecision" in record ? { ownerDecision: record.ownerDecision } : {}) }, facts };
   }
+  function orientationFor(
+    arcId: string,
+    position: Position,
+    basisFacts: readonly VerifiedEvidence[],
+    history: ReturnType<Inquiry["ledger"]>,
+  ): ArcOrientation {
+    const basis: ArcBasisFact[] = basisFacts.map(({ reference, observation, state }) => ({
+      ...factDetail(observation),
+      criterionId: reference.criterionId,
+      loopId: reference.loopId,
+      turnId: reference.turnId,
+      runId: reference.runId,
+      checkId: reference.checkId,
+      resultSha256: reference.resultSha256,
+      receipt: state,
+      source: runSource(arcId, reference.loopId, reference.turnId, reference.runId, "observations.json"),
+    }));
+    const cited = new Set(position.evidence.map(citationKey));
+    const unassessedFacts: ArcUnassessedFact[] = [];
+    const pendingReturns: ArcPendingReturn[] = [];
+    for (const loop of history.loops) {
+      for (const turn of loop.turns) {
+        const criteria = new Map(turn.checks.map(c => [c.id, c.criterion]));
+        for (const run of turn.runs) {
+          if (!("status" in run)) {
+            const observed = new Set(Array.isArray(run.observations)
+              ? run.observations.map(o => o.id) : []);
+            const local = "localCheck" in run && run.localCheck !== undefined;
+            pendingReturns.push({
+              address: run.address,
+              state: run.state,
+              kind: local ? "local" : "external",
+              target: run.target,
+              revision: run.revision,
+              ...("sample" in run && run.sample ? { sample: run.sample } : {}),
+              ...("localCheck" in run && run.localCheck ? { localCheck: run.localCheck } : {}),
+              ...("delivery" in run && run.delivery ? { delivery: run.delivery } : {}),
+              missing: turn.checks.filter(c => !observed.has(c.id))
+                .map(c => ({ id: c.id, criterion: c.criterion })),
+              source: runSource(arcId, loop.loopId, turn.turnId, run.runId, "assignment.json"),
+              continueWith: local
+                ? { cli: `arc-loop arc check ${arcId} --address ${run.address}`,
+                    mcp: { name: "arc_check", arguments: { arc: arcId, address: run.address } } }
+                : { cli: `arc-loop arc observe ${arcId} --address ${run.address} --facts <JSON>`,
+                    mcp: { name: "arc_observe", arguments: { arc: arcId, address: run.address } } },
+            });
+            continue;
+          }
+          for (const observation of run.observations) {
+            const key = citationKey({ loopId: loop.loopId, turnId: turn.turnId, runId: run.runId,
+              checkId: observation.id, resultSha256: run.resultSha256 });
+            if (cited.has(key)) continue;
+            unassessedFacts.push({
+              ...factDetail(observation),
+              loopId: loop.loopId,
+              turnId: turn.turnId,
+              runId: run.runId,
+              checkId: observation.id,
+              criterion: criteria.get(observation.id) ?? null,
+              resultSha256: run.resultSha256,
+              receipt: run.state,
+              address: run.address,
+              source: runSource(arcId, loop.loopId, turn.turnId, run.runId, "observations.json"),
+            });
+          }
+        }
+      }
+    }
+    const verdict = position.verdict;
+    return {
+      verdict,
+      lastAssessment: decisionIdFor(position, verdict) ? {
+        decisionId: position.decisionId!,
+        verdict: verdict as "open" | "not_reached" | "reached",
+        summary: position.summary,
+        basis,
+        source: arcShowSource(arcId),
+      } : null,
+      unassessedFacts,
+      pendingReturns,
+      ownerDecision: position.ownerDecision ?? null,
+      nextRead: "arc show " + arcId,
+      source: arcShowSource(arcId),
+    };
+  }
+  function decisionIdFor(position: Position, verdict: Position["verdict"]) {
+    return position.decisionId !== undefined && verdict !== "unknown";
+  }
   function overview(arcId?: string, query?: string) {
     if (arcId !== undefined && query !== undefined) fail("AMBIGUOUS_WORK_SELECTOR");
     if (query !== undefined && !query.trim()) fail("EMPTY_WORK_QUERY");
@@ -164,11 +336,13 @@ export function createArcOutcomes(
       ];
       const matches = needle === undefined ? undefined : fields.filter(f => f.text.toLowerCase().includes(needle));
       if (matches && !matches.length) return [];
-      const { position } = positionFor(id, basis.criteria);
+      const { position, facts } = positionFor(id, basis.criteria);
+      const orientation = orientationFor(id, position, facts, inquiry.ledger({ arcId: id }));
       return [{
         arcId: id, idealState: arc.idealState, ...basis,
         ...(arc.schemaVersion === 4 && arc.vision ? { vision: arc.vision } : {}),
         position,
+        orientation,
         work: {
           started: questions.length > 0,
           questions: inquiry.trace({ arcId: id }),
@@ -187,7 +361,22 @@ export function createArcOutcomes(
     const arc = inquiry.arc({ arcId }), basis = criteriaFor(arc);
     const { position, facts } = positionFor(arcId, basis.criteria);
     const history = inquiry.ledger({ arcId });
-    return { ...history, ...basis, position, assessmentBasis: facts };
+    return { ...history, ...basis, position, assessmentBasis: facts,
+      orientation: orientationFor(arcId, position, facts, history) };
   }
-  return { assess, overview, ledger };
+  function card(arcId: string): ArcWorkCard {
+    const arc = inquiry.arc({ arcId }), basis = criteriaFor(arc);
+    const { position, facts } = positionFor(arcId, basis.criteria);
+    const history = inquiry.ledger({ arcId });
+    return {
+      arcId,
+      idealState: arc.idealState,
+      criteria: basis.criteria,
+      ...(arc.schemaVersion === 4 && arc.vision ? { vision: arc.vision } : {}),
+      questions: history.loops.map(l => ({ loopId: l.loopId, question: l.question })),
+      orientation: orientationFor(arcId, position, facts, history),
+      source: arcShowSource(arcId),
+    };
+  }
+  return { assess, overview, ledger, card };
 }

@@ -110,7 +110,7 @@ export function arcCommands(
       render,
     })
     .command("show", {
-      description: "Read the promise, questions, predictions, pending deliveries, facts, cited grounds and linked project criteria awaiting a conclusion.",
+      description: "Read the promise, questions, predictions, pending deliveries, the last assessment with its verified basis, facts not cited by it, cited grounds and linked project criteria awaiting a conclusion.",
       args,
       run: ({ args }) => operation(() => {
         const ledger = outcomes.ledger(args.arc);

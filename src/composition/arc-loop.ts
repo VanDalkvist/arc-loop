@@ -64,7 +64,7 @@ const ownerShell = oneShotShell && !agentDiscovery && !skillCommand && command !
 if (!skillCommand) {
   const registered = new Map<string, ToolBinding>();
   cli.command(createToolsCommands(projectTools, { owner: ownerShell, onRegistered: binding => registered.set(binding.id, binding) }));
-  cli.command(createPrepareCommand(createPrepare(process.cwd(),vision.show,memory.list,projectTools.catalog,()=>inquiry.arcIds().map(arcId=>inquiry.arc({arcId})),registered)));
+  cli.command(createPrepareCommand(createPrepare(process.cwd(),vision.show,memory.list,projectTools.catalog,()=>inquiry.arcIds().map(arcId=>inquiry.arc({arcId})),arcId=>arcOutcomes.card(arcId),registered)));
   cli.command(createVisionCommands(vision, reviews));
 }
 

@@ -39,10 +39,14 @@ test("checked-in example recomputes the original two-turn ledger", () => {
   // The old fixed fixture remains byte-identical. New ledger projections
   // explicitly expose an unknown assessment, not a synthetic conclusion.
   assert.equal(actual.position.verdict,"unknown");
+  assert.equal(actual.orientation.verdict,"unknown");
+  assert.equal(actual.orientation.lastAssessment,null);
+  assert.ok(actual.orientation.unassessedFacts.length > 0);
   assert.deepEqual(actual.assessmentBasis,[]);
   assert.equal(actual.criteriaOrigin.kind,"at-open");
   assert.ok(actual.criteria.length > 0);
   delete actual.position;
+  delete actual.orientation;
   delete actual.assessmentBasis;
   delete actual.criteriaOrigin;
   delete actual.criteria;

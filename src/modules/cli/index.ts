@@ -54,7 +54,7 @@ function renderOverview(value: unknown): string {
     "separately-bound-to-turn": "связаны с прежним витком", "not-recorded": "не зафиксированы",
   } as const;
   return data.arcs.map(arc => {
-    const { arcId, idealState, criteria, criteriaOrigin, vision, position, work, matches } = arc;
+    const { arcId, idealState, criteria, criteriaOrigin, vision, position, work, matches, orientation } = arc;
     const reassessment = (arc as typeof arc & { reassessment?: {
       pendingCriterionIds: string[]; openCriterionIds: string[]; authorityCriterionIds: string[];
     } }).reassessment;
@@ -69,6 +69,16 @@ function renderOverview(value: unknown): string {
     ...(criteria.length ? criteria.map(({ id, criterion }) => `    ${id}: ${criterion}`) : ["    Пока не заданы"]),
     `  Сейчас: ${labels[position.verdict]}${position.decisionId ? ` (${position.decisionId})` : ""}`,
     `    ${position.summary}`,
+    `  Последняя оценка: ${orientation.lastAssessment ? `${orientation.lastAssessment.decisionId} (${orientation.lastAssessment.verdict})` : "ещё не записана"}`,
+    `    Подтверждённое основание оценки: ${orientation.lastAssessment?.basis.length ?? 0}`,
+    `  Факты вне последней оценки: ${orientation.unassessedFacts.length}`,
+    ...orientation.unassessedFacts.map(f => `    ${f.loopId}/${f.turnId}/${f.runId} • ${f.checkId}: ${f.outcome}${"observed" in f ? ` — ${f.observed}${f.observedTruncated ? "…" : ""}` : ` — ${f.reason}${f.observedTruncated ? "…" : ""}`}`),
+    `  Ожидаемый возврат: ${orientation.pendingReturns.length}`,
+    ...orientation.pendingReturns.flatMap(p => [
+      `    ${p.address} • ${p.state}${p.delivery ? ` • ${p.delivery}` : ""}`,
+      `      Не хватает: ${p.missing.length ? p.missing.map(m => `${m.id}: ${m.criterion}`).join("; ") : "результата"}`,
+      `      Продолжить: ${p.continueWith.cli}`,
+    ]),
     `  Работу начали: ${work.started ? "да" : "нет"}`,
     ...(work.ownerDecision ? [`  Требуется решение владельца: ${work.ownerDecision.question} (${work.ownerDecision.reason})`] : ["  Необходимость решения владельца не установлена"]),
     ...(reassessment ? [
