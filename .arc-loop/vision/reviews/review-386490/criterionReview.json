@@ -1,0 +1,50 @@
+{
+  "arcId": "arc-000039",
+  "conditionSha256": "463cb56c963ab0ef41f530abcf8b4a30e85198158bf14561576ee9a1f75ca70e",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "commit 781c9a9f29dfdf58bac76abc9f7d767a2572ac30; src/tools/effect-quality/{contract.cjs,tools.json,package.json}; src/modules/evidence-delivery/index.ts; src/modules/project-tools/index.ts; src/skills/arc-loop/SKILL.md:30; src/modules/project-tools/measurement.test.ts; scripts/acceptance/measurement-contracts.mjs case 5; report /var/folders/jl/wlqvk7_17hv0_0mcd3pg0br00000gn/T/arc39-VgTfMZ/report.json",
+        "id": "check-0001",
+        "observed": "Правило интерпретации Effect, критерий и рецепт входа находятся у @arc-loop/effect-quality (contract.cjs + measurement в tools.json); в src/modules, src/composition, src/skills (кроме тестов и самого пакета-поставщика) grep по @arc-loop/effect-quality, effect-file-diagnostics, 'Effect diagnostics report no errors' и effect-file-no-errors даёт 0 строк; установленный сенсор @arc-loop/arch-boundary на a32efc0 (269c9bb) даёт review с 1 находкой, а на новом dist/modules/evidence-delivery/index.js из tgz 0.33.2 — pattern-not-found; 26 js-файлов ядра и SKILL.md проверены. Контракт обязан быть самодостаточным (без require/import/eval/new Function): подключение с require('./helper.cjs') отклонено PROVIDER_CONTRACT_NOT_SELF_CONTAINED.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "6cf9bad36b2926f0fdb2820ff9269d102e7408fb372342d5efce6ddac082ff82",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "commit 781c9a9f29dfdf58bac76abc9f7d767a2572ac30; diff b3681cc..781c9a9; scripts/acceptance/measurement-contracts.mjs cases 1,2,3,6,7,8,10; report /var/folders/jl/wlqvk7_17hv0_0mcd3pg0br00000gn/T/arc39-VgTfMZ/report.json (mtime 2026-12-25 16:38:24 MSK); /tmp/arc39-pack/arc-loop-0.33.2.tgz sha256 740d6f58edbcd815a731b83a0efb1099f6c2d14c936fd0b42306314c0fd65aaf; /tmp/arc39-pack/arc-loop-arch-boundary-0.2.2.tgz sha256 a871de21afec06805b4da0f1571ec873989b36003cbbf4e197002a0ecb7a4b91",
+        "id": "check-0002",
+        "observed": "Исходный замер выполнен 16:37–16:38 MSK до назначения run-000002 и сейчас разобран отдельно (не имитируется предварительное назначение); отчёт и архивы воспроизводимы. В чистом потребителе 0.33.2 через один arc check: Effect clean.ts → SATISFIED/PASS (contract effect-file-no-errors), floating.ts → FAILED/FAIL; независимый @arc-loop/arch-boundary boundary-clean.ts → SATISFIED/PASS (contract ap-020-file-boundary, другой fingerprint), boundary-bad.ts → FAILED/FAIL. Совместимая упаковка Effect 0.2.3 (package/README, те же tools.json и contract.cjs) на неизменном tgz ядра дала новый замер и сохранила старый receipt VERIFIED. Изменённый contract.cjs 0.2.4, переименованный пакет fork и смена выбранного экспорта strict/loose при одинаковых байтах модуля дали другой fingerprint и старый receipt CONTRACT_UNAVAILABLE; новые замеры VERIFIED. Независимый ревьюер нашёл в 0.33.0 дефект export selection, в 0.33.1 — транзитивный require helper; оба исправлены и подтверждены ревьюером на 781c9a9.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "6cf9bad36b2926f0fdb2820ff9269d102e7408fb372342d5efce6ddac082ff82",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "c5dd40c6127d8fbfa8db928bb577b72d64c62f959d93bea258344d5878125643",
+  "outcome": "authority",
+  "question": "Подтвердить ISC-50 по decision-000001 (0.33.2)? Мандат менять проектный зачёт не делегирован.",
+  "reason": "0.33.2 (781c9a9): правило Effect и рецепт вынесены в @arc-loop/effect-quality; ветвей Effect нет в ядре, composition и SKILL.md; второй договор @arc-loop/arch-boundary 0.2.2 проходит через тот же arc check; совместимая упаковка 0.2.3 сохраняет старый receipt VERIFIED без выпуска ядра; изменённый модуль, выбранный экспорт и имя пакета дают CONTRACT_UNAVAILABLE. Независимый неавтор нашёл два контрпримера (export selection, require helper), оба исправлены и проверены. Граница: гарантия для доверенных закреплённых договоров, не для произвольного злонамеренного кода.",
+  "reviewId": "review-386490",
+  "schemaVersion": 1,
+  "seenResults": [
+    "6cf9bad36b2926f0fdb2820ff9269d102e7408fb372342d5efce6ddac082ff82"
+  ],
+  "sequence": 19,
+  "visionBase": {
+    "sha256": "3c72b6f87b0d207f4e30d85c0054b4d656a24caa8154c235f2e0e484bd67b8d8",
+    "version": "vision-000009"
+  },
+  "visionCriterionId": "ISC-50"
+}

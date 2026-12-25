@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000039",
+  "conditionSha256": "cfb79ef3f08ef67e54ca78f96364b578855d69a49799e6b69a915ea554a8dda2",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "commit 781c9a9f29dfdf58bac76abc9f7d767a2572ac30; src/modules/evidence-delivery/index.ts; src/modules/evidence-delivery/evidence.test.ts; src/tools/effect-quality/contract.test.mjs; integrations/arch-boundary/contract.test.mjs; report case 4; независимая проверка handover-38-deepseek на 781c9a9: оба контрпримера closed, остаточный обход вне модели доверия",
+        "id": "check-0003",
+        "observed": "Ядро до interpret сверяет mapping/fingerprint/package/tool id, assignmentSha256, checkId, criterion, target, revision и before/after; для PASS/FAIL требует coverage.target === назначенной цели и coverage.revision === назначенной ревизии, иначе понижает до INCONCLUSIVE 'Measurement contract did not confirm coverage of the assigned target.'. Тесты: self-only PASS без coverage, coverage без revision, чужая цель, чужая ревизия → INCONCLUSIVE; чужое назначение → MEASUREMENT_ASSIGNMENT_MISMATCH; after=null/несовпадение → INCONCLUSIVE; неизвестный договор/идентичность → UNKNOWN_MEASUREMENT_CONTRACT; два сенсора с одним критерием → AMBIGUOUS_MEASUREMENT_CONTRACT; подмена outcome → MEASUREMENT_OBSERVATION_MISMATCH. Установленный Effect без плагина → INCOMPLETE/INCONCLUSIVE; контрактные тесты обоих поставщиков отвергают неполный охват и самопровозглашённый PASS. Предел: гарантия охвата внутри выбранного доверенного договора; злонамеренный обход песочницы (process.getBuiltinModule) вне модели доверия. Независимый ревьюер подтвердил закрытие конкретных контрпримеров.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "6cf9bad36b2926f0fdb2820ff9269d102e7408fb372342d5efce6ddac082ff82",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "c470928a0caab89eee350be8da6236b263afd8b0d81abf906080c1d584e4a772",
+  "outcome": "authority",
+  "question": "Подтвердить ISC-22 по decision-000001 (0.33.2)? Мандат менять проектный зачёт не делегирован.",
+  "reason": "Чужое назначение, несовпадение ревизии, неполный охват и неизвестный договор не дают PASS: ядро сверяет assignment/check/target/revision, identity и fingerprint; PASS/FAIL требуют coverage.target и coverage.revision, равные назначению; установленный Effect без плагина даёт INCOMPLETE/INCONCLUSIVE; контрактные тесты обоих поставщиков отвергают неполный охват и самопровозглашённый PASS. Предел: честность произвольного поставщика контрактом не доказывается.",
+  "reviewId": "review-816195",
+  "schemaVersion": 1,
+  "seenResults": [
+    "6cf9bad36b2926f0fdb2820ff9269d102e7408fb372342d5efce6ddac082ff82"
+  ],
+  "sequence": 20,
+  "visionBase": {
+    "sha256": "3c72b6f87b0d207f4e30d85c0054b4d656a24caa8154c235f2e0e484bd67b8d8",
+    "version": "vision-000009"
+  },
+  "visionCriterionId": "ISC-22"
+}

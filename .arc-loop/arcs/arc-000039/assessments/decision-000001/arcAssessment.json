@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000039",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000039",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "6cf9bad36b2926f0fdb2820ff9269d102e7408fb372342d5efce6ddac082ff82",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000039",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "6cf9bad36b2926f0fdb2820ff9269d102e7408fb372342d5efce6ddac082ff82",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000039",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "6cf9bad36b2926f0fdb2820ff9269d102e7408fb372342d5efce6ddac082ff82",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000039",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "6cf9bad36b2926f0fdb2820ff9269d102e7408fb372342d5efce6ddac082ff82",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "0.33.2 (781c9a9) выносит правило интерпретации и рецепт Effect в @arc-loop/effect-quality; в общем сценарии, ядре и SKILL.md нет ветвей по Effect, второй независимый договор @arc-loop/arch-boundary 0.2.2 проходит через тот же arc check. Fingerprint договора включает объявление, выбранные экспорты и байты самодостаточного модуля; совместимая упаковка 0.2.3 принимается без выпуска ядра, а изменённый модуль, экспорт или имя пакета дают старым квитанциям CONTRACT_UNAVAILABLE и не пересчитываются молча. Ядро независимо сверяет назначение, ревизию до/после, идентичность и coverage target/revision для PASS/FAIL; неполный охват даёт INCONCLUSIVE/INCOMPLETE. После disable/remove прежние факт и решение читаются без исполнения кода, а arc verify различает VERIFIED, HISTORICAL и CONTRACT_UNAVAILABLE. Независимый неавтор нашёл в 0.33.0 дефект выбора экспорта, в 0.33.1 — зависимость через require helper; оба контрпримера исправлены и подтверждены повторной проверкой на 781c9a9. Run 1 сохранён как историческое наблюдение 0.33.0; run 2 относится к архиву 0.33.2 (назначение на SHA-256 740d… после уже выполненного замера 16:37–16:38 MSK, не выдаётся за предварительное). Неблагоприятное: transport.test.ts при нагрузке дважды упирался в 60s, отдельно прошёл 30.3s. Предел ISC-3: два согласованных договора и проверка заявленного coverage не доказывают честность произвольного поставщика; злонамеренный обход песочницы process.getBuiltinModule вне модели доверенного локального кода.",
+  "verdict": "reached"
+}
