@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000038",
+  "conditionSha256": "0cd9a3f1a722b0e51f5fff6f3660adef0ebd22ecb3b9dd9e00f8820f528d1132",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "commit f9e465373c4052ae4c3655745c60da5f5786647c:src/modules/cli/returning-agent.test.ts; npm test 84/84",
+        "id": "check-0003",
+        "observed": "В том же проходе arc-000002 имеет verdict unknown и lastAssessment null; arc-000003 — явный ownerDecision с question/reason; arc-000004 — open без ownerDecision, pendingReturns и unassessedFacts, с summary о нужде в новом сопоставимом случае; arc-000005 — reached. Пустые резервации assessments/decision-000002 и loops/loop-000002 проигнорированы; ноль буквальных совпадений оставил 5 арок, arc-000006 не создан.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "c59bfee182645a71bb6cd9bf686bea1dbb6e0b917bc8b697930b1e11a634ac2a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "3583940b3b4fb5cadeef7cc683476a9b0a3aef176ac82358789c170b3ab83759",
+  "outcome": "confirm",
+  "reason": "Сопоставлены новая арка, ожидающий возврат и явная развилка владельца: ложной пометки о требуемом вмешательстве нет в JSON prepare/arc show и TTY-обзоре.",
+  "reviewId": "review-640277",
+  "schemaVersion": 1,
+  "seenResults": [
+    "c59bfee182645a71bb6cd9bf686bea1dbb6e0b917bc8b697930b1e11a634ac2a"
+  ],
+  "sequence": 9,
+  "verification": "check-0003 и повторная bash-проверка TTY: у новой арки arc-000001 и ожидающего возврата arc-000002 ownerDecision=null и вывод «Необходимость решения владельца не установлена»; «Требуется решение владельца» появилось только у arc-000003 с явным ownerDecision.",
+  "visionBase": {
+    "sha256": "3c72b6f87b0d207f4e30d85c0054b4d656a24caa8154c235f2e0e484bd67b8d8",
+    "version": "vision-000009"
+  },
+  "visionCriterionId": "ISC-31"
+}

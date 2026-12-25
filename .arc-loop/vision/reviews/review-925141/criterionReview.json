@@ -1,0 +1,37 @@
+{
+  "arcId": "arc-000038",
+  "conditionSha256": "f13c920bee34b657b2f4db07ba98d1adaa9024bae1804a19efd32cac9806cefd",
+  "continuation": "Дать холодному исполнителю такую арку без прошлой переписки и сверить выбранный предмет и неизменность истории измерений.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "commit f9e465373c4052ae4c3655745c60da5f5786647c:src/modules/cli/returning-agent.test.ts; npm test 84/84",
+        "id": "check-0002",
+        "observed": "Карточка arc-000001 в prepare показала lastAssessment decision-000001 с basis run-000001 PASS, unassessedFacts run-000002 FAIL с observed об пустом вложении, pendingReturns с address arc-000001/loop-000001/turn-000001/run-000003, state AWAITING_RETURN, missing check-0001 с текстом критерия и continueWith 'arc-loop arc observe arc-000001 --address ...'. arc show вернул тот же orientation и три прогона; снимок .arc-loop и число прогонов не изменились после чтения.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "c59bfee182645a71bb6cd9bf686bea1dbb6e0b917bc8b697930b1e11a634ac2a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "9db16d04d0992ee7a3bb9999ff29b14253655d9a7e1ba0b4d97f9cca710ac558",
+  "missing": "Наблюдение холодного преемника со ссылкой на арку с двумя вопросами, ожидающим возвратом и завершённым прогоном: выбран нужный незавершённый предмет, число измерений завершённого не выросло.",
+  "outcome": "open",
+  "reason": "check-0002 подтвердил наличие адреса и недостающей проверки ожидающего возврата и неизменность снимка при чтении; холодное продолжение сменившимся исполнителем ещё не наблюдалось.",
+  "reviewId": "review-925141",
+  "schemaVersion": 1,
+  "seenResults": [
+    "c59bfee182645a71bb6cd9bf686bea1dbb6e0b917bc8b697930b1e11a634ac2a"
+  ],
+  "sequence": 8,
+  "visionBase": {
+    "sha256": "3c72b6f87b0d207f4e30d85c0054b4d656a24caa8154c235f2e0e484bd67b8d8",
+    "version": "vision-000009"
+  },
+  "visionCriterionId": "ISC-18"
+}

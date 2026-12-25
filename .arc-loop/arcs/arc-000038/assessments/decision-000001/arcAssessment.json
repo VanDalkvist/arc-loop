@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000038",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000038",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "c59bfee182645a71bb6cd9bf686bea1dbb6e0b917bc8b697930b1e11a634ac2a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000038",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "c59bfee182645a71bb6cd9bf686bea1dbb6e0b917bc8b697930b1e11a634ac2a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000038",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "c59bfee182645a71bb6cd9bf686bea1dbb6e0b917bc8b697930b1e11a634ac2a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000038",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "c59bfee182645a71bb6cd9bf686bea1dbb6e0b917bc8b697930b1e11a634ac2a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "0.31.0: prepare без темы и ID даёт краткую постраничную ориентацию по всем аркам: обещание, критерии, последняя оценка с проверенным основанием, факты вне неё, ожидаемый возврат с адресом и недостающими проверками и явный вопрос владельца; та же проекция есть в arc show. Буквальный промах не выбирает работу и не создаёт арку, пустая резервация не становится фактом или оценкой, unknown/развилка/ожидание нового случая различаются, а чтение не пишет и не запускает обработчики. Проверено в чистом временном проекте, MCP и сборке 0.31.0; npm test 84/84.",
+  "verdict": "reached"
+}

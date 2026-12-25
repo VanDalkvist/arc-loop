@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000038",
+  "assignmentSha256": "3670189d7d9521eb30e1e1c56ea1e6914f3862d201ef8150e04f95fe609a39b2",
+  "checks": [
+    {
+      "evidence": "commit f9e465373c4052ae4c3655745c60da5f5786647c:src/modules/cli/returning-agent.test.ts; npm test 84/84",
+      "id": "check-0001",
+      "observed": "В чистом временном проекте (src/modules/cli/returning-agent.test.ts) prepare без темы вернул 5 карточек в устойчивом порядке arc-000001..arc-000005 с idealState, criteria, questions, последней оценкой и её проверенным основанием; буквальный prepare --query 'courier password reset notice' дал arcs.status=no_match, total=5, matched=0, а arc list --query — selection.kind=no-match. Ни одна карточка не отмечена как выбранная, последняя или единственная open; среди них reached, unknown и open.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "commit f9e465373c4052ae4c3655745c60da5f5786647c:src/modules/cli/returning-agent.test.ts; npm test 84/84",
+      "id": "check-0002",
+      "observed": "Карточка arc-000001 в prepare показала lastAssessment decision-000001 с basis run-000001 PASS, unassessedFacts run-000002 FAIL с observed об пустом вложении, pendingReturns с address arc-000001/loop-000001/turn-000001/run-000003, state AWAITING_RETURN, missing check-0001 с текстом критерия и continueWith 'arc-loop arc observe arc-000001 --address ...'. arc show вернул тот же orientation и три прогона; снимок .arc-loop и число прогонов не изменились после чтения.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "commit f9e465373c4052ae4c3655745c60da5f5786647c:src/modules/cli/returning-agent.test.ts; npm test 84/84",
+      "id": "check-0003",
+      "observed": "В том же проходе arc-000002 имеет verdict unknown и lastAssessment null; arc-000003 — явный ownerDecision с question/reason; arc-000004 — open без ownerDecision, pendingReturns и unassessedFacts, с summary о нужде в новом сопоставимом случае; arc-000005 — reached. Пустые резервации assessments/decision-000002 и loops/loop-000002 проигнорированы; ноль буквальных совпадений оставил 5 арок, arc-000006 не создан.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "commit f9e465373c4052ae4c3655745c60da5f5786647c:src/modules/cli/returning-agent.test.ts; npm test 84/84; node dist/composition/arc-loop.js prepare --limit 1 --json",
+      "id": "check-0004",
+      "observed": "Снимок всех файлов .arc-loop и arc-loop.tools.json до и после prepare, arc list, arc show и MCP prepare/arc_show совпал байт-в-байт; контрольный провайдер marker-sensor не был импортирован или вызван (маркер отсутствует). prepare --limit 2 --offset 1 вернул status=truncated, total=5, matched=5, shown=2, offset=1, remaining=2, nextOffset=3; карточки несут source cli 'arc-loop arc show <id>' и mcp arc_show, а источники basis/facts указывают на существующие observations.json и assignment.json. Сборка 0.31.0 отвечает prepare --limit 1 с той же границей.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
