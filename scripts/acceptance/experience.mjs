@@ -45,7 +45,8 @@ const snapshot = cwd => {
     : {};
 };
 
-const exe = install(project), exeOther = install(other);
+const exe = install(project);
+install(other);
 const installed = JSON.parse(readFileSync(join(project, "node_modules/arc-loop/package.json"), "utf8"));
 const version = spawnSync(exe, ["--version"], { cwd: project, env, encoding: "utf8" });
 assert.equal(version.status, 0, version.stderr);
@@ -227,7 +228,7 @@ checks["ISC-3"] = "guide opt-in; CLI/MCP candidates match memory; disable remove
 
 const report = {
   arc: "arc-000041", version: installed.version, archive: tgz, archiveSha256: hash(readFileSync(tgz)),
-  node: process.version, checks, root, project, other, exe: exeOther === undefined ? undefined : exe,
+  node: process.version, checks, root, project, other,
 };
 writeFileSync(join(root, "report.json"), JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify({ report: join(root, "report.json"), version: report.version, archiveSha256: report.archiveSha256, checks }, null, 2));
