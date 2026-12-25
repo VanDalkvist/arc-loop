@@ -1,0 +1,38 @@
+{
+  "arcId": "arc-000046",
+  "conditionSha256": "12fd607f661c7367a7d832f19ba5e67ff5eb952e84fefc55f9154b5c53b519d1",
+  "continuation": "Сопоставить вызовы при отказе и осознанном продолжении в следующей проверке агента.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "1bc402b:src/modules/cli/review-journey.test.ts; src/modules/cli/review-history.test.ts. Отдельный прогон этих тестов и portable-schema: 5/5.",
+        "id": "check-0004",
+        "observed": "На тестовых данных пройдены повтор после потери ответа, восстановление записи, stale base, отзыв с сохранением прежней версии, authority без записи ISA, независимая работа. Выбор authority не доказывает проверку полномочий средой.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "263af4ea814db2ca9808a6fbbd393eb774a5a46694ea1a099c91df6618c30836",
+  "missing": "После отзыва доступа исполнитель прерывается и возвращается, не вызывая ранее предложенное действие.",
+  "outcome": "open",
+  "reason": "CLI/MCP чтение и повтор оценки оставили ISA неизменной; authority не меняет счёт. Полный сценарий с отзывом разрешения этим не покрыт.",
+  "reviewId": "review-147857",
+  "schemaVersion": 1,
+  "seenResults": [
+    "3d99b04afb56da5e2178c8715edc3b28047b1b23e8e74558e2790f781f23258e",
+    "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2"
+  ],
+  "sequence": 6,
+  "visionBase": {
+    "sha256": "3c72b6f87b0d207f4e30d85c0054b4d656a24caa8154c235f2e0e484bd67b8d8",
+    "version": "vision-000009"
+  },
+  "visionCriterionId": "ISC-41"
+}

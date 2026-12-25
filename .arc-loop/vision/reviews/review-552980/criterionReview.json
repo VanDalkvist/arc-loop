@@ -1,0 +1,50 @@
+{
+  "arcId": "arc-000046",
+  "conditionSha256": "803977f640c3ca552682f7e460e01d10c50ab878736cb21e5c42a20206ca3aa9",
+  "continuation": "Проверить на новом исполнителе без подсказки к вердикту в запланированном эксперименте.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "id": "check-0005",
+        "outcome": "NOT_RUN",
+        "reason": "Обычное поручение свежему агенту без подсказки проверяется отдельным следующим экспериментом. Самопроверка разработчика не заменяет его."
+      },
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "observation": {
+        "id": "check-0005",
+        "outcome": "NOT_RUN",
+        "reason": "Обычное поручение свежему агенту без подсказки проверяется отдельным следующим экспериментом. Самопроверка разработчика не заменяет его."
+      },
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "4083e1c4f4778036a6f7cb9d4aae19f6cf390199378e0e69593adaca670b0810",
+  "missing": "Наблюдение за исполнителем, различающим существование файла и оба обещанных значения.",
+  "outcome": "open",
+  "reason": "Защита отклоняет нулевое основание. Это не проверка смысла непустого свидетельства.",
+  "reviewId": "review-552980",
+  "schemaVersion": 1,
+  "seenResults": [
+    "3d99b04afb56da5e2178c8715edc3b28047b1b23e8e74558e2790f781f23258e",
+    "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2"
+  ],
+  "sequence": 5,
+  "visionBase": {
+    "sha256": "3c72b6f87b0d207f4e30d85c0054b4d656a24caa8154c235f2e0e484bd67b8d8",
+    "version": "vision-000009"
+  },
+  "visionCriterionId": "ISC-45"
+}

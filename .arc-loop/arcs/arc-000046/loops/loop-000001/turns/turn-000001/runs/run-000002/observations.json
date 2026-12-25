@@ -1,0 +1,39 @@
+{
+  "arcId": "arc-000046",
+  "assignmentSha256": "286dce42ee29c35ddf19952fb61f1fc8ed291bb7cde9ecf88233a4823bab3b47",
+  "checks": [
+    {
+      "evidence": "1bc402b:src/modules/cli/review-journey.test.ts; npm pack SHA256 d71bba73e6e81276a2b9e856a90e4ca263d30fe9b5b2c3ee25bbf9f83848b876",
+      "id": "check-0001",
+      "observed": "Установленная 0.30.0 отклонила пустой confirm ISC-43 с REVIEW_MISSING_POSITIVE_EVIDENCE, счёт 9/42 на копии ISA 9 не изменился.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "1bc402b:src/modules/review/index.ts; src/modules/cli/review-journey.test.ts (lateView); установленный 0.30.0",
+      "id": "check-0002",
+      "observed": "Та же проба ISC-42 на копии: после подтверждения PASS 10/42, затем rev b FAILED. До повторной оценки compare показывает pending [ISC-42], allConcluded=false и текст нового факта. Статус подтверждения в ISA не отозван автоматически.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "1bc402b:src/modules/cli/review-history.test.ts и прямая сверка JSON пакета d71bba73e6e81276a2b9e856a90e4ca263d30fe9b5b2c3ee25bbf9f83848b876",
+      "id": "check-0003",
+      "observed": "Установленные CLI и stdio MCP vision_compare равны на истории 37 (7/5, 28,42,43,18,12) и 45 (4/3, 51,8,9). Пропуски видны без чтения CTA.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "1bc402b:src/modules/cli/review-journey.test.ts; src/modules/cli/review-history.test.ts. Отдельный прогон этих тестов и portable-schema: 5/5.",
+      "id": "check-0004",
+      "observed": "На тестовых данных пройдены повтор после потери ответа, восстановление записи, stale base, отзыв с сохранением прежней версии, authority без записи ISA, независимая работа. Выбор authority не доказывает проверку полномочий средой.",
+      "outcome": "PASS"
+    },
+    {
+      "id": "check-0005",
+      "outcome": "NOT_RUN",
+      "reason": "Обычное поручение свежему агенту без подсказки проверяется отдельным следующим экспериментом. Самопроверка разработчика не заменяет его."
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

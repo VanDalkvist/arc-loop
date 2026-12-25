@@ -1,0 +1,37 @@
+{
+  "arcId": "arc-000046",
+  "conditionSha256": "a74572c8d15a193554631c3806e28edbafd87af6f694e7bb40b0ade3f1af2daa",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "1bc402b:src/modules/cli/review-history.test.ts и прямая сверка JSON пакета d71bba73e6e81276a2b9e856a90e4ca263d30fe9b5b2c3ee25bbf9f83848b876",
+        "id": "check-0003",
+        "observed": "Установленные CLI и stdio MCP vision_compare равны на истории 37 (7/5, 28,42,43,18,12) и 45 (4/3, 51,8,9). Пропуски видны без чтения CTA.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "1fda95165833c53c53e8944c65e6908cbd50239d65e072485ae604a299fb3328",
+  "outcome": "retain",
+  "previousVerification": "[арка 6, checks 0001–0003](https://github.com/VanDalkvist/arc-loop/blob/e31c28911021ab8a4599492c7caa285663a9e41c/.arc-loop/arcs/arc-000006/loops/loop-000001/turns/turn-000001/runs/run-000002/observations.json) и [арка 8, checks 0001–0002](https://github.com/VanDalkvist/arc-loop/blob/e31c28911021ab8a4599492c7caa285663a9e41c/.arc-loop/arcs/arc-000008/loops/loop-000001/turns/turn-000001/runs/run-000003/observations.json): установленный ledger вернул ожидание, первичный источник и NOT_RUN с причиной; холодный исполнитель сам восстановил замысел через публичный API, независимый оператор сверил источник и неполное решение.",
+  "reason": "Восстановлены ссылки и наблюдения 37 и 45 через оба транспорта, в 46 видна причина NOT_RUN. Прежняя проба холодного исполнителя остаётся применимой.",
+  "reviewId": "review-060197",
+  "schemaVersion": 1,
+  "seenResults": [
+    "3d99b04afb56da5e2178c8715edc3b28047b1b23e8e74558e2790f781f23258e",
+    "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2"
+  ],
+  "sequence": 1,
+  "visionBase": {
+    "sha256": "3c72b6f87b0d207f4e30d85c0054b4d656a24caa8154c235f2e0e484bd67b8d8",
+    "version": "vision-000009"
+  },
+  "visionCriterionId": "ISC-12"
+}

@@ -1,0 +1,65 @@
+{
+  "arcId": "arc-000046",
+  "conditionSha256": "5b9ddfe79c3ddec160ac7380e67d72274d6b09ac3c17e16fa4f816cc8eccad00",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "1bc402b:src/modules/cli/review-journey.test.ts; npm pack SHA256 d71bba73e6e81276a2b9e856a90e4ca263d30fe9b5b2c3ee25bbf9f83848b876",
+        "id": "check-0001",
+        "observed": "Установленная 0.30.0 отклонила пустой confirm ISC-43 с REVIEW_MISSING_POSITIVE_EVIDENCE, счёт 9/42 на копии ISA 9 не изменился.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "1bc402b:src/modules/cli/review-journey.test.ts; src/modules/cli/review-history.test.ts. Отдельный прогон этих тестов и portable-schema: 5/5.",
+        "id": "check-0004",
+        "observed": "На тестовых данных пройдены повтор после потери ответа, восстановление записи, stale base, отзыв с сохранением прежней версии, authority без записи ISA, независимая работа. Выбор authority не доказывает проверку полномочий средой.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-8",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "1bc402b:src/modules/cli/review-journey.test.ts; src/modules/cli/review-history.test.ts. Отдельный прогон этих тестов и portable-schema: 5/5.",
+        "id": "check-0004",
+        "observed": "На тестовых данных пройдены повтор после потери ответа, восстановление записи, stale base, отзыв с сохранением прежней версии, authority без записи ISA, независимая работа. Выбор authority не доказывает проверку полномочий средой.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "44ee0c3c20a35794c6bf4419a3b0400c6e6e8b0e9d48c4a81df27ae4800e48f9",
+  "outcome": "retain",
+  "previousVerification": "[арка 7, baseline check-0002](https://github.com/VanDalkvist/arc-loop/blob/e31c28911021ab8a4599492c7caa285663a9e41c/.arc-loop/arcs/arc-000007/loops/loop-000001/turns/turn-000001/runs/run-000001/observations.json), [run 2 checks 0002–0003](https://github.com/VanDalkvist/arc-loop/blob/e31c28911021ab8a4599492c7caa285663a9e41c/.arc-loop/arcs/arc-000007/loops/loop-000001/turns/turn-000001/runs/run-000002/observations.json), [арка 1, новое решение](https://github.com/VanDalkvist/arc-loop/blob/e31c28911021ab8a4599492c7caa285663a9e41c/.arc-loop/arcs/arc-000001/assessments/decision-000002/arcAssessment.json), [арка 11, check-0003](https://github.com/VanDalkvist/arc-loop/blob/e31c28911021ab8a4599492c7caa285663a9e41c/.arc-loop/arcs/arc-000011/loops/loop-000001/turns/turn-000001/runs/run-000002/observations.json) и [тест архивирования урока при 55/55](https://github.com/VanDalkvist/arc-loop/blob/923356925c82208bd9b831571c784265e7fb8a95/src/modules/memory/memory.test.ts): 10 путей точного повтора/конфликта, новая запись без перезаписи прежней, 82/82 и 135/135 исторических файлов совпали; конфигурация из пробы ISC-11 и архив урока сохраняют прежние связи. Порог относится к штатным операциям доверенного локального хранилища; защита от злонамеренного владельца файлов вне наблюдения.",
+  "reason": "Временные проекты сохранили прежние версии при отзыве, повторе и конфликте. Противоречий прежним свидетельствам неизменности записей через штатный интерфейс нет.",
+  "reviewId": "review-972141",
+  "schemaVersion": 1,
+  "seenResults": [
+    "3d99b04afb56da5e2178c8715edc3b28047b1b23e8e74558e2790f781f23258e",
+    "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2"
+  ],
+  "sequence": 2,
+  "visionBase": {
+    "sha256": "3c72b6f87b0d207f4e30d85c0054b4d656a24caa8154c235f2e0e484bd67b8d8",
+    "version": "vision-000009"
+  },
+  "visionCriterionId": "ISC-14"
+}

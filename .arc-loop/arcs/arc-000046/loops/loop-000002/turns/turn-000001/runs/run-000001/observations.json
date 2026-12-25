@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000046",
+  "assignmentSha256": "6aa7a731f2f7b43814fd1858d170443a84d6324fe3adc087eb4594e53e8d0abf",
+  "checks": [
+    {
+      "evidence": "4a77d0d:scripts/arc-ready.mjs; проверены exit 1 для каждого случая до интеграции скрипта",
+      "id": "check-0001",
+      "observed": "При изменениях в package.json и scripts отказ npm run check без номера; ready и check для 38 без плана отказали с arc plan; ready для 37 отклонил reached.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "4a77d0d:package.json и scripts/arc-ready.mjs; exit 0 для каждого вызова. npm scripts v12, Node 26.15.1.",
+      "id": "check-0002",
+      "observed": "ready и check текущей 46 с двумя планами в HEAD прошли при изменениях, чистый npm run check без номера прошёл после коммита. Это проверка наличия плана, не перехват редактора или доказательство применимости прогноза.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

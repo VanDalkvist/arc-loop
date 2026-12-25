@@ -1,0 +1,90 @@
+{
+  "arcId": "arc-000046",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0003",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0003",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0005",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0005",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0004",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0004",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000001",
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0002",
+      "criterionId": "ISC-7",
+      "loopId": "loop-000001",
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0004",
+      "criterionId": "ISC-8",
+      "loopId": "loop-000001",
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0001",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000001",
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "0.30.0: исправлены пустой зачёт и поступивший после сверки результат той же проверки. Установленные CLI и MCP показывают историю. Приёмка поведения ожидает обычного поручения без подсказок: самостоятельный разбор, измерение пробелов и решение в пределах мандата. Локальная проверка плана исследована отдельно.",
+  "verdict": "open"
+}
