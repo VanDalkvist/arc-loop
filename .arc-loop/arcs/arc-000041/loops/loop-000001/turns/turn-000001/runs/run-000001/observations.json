@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000041",
+  "assignmentSha256": "09c4a458f1491f4790da1d32c16aa2e61b96d481d2b0f70df14be2980650b2cb",
+  "checks": [
+    {
+      "evidence": "Независимое ревью контракта arc-000041 на 1fb1f81, передано 2026-12-26; воспроизводимый потребитель с 16 уроками.",
+      "id": "check-0001",
+      "observed": "Независимое ревью 1fb1f81: memory list --moment assessment --full возвращает только entries и теряет total/matched/omissions, скрывая потенциальные пропуски; readLessons({moment:\"\"}) молча снимает фильтр вместо отказа.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "Независимое ревью контракта arc-000041 на 1fb1f81, передано 2026-12-26.",
+      "id": "check-0002",
+      "observed": "Независимое ревью 1fb1f81: в потребителе с planning-only, handover-only, tool-choice+assessment и старым уроками CTA до решения о передаче предлагает prepare --moment tool-choice и исключает handover; до планирования нет своевременного указания на planning. Моментная помощь не попадает к нужному выбору.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "scripts/acceptance/experience.mjs; docs/research/2026-12-26/arc-41-verification.md; ревью 1fb1f81.",
+      "id": "check-0003",
+      "observed": "Установленная приёмка 0.35.0: отключение experience-guide убирает действие (CLI COMMAND_NOT_FOUND, prepare no_match, старый MCP leaf TOOL_NOT_ACTIVE), план с lessonRefs и memory show/list читаются, enable возвращает одно соединение и 17 уроков, второй проект пуст. Независимое ревью не нашло дефекта в этой части.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "Парная проба на архиве aab868a9; docs/research/2026-12-26/arc-41-verification.md.",
+      "id": "check-0004",
+      "observed": "Холодная пара на 0.35.0: A после prepare открыл lesson-000016 и отказал в приёмке до чтения получателем; B указал ложный appliesWhen/наступивший reconsiderWhen и принял по уже данному чтению. Контрольная проба, не ISC-5 и не спонтанная инициатива; прямой вызов experience-guide не требовался.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-26/arc-41-verification.md; независимое ревью 1fb1f81.",
+      "id": "check-0005",
+      "observed": "Полный npm test 96/96, установленные experience.mjs, measurement-contracts 10/10, actions и effect-recovery прошли; однако независимое ревью 1fb1f81 нашло два воспроизводимых пробела, поэтому кандидат 0.35.0 не засчитан полностью и контроль поставки не закрыт до исправления.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
