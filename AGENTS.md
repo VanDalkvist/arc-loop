@@ -2,7 +2,7 @@
 
 **Before planning, editing or reviewing**, read the root [Projects Home / AGENTS.md](https://github.com/VanDalkvist/projects-home/blob/main/AGENTS.md) (`~/Projects/AGENTS.md` locally) and its mandatory development policies, including on standalone hosts.
 
-For an existing arc, read [the skill](src/skills/arc-loop/SKILL.md) and use `arc show` to find its work. Before the first product edit, reuse an applicable turn or record `arc plan` with a falsifier and relevant lessons. An `arc.json` alone is only a promise. Record what you measured with `arc observe` or `arc check` before handing work back. These local writes do not require permission to change the project ISA.
+For an existing arc, read [the skill](src/skills/arc-loop/SKILL.md) and use `arc show` to find its work. Before the first product edit, reuse an applicable turn or record `arc plan` with a falsifier and relevant lessons. Commit the plan separately, then run `npm run ready -- <number>` before editing and `npm run check -- <number>` on the change. A clean baseline needs no number. Use the installed `.agent-tools/node_modules/.bin/arc-loop` here when available. An `arc.json` alone is only a promise. Record what you measured with `arc observe` or `arc check` before handing work back. These local writes do not require permission to change the project ISA.
 
 Start with the [ISA 9 ownership and sequencing map for 37–45](docs/research/2026-12-25/README.md); for earlier work use the [prior index](docs/research/2026-12-24/README.md). Read both the current ISA and the pinned version. The original promise governs acceptance; the index is context, not extra criteria.
 

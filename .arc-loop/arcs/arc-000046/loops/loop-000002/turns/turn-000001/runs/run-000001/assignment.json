@@ -1,0 +1,23 @@
+{
+  "arcId": "arc-000046",
+  "checks": [
+    {
+      "criterion": "Без плана и без явной работы при изменении продукта — отказ с указанием действия; закрытая арка не открывает проход",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Выбранная работа с планом в HEAD проходит, чистое дерево без выбора проходит без записи",
+      "id": "check-0002"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "52bee17b967966f765dd44672d2bc965b2d7bc8c306bbe57c1127d4d7bee01af"
+  },
+  "loopId": "loop-000002",
+  "planSha256": "fcc0e17dbdd0f679a4c93cb6b07433ddfb16edbe307c2685dd761960c5d28219",
+  "revision": "d826c456350a5c2670a5a69c554efc5f7a30d064",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "repo-check",
+  "turnId": "turn-000001"
+}

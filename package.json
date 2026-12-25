@@ -8,8 +8,9 @@
   },
   "scripts": {
     "arc-loop": "node src/composition/arc-loop.ts",
-    "check": "tsc --noEmit",
-    "test": "node --test src/modules/*/*.test.ts src/tools/*/*.test.mjs",
+    "ready": "node scripts/arc-ready.mjs",
+    "check": "tsc --noEmit && node scripts/arc-ready.mjs --check",
+    "test": "node --test --test-concurrency=3 src/modules/*/*.test.ts src/tools/*/*.test.mjs",
     "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && node scripts/emit-record-schema.mjs dist && tsc -p src/modules/tool-sdk/tsconfig.types.json --outDir dist/modules/tool-sdk && node scripts/emit-tool-manifest.mjs dist && node scripts/emit-instrument-input.mjs",
     "prepare": "npm run build",
     "schema:records": "node scripts/emit-record-schema.mjs src",
