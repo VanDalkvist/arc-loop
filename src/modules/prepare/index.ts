@@ -1,6 +1,7 @@
 import type { createVision } from "../vision/index.ts";
 import type { createMemory } from "../memory/index.ts";
-import type { ProjectTools, ToolBinding } from "../project-tools/index.ts";
+import type {ProjectTools,ToolBinding} from "../project-tools/index.ts";
+import {measurementIdentity,measurementAddress} from "../records/index.ts";
 import type { Arc } from "../records/index.ts";
 import type { ArcWorkCard } from "../arc-outcome/index.ts";
 
@@ -92,9 +93,9 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
       id:t.id,package:t.package,version:t.version,revision:t.revision,role:t.role,execution:t.execution,purpose:t.purpose,
       reason:{kind:needle&&!allTools?"literal":toolRole?"role":"explicit_catalog",...(needle&&!allTools?{query:query!.trim()}:{}),...(toolRole?{role:toolRole}:{})},
       ...(t.measurement ? { measurement: t.measurement,
-        ifSelected:{cli:"arc-loop arc plan <arc> --sensor "+t.id+" --question <question> --prediction <prediction-without-checks>",
-          mcp:{name:"arc_plan",arguments:{sensor:t.id}},
-          description:"If this measurement answers your question, select the sensor and provide your own prediction without checks. The host supplies its declared condition."} } : {}),
+        ifSelected:{cli:"arc-loop arc plan <arc> --sensor "+measurementAddress(measurementIdentity(t)!)+" --question <question> --prediction <prediction-without-checks>",
+          mcp:{name:"arc_plan",arguments:{sensor:measurementAddress(measurementIdentity(t)!)}},
+          description:"If this measurement answers your question, select the sensor and provide your own prediction without checks. The host supplies its declared condition and freezes the exact selected contract."} } : {}),
       judgement:t.execution==="inferential" ? "Agent interprets the returned help; not acceptance or authorization." :
         t.role==="gate" ? "Only the provider's declared claim is checked; never authorizes other work." :
           "Interpret the measured fact and its coverage; not acceptance or authorization.",

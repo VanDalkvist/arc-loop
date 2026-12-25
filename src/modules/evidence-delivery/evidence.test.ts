@@ -130,6 +130,12 @@ test("one common path captures, delivers and verifies two independent measuremen
   const changed = { ...receiptA, after: "d".repeat(64) };
   assert.equal(mappedObservation(firstA.assignment, changed, contracts.get("tool-a")!).outcome, "INCONCLUSIVE");
 
+  // A valid receipt from another contract cannot satisfy an explicitly chosen
+  // measurement even if its own criterion and assignment digest are valid.
+  const bound={...firstA.assignment,checks:[{...firstA.assignment.checks[0]!,measurementContract:{tool:{id:"tool-b",package:"pkg-b"},contract:"contract-tool-b",fingerprint:printing[1]!}}]};
+  const foreign={...receiptA,assignmentSha256:digest(bound)};
+  assert.throws(()=>mappedObservation(bound,foreign,contracts.get("tool-a")!),/NO_EXPLICIT_MEASUREMENT_MAPPING/);
+
   // A compatible packaging change keeps the same contract fingerprint and identity: the old fact still verifies.
   available = [{ ...bindings[0]!, version: "1.2.4", revision: "3".repeat(64) }, bindings[1]!];
   assert.equal(q.readReceipt(ka).state, "VERIFIED");

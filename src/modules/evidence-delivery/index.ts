@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, realpathSync, statSync } from "node:fs";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import { Schema as S } from "effect";
-import { digest, bytes, type Assignment, type Observation, type Observations, type RunKey } from "../records/index.ts";
+import { digest, bytes, measurementIdentity, matchesMeasurementSelection, type Check, type Assignment, type Observation, type Observations, type RunKey } from "../records/index.ts";
 import type { MeasurementContract, ProjectTools, ToolBinding } from "../project-tools/index.ts";
 import { decodeMeasurement, type Measurement } from "./schema.ts";
 
@@ -26,8 +26,6 @@ export type MeasurementVerification =
 
 type ContractPort = Pick<ProjectTools, "available" | "contract">;
 type Resolved = { readonly binding: ToolBinding; readonly contract: MeasurementContract };
-// Exact expectation for a newly requested local measurement; history stays unchanged.
-export type MeasurementExpectation = {readonly id:string;readonly package:string;readonly version:string;readonly revision:string;readonly criterion:string};
 
 function interpret(contract: MeasurementContract, response: unknown,
   context: { target: string; revision: string }): { outcome: "PASS" | "FAIL" | "INCONCLUSIVE"; observed: string } {
@@ -60,7 +58,8 @@ export function mappedObservation(a: Assignment, input: unknown, contract: Measu
       receipt.tool.id !== contract.tool.id || receipt.tool.package !== contract.tool.package)
     return fail("UNKNOWN_MEASUREMENT_CONTRACT");
   const c = a.checks.find(x => x.id === receipt.checkId);
-  if (!c || c.criterion !== contract.criterion) return fail("NO_EXPLICIT_MEASUREMENT_MAPPING");
+  if (!c || c.criterion !== contract.criterion || (c.measurementContract && !matchesMeasurementSelection(c.measurementContract,receipt)))
+    return fail("NO_EXPLICIT_MEASUREMENT_MAPPING");
   if (receipt.assignmentSha256 !== digest(a) || receipt.target !== a.target ||
       receipt.revision !== a.revision || receipt.before !== a.revision)
     return fail("MEASUREMENT_ASSIGNMENT_MISMATCH");
@@ -102,21 +101,20 @@ function fileRevision(projectDir: string, target: string) {
 
 export function createEvidenceDelivery(projectDir: string, tools: ContractPort & Pick<ProjectTools, "invoke">,
   readAssignment: (k: RunKey, expect: string) => Assignment, record: (o: unknown) => unknown) {
-  async function capture(k: RunKey, expect: string, checkId: string, claim?: () => void, expected?: MeasurementExpectation): Promise<Measurement> {
+  function selectBinding(check:Check):ToolBinding {
+    const matches=tools.available().filter(t=>t.role==="sensor"&&t.execution==="computational"&&t.measurement?.criterion===check.criterion&&
+      (!check.measurementContract||bytes(measurementIdentity(t))===bytes(check.measurementContract)));
+    if(matches.length!==1)return fail(matches.length?"AMBIGUOUS_MEASUREMENT_CONTRACT":"MEASUREMENT_TOOL_NOT_AVAILABLE");
+    return matches[0]!;
+  }
+  async function capture(k: RunKey, expect: string, checkId: string, claim?: () => void): Promise<Measurement> {
     const a = readAssignment(k, expect);
     const check = a.checks.find(c => c.id === checkId) ?? fail("NO_EXPLICIT_MEASUREMENT_MAPPING");
     const file = targetFile(projectDir, a.target);
     const sourceBytes = readFileSync(file);
     const before = createHash("sha256").update(sourceBytes).digest("hex");
     if (before !== a.revision) return fail("MEASUREMENT_REVISION_MISMATCH");
-    const matches = tools.available().filter(t => t.role === "sensor" && t.execution === "computational" &&
-      t.measurement?.criterion === check.criterion);
-    if (matches.length !== 1)
-      return fail(matches.length ? "AMBIGUOUS_MEASUREMENT_CONTRACT" : "MEASUREMENT_TOOL_NOT_AVAILABLE");
-    const binding = matches[0]!;
-    if (expected && (expected.id !== binding.id || expected.package !== binding.package || expected.revision !== binding.revision || expected.version !== binding.version))
-      return fail("MEASUREMENT_TOOL_MISMATCH: selected sensor differs from the active mapping");
-    const contract = tools.contract(binding);
+    const binding = selectBinding(check), contract = tools.contract(binding);
     const payload = contract.input({ target: a.target, revision: a.revision, source: sourceBytes.toString("utf8") });
     claim?.();
     const response = await tools.invoke(binding, payload);
@@ -156,6 +154,8 @@ export function createEvidenceDelivery(projectDir: string, tools: ContractPort &
     const unavailable: string[] = [];
     for (const check of o.checks) {
       if (!("measurement" in check) || check.measurement === undefined) continue;
+      const selected=a.checks.find(c=>c.id===check.id)?.measurementContract;
+      if(selected&&!matchesMeasurementSelection(selected,check.measurement))return fail("NO_EXPLICIT_MEASUREMENT_MAPPING");
       const resolved = resolveContract(tools, check.measurement);
       if (!resolved) { unavailable.push(check.id); continue; }
       if (bytes(check) !== bytes(mappedObservation(a, check.measurement, resolved.contract)))
@@ -163,5 +163,5 @@ export function createEvidenceDelivery(projectDir: string, tools: ContractPort &
     }
     return unavailable.length ? { state: "CONTRACT_UNAVAILABLE", checks: unavailable } : { state: "VERIFIED" };
   }
-  return { capture, deliver, verify, revision: (target: string) => fileRevision(projectDir, target) };
+  return { capture, deliver, verify, assertAvailable:(check:Check)=>{selectBinding(check);}, revision: (target: string) => fileRevision(projectDir, target) };
 }

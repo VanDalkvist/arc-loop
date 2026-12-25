@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
 import { Schema } from "effect";
 import { visit } from "jsonc-parser";
-import { idSchemas, recordSchemas, type Records, type IdKind, portableRecordSchema } from "./schema.ts";
+import { idSchemas, recordSchemas, type Records, type IdKind, type MeasurementSelection, portableRecordSchema } from "./schema.ts";
 
 export type {
-  ArcKey, LoopKey, TurnKey, RunKey, Arc, Loop, Check, Proposal, Plan,
+  ArcKey, LoopKey, TurnKey, RunKey, Arc, Loop, Check, MeasurementSelection, Proposal, Plan,
   Instrument, Assignment, Observation, Observations, Result, LessonSource, Lesson,
   Archive, Decision, ArcCriterion, ArcCriteria, ArcEvidence, ArcAssessment, CriterionReview, Records,
   Artifact, IdKind,
@@ -49,6 +49,18 @@ export function bytes(value: unknown): string {
 }
 export const digest = (value: unknown) =>
   createHash("sha256").update(bytes(value)).digest("hex");
+/** The already-declared contract identity, not a new provider key. */
+export const measurementAddress = (selection: MeasurementSelection) =>
+  [selection.tool.package,selection.tool.id,selection.fingerprint].join(":");
+/** Project a declared computational measurement into its domain identity. */
+export function measurementIdentity(binding:{id:string;package:string;role:string;execution:string;measurement?:{contract:string;fingerprint:string}}):MeasurementSelection|undefined {
+  const m=binding.measurement;
+  return binding.role==='sensor'&&binding.execution==='computational'&&m ?
+    {tool:{id:binding.id,package:binding.package},contract:m.contract,fingerprint:m.fingerprint}:undefined;
+}
+export function matchesMeasurementSelection(selection:MeasurementSelection, receipt:{tool:{id:string;package:string};mapping:string;contractSha256?:string}) {
+  return selection.tool.id===receipt.tool.id&&selection.tool.package===receipt.tool.package&&selection.contract===receipt.mapping&&selection.fingerprint===receipt.contractSha256;
+}
 export function parse(raw: Uint8Array): unknown {
   const text = new TextDecoder("utf-8", {
     fatal: true,

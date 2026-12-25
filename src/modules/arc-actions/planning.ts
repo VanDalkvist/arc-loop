@@ -1,4 +1,4 @@
-import { bytes, validate, type Proposal, type ArcCriterion } from "../records/index.ts";
+import { bytes, validate, measurementAddress, type MeasurementSelection, type Proposal, type ArcCriterion } from "../records/index.ts";
 import type { Inquiry } from "../inquiry/index.ts";
 import type { createVision } from "../vision/index.ts";
 
@@ -34,7 +34,7 @@ export function createPlanning(inquiry: Inquiry, current: ReturnType<typeof crea
     return inquiry.open(nextId("arc", ids.at(-1)), idealState, criteria, vision);
   }
 
-  function plan(arcId: string, question: string, prediction: Prediction) {
+  function plan(arcId: string, question: string, prediction: Prediction, selection?: MeasurementSelection) {
     const { loops } = inquiry.ledger({ arcId });
     const matches = loops.filter((l) => l.question === question);
     if (matches.length > 1) throw Error("AMBIGUOUS_QUESTION");
@@ -43,6 +43,7 @@ export function createPlanning(inquiry: Inquiry, current: ReturnType<typeof crea
     const checks = prediction.checks.map((criterion, i) => ({
       criterion,
       id: "check-" + String(i + 1).padStart(4, "0"),
+      ...(selection?{measurementContract:selection}:{}),
     }));
     const proposal = validate("proposal", {
       ...prediction,
@@ -61,5 +62,23 @@ export function createPlanning(inquiry: Inquiry, current: ReturnType<typeof crea
     if (!loop) inquiry.openLoop({ arcId, loopId }, question);
     return inquiry.propose(proposal).plan;
   }
-  return { create, plan };
+  function planSelected(arcId: string, question: string, draft: Omit<Prediction,"checks">, address: string,
+    resolve: () => {criterion:string;selection:MeasurementSelection}) {
+    // Retry an already frozen choice before consulting the mutable catalog.
+    // A changed binding deliberately selected from a fresh card has a new address.
+    const {loops}=inquiry.ledger({arcId});
+    const matches=loops.filter(l=>l.question===question);
+    if(matches.length>1)throw Error("AMBIGUOUS_QUESTION");
+    for(const turn of matches[0]?.turns??[]) {
+      const p=inquiry.plan({arcId,loopId:matches[0]!.loopId,turnId:turn.turnId});
+      const ref=p.checks.length===1?p.checks[0]!.measurementContract:undefined;
+      if(!ref||measurementAddress(ref)!==address)continue;
+      const {schemaVersion,arcId:_arc,loopId,turnId,loopSha256,checks,...prior}=p;
+      if(bytes(draft)===bytes(prior))return p;
+    }
+    const chosen=resolve();
+    if(measurementAddress(chosen.selection)!==address)throw Error("MEASUREMENT_SELECTION_MISMATCH");
+    return plan(arcId,question,{...draft,checks:[chosen.criterion]},chosen.selection);
+  }
+  return { create, plan, planSelected };
 }

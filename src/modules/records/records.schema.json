@@ -501,6 +501,39 @@
       "minLength": 5,
       "maxLength": 10
     },
+    "measurementSelection": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/text"
+            },
+            "package": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "id",
+            "package"
+          ],
+          "additionalProperties": false
+        },
+        "contract": {
+          "$ref": "#/$defs/text"
+        },
+        "fingerprint": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "tool",
+        "contract",
+        "fingerprint"
+      ],
+      "additionalProperties": false
+    },
     "checks": {
       "type": "array",
       "items": {
@@ -511,6 +544,9 @@
           },
           "criterion": {
             "$ref": "#/$defs/text"
+          },
+          "measurementContract": {
+            "$ref": "#/$defs/measurementSelection"
           }
         },
         "required": [

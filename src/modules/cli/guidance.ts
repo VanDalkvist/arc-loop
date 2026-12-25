@@ -1,4 +1,5 @@
-import type { ToolBinding } from "../project-tools/index.ts";
+import type {ToolBinding} from "../project-tools/index.ts";
+import {measurementIdentity,measurementAddress,type Plan} from "../records/index.ts";
 
 export type SuggestedAction = {
   command: string;
@@ -7,49 +8,36 @@ export type SuggestedAction = {
   description?: string;
 };
 
-// The agent chooses what is worth measuring. Carry the selected declaration
-// through the transport without asking it to retype a known contract.
-export function selectedMeasurement(available: () => readonly ToolBinding[], sensor: string) {
-  const bindings = available();
-  const selected = bindings.find(t => t.id === sensor && t.role === "sensor" &&
-    t.execution === "computational" && t.measurement);
-  if (!selected?.measurement) throw Error("MEASUREMENT_TOOL_NOT_AVAILABLE: refresh discovery and select an active computational measurement");
-  const criterion = selected.measurement.criterion;
-  if (bindings.filter(t => t.role === "sensor" && t.execution === "computational" &&
-    t.measurement?.criterion === criterion).length !== 1)
-    throw Error("AMBIGUOUS_MEASUREMENT_CONTRACT: the current measurement path requires one declared condition");
-  const {id,package:pkg,version,revision}=selected;
-  return { binding: selected, criterion, expectation:{id,package:pkg,version,revision,criterion} };
+// The agent chooses a sensor card. Its existing contract address is passed as
+// one supplied argument, rather than asking it to reconstruct the declaration.
+export function selectedMeasurement(available: () => readonly ToolBinding[], address: string) {
+  for(const binding of available()){
+    const selection=measurementIdentity(binding);
+    if(selection&&measurementAddress(selection)===address)
+      return {selection,criterion:binding.measurement!.criterion};
+  }
+  throw Error("MEASUREMENT_TOOL_NOT_AVAILABLE: refresh discovery and select an active measurement card by its offered address");
 }
 
-// A manual or historical plan may already declare the same single condition.
-// This is an optional hint, not a prerequisite for planning if discovery fails.
-export function matchingSensor(checks: readonly {criterion:string}[], available:()=>readonly ToolBinding[]) {
-  if(checks.length!==1)return undefined;
-  try{
-    const candidates=available().filter(t=>t.role==="sensor"&&t.execution==="computational"&&t.measurement?.criterion===checks[0]!.criterion);
-    return candidates.length===1?candidates[0]!.id:undefined;
-  }catch{return undefined;}
+export function nextAfterPlan(plan:Plan,available:()=>readonly ToolBinding[]):SuggestedAction[] {
+  const arc=plan.arcId,address=[arc,plan.loopId,plan.turnId].join("/");
+  const ref=plan.checks.length===1?plan.checks[0]!.measurementContract:undefined;
+  const discover={command:"prepare",options:{"tool-role":"sensor"},description:"Discover current candidates by purpose if another measurement is needed."};
+  if(ref){
+    try{
+      const current=selectedMeasurement(available,measurementAddress(ref));
+      if(current.criterion===plan.checks[0]!.criterion)return [{
+        command:"arc check",args:{arc},options:{plan:address,target:true},
+        description:"Measure the assigned file using the exact contract already selected in this plan. No additional sensor selection is needed.",
+      }];
+    }catch{ /* A historical retry remains readable, even without the old contract. */ }
+    return [{command:"arc show",args:{arc},description:"The selected measurement is not currently available; inspect the immutable plan. No measurement is suggested."},discover];
+  }
+  return [discover,{command:"arc assign",args:{arc},options:{plan:address,target:true,revision:true},
+    description:"If the fact requires external work or another method, assign the subject to this exact plan before handing it off."}];
 }
 
-// Incur formats CTA options as text; quote arbitrary domain strings.
-const quote = (s: string) => "'" + s.replaceAll("'", "'\\''") + "'";
-export function nextAfterPlan(arc: string, question: string, hypothesis: string, sensor?: string): SuggestedAction[] {
-  const focus = { question: quote(question), hypothesis: quote(hypothesis) };
-  return [
-    ...(sensor ? [{
-      command: "arc check", args: { arc }, options: { target: true, sensor, ...focus },
-      description: "If this selected measurement can distinguish the prediction, measure the project-relative file. The contract is already in the plan.",
-    }] : [{
-      command: "prepare", options: { "tool-role": "sensor" },
-      description: "If a sensor could obtain the missing fact, discover candidates by purpose; otherwise use a relevant primary source.",
-    }]),
-    { command: "arc assign", args: { arc }, options: { target: true, revision: true, ...focus },
-      description: "Alternative if the fact requires external work or a different method; assign the subject before handing it off." },
-  ];
-}
-
-export function nextAfterReceipt(arc: string): SuggestedAction[] {
-  return [{ command: "arc show", args: { arc },
-    description: "Read this promise, the actual facts and remaining gaps before judging sufficiency." }];
+export function nextAfterReceipt(arc:string):SuggestedAction[] {
+  return [{command:"arc show",args:{arc},
+    description:"Read this promise, the actual facts and remaining gaps before judging sufficiency."}];
 }

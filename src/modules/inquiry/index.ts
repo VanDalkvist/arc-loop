@@ -3,6 +3,7 @@ import {
   bytes,
   checkId,
   digest,
+  matchesMeasurementSelection,
   validate,
   type Arc,
   type Proposal,
@@ -162,6 +163,8 @@ export function createInquiry(
       bytes(a.checks) !== bytes(p.checks)
     )
       mismatch("ASSIGNMENT_MISMATCH");
+    if(a.checks.some(c=>c.measurementContract)&&(a.checks.length!==1||a.localCheck!==a.checks[0]!.id))
+      mismatch("SELECTED_MEASUREMENT_REQUIRES_LOCAL_CHECK");
     if (expect !== undefined && digest(a) !== expect)
       mismatch("ANCHOR_MISMATCH");
     if (store.optional(path,"dispatch")) {
@@ -169,7 +172,8 @@ export function createInquiry(
     }
     if (store.optional(path,"response")) {
       const m = store.read(path,"response").measurement;
-      if (!store.optional(path,"dispatch") || m.assignmentSha256 !== digest(a) || m.checkId !== a.localCheck) mismatch("RESPONSE_MISMATCH");
+      const selected=a.checks.find(c=>c.id===m.checkId)?.measurementContract;
+      if (!store.optional(path,"dispatch") || m.assignmentSha256 !== digest(a) || m.checkId !== a.localCheck || (selected&&!matchesMeasurementSelection(selected,m))) mismatch("RESPONSE_MISMATCH");
     }
     return a;
   }
@@ -206,6 +210,8 @@ export function createInquiry(
   function checkProposal(p: Proposal) {
     if (new Set(p.checks.map((c) => c.id)).size !== p.checks.length)
       mismatch("DUPLICATE_CHECK");
+    if(p.checks.some(c=>c.measurementContract)&&p.checks.length!==1)
+      mismatch("SELECTED_MEASUREMENT_REQUIRES_SINGLE_CHECK");
     for (const id of p.lessonRefs ?? []) readLesson(id);
   }
   function propose(input: unknown) {
@@ -220,6 +226,8 @@ export function createInquiry(
   function start(k: RunKey, target: string, revision: string, options: Pick<Assignment,"sample"|"localCheck"> = {}) {
     const p = plan(k),
       path = runPath(k);
+    if(p.checks.some(c=>c.measurementContract)&&(p.checks.length!==1||options.localCheck!==p.checks[0]!.id))
+      mismatch("SELECTED_MEASUREMENT_REQUIRES_LOCAL_CHECK");
     const a = validate("assignment", {
       ...key(k),
       planSha256: digest(p),

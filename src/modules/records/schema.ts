@@ -35,7 +35,12 @@ const schema3 = { schemaVersion: S.Literal(3) };
 const verificationSource = named("visionVerificationSource", S.Struct({
   kind: S.Literal("criterionReview"), reviewId, arcId, decisionId,
 }));
-const check = S.Struct({ id: checkId, criterion: text });
+// Present only when the executor explicitly chose a declared measurement.
+// A legacy/manual criterion does not infer a provider selection.
+const measurementSelection = named("measurementSelection", S.Struct({
+  tool: S.Struct({ id: text, package: text }), contract: text, fingerprint: digest,
+}));
+const check = S.Struct({ id: checkId, criterion: text, measurementContract: S.optionalKey(measurementSelection) });
 const checks = named("checks", many(check));
 const proposalFields = {
   ...schema2, ...turnKey, goal: text, observation: text, hypothesis: text,
@@ -189,6 +194,7 @@ export type RunKey = S.Struct.Type<typeof runKey>;
 export type Arc = Records["arc"];
 export type Loop = Records["loop"];
 export type Check = typeof check.Type;
+export type MeasurementSelection = typeof measurementSelection.Type;
 export type Proposal = Records["proposal"];
 export type Plan = Records["plan"];
 export type Instrument = typeof instrument.Type;
