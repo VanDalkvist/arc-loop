@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000041",
+  "assignmentSha256": "ffe36999fd8c43c4526e355e925dce7988003011dc0f52732e46080ec2393361",
+  "checks": [
+    {
+      "evidence": "Повторное независимое ревью 0.35.1; scripts/acceptance/experience.mjs на архиве 30b2be7d.",
+      "id": "check-0001",
+      "observed": "Повторное независимое ревью 0.35.1 подтвердило исправление --full, readLessons, отключения, изоляции и CLI/MCP моментов: memory list --full сохраняет total/matched/scope/omissions; пустой или неизвестный moment отвергается; readLessons-порт доступен только guide; disable/enable и второй проект без дублей и утечки; CTA planning/handover/deviation/assessment в CLI и MCP точечные. Граница вне TS-контракта: readLessons со строкой вместо объекта тихо показывает всё.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "Повторное независимое ревью 0.35.1 в потребителе с открытой аркой (2 loops, начатые витки); локальные логи не переносятся.",
+      "id": "check-0002",
+      "observed": "Повторное независимое ревью 0.35.1: в открытой арке с двумя loops и уже начатыми витками arc show не содержит planning ни в данных, ни в CTA (CLI и MCP): src/modules/cli/arc.ts:132 и experience-journey.test.ts:99-100 подавляют помощь после первого плана. prepare --moment planning даёт 13 кандидатов, но до нового вопроса или перепланирования на него ничего не указывает; после arc plan уже поздно (handover). ISC-2 не принят.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "scripts/acceptance/experience.mjs на архиве 30b2be7d; повторное независимое ревью 0.35.1.",
+      "id": "check-0003",
+      "observed": "Отключение подключаемого подбора убирает действия (CLI COMMAND_NOT_FOUND, prepare no_match, старый MCP leaf TOOL_NOT_ACTIVE), старый план с lessonRefs и memory show/list читаются, enable возвращает одно соединение, второй проект пуст; readLessons-порт ограничен guide-ролями, живая MCP-граница после disable/reconnect документирована.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-26/arc-41-verification.md; парная проба 0.35.0.",
+      "id": "check-0004",
+      "observed": "Граница: холодная пара сходного и ложнопохожего случаев выполнена на 0.35.0 (архив aab868a9), не на 0.35.1; она поддерживает контроль ISC-4 прежнего кандидата, но не ISC-5, не спонтанную инициативу и не причинность против варианта без урока.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-26/arc-41-verification.md; независимый повтор 0.35.1.",
+      "id": "check-0005",
+      "observed": "На 0.35.1 (4de7596, архив 30b2be7d): npm test 97/97 до коммита; установленный experience.mjs PASS (включая независимый прогон принимающего ISC-1–3), measurement-contracts 10/10, actions.mjs PASS (821 старый файл), effect-recovery.mjs PASS; однако повторное ревью нашло новый случай своевременности planning в открытой арке, поэтому кандидат не принят и контроль не закрыт.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}
