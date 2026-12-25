@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000040",
+  "assignmentSha256": "b9a829115cfaadc2cc7b4618406c1940dc20f1e76672108d002104d512f6d49a",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/18beac42dd2f5e0a713386608e3d9c2e5336b303/docs/research/2026-12-25/arc-40-cold-operator-evidence.md",
+      "id": "check-0001",
+      "observed": "Два холодных исполнителя на одинаковых установленных проектах независимо выбрали настоящий Effect, отвергли AP-020/релиз. 0.34.0 prepare без темы не раскрывает полный каталог (not_requested; 7 доступно), B сам запросил 4 сенсора по роли; установленный CLI/MCP guide/draft и release по явному поиску с основаниями, полный каталог отдельно. 1/1 floatingEffect до правки, 1/1 ноль ошибок после; оба отдельно не зачли 100 USD за требуемые 100 EUR. Первичные SHA цепочек пересчитаны.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/18beac42dd2f5e0a713386608e3d9c2e5336b303/docs/research/2026-12-25/arc-40-cold-operator-evidence.md ; независимый reviewer candidate 5f2e8f5ddfeac5fc3705db0e307d2ff2db11d92d (CLI и MCP), https://github.com/VanDalkvist/arc-loop/blob/5f2e8f5ddfeac5fc3705db0e307d2ff2db11d92d/src/modules/arc-actions/planning.ts#L37-L62 ; src/modules/arc-actions/index.ts#L32-L39",
+      "id": "check-0002",
+      "observed": "Cold B выбрал сенсор и передал собственный prediction без checks; программа включила точную декларацию, локальный диагноз и факт получателя различены. Однако независимый reviewer неавтор выявил P2: повтор того же argv arc plan с тем же коротким ID после смены текста договора создал turn-000002. Два валидных витка с одинаковыми вопросом/гипотезой и разными falsifier дали AMBIGUOUS_PLAN на обеих CTA check/assign. Значит ближайшее действие не адресует конкретный замороженный Plan. B добровольно копировал текст в ARC как локальное обещание, не в Plan; не подменять эти два явления.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "Независимый read-only review 5f2e8f5ddfeac5fc3705db0e307d2ff2db11d92d, CLI и MCP: https://github.com/VanDalkvist/arc-loop/blob/5f2e8f5ddfeac5fc3705db0e307d2ff2db11d92d/src/modules/cli/guidance.ts#L35-L47 ; https://github.com/VanDalkvist/arc-loop/blob/5f2e8f5ddfeac5fc3705db0e307d2ff2db11d92d/src/modules/cli/arc.ts#L193-L204",
+      "id": "check-0003",
+      "observed": "P1 независимого reviewer: selected provider-a/state-signal с объявленной строкой дал FAIL. После разрешённой владельцем замены на provider-b с тем же ID/criterion и другим contract stale CTA фактически вызвала B на новом Run и записала PASS (B +1). То же в уже открытой MCP-сессии: B показан reconnect_required для direct leaf, но старый generic arc_check запустил B. При отзыве без замены проверка отвергается; уже полученный response A защищён. Контрпример в окне выбора → первое измерение/новый sample, не в доставке исторического результата. Синтетические проверки отзыва/повтора из Run1 истинны, но не закрывают этот случай.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/18beac42dd2f5e0a713386608e3d9c2e5336b303/docs/research/2026-12-25/arc-40-cold-operator-evidence.md ; https://github.com/VanDalkvist/arc-loop/blob/5f2e8f5ddfeac5fc3705db0e307d2ff2db11d92d/src/modules/prepare/index.ts",
+      "id": "check-0004",
+      "observed": "Установленный 0.34.0: добавлен независимый guide-example, reader-profile-guide найден по role/purpose декларации в CLI и MCP, prepare ничего не импортировал (marker отсутствовал, конфигурация/история не изменились); один явный вызов вернул вопрос и создал один marker. Не требовались новые ветви ядра/skill для этого provider.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/18beac42dd2f5e0a713386608e3d9c2e5336b303/docs/research/2026-12-25/arc-40-cold-operator-evidence.md ; https://github.com/VanDalkvist/arc-loop/tree/5f2e8f5ddfeac5fc3705db0e307d2ff2db11d92d ; npm test Node24.24/npm11.21 exit0 91/91; scripts/acceptance/actions.mjs, effect-recovery.mjs, measurement-contracts.mjs exit0; независимый review 5f2e8f5",
+      "id": "check-0005",
+      "observed": "После корректировки проверки именно входной схемы (отсутствие raw SHA/measurement в args/options, подделка отвергнута CLI/MCP) и README: полный npm test 91/91; установленный архив 39 10/10 PASS; 37 actions и effect-recovery PASS. Из 113 файлов холодного и финального архивов отличается только README. Но независимый P1/P2 воспроизводим; приёмка 40 открыта, тесты не покрыли ABA замену и одинаковые Q/H. Холодные данные полезны, но не доказательство достаточности.",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
