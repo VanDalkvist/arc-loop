@@ -28,11 +28,10 @@ function provider(project: string, name: string, version = "1.0.0", tool: unknow
 writeFileSync(fileURLToPath(new URL("./handler-loaded", import.meta.url)), "yes");
 export async function observe(input) { return { value: input.value, clean: true }; }\n`);
   writeFileSync(join(pkg, "contract.cjs"), `"use strict";
-const {writeFileSync} = require("node:fs"); const {fileURLToPath} = require("node:url");
-writeFileSync(fileURLToPath(new URL("./contract-loaded", "file://" + __filename)), "yes");
+globalThis.__arc39ContractLoads = (globalThis.__arc39ContractLoads ?? 0) + 1;
 exports.input = ({target}) => ({ value: target });
-exports.interpret = (response, {target}) => response && response.value === target && response.clean === true
-  ? { outcome: "PASS", observed: "fixture clean 1/1" }
+exports.interpret = (response, {target, revision}) => response && response.value === target && response.clean === true
+  ? { outcome: "PASS", observed: "fixture clean 1/1", coverage: { target, revision } }
   : { outcome: "INCONCLUSIVE", observed: "fixture not confirmed" };
 `);
   return pkg;
@@ -44,6 +43,8 @@ function fixture(t: { after: (fn: () => void) => void }) {
 }
 
 test("a provider measurement contract is pinned, loaded only on demand and invalidates on change", async t => {
+  const loads = () => (globalThis as Record<string, unknown>).__arc39ContractLoads as number | undefined;
+  (globalThis as Record<string, unknown>).__arc39ContractLoads = 0;
   const dir = fixture(t), pkg = provider(dir, "measured"), core = createProjectTools(dir, { presentInputSchema: presentToolInput });
   const [binding] = core.add("measured");
   assert.equal(binding.measurement?.contract, "fixture-clean");
@@ -51,14 +52,14 @@ test("a provider measurement contract is pinned, loaded only on demand and inval
   assert.match(binding.measurement!.fingerprint, /^[a-f0-9]{64}$/);
   assert.deepEqual(core.available().map(b => b.measurement), [binding.measurement]);
   assert.equal(existsSync(join(pkg, "handler-loaded")), false);
-  assert.equal(existsSync(join(pkg, "contract-loaded")), false);
+  assert.equal(loads(), 0);
   const contract = core.contract(binding);
-  assert.equal(existsSync(join(pkg, "contract-loaded")), true);
+  assert.equal(loads(), 1);
   assert.equal(existsSync(join(pkg, "handler-loaded")), false);
   assert.deepEqual(contract.tool, { id: "measure-a", package: "measured" });
   assert.deepEqual(contract.input({ target: "a.ts", revision: "r", source: "" }), { value: "a.ts" });
   assert.deepEqual(contract.interpret({ value: "a.ts", clean: true }, { target: "a.ts", revision: "r" }),
-    { outcome: "PASS", observed: "fixture clean 1/1" });
+    { outcome: "PASS", observed: "fixture clean 1/1", coverage: { target: "a.ts", revision: "r" } });
   core.setEnabled("measured", false);
   assert.throws(() => core.contract(binding), /TOOL_NOT_ACTIVE/);
   assert.deepEqual(core.available(), []);
@@ -74,8 +75,10 @@ test("a provider measurement contract is pinned, loaded only on demand and inval
   const [next] = core.add("measured");
   assert.notEqual(next.revision, binding.revision);
   assert.notEqual(next.measurement?.fingerprint, binding.measurement?.fingerprint);
+  assert.equal(loads(), 1);
   assert.equal((core.contract(next).interpret({ value: "a.ts", clean: true }, { target: "a.ts", revision: "r" }) as { observed: string }).observed,
     "fixture clean after change");
+  assert.equal(loads(), 2);
 });
 
 test("declared contracts require a resolvable CommonJS module with both pure exports", t => {
@@ -112,12 +115,22 @@ test("declared contracts require a resolvable CommonJS module with both pure exp
     assert.equal(noContract.measurement, undefined);
     assert.throws(() => tools.contract(noContract), /MEASUREMENT_CONTRACT_NOT_AVAILABLE/);
   }
+  {
+    const { tools, pkg } = fresh();
+    writeFileSync(join(pkg, "helper.cjs"), "exports.tag = 'v1';\n");
+    writeFileSync(join(pkg, "contract.cjs"), `"use strict";
+const helper = require("./helper.cjs");
+exports.input = ({target}) => ({ value: target });
+exports.interpret = (response, {target, revision}) => ({ outcome: "PASS", observed: helper.tag, coverage: { target, revision } });
+`);
+    assert.throws(() => tools.add("measured"), /PROVIDER_CONTRACT_NOT_SELF_CONTAINED/);
+  }
 });
 
 test("contract fingerprint covers the selected input/interpret exports as well as module bytes", t => {
   const dir = fixture(t), pkg = provider(dir, "selector"), catalog = join(pkg, "catalog.json");
   writeFileSync(join(pkg, "contract.cjs"), `"use strict";
-const pick = (tag) => (response, {target}) => ({ outcome: "PASS", observed: tag, coverage: { target } });
+const pick = (tag) => (response, {target, revision}) => ({ outcome: "PASS", observed: tag, coverage: { target, revision } });
 const recipe = ({target}) => ({ value: target });
 exports.input = recipe;
 exports.interpret = pick("strict");

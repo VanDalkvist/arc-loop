@@ -19,9 +19,9 @@ const context = { target: "src/a.ts", revision: "a".repeat(64) };
 test("Effect contract owns the local input recipe and the narrow response meaning", () => {
   assert.deepEqual(contract.input({ target: "src/a.ts", revision: "x", source: "" }), { file: "src/a.ts" });
   assert.deepEqual(contract.interpret(report(0), context),
-    { outcome: "PASS", observed: "Effect checked 1/1 assigned files; 0 errors.", coverage: { target: "src/a.ts" } });
+    { outcome: "PASS", observed: "Effect checked 1/1 assigned files; 0 errors.", coverage: { target: "src/a.ts", revision: context.revision } });
   assert.deepEqual(contract.interpret(report(1), context),
-    { outcome: "FAIL", observed: "Effect checked 1/1 assigned files; 1 errors.", coverage: { target: "src/a.ts" } });
+    { outcome: "FAIL", observed: "Effect checked 1/1 assigned files; 1 errors.", coverage: { target: "src/a.ts", revision: context.revision } });
 });
 
 test("Effect contract never turns an unconfirmed report or incomplete coverage into PASS", () => {

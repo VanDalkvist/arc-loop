@@ -10,7 +10,7 @@ exports.input = function input({ target }) {
   return { file: target };
 };
 
-exports.interpret = function interpret(response, { target }) {
+exports.interpret = function interpret(response, { target, revision }) {
   const report = response;
   if (!object(report) || report.status !== "observed" || report.scope !== scope || report.file !== target)
     return { outcome: "INCONCLUSIVE", observed: "No confirmed observation for the assigned file." };
@@ -29,6 +29,6 @@ exports.interpret = function interpret(response, { target }) {
   return {
     outcome: summary.errors === 0 ? "PASS" : "FAIL",
     observed: `Effect checked 1/1 assigned files; ${summary.errors} errors.`,
-    coverage: { target },
+    coverage: { target, revision },
   };
 };

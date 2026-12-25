@@ -19,12 +19,12 @@ const bindingOf = (id: string, pkg: string, fingerprint: string): ToolBinding =>
 const contractOf = (id: string, pkg: string, fingerprint: string): MeasurementContract => ({
   tool: { id, package: pkg }, contract: "contract-" + id, criterion: "Criterion for " + id + " is confirmed.", fingerprint,
   input: ({ target }: { target: string }) => ({ file: target }),
-  interpret: (response: unknown, { target }: { target: string; revision: string }) => {
+  interpret: (response: unknown, { target, revision }: { target: string; revision: string }) => {
     const r = response as { status?: string; file?: string; errors?: number } | null;
     if (!r || r.file !== target || r.status !== "observed" || !Number.isSafeInteger(r.errors) || (r.errors ?? 0) < 0)
       return { outcome: "INCONCLUSIVE", observed: id + ": no confirmed observation for the assigned file." };
     return { outcome: r.errors === 0 ? "PASS" : "FAIL", observed: `${id} checked 1/1; ${r.errors} errors.`,
-      coverage: { target } };
+      coverage: { target, revision } };
   },
 });
 
@@ -115,6 +115,9 @@ test("one common path captures, delivers and verifies two independent measuremen
   const wrongCoverage = { ...baseContract,
     interpret: () => ({ outcome: "PASS" as const, observed: "ok", coverage: { target: "other.ts" } }) };
   assert.equal(mappedObservation(firstA.assignment, receiptA, wrongCoverage).outcome, "INCONCLUSIVE");
+  const missingRevision = { ...baseContract,
+    interpret: () => ({ outcome: "PASS" as const, observed: "ok", coverage: { target: "a.ts" } }) };
+  assert.equal(mappedObservation(firstA.assignment, receiptA, missingRevision).outcome, "INCONCLUSIVE");
   const wrongRevision = { ...baseContract,
     interpret: () => ({ outcome: "PASS" as const, observed: "ok", coverage: { target: "a.ts", revision: "e".repeat(64) } }) };
   assert.equal(mappedObservation(firstA.assignment, receiptA, wrongRevision).outcome, "INCONCLUSIVE");

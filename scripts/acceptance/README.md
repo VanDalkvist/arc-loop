@@ -24,7 +24,7 @@ Use Node 26, npm 12 and a trusted POSIX checkout after `npm run build`. The opt-
 pack=$(mktemp -d)
 npm pack --silent --pack-destination "$pack"
 (cd integrations/arch-boundary && npm pack --silent --pack-destination "$pack")
-node scripts/acceptance/measurement-contracts.mjs "$pack/arc-loop-0.33.1.tgz" "$pack/arc-loop-arch-boundary-0.2.1.tgz"
+node scripts/acceptance/measurement-contracts.mjs "$pack/arc-loop-0.33.2.tgz" "$pack/arc-loop-arch-boundary-0.2.2.tgz"
 ```
 
 `measurement-contracts.mjs` checks both contracts through the same installed `arc check` path (Effect diagnostics and the separate AP-020 boundary contract), incomplete coverage, absence of provider branches in the installed core and skill while the AP-020 control still fires on the old source, a compatible packaging repack without rebuilding core, a changed contract and renamed package identity, and reading the original observation and decision after disabling and removing the provider without executing its replaced code. It prints the evidence directory and `report.json` path.

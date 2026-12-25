@@ -40,7 +40,7 @@ test("lost response vs stored response vs lost confirmation; independent work an
     interpret: (response, context) => {
       const report = response as { status?: string; file?: string } | null;
       return report?.status === "observed" && report.file === context.target
-        ? { outcome: "PASS", observed: "fixture checked 1/1; 0 errors.", coverage: { target: context.target } }
+        ? { outcome: "PASS", observed: "fixture checked 1/1; 0 errors.", coverage: { target: context.target, revision: context.revision } }
         : { outcome: "INCONCLUSIVE", observed: "No confirmed observation." };
     },
   };

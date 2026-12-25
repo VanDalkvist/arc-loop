@@ -40,12 +40,11 @@ function interpret(contract: MeasurementContract, response: unknown,
   let result: InterpretationResult;
   try { result = decodeInterpretation(raw); }
   catch (cause) { throw Error("INVALID_MEASUREMENT_INTERPRETATION", { cause }); }
-  // A non-conclusive provider claim must also name the assigned target (and
-  // revision when it carries one); otherwise the core itself refuses PASS/FAIL.
+  // A conclusive provider claim must also name the assigned target and its
+  // revision; otherwise the core itself refuses PASS/FAIL.
   if (result.outcome !== "INCONCLUSIVE") {
     const covered = result.coverage;
-    if (!covered || covered.target !== context.target ||
-        (covered.revision !== undefined && covered.revision !== context.revision))
+    if (!covered || covered.target !== context.target || covered.revision !== context.revision)
       return { outcome: "INCONCLUSIVE", observed: "Measurement contract did not confirm coverage of the assigned target." };
   }
   return { outcome: result.outcome, observed: result.observed };

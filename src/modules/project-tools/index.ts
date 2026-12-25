@@ -76,6 +76,12 @@ function validSchema(inputSchema: JsonObject, checkTransport: CheckTransport) {
 
 // Native package exports resolution is anchored to the consumer project. The explicit local
 // installation and realpath check prevent ancestor/global or arbitrary file resolution.
+// A contract is one self-contained CommonJS module. Its bytes and the
+// selected export names are the whole semantic identity; hidden helper
+// dependencies would change interpretation without changing the fingerprint.
+function contractIsSelfContained(source: string) {
+  return !/\brequire\s*\(|\bmodule\.require\b|\bimport\s*\(|\bimport\s+[^;\n]*\bfrom\b|\bexport\s+[^;\n]*\bfrom\b|\bnew\s+Function\b|(?<![.\w])eval\s*\(/u.test(source);
+}
 function describe(projectDir: string, checkTransport: CheckTransport, packageName: string, toolId?: string): Provider[] {
   validPackage(packageName);
   const require = createRequire(join(projectDir, "package.json"));
@@ -134,12 +140,14 @@ function describe(projectDir: string, checkTransport: CheckTransport, packageNam
       // The synchronous contract interpreter is a plain CommonJS module so a repin
       // in one process can drop its require cache entry and load the new bytes.
       if (extname(contractTarget) !== ".cjs") fail("EXPECTED_PROVIDER_CONTRACT_CJS");
+      const contractBytes = readFileSync(contractTarget);
+      if (!contractIsSelfContained(contractBytes.toString("utf8"))) fail("PROVIDER_CONTRACT_NOT_SELF_CONTAINED");
       const fingerprint = hash(canonical({
         contract: d.measurement.contract,
         criterion: d.measurement.criterion,
         input: d.measurement.input,
         interpret: d.measurement.interpret,
-        moduleSha256: hash(readFileSync(contractTarget)),
+        moduleSha256: hash(contractBytes),
       }));
       measurement = {
         binding: { contract: d.measurement.contract, criterion: d.measurement.criterion, fingerprint },
@@ -381,8 +389,12 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
     let module: Record<string, unknown>;
     if (cached && cached.sha256 === sha256) module = cached.module;
     else {
-      if (cached) { delete projectRequire.cache[key]; delete projectRequire.cache[provider.contract.target]; }
-      module = projectRequire(key) as Record<string, unknown>;
+      const holder = { exports: {} as Record<string, unknown> };
+      const load = new Function("exports", "require", "module", "__filename", "__dirname",
+        readFileSync(key, "utf8"));
+      load(holder.exports, () => fail("PROVIDER_CONTRACT_NOT_SELF_CONTAINED"),
+        holder, key, dirname(key));
+      module = holder.exports;
       contractModules.set(key, { sha256, module });
     }
     const input = module[provider.contract.inputName], interpret = module[provider.contract.interpretName];

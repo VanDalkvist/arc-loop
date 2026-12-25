@@ -1,4 +1,4 @@
-# @arc-loop/arch-boundary · 0.2.1
+# @arc-loop/arch-boundary · 0.2.2
 
 Optional computational sensor for one [AP-020](https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/modularity/AP-020.md) question: does the application decide which Effect diagnostics packages to accept **and** what the provider's error count means? This package owns the pattern, manifest, measurement contract and controls. The consumer owns role classification, activation and judgement. No rule catalogue, Arc Loop runtime dependency or default installation.
 
@@ -10,12 +10,12 @@ Since 0.2.0 the descriptor declares a second, independent measurement contract w
 - pure `contract.cjs`: `input({target, source})` sends `{file, source, role: "application"}`; `interpret(response, {target, revision})` requires the exact file, rule, scope, role and source SHA-256 (`revision`). `pattern-not-found` with no findings is `PASS`, `review` with findings is `FAIL`, and any unconfirmed coverage (`unparsed`, missing fields, other role/scope) is `INCONCLUSIVE`. Confirmed outcomes carry `coverage: { target, revision }` for the host check. Never a self-declared verdict without source identity.
 - The criterion is visible in `arc-loop tools call effect-boundary --schema`, `tools list` and `prepare`. With an active attachment and a plan check containing that exact text, the common `arc-loop arc check <arc> --target <project-relative-file>` uses the same path as any other measurement provider. The host independently checks assignment membership, target, revision before/after, package/tool identity and the contract fingerprint; changing the contract module creates a new contract rather than silently reinterpreting old facts.
 
-## Use with Arc Loop 0.33.1
+## Use with Arc Loop 0.33.2
 
 Pack here with `npm pack --pack-destination "$OUT"`. In a disposable project with the reviewed host installed, using its local `arc-loop` executable:
 
 ```sh
-npm install --ignore-scripts "$OUT/arc-loop-arch-boundary-0.2.1.tgz"
+npm install --ignore-scripts "$OUT/arc-loop-arch-boundary-0.2.2.tgz"
 arc-loop tools add @arc-loop/arch-boundary --tool effect-boundary
 # direct sensor call with explicit role (advisory)
 file=src/modules/evidence-delivery/index.ts
@@ -41,5 +41,5 @@ npm test
 OUT=$(mktemp -d)
 git -C "$(git rev-parse --show-toplevel)" archive a32efc0 | tar -x -C "$OUT"
 npm pack --pack-destination "$OUT"
-ARC_TGZ="$ARC_TGZ" SENSOR_TGZ="$OUT/arc-loop-arch-boundary-0.2.1.tgz" ARCHIVE_ROOT="$OUT" node --test consumer.test.mjs
+ARC_TGZ="$ARC_TGZ" SENSOR_TGZ="$OUT/arc-loop-arch-boundary-0.2.2.tgz" ARCHIVE_ROOT="$OUT" node --test consumer.test.mjs
 ```

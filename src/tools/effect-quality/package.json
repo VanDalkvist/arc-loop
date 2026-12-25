@@ -1,6 +1,6 @@
 {
   "name": "@arc-loop/effect-quality",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "type": "module",
   "description": "Opt-in read-only observations from the project's official Effect language service.",
