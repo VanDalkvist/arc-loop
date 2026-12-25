@@ -1,0 +1,733 @@
+[
+  {
+    "name": "missing-helper-import",
+    "bindingRevision": "9690ca2eef6fcc4f24560507da304890514233cee9f1d8d2ea34bc5f879c244f",
+    "first": {
+      "label": "first-check",
+      "threw": true,
+      "name": "Error",
+      "code": "ERR_MODULE_NOT_FOUND",
+      "message": "Cannot find module 'fixture/runs-fix/missing-helper-import/node_modules/@fixture/sensor/helper.mjs' imported from fixture/runs-fix/missing-helper-import/node_modules/@fixture/sensor/entry.mjs"
+    },
+    "afterFirst": {
+      "delivery": "NOT_STARTED",
+      "state": "AWAITING_RETURN",
+      "observations": null,
+      "runFiles": [
+        "assignment.json"
+      ],
+      "dispatch": false,
+      "response": false,
+      "result": false,
+      "calls": []
+    },
+    "afterFix": {
+      "retry": {
+        "label": "same-assignment-retry",
+        "threw": false,
+        "value": {
+          "assignment": {
+            "schemaVersion": 2,
+            "arcId": "arc-000001",
+            "loopId": "loop-000001",
+            "turnId": "turn-000001",
+            "runId": "run-000001",
+            "target": "target.txt",
+            "revision": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+            "planSha256": "757f1cbd2b7e22c96087b874432b8bd590af5327cac12659920b92160bb23ccd",
+            "checks": [
+              {
+                "id": "check-0001",
+                "criterion": "Synthetic criterion confirmed by fixture sensor.",
+                "measurementContract": {
+                  "tool": {
+                    "id": "fixture-sensor",
+                    "package": "@fixture/sensor"
+                  },
+                  "contract": "fixture-clean",
+                  "fingerprint": "cb6cea8e02fceb018baf5b42ee8beb95a6cdab94a9a0667b6a53a0a3ea9368cb"
+                }
+              }
+            ],
+            "instrument": {
+              "sourceSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+            },
+            "localCheck": "check-0001"
+          },
+          "result": {
+            "schemaVersion": 2,
+            "arcId": "arc-000001",
+            "loopId": "loop-000001",
+            "turnId": "turn-000001",
+            "runId": "run-000001",
+            "assignmentSha256": "f0f4e1125aa7899a1bb054129941a774e68ec6e519f955e920f6fba88aeae89d",
+            "observationsSha256": "c69b5bbaa99be01235674073e3b5153ae2f1296c59d8afe64011f6616b1fe733",
+            "status": "INCOMPLETE",
+            "counts": {
+              "PASS": 0,
+              "FAIL": 0,
+              "INCONCLUSIVE": 1,
+              "BLOCKED": 0,
+              "NOT_RUN": 0
+            },
+            "failedIds": [],
+            "unresolvedIds": [
+              "check-0001"
+            ]
+          },
+          "observations": {
+            "schemaVersion": 2,
+            "arcId": "arc-000001",
+            "loopId": "loop-000001",
+            "turnId": "turn-000001",
+            "runId": "run-000001",
+            "assignmentSha256": "f0f4e1125aa7899a1bb054129941a774e68ec6e519f955e920f6fba88aeae89d",
+            "checks": [
+              {
+                "id": "check-0001",
+                "outcome": "INCONCLUSIVE",
+                "evidence": "measurement sha256:9092ccba4bd6bdc7a2f7c3291cd47b6de66a91583cad86e5ddaacb46c32b2422",
+                "observed": "fixture response",
+                "measurement": {
+                  "assignmentSha256": "f0f4e1125aa7899a1bb054129941a774e68ec6e519f955e920f6fba88aeae89d",
+                  "checkId": "check-0001",
+                  "target": "target.txt",
+                  "revision": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+                  "mapping": "fixture-clean",
+                  "contractSha256": "cb6cea8e02fceb018baf5b42ee8beb95a6cdab94a9a0667b6a53a0a3ea9368cb",
+                  "tool": {
+                    "id": "fixture-sensor",
+                    "package": "@fixture/sensor",
+                    "version": "1.0.0",
+                    "revision": "9690ca2eef6fcc4f24560507da304890514233cee9f1d8d2ea34bc5f879c244f",
+                    "role": "sensor",
+                    "execution": "computational"
+                  },
+                  "before": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+                  "after": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+                  "response": {
+                    "file": "target.txt",
+                    "status": "observed"
+                  }
+                }
+              }
+            ]
+          },
+          "state": "VERIFIED"
+        }
+      },
+      "state": {
+        "delivery": "RECORDED",
+        "state": "VERIFIED",
+        "observations": [
+          {
+            "id": "check-0001",
+            "outcome": "INCONCLUSIVE",
+            "evidence": "measurement sha256:9092ccba4bd6bdc7a2f7c3291cd47b6de66a91583cad86e5ddaacb46c32b2422",
+            "observed": "fixture response",
+            "measurement": {
+              "assignmentSha256": "f0f4e1125aa7899a1bb054129941a774e68ec6e519f955e920f6fba88aeae89d",
+              "checkId": "check-0001",
+              "target": "target.txt",
+              "revision": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+              "mapping": "fixture-clean",
+              "contractSha256": "cb6cea8e02fceb018baf5b42ee8beb95a6cdab94a9a0667b6a53a0a3ea9368cb",
+              "tool": {
+                "id": "fixture-sensor",
+                "package": "@fixture/sensor",
+                "version": "1.0.0",
+                "revision": "9690ca2eef6fcc4f24560507da304890514233cee9f1d8d2ea34bc5f879c244f",
+                "role": "sensor",
+                "execution": "computational"
+              },
+              "before": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+              "after": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+              "response": {
+                "file": "target.txt",
+                "status": "observed"
+              }
+            }
+          }
+        ],
+        "runFiles": [
+          "assignment.json",
+          "dispatch.json",
+          "observations.json",
+          "response.json",
+          "result.json"
+        ],
+        "dispatch": true,
+        "response": true,
+        "result": true,
+        "calls": [
+          "{\"file\":\"target.txt\",\"dispatchSeen\":true}"
+        ]
+      }
+    },
+    "secondAssignment": {
+      "label": "fresh-sample",
+      "threw": false,
+      "value": {
+        "assignment": {
+          "schemaVersion": 2,
+          "arcId": "arc-000001",
+          "loopId": "loop-000001",
+          "turnId": "turn-000001",
+          "runId": "run-000002",
+          "target": "target.txt",
+          "revision": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+          "planSha256": "757f1cbd2b7e22c96087b874432b8bd590af5327cac12659920b92160bb23ccd",
+          "checks": [
+            {
+              "id": "check-0001",
+              "criterion": "Synthetic criterion confirmed by fixture sensor.",
+              "measurementContract": {
+                "tool": {
+                  "id": "fixture-sensor",
+                  "package": "@fixture/sensor"
+                },
+                "contract": "fixture-clean",
+                "fingerprint": "cb6cea8e02fceb018baf5b42ee8beb95a6cdab94a9a0667b6a53a0a3ea9368cb"
+              }
+            }
+          ],
+          "instrument": {
+            "sourceSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "sample": "fresh-after-fix",
+          "localCheck": "check-0001"
+        },
+        "result": {
+          "schemaVersion": 2,
+          "arcId": "arc-000001",
+          "loopId": "loop-000001",
+          "turnId": "turn-000001",
+          "runId": "run-000002",
+          "assignmentSha256": "72e751e980495f2dce6d1cb94871e9d9e90d1a2aafcc8a7a7c0752c215cbcfbf",
+          "observationsSha256": "b318c9fccfc72982bbc70f2f758fcbeeb210379591fc270206f3e54f29aecbb2",
+          "status": "INCOMPLETE",
+          "counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "INCONCLUSIVE": 1,
+            "BLOCKED": 0,
+            "NOT_RUN": 0
+          },
+          "failedIds": [],
+          "unresolvedIds": [
+            "check-0001"
+          ]
+        },
+        "observations": {
+          "schemaVersion": 2,
+          "arcId": "arc-000001",
+          "loopId": "loop-000001",
+          "turnId": "turn-000001",
+          "runId": "run-000002",
+          "assignmentSha256": "72e751e980495f2dce6d1cb94871e9d9e90d1a2aafcc8a7a7c0752c215cbcfbf",
+          "checks": [
+            {
+              "id": "check-0001",
+              "outcome": "INCONCLUSIVE",
+              "evidence": "measurement sha256:52f5e41aeae434a8fcf71ab44e8fa0b7a8e7a344b519070bde509c3cebd80ddc",
+              "observed": "fixture response",
+              "measurement": {
+                "assignmentSha256": "72e751e980495f2dce6d1cb94871e9d9e90d1a2aafcc8a7a7c0752c215cbcfbf",
+                "checkId": "check-0001",
+                "target": "target.txt",
+                "revision": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+                "mapping": "fixture-clean",
+                "contractSha256": "cb6cea8e02fceb018baf5b42ee8beb95a6cdab94a9a0667b6a53a0a3ea9368cb",
+                "tool": {
+                  "id": "fixture-sensor",
+                  "package": "@fixture/sensor",
+                  "version": "1.0.0",
+                  "revision": "9690ca2eef6fcc4f24560507da304890514233cee9f1d8d2ea34bc5f879c244f",
+                  "role": "sensor",
+                  "execution": "computational"
+                },
+                "before": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+                "after": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+                "response": {
+                  "file": "target.txt",
+                  "status": "observed"
+                }
+              }
+            }
+          ]
+        },
+        "state": "VERIFIED"
+      }
+    },
+    "secondState": {
+      "delivery": "RECORDED",
+      "state": "VERIFIED",
+      "observations": [
+        {
+          "id": "check-0001",
+          "outcome": "INCONCLUSIVE",
+          "evidence": "measurement sha256:52f5e41aeae434a8fcf71ab44e8fa0b7a8e7a344b519070bde509c3cebd80ddc",
+          "observed": "fixture response",
+          "measurement": {
+            "assignmentSha256": "72e751e980495f2dce6d1cb94871e9d9e90d1a2aafcc8a7a7c0752c215cbcfbf",
+            "checkId": "check-0001",
+            "target": "target.txt",
+            "revision": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+            "mapping": "fixture-clean",
+            "contractSha256": "cb6cea8e02fceb018baf5b42ee8beb95a6cdab94a9a0667b6a53a0a3ea9368cb",
+            "tool": {
+              "id": "fixture-sensor",
+              "package": "@fixture/sensor",
+              "version": "1.0.0",
+              "revision": "9690ca2eef6fcc4f24560507da304890514233cee9f1d8d2ea34bc5f879c244f",
+              "role": "sensor",
+              "execution": "computational"
+            },
+            "before": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+            "after": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+            "response": {
+              "file": "target.txt",
+              "status": "observed"
+            }
+          }
+        }
+      ],
+      "runFiles": [
+        "assignment.json",
+        "dispatch.json",
+        "observations.json",
+        "response.json",
+        "result.json"
+      ],
+      "dispatch": true,
+      "response": true,
+      "result": true,
+      "calls": [
+        "{\"file\":\"target.txt\",\"dispatchSeen\":true}",
+        "{\"file\":\"target.txt\",\"dispatchSeen\":true}"
+      ]
+    },
+    "expect": "before provider call; provider bytes/pin unchanged when helper is added"
+  },
+  {
+    "name": "missing-export",
+    "bindingRevision": "388414942bff799ece3f87fe2690a7ab47c679d2842443eecc39a13b7e0bed11",
+    "first": {
+      "label": "first-check",
+      "threw": true,
+      "name": "Error",
+      "message": "MISSING_PROVIDER_EXPORT"
+    },
+    "afterFirst": {
+      "delivery": "NOT_STARTED",
+      "state": "AWAITING_RETURN",
+      "observations": null,
+      "runFiles": [
+        "assignment.json"
+      ],
+      "dispatch": false,
+      "response": false,
+      "result": false,
+      "calls": []
+    },
+    "afterFix": null,
+    "secondAssignment": null,
+    "secondState": null,
+    "expect": "before provider call; descriptor export does not exist"
+  },
+  {
+    "name": "invalid-payload-from-contract",
+    "bindingRevision": "a43d5403f054c40c15647835f4311534586215c1b890b22b8e0f8d8f968eb539",
+    "first": {
+      "label": "first-check",
+      "threw": true,
+      "name": "Error",
+      "message": "INVALID_TOOL_INPUT"
+    },
+    "afterFirst": {
+      "delivery": "NOT_STARTED",
+      "state": "AWAITING_RETURN",
+      "observations": null,
+      "runFiles": [
+        "assignment.json"
+      ],
+      "dispatch": false,
+      "response": false,
+      "result": false,
+      "calls": []
+    },
+    "afterFix": null,
+    "secondAssignment": null,
+    "secondState": null,
+    "expect": "before provider call; payload validation occurs inside invoke"
+  },
+  {
+    "name": "handler-throws-after-effect",
+    "bindingRevision": "d06eb433d4172537f1be76e6a9dcc86a52321e5fab4ecdcc03f937e3e3525f56",
+    "first": {
+      "label": "first-check",
+      "threw": true,
+      "name": "Error",
+      "message": "handler failure after side effect"
+    },
+    "afterFirst": {
+      "delivery": "OUTCOME_UNKNOWN",
+      "state": "AWAITING_RETURN",
+      "observations": null,
+      "runFiles": [
+        "assignment.json",
+        "dispatch.json"
+      ],
+      "dispatch": true,
+      "response": false,
+      "result": false,
+      "calls": [
+        "{\"file\":\"target.txt\",\"dispatchSeen\":true}"
+      ]
+    },
+    "afterFix": null,
+    "secondAssignment": null,
+    "secondState": null,
+    "expect": "provider handler called once; unknown outcome is correct"
+  },
+  {
+    "name": "handler-throws-provision-code",
+    "bindingRevision": "93aa60767ff40fc0128abeceead56d7d3b1c8cd9ef5f7ffb9408fa29fa31a95e",
+    "first": {
+      "label": "first-check",
+      "threw": true,
+      "name": "Error",
+      "message": "MISSING_PROVIDER_EXPORT: handler failed after side effect"
+    },
+    "afterFirst": {
+      "delivery": "OUTCOME_UNKNOWN",
+      "state": "AWAITING_RETURN",
+      "observations": null,
+      "runFiles": [
+        "assignment.json",
+        "dispatch.json"
+      ],
+      "dispatch": true,
+      "response": false,
+      "result": false,
+      "calls": [
+        "{\"file\":\"target.txt\",\"dispatchSeen\":true}"
+      ]
+    },
+    "afterFix": null,
+    "secondAssignment": null,
+    "secondState": null,
+    "expect": "provider handler called once; must stay OUTCOME_UNKNOWN despite code-like message"
+  },
+  {
+    "name": "success",
+    "bindingRevision": "9b820af1e638f3a70761c185a0c3fe02b2822ddb07ac10f26f03fa345cff365f",
+    "first": {
+      "label": "first-check",
+      "threw": false,
+      "value": {
+        "assignment": {
+          "schemaVersion": 2,
+          "arcId": "arc-000001",
+          "loopId": "loop-000001",
+          "turnId": "turn-000001",
+          "runId": "run-000001",
+          "target": "target.txt",
+          "revision": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+          "planSha256": "757f1cbd2b7e22c96087b874432b8bd590af5327cac12659920b92160bb23ccd",
+          "checks": [
+            {
+              "id": "check-0001",
+              "criterion": "Synthetic criterion confirmed by fixture sensor.",
+              "measurementContract": {
+                "tool": {
+                  "id": "fixture-sensor",
+                  "package": "@fixture/sensor"
+                },
+                "contract": "fixture-clean",
+                "fingerprint": "cb6cea8e02fceb018baf5b42ee8beb95a6cdab94a9a0667b6a53a0a3ea9368cb"
+              }
+            }
+          ],
+          "instrument": {
+            "sourceSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "localCheck": "check-0001"
+        },
+        "result": {
+          "schemaVersion": 2,
+          "arcId": "arc-000001",
+          "loopId": "loop-000001",
+          "turnId": "turn-000001",
+          "runId": "run-000001",
+          "assignmentSha256": "f0f4e1125aa7899a1bb054129941a774e68ec6e519f955e920f6fba88aeae89d",
+          "observationsSha256": "dbad7cc8c4f70e5f0755cff1ae8bc123954027f087612f9ab7af45d0aa15ecf8",
+          "status": "INCOMPLETE",
+          "counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "INCONCLUSIVE": 1,
+            "BLOCKED": 0,
+            "NOT_RUN": 0
+          },
+          "failedIds": [],
+          "unresolvedIds": [
+            "check-0001"
+          ]
+        },
+        "observations": {
+          "schemaVersion": 2,
+          "arcId": "arc-000001",
+          "loopId": "loop-000001",
+          "turnId": "turn-000001",
+          "runId": "run-000001",
+          "assignmentSha256": "f0f4e1125aa7899a1bb054129941a774e68ec6e519f955e920f6fba88aeae89d",
+          "checks": [
+            {
+              "id": "check-0001",
+              "outcome": "INCONCLUSIVE",
+              "evidence": "measurement sha256:80ed6c542c92ac0d36912d3afb4a37f812adc3cf979bca2006f1e0a11760c6cd",
+              "observed": "fixture response",
+              "measurement": {
+                "assignmentSha256": "f0f4e1125aa7899a1bb054129941a774e68ec6e519f955e920f6fba88aeae89d",
+                "checkId": "check-0001",
+                "target": "target.txt",
+                "revision": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+                "mapping": "fixture-clean",
+                "contractSha256": "cb6cea8e02fceb018baf5b42ee8beb95a6cdab94a9a0667b6a53a0a3ea9368cb",
+                "tool": {
+                  "id": "fixture-sensor",
+                  "package": "@fixture/sensor",
+                  "version": "1.0.0",
+                  "revision": "9b820af1e638f3a70761c185a0c3fe02b2822ddb07ac10f26f03fa345cff365f",
+                  "role": "sensor",
+                  "execution": "computational"
+                },
+                "before": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+                "after": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+                "response": {
+                  "file": "target.txt",
+                  "status": "observed"
+                }
+              }
+            }
+          ]
+        },
+        "state": "VERIFIED"
+      }
+    },
+    "afterFirst": {
+      "delivery": "RECORDED",
+      "state": "VERIFIED",
+      "observations": [
+        {
+          "id": "check-0001",
+          "outcome": "INCONCLUSIVE",
+          "evidence": "measurement sha256:80ed6c542c92ac0d36912d3afb4a37f812adc3cf979bca2006f1e0a11760c6cd",
+          "observed": "fixture response",
+          "measurement": {
+            "assignmentSha256": "f0f4e1125aa7899a1bb054129941a774e68ec6e519f955e920f6fba88aeae89d",
+            "checkId": "check-0001",
+            "target": "target.txt",
+            "revision": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+            "mapping": "fixture-clean",
+            "contractSha256": "cb6cea8e02fceb018baf5b42ee8beb95a6cdab94a9a0667b6a53a0a3ea9368cb",
+            "tool": {
+              "id": "fixture-sensor",
+              "package": "@fixture/sensor",
+              "version": "1.0.0",
+              "revision": "9b820af1e638f3a70761c185a0c3fe02b2822ddb07ac10f26f03fa345cff365f",
+              "role": "sensor",
+              "execution": "computational"
+            },
+            "before": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+            "after": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+            "response": {
+              "file": "target.txt",
+              "status": "observed"
+            }
+          }
+        }
+      ],
+      "runFiles": [
+        "assignment.json",
+        "dispatch.json",
+        "observations.json",
+        "response.json",
+        "result.json"
+      ],
+      "dispatch": true,
+      "response": true,
+      "result": true,
+      "calls": [
+        "{\"file\":\"target.txt\",\"dispatchSeen\":null}"
+      ]
+    },
+    "afterFix": null,
+    "secondAssignment": null,
+    "secondState": null,
+    "expect": "provider handler called once; response/result stored"
+  },
+  {
+    "name": "preclaim-revision-mismatch",
+    "refused": {
+      "label": "preclaim-check",
+      "threw": true,
+      "name": "Error",
+      "message": "MEASUREMENT_REVISION_MISMATCH"
+    },
+    "stateAfterRefusal": {
+      "delivery": "NOT_STARTED",
+      "state": "AWAITING_RETURN",
+      "observations": null,
+      "runFiles": [
+        "assignment.json"
+      ],
+      "dispatch": false,
+      "response": false,
+      "result": false,
+      "calls": []
+    },
+    "resumed": {
+      "label": "same-assignment-after-restore",
+      "threw": false,
+      "value": {
+        "assignment": {
+          "schemaVersion": 2,
+          "arcId": "arc-000001",
+          "loopId": "loop-000001",
+          "turnId": "turn-000001",
+          "runId": "run-000001",
+          "target": "target.txt",
+          "revision": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+          "planSha256": "757f1cbd2b7e22c96087b874432b8bd590af5327cac12659920b92160bb23ccd",
+          "checks": [
+            {
+              "id": "check-0001",
+              "criterion": "Synthetic criterion confirmed by fixture sensor.",
+              "measurementContract": {
+                "tool": {
+                  "id": "fixture-sensor",
+                  "package": "@fixture/sensor"
+                },
+                "contract": "fixture-clean",
+                "fingerprint": "cb6cea8e02fceb018baf5b42ee8beb95a6cdab94a9a0667b6a53a0a3ea9368cb"
+              }
+            }
+          ],
+          "instrument": {
+            "sourceSha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          },
+          "localCheck": "check-0001"
+        },
+        "result": {
+          "schemaVersion": 2,
+          "arcId": "arc-000001",
+          "loopId": "loop-000001",
+          "turnId": "turn-000001",
+          "runId": "run-000001",
+          "assignmentSha256": "f0f4e1125aa7899a1bb054129941a774e68ec6e519f955e920f6fba88aeae89d",
+          "observationsSha256": "dbad7cc8c4f70e5f0755cff1ae8bc123954027f087612f9ab7af45d0aa15ecf8",
+          "status": "INCOMPLETE",
+          "counts": {
+            "PASS": 0,
+            "FAIL": 0,
+            "INCONCLUSIVE": 1,
+            "BLOCKED": 0,
+            "NOT_RUN": 0
+          },
+          "failedIds": [],
+          "unresolvedIds": [
+            "check-0001"
+          ]
+        },
+        "observations": {
+          "schemaVersion": 2,
+          "arcId": "arc-000001",
+          "loopId": "loop-000001",
+          "turnId": "turn-000001",
+          "runId": "run-000001",
+          "assignmentSha256": "f0f4e1125aa7899a1bb054129941a774e68ec6e519f955e920f6fba88aeae89d",
+          "checks": [
+            {
+              "id": "check-0001",
+              "outcome": "INCONCLUSIVE",
+              "evidence": "measurement sha256:80ed6c542c92ac0d36912d3afb4a37f812adc3cf979bca2006f1e0a11760c6cd",
+              "observed": "fixture response",
+              "measurement": {
+                "assignmentSha256": "f0f4e1125aa7899a1bb054129941a774e68ec6e519f955e920f6fba88aeae89d",
+                "checkId": "check-0001",
+                "target": "target.txt",
+                "revision": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+                "mapping": "fixture-clean",
+                "contractSha256": "cb6cea8e02fceb018baf5b42ee8beb95a6cdab94a9a0667b6a53a0a3ea9368cb",
+                "tool": {
+                  "id": "fixture-sensor",
+                  "package": "@fixture/sensor",
+                  "version": "1.0.0",
+                  "revision": "9b820af1e638f3a70761c185a0c3fe02b2822ddb07ac10f26f03fa345cff365f",
+                  "role": "sensor",
+                  "execution": "computational"
+                },
+                "before": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+                "after": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+                "response": {
+                  "file": "target.txt",
+                  "status": "observed"
+                }
+              }
+            }
+          ]
+        },
+        "state": "VERIFIED"
+      }
+    },
+    "stateAfterResume": {
+      "delivery": "RECORDED",
+      "state": "VERIFIED",
+      "observations": [
+        {
+          "id": "check-0001",
+          "outcome": "INCONCLUSIVE",
+          "evidence": "measurement sha256:80ed6c542c92ac0d36912d3afb4a37f812adc3cf979bca2006f1e0a11760c6cd",
+          "observed": "fixture response",
+          "measurement": {
+            "assignmentSha256": "f0f4e1125aa7899a1bb054129941a774e68ec6e519f955e920f6fba88aeae89d",
+            "checkId": "check-0001",
+            "target": "target.txt",
+            "revision": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+            "mapping": "fixture-clean",
+            "contractSha256": "cb6cea8e02fceb018baf5b42ee8beb95a6cdab94a9a0667b6a53a0a3ea9368cb",
+            "tool": {
+              "id": "fixture-sensor",
+              "package": "@fixture/sensor",
+              "version": "1.0.0",
+              "revision": "9b820af1e638f3a70761c185a0c3fe02b2822ddb07ac10f26f03fa345cff365f",
+              "role": "sensor",
+              "execution": "computational"
+            },
+            "before": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+            "after": "0cb72157c153fce015e4a26275c0710cc1dea1138b5cf55769203c22efe7aa5b",
+            "response": {
+              "file": "target.txt",
+              "status": "observed"
+            }
+          }
+        }
+      ],
+      "runFiles": [
+        "assignment.json",
+        "dispatch.json",
+        "observations.json",
+        "response.json",
+        "result.json"
+      ],
+      "dispatch": true,
+      "response": true,
+      "result": true,
+      "calls": [
+        "{\"file\":\"target.txt\",\"dispatchSeen\":null}"
+      ]
+    }
+  }
+]

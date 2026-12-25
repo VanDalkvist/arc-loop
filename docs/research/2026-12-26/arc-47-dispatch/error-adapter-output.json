@@ -1,0 +1,39 @@
+{
+  "plainPrefix": {
+    "code": "OUTCOME_UNKNOWN",
+    "message": "OUTCOME_UNKNOWN: no durable response\n\nDetails: OUTCOME_UNKNOWN: no durable response",
+    "outerCauseIsInput": true,
+    "inputCauseIsRoot": false
+  },
+  "plainReworded": {
+    "code": "INVALID_INPUT",
+    "message": "Response lost: no durable response\n\nDetails: Response lost: no durable response",
+    "outerCauseIsInput": true,
+    "inputCauseIsRoot": false
+  },
+  "schemaTagged": {
+    "tag": "RefusalBeforeCall",
+    "isError": true,
+    "message": "old wording",
+    "causeIsRoot": true,
+    "sameCodeAfterMessageEdit": true,
+    "adapter": {
+      "code": "MISSING_PROVIDER_EXPORT",
+      "message": "old wording\n\nDetails: old wording",
+      "outerCauseIsInput": true,
+      "inputCauseIsRoot": true
+    }
+  },
+  "dataTagged": {
+    "tag": "RefusalBeforeCall",
+    "isError": true,
+    "message": "old wording",
+    "causeIsRoot": true,
+    "adapter": {
+      "code": "MISSING_PROVIDER_EXPORT",
+      "message": "old wording\n\nDetails: old wording",
+      "outerCauseIsInput": true,
+      "inputCauseIsRoot": true
+    }
+  }
+}
