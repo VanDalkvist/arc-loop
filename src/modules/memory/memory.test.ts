@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { createInquiry } from "../inquiry/index.ts";
 import { openStore } from "../artifact-store/index.ts";
 import { createMemory, readProjectLesson } from "./index.ts";
+import type { LessonMoment } from "../records/index.ts";
 import { bytes, validate } from "../records/index.ts";
 
 test("project learning spans arcs, survives archival, and does not attest opaque sources", (t) => {
@@ -40,6 +41,58 @@ test("project learning spans arcs, survives archival, and does not attest opaque
   assert.equal(readFileSync(file, "utf8"), bytes(lesson)); assert.equal(statSync(file).ino, initial);
   assert.equal(existsSync(join(dir,".arc-loop","arcs")), false);
   assert.throws(() => validate("lesson", {...lesson, schemaVersion:2}), /INVALID_LESSON/);
+});
+
+test("compact lesson index shows headings and conditions first, keeps old lessons, and narrows moments without hiding unmarked records", (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "arc-lesson-index-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const store = openStore(dir), memory = createMemory(store, () => assert.fail("not a run-backed lesson"));
+  const old = {
+    schemaVersion: 3, lessonId: "lesson-000001", statement: "Check the installed entry before publishing.",
+    appliesWhen: "A package is about to be published.", reconsiderWhen: "The entry is checked by CI.",
+    source: { kind: "reference", ref: "fixture:old" },
+  };
+  const titled = {
+    ...old, lessonId: "lesson-000002", title: "Read delivery before accepting",
+    statement: "An acknowledgement is not a delivery.", appliesWhen: "Only a send acknowledgement is available.",
+    reconsiderWhen: "A recipient readback is available.", moments: ["tool-choice", "assessment"],
+  };
+  const other = {
+    ...old, lessonId: "lesson-000003", title: "Reproduce the failure first", statement: "A repeat needs a minimal reproduction.",
+    appliesWhen: "A failure is repeated.", reconsiderWhen: "The failure is covered by a deterministic test.", moments: ["planning"],
+  };
+  memory.add(old); memory.add(titled); memory.add(other);
+  const all = memory.index();
+  assert.equal(all.total, 3); assert.equal(all.matched, 3);
+  assert.deepEqual(all.entries.map(e => e.id), ["lesson-000001", "lesson-000002", "lesson-000003"]);
+  assert.equal(all.entries[0].heading, old.statement); assert.equal(all.entries[0].headingSource, "statement");
+  assert.equal(all.entries[1].heading, titled.title); assert.equal(all.entries[1].headingSource, "title");
+  assert.equal("statement" in all.entries[1], false, "heading and conditions come before the original knowledge");
+  assert.equal("source" in all.entries[1], false); assert.equal("reconsiderWhen" in all.entries[1], false);
+  assert.deepEqual(all.entries[1].moments, ["tool-choice", "assessment"]);
+  assert.deepEqual(all.omissions, { otherArchiveScope: 0, moment: 0, query: 0 });
+  const assessment = memory.index({ moment: "assessment" });
+  assert.deepEqual(assessment.entries.map(e => [e.id, e.momentMatch]), [["lesson-000001", "unmarked"], ["lesson-000002", "declared"]]);
+  assert.equal(assessment.omissions.moment, 1);
+  assert.deepEqual(assessment.scope, { archived: false, query: null, moment: "assessment" });
+  assert.deepEqual(memory.index({ moment: "handover" }).entries.map(e => e.id), ["lesson-000001"]);
+  const query = memory.index({ query: "ACKNOWLEDGEMENT" });
+  assert.deepEqual(query.entries.map(e => e.id), ["lesson-000002"]); assert.equal(query.omissions.query, 2);
+  assert.throws(() => memory.index({ moment: "not-a-moment" as LessonMoment }), /INVALID_LESSON_MOMENT/);
+  assert.throws(() => memory.list(false, "", "not-a-moment" as LessonMoment), /INVALID_LESSON_MOMENT/);
+  assert.throws(() => memory.add({ ...old, lessonId: "lesson-000004", moments: [] }), /INVALID_LESSON/);
+  assert.throws(() => memory.add({ ...old, lessonId: "lesson-000004", moments: ["planning", "planning"] }), /INVALID_LESSON/);
+  assert.throws(() => memory.add({ ...old, lessonId: "lesson-000004", moments: ["unknown"] }), /INVALID_LESSON/);
+  assert.deepEqual(memory.show("lesson-000001"), { ...old, archived: false });
+  memory.archive("lesson-000002", "The interface changed.");
+  assert.deepEqual(memory.index().entries.map(e => e.id), ["lesson-000001", "lesson-000003"]);
+  assert.equal(memory.index().omissions.otherArchiveScope, 1);
+  assert.equal(memory.index({ archived: true }).entries[0].archivedReason, "The interface changed.");
+  const archived = memory.show("lesson-000002");
+  assert.equal(archived.archived, true); assert.equal(archived.archivedReason, "The interface changed.");
+  assert.equal(archived.statement, titled.statement); assert.deepEqual(archived.source, titled.source);
+  assert.equal(memory.show("lesson-000001").statement, old.statement);
+  assert.throws(() => memory.show("lesson-000099"), /ENOENT/);
 });
 
 test("two independent arcs can cite one project lesson; archiving never invalidates old turns", (t) => {

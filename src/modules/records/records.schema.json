@@ -1318,6 +1318,21 @@
         }
       ]
     },
+    "text_1": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "Short heading about the decision this lesson changes. Optional; older lessons use their statement as the heading."
+    },
+    "lessonMoment": {
+      "type": "string",
+      "enum": [
+        "planning",
+        "tool-choice",
+        "deviation",
+        "handover",
+        "assessment"
+      ]
+    },
     "lesson": {
       "type": "object",
       "properties": {
@@ -1341,6 +1356,18 @@
         },
         "source": {
           "$ref": "#/$defs/lessonSource"
+        },
+        "title": {
+          "$ref": "#/$defs/text_1"
+        },
+        "moments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lessonMoment"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Application moments where this lesson may change a choice. Optional; explicit moment filtering keeps older lessons without moments visible."
         }
       },
       "required": [

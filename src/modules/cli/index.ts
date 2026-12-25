@@ -6,7 +6,7 @@ import type {createPlanning} from '../arc-actions/planning.ts';
 import type { createArcOutcomes } from "../arc-outcome/index.ts";
 import type { createReviews } from "../review/index.ts";
 import type { createMemory } from "../memory/index.ts";
-import { parse, recordSchema, type Records } from "../records/index.ts";
+import { lessonMoments, parse, recordSchema, type Records } from "../records/index.ts";
 import type { ToolBinding } from "../project-tools/index.ts";
 
 type CliPorts = {
@@ -135,14 +135,26 @@ export function createCli({
     description: "Reusable, source-linked project learning across arcs. Listing never starts work.",
   })
     .command("add", {
-      description: "Executor with a reusable finding: record one project lesson with scope, reconsideration condition and source. Read memory list to inspect it.",
+      description: "Executor with a reusable finding: record one project lesson with optional title and application moments, scope, reconsideration condition and source. Read memory list to inspect it.",
       options: payloadOptions("lesson"),
       run: ({ options }) => operation(() => memory.add(options.payload)),
     })
     .command("list", {
-      description: "Any participant: read active project lessons before work. Use --archived for retired lessons; --query matches literal text. No writes.",
-      options: z.object({ archived: z.boolean().optional(), query: z.string().optional() }),
-      run: ({ options }) => operation(() => memory.list(options.archived, options.query)),
+      description: "Any participant: read the complete compact index of active project lesson headings and conditions before work; no page cutoff. --moment narrows to lessons marked for that moment plus older unmarked lessons; --query matches literal text; --full returns full records; --archived reads retired lessons. No writes.",
+      options: z.object({
+        archived: z.boolean().optional(),
+        query: z.string().optional(),
+        moment: z.enum(lessonMoments).optional(),
+        full: z.boolean().optional(),
+      }),
+      run: ({ options }) => operation(() => options.full
+        ? memory.list(options.archived, options.query, options.moment)
+        : memory.index({ archived: options.archived, query: options.query, moment: options.moment })),
+    })
+    .command("show", {
+      description: "Any participant: read one project lesson's original statement, source and reconsideration condition, including a retired lesson. Stable historical reading; does not apply or change it.",
+      args: z.object({ lesson: z.string().describe("Stable project lesson ID, e.g. lesson-000003") }),
+      run: ({ args }) => operation(() => memory.show(args.lesson)),
     })
     .command("archive", {
       description: "Authorized participant: retire a project lesson with a reason. The original and references remain readable with memory list --archived.",

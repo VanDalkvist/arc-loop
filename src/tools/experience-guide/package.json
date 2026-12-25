@@ -1,0 +1,24 @@
+{
+  "name": "@arc-loop/experience-guide",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Opt-in guide that selects candidate project lessons by decision moment and stated conditions.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "exports": {
+    "./arc-loop-tools": "./tools.json",
+    "./entry": "./entry.mjs"
+  },
+  "files": [
+    "tools.json",
+    "entry.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test *.test.mjs"
+  }
+}

@@ -108,3 +108,75 @@ test("prepare is a bounded read-only projection of real project owners, not hidd
   const bad=call("prepare");assert.equal(bad.tools.status,"error");assert.equal(bad.tools.code,"INVALID_PROJECT_TOOLS_FILE");
   assert.equal(bad.vision.status,"ready");assert.deepEqual(history(),beforeHistory);
 });
+
+test("prepare returns a complete compact lesson index without first-page cutoff and narrows moments without hiding unmarked lessons", {timeout:30000}, t => {
+  const root = mkdtempSync(join(tmpdir(), "arc-prepare-lessons-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const call = (...args: string[]) => {
+    const z = spawnSync(process.execPath, [cli, ...args, "--json"], { cwd: root, encoding: "utf8" });
+    assert.equal(z.status, 0, z.stdout + z.stderr);
+    return JSON.parse(z.stdout);
+  };
+  const add = (n: number, extra: Record<string, unknown> = {}) => {
+    const id = "lesson-" + String(n).padStart(6, "0");
+    call("memory", "add", "--payload", JSON.stringify({
+      schemaVersion: 3, lessonId: id,
+      statement: `Old lesson ${n} about a repeated delivery omission.`,
+      appliesWhen: `A delivery report numbered ${n} is accepted without a recipient readback.`,
+      reconsiderWhen: `Report ${n} includes a recipient readback.`,
+      source: { kind: "reference", ref: `fixture:lesson/${n}` }, ...extra,
+    }));
+  };
+  for (let n = 1; n <= 13; n++) add(n);
+  add(14, { title: "Check the recipient readback before accepting",
+    statement: "An acknowledgement is not delivery.",
+    appliesWhen: "Only a send acknowledgement is available at acceptance time.",
+    reconsiderWhen: "A recipient readback is available.", moments: ["assessment", "tool-choice"] });
+  add(15, { title: "Reproduce the failure before repairing",
+    statement: "A repeated failure needs a minimal reproduction.",
+    appliesWhen: "A failure repeats under a new formulation.",
+    reconsiderWhen: "A deterministic test covers the failure.", moments: ["planning"] });
+  add(16);
+  const all = call("prepare");
+  assert.equal(all.lessons.status, "ready");
+  assert.equal(all.lessons.total, 16); assert.equal(all.lessons.matched, 16); assert.equal(all.lessons.shown, 16);
+  assert.equal(all.lessons.items.length, 16, "the thirteenth-and-later lesson must not sit behind a first page");
+  assert.equal(all.lessons.nextOffset, null);
+  const hidden = all.lessons.items.find((x: { id: string }) => x.id === "lesson-000014");
+  assert.equal(hidden.heading, "Check the recipient readback before accepting");
+  assert.equal(hidden.headingSource, "title");
+  assert.deepEqual(hidden.moments, ["assessment", "tool-choice"]);
+  assert.equal("statement" in hidden, false, "original knowledge waits behind the compact index");
+  assert.equal("reconsiderWhen" in hidden, false);
+  const old = all.lessons.items.find((x: { id: string }) => x.id === "lesson-000016");
+  assert.equal(old.headingSource, "statement");
+  assert.equal(old.heading, "Old lesson 16 about a repeated delivery omission.");
+  assert.deepEqual(old.moments, []);
+  assert.deepEqual(all.lessons.omissions, { otherArchiveScope: 0, moment: 0, query: 0 });
+  const assessment = call("prepare", "--moment", "assessment");
+  assert.equal(assessment.lessons.status, "ready");
+  assert.equal(assessment.lessons.matched, 15);
+  assert.equal(assessment.lessons.omissions.moment, 1);
+  assert.deepEqual(assessment.lessons.items.find((x: { id: string }) => x.id === "lesson-000014").momentMatch, "declared");
+  assert.deepEqual(assessment.lessons.items.find((x: { id: string }) => x.id === "lesson-000001").momentMatch, "unmarked");
+  assert.equal(assessment.lessons.items.some((x: { id: string }) => x.id === "lesson-000015"), false);
+  const planning = call("prepare", "--moment", "planning");
+  assert.equal(planning.lessons.items.some((x: { id: string }) => x.id === "lesson-000015"), true);
+  assert.equal(planning.lessons.items.some((x: { id: string }) => x.id === "lesson-000014"), false);
+  assert.equal(planning.lessons.items.some((x: { id: string }) => x.id === "lesson-000016"), true);
+  assert.equal(call("prepare", "--query", "zzz-no-such-lesson").lessons.status, "no_match");
+  const query = call("prepare", "--query", "repeated delivery omission");
+  assert.equal(query.lessons.items.length, 14); // literal search still sees statement conditions; lessons 14 and 15 have different statements
+  const detail = call("memory", "show", "lesson-000014");
+  assert.equal(detail.statement, "An acknowledgement is not delivery.");
+  assert.equal(detail.source.ref, "fixture:lesson/14");
+  assert.equal(detail.reconsiderWhen, "A recipient readback is available.");
+  assert.equal(detail.archived, false);
+  call("memory", "archive", "lesson-000001", "--reason", "Superseded by a readback.");
+  const afterArchive = call("prepare");
+  assert.equal(afterArchive.lessons.total, 15); assert.equal(afterArchive.lessons.matched, 15);
+  assert.equal(afterArchive.lessons.omissions.otherArchiveScope, 1);
+  assert.equal(afterArchive.lessons.items.some((x: { id: string }) => x.id === "lesson-000001"), false);
+  assert.equal(call("memory", "show", "lesson-000001").archivedReason, "Superseded by a readback.");
+  assert.equal(call("prepare", "--moment", "assessment").lessons.matched, 14);
+});

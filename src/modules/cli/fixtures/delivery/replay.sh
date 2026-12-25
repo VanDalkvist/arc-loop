@@ -25,6 +25,6 @@ for t in turn-000001 turn-000002; do
 done
 case "${1:-ledger}" in
   ledger) cli_exec arc show "$a" ;;
-  memory) cli_exec memory list ;;
+  memory) cli_exec memory list --full ;;
   *) printf '%s\n' 'usage: sh replay.sh [ledger|memory]' >&2; exit 2 ;;
 esac

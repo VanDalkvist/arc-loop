@@ -13,7 +13,7 @@
 В отдельном временном каталоге, в одной POSIX-оболочке:
 
 ```sh
-git clone --depth 1 --branch v0.34.1 https://github.com/VanDalkvist/arc-loop.git arc-loop-release
+git clone --depth 1 --branch v0.35.0 https://github.com/VanDalkvist/arc-loop.git arc-loop-release
 cd arc-loop-release
 git rev-parse HEAD
 ```
@@ -29,8 +29,8 @@ archive="$PWD/$(npm pack --silent)"
 
 ```sh
 mkdir -p vendor
-cp -n "$archive" vendor/arc-loop-0.34.1.tgz
-cmp "$archive" vendor/arc-loop-0.34.1.tgz && npm install --save-dev ./vendor/arc-loop-0.34.1.tgz
+cp -n "$archive" vendor/arc-loop-0.35.0.tgz
+cmp "$archive" vendor/arc-loop-0.35.0.tgz && npm install --save-dev ./vendor/arc-loop-0.35.0.tgz
 ```
 
 Только после успешной установки:
@@ -88,7 +88,11 @@ npm exec -- arc-loop arc plan arc-000001 --question 'Can the recipient read it?'
 
 Владелец меняет ISA одной операцией `arc-loop vision change --payload <JSON>` (в MCP — `vision_change`). Её схема доступна через `vision change --schema --json`: укажите точный `base` (version, sha256 из `vision show`), причину и действие `revise/add/confirm/archive/replace/revoke`. Замена сохраняет старый критерий в архиве и создаёт новый без зачёта; отзыв зачёта оставляет условие активным. Для критерия рубежа требуется одновременно уточнить рубеж. Точный повтор возвращает прежнюю редакцию; конфликт не перезаписывает её. `vision compare <arc>` показывает исходные и текущие условия по закреплённым связям, а для связанной арки — по каждому различному проектному ISC исходную и текущую редакции, пробу, порог, прежнее подтверждение, точные процитированные наблюдения или причину их отсутствия и наличие обоснованного вывода. После оценки арки `arc show <arc>` и `arc list` также показывают, по каким затронутым условиям вывода ещё нет. `vision review <arc> --payload <JSON>` (MCP — `vision_review`) фиксирует отдельный обоснованный вывод: `confirm` или `revoke` применяется к точной текущей редакции с сохранением источника в критерии, `retain` сохраняет прежнее подтверждение без новой версии, `open` сохраняет конкретный пробел и условие продолжения, `authority` — видимый вопрос владельцу; последние три ISA не меняют. Самостоятельная постановка арки и её исторический итог не меняются.
 
-Память принадлежит рабочему проекту: `arc-loop memory list` читает действующие уроки до открытия арки. При переходе с 0.6 это заменяет список по ID арки; прежние записи остаются в их исходной ревизии. Один урок можно использовать в нескольких арках.
+### Память и моменты применения · 0.35.0
+
+Память принадлежит рабочему проекту. Запись урока сохраняет необязательные `title` (короткий заголовок о меняемом решении) и `moments` — несколько моментов применения: `planning`, `tool-choice`, `deviation`, `handover`, `assessment`. Это не обязательные стадии: старые уроки без новых полей остаются видимы и читаются. `arc-loop memory list` (`memory_list` в MCP) отдаёт полный компактный индекс действующих уроков — заголовок и условия (`appliesWhen`, `moments`) без постраничного обрезания и без исходного содержания. Исключённые области явно посчитаны в `omissions`: другой архивный статус, уроки, отмеченные только другими моментами, и несовпадения буквального запроса. `--moment <момент>` сужает кандидатов до отмеченных этим моментом и старых уроков без разметки, не пряча последние. `memory show <урок>` раскрывает исходное знание (`statement`), основание (`source`), условие пересмотра (`reconsiderWhen`) и признак архива; архивный урок тоже читается. `--full` возвращает полные записи, `--query` ищет буквально, `--archived` показывает снятые уроки. `prepare` показывает тот же компактный индекс без обрезки первой страницей; `prepare --moment <момент>` и подсказки после плана или квитанции предлагают нужный момент до следующего выбора. Один урок можно использовать в нескольких арках.
+
+Подключаемый подбор опыта — отдельный необязательный пакет `@arc-loop/experience-guide` (не входит в состав по умолчанию). Владелец подключает его командой `arc-loop tools add @arc-loop/experience-guide`; `tools call experience-guide --payload '{"moment":"assessment","situation":"..."}'` (MCP `tools_call_experience-guide`) возвращает из памяти этого проекта полный список кандидатов — заголовки, условия, моменты, буквальное пересечение слов, `omissions` — и вопросы для суждения о применимости. Это не модель и не вердикт: гайд не применяет урок, не меняет историю и не подтверждает ISC-5. После `arc plan` и квитанций `arc check`/`arc observe`/`arc verify` подсказка предлагает `prepare --moment tool-choice|deviation|assessment` до следующего выбора. При отключении (`tools disable @arc-loop/experience-guide`) действие исчезает, а старый план с `lessonRefs` и сам урок читаются через `arc show` и `memory show`; повторное включение не создаёт дублей, и другой проект не получает уроки автоматически.
 
 Собственные guide, sensor и gate можно поставлять обычным npm/Git-пакетом. Владелец устанавливает доверенный пакет в свой проект и выбирает доступные действия через `arc-loop tools --help`. Агент видит назначение активных средств через `arc-loop tools call --help` или MCP `tools/list`, выбирает действие по своему вопросу и получает его собственную схему входа. [Проверка tools.json до подключения](src/modules/tool-sdk/README.md). Авторы публикуют короткий `tools.json` с [версионным адресом `$schema`](https://raw.githubusercontent.com/VanDalkvist/arc-loop/v0.19.0/src/modules/tool-sdk/manifest.schema.json). Публичный импорт `arc-loop/tool-sdk` и схема `arc-loop/tool-sdk/manifest.schema.json`. [Переносимый пакет с тремя инструментами](https://github.com/VanDalkvist/arc-loop/tree/v0.19.0/src/modules/project-tools/fixtures/rule-reference).
 

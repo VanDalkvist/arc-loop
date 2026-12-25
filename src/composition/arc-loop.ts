@@ -16,7 +16,7 @@ import { createInquiry } from "../modules/inquiry/index.ts";
 import { createArcOutcomes } from "../modules/arc-outcome/index.ts";
 import { createReviews } from "../modules/review/index.ts";
 import { createMemory, readProjectLesson } from "../modules/memory/index.ts";
-import { type Instrument } from "../modules/records/index.ts";
+import { type Instrument, type LessonMoment } from "../modules/records/index.ts";
 import { identifyInstrument } from "../modules/instrument/index.ts";
 
 // --mcp is Incur's native stdio server mode, not a one-shot shell command.
@@ -44,12 +44,13 @@ const ownerPackage = JSON.parse(readFileSync(new URL("../../package.json", impor
   version: string; bundleDependencies: string[]; arcLoop: { defaultTools: string[] };
 };
 const arcOutcomes=createArcOutcomes(store,inquiry);
+const memory=createMemory(store,inquiry.readReceipt);
 const projectTools = createProjectTools(process.cwd(), {
   readArc: arcOutcomes.ledger,
+  readLessons: options => memory.index(options?.moment ? { moment: options.moment as LessonMoment } : {}),
   presentInputSchema: presentToolInput,
   distribution: { root: fileURLToPath(new URL("../../", import.meta.url)), packages: ownerPackage.bundleDependencies, defaults: ownerPackage.arcLoop.defaultTools },
 });
-const memory=createMemory(store,inquiry.readReceipt);
 const reviews=createReviews(store,inquiry,vision,arcOutcomes);
 const readyDelivery = createEvidenceDelivery(process.cwd(),projectTools,inquiry.writableAssignment,inquiry.record);
 delivery = readyDelivery;
@@ -68,7 +69,7 @@ const ownerShell = oneShotShell && !agentDiscovery && !skillCommand && command !
 if (!skillCommand) {
   const registered = new Map<string, ToolBinding>();
   cli.command(createToolsCommands(projectTools, { owner: ownerShell, onRegistered: binding => registered.set(binding.id, binding) }));
-  cli.command(createPrepareCommand(createPrepare(process.cwd(),vision.show,memory.list,projectTools.catalog,()=>inquiry.arcIds().map(arcId=>inquiry.arc({arcId})),arcId=>arcOutcomes.card(arcId),registered)));
+  cli.command(createPrepareCommand(createPrepare(process.cwd(),vision.show,memory.index,projectTools.catalog,()=>inquiry.arcIds().map(arcId=>inquiry.arc({arcId})),arcId=>arcOutcomes.card(arcId),registered)));
   cli.command(createVisionCommands(vision, reviews));
 }
 

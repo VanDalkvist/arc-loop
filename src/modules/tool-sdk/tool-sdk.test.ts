@@ -44,6 +44,10 @@ test("SDK exposes inferred role and execution axes, decoder preserves provider J
   assert.deepEqual(Schema.decodeUnknownSync(ToolContext, { onExcessProperty: "error" })({
     projectDir: "/fixture", settings: { arbitrary: [1, null, false] },
   }), { projectDir: "/fixture", settings: { arbitrary: [1, null, false] } });
+  const readLessons = () => ({ entries: [] });
+  assert.equal(Schema.decodeUnknownSync(ToolContext, { onExcessProperty: "error" })({
+    projectDir: "/fixture", settings: {}, readLessons,
+  }).readLessons, readLessons);
   // The host may select a sound action without preflighting an unrelated one.
   const unselected = withField("inputSchema", {...inputSchema, "x-fixture": {nested: [true, null, 3]}});
   assert.deepEqual(decodeToolManifest(unselected), unselected);

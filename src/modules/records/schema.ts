@@ -40,6 +40,11 @@ const verificationSource = named("visionVerificationSource", S.Struct({
 const measurementSelection = named("measurementSelection", S.Struct({
   tool: S.Struct({ id: text, package: text }), contract: text, fingerprint: digest,
 }));
+// Application moments are optional markers for when a lesson may change a choice.
+// They are not workflow states: old lessons without markers stay visible and the
+// agent still judges applicability from the heading and conditions.
+export const lessonMoments = ["planning", "tool-choice", "deviation", "handover", "assessment"] as const;
+const lessonMoment = named("lessonMoment", S.Literals(lessonMoments));
 const check = S.Struct({ id: checkId, criterion: text, measurementContract: S.optionalKey(measurementSelection) });
 const checks = named("checks", many(check));
 const proposalFields = {
@@ -162,6 +167,12 @@ export const recordSchemas = {
   })),
   lesson: named("lesson", S.Struct({
     ...schema3, lessonId, statement: text, appliesWhen: text, reconsiderWhen: text, source: lessonSource,
+    title: S.optionalKey(text.annotate({
+      description: "Short heading about the decision this lesson changes. Optional; older lessons use their statement as the heading.",
+    })),
+    moments: S.optionalKey(uniqueMany(lessonMoment).annotate({
+      description: "Application moments where this lesson may change a choice. Optional; explicit moment filtering keeps older lessons without moments visible.",
+    })),
   })),
   archive: named("archive", S.Struct({ ...schema3, lessonId, lessonSha256: digest, reason: text })),
   arcCriteria: named("arcCriteria", S.Struct({ ...schema3, arcId, criteria: criteriaSource })),
@@ -203,6 +214,7 @@ export type Observation = typeof observation.Type;
 export type Observations = Records["observations"];
 export type Result = Records["result"];
 export type LessonSource = typeof lessonSource.Type;
+export type LessonMoment = (typeof lessonMoments)[number];
 export type Lesson = Records["lesson"];
 export type Archive = Records["archive"];
 export type Decision = Records["decision"];

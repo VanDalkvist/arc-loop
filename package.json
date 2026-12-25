@@ -1,6 +1,6 @@
 {
   "name": "arc-loop",
-  "version": "0.34.1",
+  "version": "0.35.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -23,7 +23,8 @@
     "jsonc-parser": "3.3.1",
     "@arc-loop/isa-quality": "0.1.0",
     "@arc-loop/effect-quality": "0.2.2",
-    "@arc-loop/outcome-review": "0.1.0"
+    "@arc-loop/outcome-review": "0.1.0",
+    "@arc-loop/experience-guide": "0.1.0"
   },
   "devDependencies": {
     "@types/node": "22.20.8",
@@ -52,7 +53,8 @@
     "@arc-loop/release-evidence",
     "@arc-loop/isa-quality",
     "@arc-loop/effect-quality",
-    "@arc-loop/outcome-review"
+    "@arc-loop/outcome-review",
+    "@arc-loop/experience-guide"
   ],
   "arcLoop": {
     "defaultTools": [

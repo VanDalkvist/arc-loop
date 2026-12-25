@@ -2,14 +2,14 @@ import type { createVision } from "../vision/index.ts";
 import type { createMemory } from "../memory/index.ts";
 import type {ProjectTools,ToolBinding} from "../project-tools/index.ts";
 import {measurementIdentity,measurementAddress} from "../records/index.ts";
-import type { Arc } from "../records/index.ts";
+import type { Arc, LessonMoment } from "../records/index.ts";
 import type { ArcWorkCard } from "../arc-outcome/index.ts";
 
 type VisionRead = ReturnType<typeof createVision>["show"];
-type MemoryRead = ReturnType<typeof createMemory>["list"];
+type MemoryRead = ReturnType<typeof createMemory>["index"];
 type CatalogRead = ProjectTools["catalog"];
 type ArcIndex = () => readonly Arc[];
-type Options = { query?: string; isc?: string; limit?: number; offset?: number; toolRole?: ToolBinding["role"]; allTools?: boolean };
+type Options = { query?: string; isc?: string; limit?: number; offset?: number; toolRole?: ToolBinding["role"]; allTools?: boolean; moment?: LessonMoment };
 const defaultLimit = 12;
 const maxLimit = 100;
 const errorCode = (error: unknown) =>
@@ -40,7 +40,7 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
       ? {status:"registered" as const,method:"tools/list",toolName:"tools_call_"+t.id}
       : {status:"reconnect_required" as const,reason:"Current project tool is active but this command tree has no matching registered binding. Reconnect MCP, then discover via tools/list."}};
   }
-  return ({query,isc,limit=defaultLimit,offset=0,toolRole,allTools}:Options={})=>{
+  return ({query,isc,limit=defaultLimit,offset=0,toolRole,allTools,moment}:Options={})=>{
     if(!Number.isSafeInteger(limit)||limit<1||limit>maxLimit||!Number.isSafeInteger(offset)||offset<0)
       throw Error("INVALID_PREPARE_PAGE");
     if(isc!==undefined&&!/^ISC-[1-9][0-9]*$/.test(isc))throw Error("INVALID_VISION_ISC");
@@ -63,12 +63,21 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
         criteria:isc||needle?page(isc?current.criteria:all,criteria,limit,offset):{status:"not_requested",total:all.length},
         fullSections:["idealState","jobs","problem","vision","outOfScope","language","principles","constraints","criteria","fog","milestone","testStrategyContext","decisions","verificationContext","references"] };
     })();
-    const m=read(()=>memory());
-    const lessons=m.status==="error"?m:{ ...page(m.value.entries,m.value.entries.filter(l=>literal(l.lessonId,l.statement,l.appliesWhen,l.reconsiderWhen)).map(l=>({
-      id:l.lessonId,statement:l.statement,appliesWhen:l.appliesWhen,reconsiderWhen:l.reconsiderWhen,reason,
-      source:source("arc-loop memory list --query "+l.lessonId,"memory_list",{query:l.lessonId}),
-      evidence:l.source
-    })),limit,offset), source:source("arc-loop memory list","memory_list") };
+    const m=read(()=>memory({query,moment}));
+    const lessonReason={...(needle?{kind:"literal" as const,query:query!.trim()}:{kind:"available_index" as const}),...(moment?{moment}:{})};
+    const lessons=m.status==="error"?m:(()=>{
+      const {entries,total,matched,scope,omissions}=m.value;
+      return {
+        status: entries.length?"ready":total?"no_match":"empty",
+        total,matched,shown:entries.length,offset:0,remaining:0,nextOffset:null,
+        items:entries.map(entry=>({...entry,reason:lessonReason})),
+        scope,omissions,
+        reading:"Complete compact index: heading and conditions for every matched lesson, with no page cutoff. Open one with memory show for its original statement, source and reconsideration condition.",
+        detail:{cli:"arc-loop memory show <lesson-id>",mcp:{name:"memory_show",arguments:{lesson:"<lesson-id>"}}},
+        fullList:source("arc-loop memory list --full","memory_list",{full:true}),
+        source:source("arc-loop memory list","memory_list")
+      };
+    })();
     const a=read(()=>arcs());
     const arcsSection=a.status==="error"?{status:"error" as const,code:a.code,source:source("arc-loop arc list","arc_list")}:(()=>{
       const all=a.value;
@@ -128,6 +137,6 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
       scope:"Read-only index. Arcs list the promise, last assessment with verified basis, facts not cited by it, pending returns and explicit owner question; no inferred task, semantic ranking, handler execution, acceptance or authorization.",
       selection:"Agent chooses or rejects a candidate by its purpose and current work. Request the kind of help or purpose terms only when needed; the full catalog is separate. Refresh discovery before explicit invocation. MCP registration is the current command tree snapshot; reconnect for a changed binding.",
       page:{limit,offset,continuation:"Repeat prepare with same filters, limit and the section nextOffset; all sections use this offset."},
-      vision:visionSection,arcs:arcsSection,lessons,tools,contributions,actions:[fullIndex,source("arc-loop arc list --json","arc_list"),source("arc-loop memory list","memory_list")]};
+      vision:visionSection,arcs:arcsSection,lessons,tools,contributions,actions:[fullIndex,source("arc-loop arc list --json","arc_list"),source("arc-loop memory list","memory_list"),{cli:"arc-loop memory show <lesson-id>",mcp:{name:"memory_show",arguments:{lesson:"<lesson-id>"}}}]};
   };
 }

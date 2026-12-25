@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/VanDalkvist/arc-loop/v0.33.0/src/modules/tool-sdk/manifest.schema.json",
+  "tools": [
+    {
+      "id": "experience-guide",
+      "role": "guide",
+      "execution": "inferential",
+      "purpose": "Before a decision or after the task changes, find project lessons that may change this choice by decision moment and stated conditions. Returns candidate headings, conditions, omitted counts and applicability questions for the agent; does not apply a lesson, judge transfer or grant authority.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "moment": {
+            "type": "string",
+            "enum": ["planning", "tool-choice", "deviation", "handover", "assessment"],
+            "description": "Current decision moment. Narrows to lessons marked for it plus older lessons without moments."
+          },
+          "situation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "description": "Short description of the current choice or changed task. Used only for literal word overlap with headings and conditions, not semantic proof."
+          }
+        }
+      },
+      "entry": "./entry",
+      "export": "guide"
+    }
+  ]
+}

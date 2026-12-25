@@ -187,7 +187,9 @@ test("one question, two turns; a retry is neither a run nor a new turn; ledger a
   assert.deepEqual(second[1].lessonRefs, [first.lessonId]);
   call(["memory", "archive", first.lessonId, "--reason", "Narrowed by a direct readback."]);
   const entries = call(["memory", "list"]).entries;
-  assert.deepEqual(entries.map((x: any) => x.lessonId), [secondLesson.lessonId]);
+  assert.deepEqual(entries.map((x: any) => x.id), [secondLesson.lessonId]);
+  assert.equal(call(["memory", "show", first.lessonId]).statement, first.statement);
+  assert.equal(call(["memory", "show", first.lessonId]).archived, true);
   assert.equal(call(["memory", "list", "--archived"]).entries[0].archivedReason, "Narrowed by a direct readback.");
   assert.deepEqual(call(["arc","show",arc]).loops[0].turns[1].lessonRefs, [first.lessonId]);
   assert.equal(sum(receipt), hash1);

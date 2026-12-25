@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Schema } from "effect";
-import { type ReadArc, ToolContractId, ToolDescriptorFields, ToolId, compileToolInputSchema, decodeToolManifest } from "../tool-sdk/index.ts";
+import { type ReadArc, type ReadLessons, ToolContractId, ToolDescriptorFields, ToolId, compileToolInputSchema, decodeToolManifest } from "../tool-sdk/index.ts";
 
 type JsonObject = Record<string, unknown>;
 const PackageName = Schema.String.check(Schema.isPattern(/^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/u));
@@ -180,6 +180,8 @@ function inspectError(error: unknown): string {
 export interface ProjectToolOptions {
   presentInputSchema: CheckTransport;
   readArc?: ReadArc;
+  /** Read-only project lesson index; core owns parsing, provenance and archive state. */
+  readLessons?: ReadLessons;
   /** Distribution-owned coordinates; external packages remain unrestricted. */
   distribution?: { root: string; packages: readonly string[]; defaults: readonly string[] };
 }
@@ -375,7 +377,8 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
     const { id, package: pkg, version, revision, role, execution } = provider.binding;
     return { tool: { id, package: pkg, version, revision, role, execution },
       result: await fn(payload, { settings: row.settings, projectDir: root,
-        ...(role === "sensor" && options.readArc ? {readArc: options.readArc} : {}) }) };
+        ...(role === "sensor" && options.readArc ? {readArc: options.readArc} : {}),
+        ...(options.readLessons ? {readLessons: options.readLessons} : {}) }) };
   }
   /** Load the pure interpreter only for a currently active, exactly pinned provider binding. */
   function contract(binding: ToolBinding): MeasurementContract {

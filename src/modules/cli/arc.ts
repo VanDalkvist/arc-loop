@@ -173,7 +173,7 @@ export function arcCommands(
       run: c => {
         const {facts,...where}=c.options;
         const receipt=operation(()=>actions.observe(c.args.arc,where,facts));
-        return c.ok(receipt,{cta:{description:"Inspect the returned evidence; stop, revise, or evaluate only as warranted.",commands:nextAfterReceipt(c.args.arc)}});
+        return c.ok(receipt,{cta:{description:"Inspect the returned evidence; stop, revise, or evaluate only as warranted.",commands:nextAfterReceipt(c.args.arc,receipt.result.status)}});
       },
     })
     .command("check", {
@@ -192,11 +192,11 @@ export function arcCommands(
           const { address, target, sample, question, hypothesis, plan } = c.options;
           if (address && !target && !sample && !question && !hypothesis && !plan) {
             const receipt=await actions.check(c.args.arc,{address});
-            return c.ok(receipt,{cta:{description:"Inspect the returned evidence; stop, revise, or evaluate only as warranted.",commands:nextAfterReceipt(c.args.arc)}});
+            return c.ok(receipt,{cta:{description:"Inspect the returned evidence; stop, revise, or evaluate only as warranted.",commands:nextAfterReceipt(c.args.arc,receipt.result.status)}});
           }
           if (!address && target) {
             const receipt=await actions.check(c.args.arc,{target,sample,question,hypothesis,plan});
-            return c.ok(receipt,{cta:{description:"Inspect the returned evidence; stop, revise, or evaluate only as warranted.",commands:nextAfterReceipt(c.args.arc)}});
+            return c.ok(receipt,{cta:{description:"Inspect the returned evidence; stop, revise, or evaluate only as warranted.",commands:nextAfterReceipt(c.args.arc,receipt.result.status)}});
           }
           throw Error("SELECT_TARGET_OR_ADDRESS");
         } catch (e) {
@@ -212,7 +212,7 @@ export function arcCommands(
       output: receiptOutput,
       run: c => {
         const receipt=operation(()=>actions.verify(c.args.arc,c.options));
-        return c.ok(receipt,{cta:{description:"Inspect the returned evidence; stop, revise, or evaluate only as warranted.",commands:nextAfterReceipt(c.args.arc)}});
+        return c.ok(receipt,{cta:{description:"Inspect the returned evidence; stop, revise, or evaluate only as warranted.",commands:nextAfterReceipt(c.args.arc,receipt.result.status)}});
       },
     })
     .command("decide", {

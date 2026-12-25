@@ -3,9 +3,10 @@ import { Schema } from "effect";
 import { visit } from "jsonc-parser";
 import { idSchemas, recordSchemas, type Records, type IdKind, type MeasurementSelection, portableRecordSchema } from "./schema.ts";
 
+export { lessonMoments } from "./schema.ts";
 export type {
   ArcKey, LoopKey, TurnKey, RunKey, Arc, Loop, Check, MeasurementSelection, Proposal, Plan,
-  Instrument, Assignment, Observation, Observations, Result, LessonSource, Lesson,
+  Instrument, Assignment, Observation, Observations, Result, LessonSource, LessonMoment, Lesson,
   Archive, Decision, ArcCriterion, ArcCriteria, ArcEvidence, ArcAssessment, CriterionReview, Records,
   Artifact, IdKind,
 } from "./schema.ts";

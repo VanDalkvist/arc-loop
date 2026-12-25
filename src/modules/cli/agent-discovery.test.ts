@@ -51,7 +51,7 @@ test("install exactly the authored skill; discover the project MCP tools and rej
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
   const listing = await rpc("tools/list", {});
   const tools = listing.result.tools as { name: string; inputSchema: { properties: Record<string, unknown> } }[];
-  assert.deepEqual(tools.map(x => x.name).sort(), ["arc_assess","arc_assign","arc_check","arc_create","arc_decide","arc_list","arc_observe","arc_plan","arc_show","arc_verify", "memory_add", "memory_archive", "memory_list", "prepare", "tools_call_git-release-claim", "tools_call_git-release-observation", "tools_call_isa-draft-guide", "tools_call_isa-draft-review", "tools_call_semver-change-guide", "vision_change", "vision_compare", "vision_record", "vision_review", "vision_show"]);
+  assert.deepEqual(tools.map(x => x.name).sort(), ["arc_assess","arc_assign","arc_check","arc_create","arc_decide","arc_list","arc_observe","arc_plan","arc_show","arc_verify", "memory_add", "memory_archive", "memory_list", "memory_show", "prepare", "tools_call_git-release-claim", "tools_call_git-release-observation", "tools_call_isa-draft-guide", "tools_call_isa-draft-review", "tools_call_semver-change-guide", "vision_change", "vision_compare", "vision_record", "vision_review", "vision_show"]);
   for (const [name, field] of [["arc_assess", "criterionId"], ["arc_plan", "hypothesis"], ["arc_observe", "observed"], ["arc_decide", "reason"], ["memory_add", "appliesWhen"], ["vision_record", "criteria"]]) {
     const tool = tools.find(x => x.name === name)!;
     assert.ok(tool.inputSchema.properties, name);
@@ -90,11 +90,18 @@ test("install exactly the authored skill; discover the project MCP tools and rej
   const created = decode(await rpc("tools/call", { name: "memory_add", arguments: { payload } }));
   assert.equal(created.lessonId, payload.lessonId);
   const visible = decode(await rpc("tools/call", { name: "memory_list", arguments: {} }));
-  assert.equal(visible.entries[0].source.ref, "fixture:public-entry");
+  assert.equal(visible.entries[0].id, payload.lessonId);
+  assert.equal(visible.entries[0].heading, payload.statement);
+  assert.equal(visible.entries[0].headingSource, "statement");
+  assert.equal("statement" in visible.entries[0], false);
+  const detail = decode(await rpc("tools/call", { name: "memory_show", arguments: { lesson: payload.lessonId } }));
+  assert.equal(detail.source.ref, "fixture:public-entry");
+  assert.equal(detail.statement, payload.statement); assert.equal(detail.archived, false);
   const retired = decode(await rpc("tools/call", { name: "memory_archive", arguments: { lesson: payload.lessonId, reason: "Surface retired." } }));
   assert.equal(retired.reason, "Surface retired.");
   assert.deepEqual(decode(await rpc("tools/call", { name: "memory_list", arguments: {} })).entries, []);
-  assert.equal(decode(await rpc("tools/call", { name: "memory_list", arguments: { archived: true } })).entries[0].lessonId, payload.lessonId);
+  assert.equal(decode(await rpc("tools/call", { name: "memory_list", arguments: { archived: true } })).entries[0].id, payload.lessonId);
+  assert.equal(decode(await rpc("tools/call", { name: "memory_show", arguments: { lesson: payload.lessonId } })).archived, true);
   const arcId = "arc-000001", ideal = "Each fixture arc shows a visible outcome.";
   const criterion = { id: "ISC-1", criterion: "The fixture recipient sees the intended outcome." };
   const openSchema = tools.find(t => t.name === "arc_create")!.inputSchema;
