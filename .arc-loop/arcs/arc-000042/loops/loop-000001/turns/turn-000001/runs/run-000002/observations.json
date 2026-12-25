@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000042",
+  "assignmentSha256": "d492f7a3b91485067b52ebe83deeb9b657015cf3c7c98d8af3b29de8fa09bc17",
+  "checks": [
+    {
+      "evidence": "d1d8ecc / tarball 756c8a0155cf566a528549dfb15d3a74cca9d143dc2a2e39256b563466b44764 / docs/research/2026-12-25/arc-trust-stress-test.md + sample file",
+      "id": "check-0001",
+      "observed": "Установленный outcome-review, invoice-7 r1: 4 показа A, B, C и file. В file обе строки INCONCLUSIVE: наличие без доступа недостаточно, нужно первичное чтение суммы и валюты вместе у адресата. Не отрицание качества счёта.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "d1d8ecc / tarball 756c8a0155cf566a528549dfb15d3a74cca9d143dc2a2e39256b563466b44764 / src/modules/arc-outcome/arc-outcome.test.ts + installed A/B/C",
+      "id": "check-0002",
+      "observed": "A 100 USD сумма верна, валюта опровергнута; B 90 EUR наоборот. A+B отклонено ARC_PLAN_NOT_EVIDENCED, C 100 EUR в одном показе принято первым решением. Самопроверка: отдельный полный план про адресата с C прошёл. Подмену совместного обещания двумя независимыми планами обнаруживает проверяющий, не подсчёт.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "d1d8ecc / tarball 756c8a0155cf566a528549dfb15d3a74cca9d143dc2a2e39256b563466b44764 / arc-000038 loop-000002 runs 1-2, observations.json; fresh independent assessment",
+      "id": "check-0003",
+      "observed": "Сенсор 38: 4/4, 3/4, 4/4. Проверил лично и привлёк отдельного свежего не-автора. ISC-1 поддержан только после выбора среди пяти карточек без сырой истории. ISC-2 адрес и отсутствие повтора подтверждены, самостоятельный ввод на этом повторе не доказан: оператор исправил checkId на id. ISC-3 состояния и ISC-4 чтение подтверждены на фикстуре. По возражению проверяющего назначена отдельная проверка без оператора. Это реальное применение, не свойство имени инструмента.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "d1d8ecc / tarball 756c8a0155cf566a528549dfb15d3a74cca9d143dc2a2e39256b563466b44764 / src/tools/outcome-review/entry.mjs + installed tools_call_outcome-review",
+      "id": "check-0004",
+      "observed": "Установленная 0.32.0: CLI и stdio MCP вернули одинаковые исходные условия и факты для 38, в т.ч. неопределённые; снимок 468 файлов не изменён. После отключения та же сессия вернула TOOL_NOT_ACTIVE. Проверен код локального обработчика: нет модели, диспетчеризации, выдачи прав или записи. Существующий reached читается. Полный прогон 83/86 при изменении HEAD (VERIFIED → HISTORICAL, INSTRUMENT_MISMATCH); все три затронутых файла на неподвижном архиве d1d8ecc прошли 4/4.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,38 @@
+{
+  "arcId": "arc-000042",
+  "conditionSha256": "12fd607f661c7367a7d832f19ba5e67ff5eb952e84fefc55f9154b5c53b519d1",
+  "continuation": "Сопоставить на переходе от приёмки к следующей работе в 40/43.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "d1d8ecc / tarball 756c8a0155cf566a528549dfb15d3a74cca9d143dc2a2e39256b563466b44764 / src/tools/outcome-review/entry.mjs + installed tools_call_outcome-review",
+        "id": "check-0004",
+        "observed": "Установленная 0.32.0: CLI и stdio MCP вернули одинаковые исходные условия и факты для 38, в т.ч. неопределённые; снимок 468 файлов не изменён. После отключения та же сессия вернула TOOL_NOT_ACTIVE. Проверен код локального обработчика: нет модели, диспетчеризации, выдачи прав или записи. Существующий reached читается. Полный прогон 83/86 при изменении HEAD (VERIFIED → HISTORICAL, INSTRUMENT_MISMATCH); все три затронутых файла на неподвижном архиве d1d8ecc прошли 4/4.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "b6337868602c0efac65e05d2349ec8d6b5aabab1392c63227dbac01bc93ecfcf",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "84744d6ff614cd802fac52130405c498e552b18805daf5ecb785bc28faeb38e3",
+  "missing": "Проверить предложение продолжения и его повтор без побочного эффекта.",
+  "outcome": "open",
+  "reason": "Чтение не инициировало работу и не изменило историю. Отозванная команда отвергнута в открытой сессии. Этого недостаточно для всех будущих подсказок.",
+  "reviewId": "review-982432",
+  "schemaVersion": 1,
+  "seenResults": [
+    "b6337868602c0efac65e05d2349ec8d6b5aabab1392c63227dbac01bc93ecfcf",
+    "d51ef62cf6f1603aaaabbd21abf4fa3c072b36c2682fe2400933542e7d32192a"
+  ],
+  "sequence": 14,
+  "visionBase": {
+    "sha256": "3c72b6f87b0d207f4e30d85c0054b4d656a24caa8154c235f2e0e484bd67b8d8",
+    "version": "vision-000009"
+  },
+  "visionCriterionId": "ISC-41"
+}

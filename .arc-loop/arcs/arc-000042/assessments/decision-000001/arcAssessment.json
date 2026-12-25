@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000042",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000042",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "b6337868602c0efac65e05d2349ec8d6b5aabab1392c63227dbac01bc93ecfcf",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000042",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "b6337868602c0efac65e05d2349ec8d6b5aabab1392c63227dbac01bc93ecfcf",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000042",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "b6337868602c0efac65e05d2349ec8d6b5aabab1392c63227dbac01bc93ecfcf",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000042",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "b6337868602c0efac65e05d2349ec8d6b5aabab1392c63227dbac01bc93ecfcf",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "0.32.0: проект выбирает проверяющего. Установленный сенсор даёт основания для суждения. На счёте лично различил недоступность, противоречие и достаточность; независимый читатель 38 оспорил полноту демонстрации, назначена проверка. Нельзя склеить неполные показы одного плана. Не гарантируется корректность декомпозиции и независимость произвольного исполнителя.",
+  "verdict": "reached"
+}
