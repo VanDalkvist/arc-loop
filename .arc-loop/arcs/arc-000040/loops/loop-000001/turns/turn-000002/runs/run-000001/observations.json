@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000040",
+  "assignmentSha256": "48c27485281a1b71a79e3cde566dc4f2a10856a496408f89cb7a7723740ef630",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/a475b8234c87a18b400f1ba36729b27425bbc310/docs/research/2026-12-25/arc-40-selected-contract-verification.md#холодный-исполнитель-c-установленный-0341",
+      "id": "check-0001",
+      "observed": "Установленный холодный C: prepare not_requested; sensor 4 candidates, выбран Effect по смыслу, AP-020/ISA/release отклонены; ready selection address перенёс декларацию в Plan 43acf3fb..., оба изменения измерены тем же --plan, без checks/строки договора/повторного выбора. Реальный FAIL затем PASS, 1/1 coverage. В отдельном установленном CLI/MCP контроле новый inferential guide виден из manifest, metadata read без marker/history/config; первый явный вызов ровно один marker, release query даёт три релизных инструмента, отдельно полный каталог. C использовал фразу добровольно при создании Arc, не при техническом переносе в Plan.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/a475b8234c87a18b400f1ba36729b27425bbc310/docs/research/2026-12-25/arc-40-selected-contract-verification.md#независимый-повтор-p1p2",
+      "id": "check-0002",
+      "observed": "Сохранённый contract связан с Check Plan/Assignment. Независимые CLI/MCP P1 после A→B с тем же коротким id/criterion, изменённого текста, другого package same fingerprint, stale карточки до Plan, отзыва до первого Run и нового sample отказали без записи/вызова B. Совместимый repack B 1.0.1 допустим; ранее зарегистрированная MCP сессия не подменяет A. Установленный тег: обе native suites (entry path only) 2/2 PASS.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/a475b8234c87a18b400f1ba36729b27425bbc310/docs/research/2026-12-25/arc-40-selected-contract-verification.md#независимый-повтор-p1p2",
+      "id": "check-0003",
+      "observed": "Точный argv retry после замены/смены текста/отзыва вернул первоначальный Plan без новой записи и без ложной arc check CTA. Новый выбор B дал отдельный Turn/PASS. Для одинаковых Q/H, разных falsifier точный --plan направляет check и assign в правильный Turn; без выбора AMBIGUOUS_PLAN. Независимый late external return в обратном порядке сохранён по своим адресам; установленный native regression 2/2.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/a475b8234c87a18b400f1ba36729b27425bbc310/docs/research/2026-12-25/arc-40-selected-contract-verification.md#остальные-guards-и-границы",
+      "id": "check-0004",
+      "observed": "При отзыве A во время измерения ответ A сохранён, delivery UNKNOWN_MEASUREMENT_CONTRACT, result отсутствует. Retry/new sample без вызова, после восстановления A первоначальный FAIL с 1 фактическим вызовом; старая история 0.34.0 FAILED/HISTORICAL, байты неизменны. C не смешал sensor PASS с независимым recipient 100 USD вместо EUR, внешний Run FAILED. Установленный 37 actions и effect-recovery exit 0, 821 старых файлов без изменения, 6 handler/6 LS, unknown не replay. Чтение CTA не создаёт эффект.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/a475b8234c87a18b400f1ba36729b27425bbc310/docs/research/2026-12-25/arc-40-selected-contract-verification.md",
+      "id": "check-0005",
+      "observed": "1f6a6ea full 92/92; 8 targeted. Публичный tag v0.34.1 указывает ровно на 1f6a6ea; независимый checkout/npm ci/pack, cmp PASS, archive SHA256 1d3cc779317731212584fe302a1a88bc0698109deb7d513937ae83178f6f883a; clean install --version 0.34.1. Installed 39 real Effect/AP-020 10/10 (both PASS/FAIL, missing coverage INCOMPLETE), 37 installed actions/effect-recovery PASS. Independent 14/14 selected + real Effect/AP-020 and scoped 42 PASS (on source, archive SHA сверено), narrow ACCEPT P1/P2. Installed Arc40 native tests 2/2 + cold C; old 0.34.0 negative Runs remain. Controlled consumers and local Arc only, not global ISA or actual external product.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}
