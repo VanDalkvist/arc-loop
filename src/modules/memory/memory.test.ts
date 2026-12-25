@@ -12,7 +12,7 @@ import { bytes, validate } from "../records/index.ts";
 test("project learning spans arcs, survives archival, and does not attest opaque sources", (t) => {
   const dir = mkdtempSync(join(tmpdir(), "arc-memory-")); t.after(() => rmSync(dir, {recursive:true, force:true}));
   const store = openStore(dir), memory = createMemory(store, () => assert.fail("a reference cannot run or fetch anything"));
-  assert.deepEqual(memory.list(), { entries: [] });
+  assert.deepEqual(memory.list(), { entries: [], total: 0, matched: 0, scope: { archived: false, query: null, moment: null }, omissions: { otherArchiveScope: 0, moment: 0, query: 0 } });
   assert.equal(existsSync(join(dir, ".arc-loop")), false);
   const lesson = {
     schemaVersion: 3, lessonId: "lesson-000005", statement: "Delivery needs a recipient readback.",
@@ -75,6 +75,11 @@ test("compact lesson index shows headings and conditions first, keeps old lesson
   assert.deepEqual(assessment.entries.map(e => [e.id, e.momentMatch]), [["lesson-000001", "unmarked"], ["lesson-000002", "declared"]]);
   assert.equal(assessment.omissions.moment, 1);
   assert.deepEqual(assessment.scope, { archived: false, query: null, moment: "assessment" });
+  const full = memory.list(false, "", "assessment");
+  assert.equal(full.total, 3); assert.equal(full.matched, 2);
+  assert.deepEqual(full.scope, assessment.scope); assert.deepEqual(full.omissions, assessment.omissions);
+  assert.deepEqual(full.entries.map(e => e.lessonId), ["lesson-000001", "lesson-000002"]);
+  assert.equal(full.entries[1].statement, titled.statement); assert.equal(full.entries[1].reconsiderWhen, titled.reconsiderWhen);
   assert.deepEqual(memory.index({ moment: "handover" }).entries.map(e => e.id), ["lesson-000001"]);
   const query = memory.index({ query: "ACKNOWLEDGEMENT" });
   assert.deepEqual(query.entries.map(e => e.id), ["lesson-000002"]); assert.equal(query.omissions.query, 2);

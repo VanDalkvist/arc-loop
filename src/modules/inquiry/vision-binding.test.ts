@@ -134,7 +134,7 @@ test("public CLI and native MCP share the same optional typed VISION binding", {
   assert.ok(!openSchema.required?.includes("vision"));
   const opened=await rpc("tools/call",{name:"arc_create",arguments:{ideal:goal,criteria:local,vision:{version:binding.version,contributions:binding.contributions}}});
   assert.equal(opened.result.isError??false,false);
-  assert.deepEqual(JSON.parse(opened.result.content[0].text).vision,binding);
+  assert.deepEqual((opened.result.structuredContent ?? JSON.parse(opened.result.content[0].text)).vision,binding);
   assert.deepEqual(cli(["arc","list"]).arcs[0].vision,binding);
   assert.deepEqual(cli(["arc","show",ids.arcId]).vision,binding);
   assert.deepEqual(cli(["vision","show",v.vision.version]),v);

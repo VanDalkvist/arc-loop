@@ -61,7 +61,7 @@ export type ToolManifest = typeof ToolManifest.Type;
 
 /** Read-only snapshot for an explicitly invoked sensor. Never a command dispatcher. */
 export type ReadArc = (arcId: string) => unknown;
-/** Read-only project lesson index, optionally narrowed by a decision moment. Never applies or edits a lesson. */
+/** Read-only project lesson index for an explicitly invoked guide tool, optionally narrowed by a decision moment. Never applies or edits a lesson. */
 export type ReadLessons = (options?: { readonly moment?: string }) => unknown;
 export const ToolContext = Schema.Struct({
   readArc: Schema.optionalKey(Schema.declare((x): x is ReadArc => typeof x === "function")),

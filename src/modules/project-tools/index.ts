@@ -378,7 +378,7 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
     return { tool: { id, package: pkg, version, revision, role, execution },
       result: await fn(payload, { settings: row.settings, projectDir: root,
         ...(role === "sensor" && options.readArc ? {readArc: options.readArc} : {}),
-        ...(options.readLessons ? {readLessons: options.readLessons} : {}) }) };
+        ...(role === "guide" && options.readLessons ? {readLessons: options.readLessons} : {}) }) };
   }
   /** Load the pure interpreter only for a currently active, exactly pinned provider binding. */
   function contract(binding: ToolBinding): MeasurementContract {

@@ -47,7 +47,7 @@ const arcOutcomes=createArcOutcomes(store,inquiry);
 const memory=createMemory(store,inquiry.readReceipt);
 const projectTools = createProjectTools(process.cwd(), {
   readArc: arcOutcomes.ledger,
-  readLessons: options => memory.index(options?.moment ? { moment: options.moment as LessonMoment } : {}),
+  readLessons: options => memory.index(options == null ? {} : { moment: options.moment as LessonMoment }),
   presentInputSchema: presentToolInput,
   distribution: { root: fileURLToPath(new URL("../../", import.meta.url)), packages: ownerPackage.bundleDependencies, defaults: ownerPackage.arcLoop.defaultTools },
 });

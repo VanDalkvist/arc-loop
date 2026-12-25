@@ -6,7 +6,7 @@ import type { createReviews } from "../review/index.ts";
 import { parse, recordSchema } from "../records/index.ts";
 import { operation, failure } from "./operation.ts";
 import type { ToolBinding } from "../project-tools/index.ts";
-import { selectedMeasurement, nextAfterPlan, nextAfterReceipt } from "./guidance.ts";
+import { selectedMeasurement, nextAfterPlan, nextAfterReceipt, momentGuidance } from "./guidance.ts";
 
 const text = z.string().regex(/\S/);
 const args = z.object({ arc: text.describe("Promise to work on, e.g. arc-000001") });
@@ -122,17 +122,32 @@ export function arcCommands(
     .command("show", {
       description: "Read the promise, questions, predictions, pending deliveries, the last assessment with its verified basis, facts not cited by it, cited grounds and linked project criteria awaiting a conclusion.",
       args,
-      run: ({ args }) => operation(() => {
-        const ledger = outcomes.ledger(args.arc);
-        const reassessment = reviews.reassessment(args.arc);
-        return reassessment ? { ...ledger, reassessment } : ledger;
-      }),
+      output: z.looseObject({}).meta({ type: "object" }),
+      run: (c) => {
+        const value = operation(() => {
+          const ledger = outcomes.ledger(c.args.arc);
+          const reassessment = reviews.reassessment(c.args.arc);
+          return reassessment ? { ...ledger, reassessment } : ledger;
+        });
+        const beforePlanning = value.loops.every(loop => !loop.turns.length);
+        return beforePlanning ? c.ok(value, { cta: {
+          description: "Before fixing a question and prediction for this promise, read applicable lesson headings and conditions for planning. No lesson is applied and no work starts.",
+          commands: [momentGuidance("planning", "Before planning a question and prediction, read applicable experience.")],
+        } }) : value;
+      },
     })
     .command("create", {
       description:
         "Freeze a distinct promise and its local criteria. Optional vision selects the current version and explicit contributions.",
       options: z.object({ ideal: text, criteria: json(criteria), vision: json(contribution).optional() }),
-      run: ({ options }) => operation(() => planning.create(options.ideal, options.criteria, options.vision)),
+      output: z.fromJSONSchema(recordSchema("arc")).meta({ type: "object" }),
+      run: (c) => {
+        const arc = operation(() => planning.create(c.options.ideal, c.options.criteria, c.options.vision));
+        return c.ok(arc, { cta: {
+          description: "Before fixing a question and prediction for this promise, read applicable lesson headings and conditions for planning. No lesson is applied and no work starts.",
+          commands: [momentGuidance("planning", "Before planning a question and prediction, read applicable experience.")],
+        } });
+      },
     })
     .command("plan", {
       description:

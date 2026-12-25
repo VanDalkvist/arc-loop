@@ -62,11 +62,14 @@ test("checked-in source-linked interpretations remain reproducible", () => {
   assert.equal(r.status, 0, r.stderr + r.stdout);
   const actual = JSON.parse(r.stdout);
   const expected = read("expected-memory.json") as typeof actual;
+  assert.equal(actual.total, 2); assert.equal(actual.matched, 2);
+  assert.deepEqual(actual.scope, { archived: false, query: null, moment: null });
+  assert.deepEqual(actual.omissions, { otherArchiveScope: 0, moment: 0, query: 0 });
   for (const [i, row] of actual.entries.entries()) {
     assert.equal(row.source.kind, "run");
     assert.match(row.source.resultSha256, /^[0-9a-f]{64}$/);
     assert.notEqual(row.source.resultSha256, expected.entries[i].source.resultSha256);
     row.source.resultSha256 = expected.entries[i].source.resultSha256;
   }
-  assert.deepEqual(actual,JSON.parse(JSON.stringify(expected).replaceAll("arc-000099","arc-000001")));
+  assert.deepEqual(actual.entries,JSON.parse(JSON.stringify(expected).replaceAll("arc-000099","arc-000001")).entries);
 });

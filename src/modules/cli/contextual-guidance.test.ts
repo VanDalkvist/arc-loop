@@ -55,6 +55,8 @@ test("contextual choice carries a selected declaration, without invoking or auth
   assert.equal(plan.data.checks[0].measurementContract.tool.id,card.id);
   const planAddress=[plan.data.arcId,plan.data.loopId,plan.data.turnId].join("/");
   assert.match(plan.meta.cta.commands[0].command,/arc check arc-000001 .*--plan arc-000001\/loop-000001\/turn-000001/);
+  assert.ok(plan.meta.cta.commands.some((x:{command:string})=>/prepare --moment tool-choice/.test(x.command)));
+  assert.ok(!plan.meta.cta.commands.some((x:{command:string})=>/--moment handover/.test(x.command)));
   assert.equal(existsSync(marker),false);
   const frozen=snapshot();
   assert.deepEqual(full(request).data,plan.data);

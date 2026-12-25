@@ -1,5 +1,5 @@
 // Node 26, npm 12. Installed acceptance for Arc 41.
-// Usage: node scripts/acceptance/experience.mjs /absolute/path/arc-loop-0.35.0.tgz
+// Usage: node scripts/acceptance/experience.mjs /absolute/path/arc-loop-0.35.1.tgz
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { createInterface } from "node:readline";
@@ -36,6 +36,7 @@ function call(cwd, args, status = 0, full = false) {
   assert.equal(result.status, status, `${args.join(" ")}: ${result.stdout} ${result.stderr}`);
   return JSON.parse(result.stdout);
 }
+const momentsOf = cta => (cta?.commands ?? []).flatMap(c => [...c.command.matchAll(/--moment ([a-z-]+)/g)].map(m => m[1]));
 const snapshot = cwd => {
   const state = join(cwd, ".arc-loop");
   return existsSync(state)
@@ -80,13 +81,19 @@ const otherMoment = {
   appliesWhen: "A failure repeats under a new formulation.",
   reconsiderWhen: "A deterministic test covers the failure.", moments: ["planning"],
 };
-for (const lesson of [otherMoment, applicable, oldUnmarked])
+const handoverMoment = {
+  ...oldUnmarked, lessonId: "lesson-000018", title: "Give the successor the primary source",
+  statement: "A handover carries the primary source and its boundary, not a paraphrase.",
+  appliesWhen: "Work is handed to another participant.",
+  reconsiderWhen: "The successor can read the primary source directly.", moments: ["handover"],
+};
+for (const lesson of [otherMoment, applicable, oldUnmarked, handoverMoment])
   call(project, ["memory", "add", "--payload", JSON.stringify(lesson)]);
 const prepared = call(project, ["prepare"]);
 assert.equal(prepared.lessons.status, "ready");
-assert.equal(prepared.lessons.total, 17);
-assert.equal(prepared.lessons.shown, 17);
-assert.equal(prepared.lessons.items.length, 17, "no first-page cutoff");
+assert.equal(prepared.lessons.total, 18);
+assert.equal(prepared.lessons.shown, 18);
+assert.equal(prepared.lessons.items.length, 18, "no first-page cutoff");
 assert.equal(prepared.lessons.nextOffset, null);
 const found = prepared.lessons.items.find(x => x.id === "lesson-000016");
 assert.equal(found.heading, applicable.title);
@@ -109,22 +116,37 @@ assert.equal(detail.archived, false);
 const oldDetail = call(project, ["memory", "show", "lesson-000017"]);
 assert.equal(oldDetail.statement, oldUnmarked.statement);
 assert.equal(oldDetail.archived, false);
-checks["ISC-1"] = "17/17 compact headings and conditions in prepare without offset; 16th titled lesson visible; old unmarked 17th visible with statement heading; memory show reveals statement, source, reconsiderWhen";
+checks["ISC-1"] = "18/18 compact headings and conditions in prepare without offset; 16th titled lesson visible; old unmarked 17th visible with statement heading; memory show reveals statement, source, reconsiderWhen";
 
 // ISC-2: multiple moments narrow to tagged + unmarked; after entry a receipt
 // CTA surfaces the matching moment before the next choice; old lessons stay.
 const assessment = call(project, ["memory", "list", "--moment", "assessment"]);
-assert.equal(assessment.matched, 16);
-assert.deepEqual(assessment.omissions, { otherArchiveScope: 0, moment: 1, query: 0 });
+assert.equal(assessment.total, 18); assert.equal(assessment.matched, 16);
+assert.deepEqual(assessment.scope, { archived: false, query: null, moment: "assessment" });
+assert.deepEqual(assessment.omissions, { otherArchiveScope: 0, moment: 2, query: 0 });
 assert.equal(assessment.entries.find(x => x.id === "lesson-000016").momentMatch, "declared");
 assert.equal(assessment.entries.find(x => x.id === "lesson-000001").momentMatch, "unmarked");
 assert.equal(assessment.entries.some(x => x.id === "lesson-000015"), false);
+assert.equal(assessment.entries.some(x => x.id === "lesson-000018"), false);
+const assessmentFull = call(project, ["memory", "list", "--moment", "assessment", "--full"]);
+assert.equal(assessmentFull.total, 18); assert.equal(assessmentFull.matched, 16);
+assert.deepEqual(assessmentFull.scope, assessment.scope); assert.deepEqual(assessmentFull.omissions, assessment.omissions);
+assert.equal(assessmentFull.entries.length, 16);
+assert.equal(assessmentFull.entries.find(x => x.lessonId === "lesson-000016").statement, applicable.statement);
+assert.equal(assessmentFull.entries.find(x => x.lessonId === "lesson-000016").source.ref, "fixture:delivery/lesson");
 assert.equal(call(project, ["prepare", "--moment", "assessment"]).lessons.matched, 16);
 assert.equal(call(project, ["prepare", "--moment", "planning"]).lessons.items.some(x => x.id === "lesson-000016"), false);
 assert.equal(call(project, ["prepare", "--moment", "planning"]).lessons.items.some(x => x.id === "lesson-000015"), true);
+const handover = call(project, ["memory", "list", "--moment", "handover"]);
+assert.equal(handover.matched, 16); assert.deepEqual(handover.omissions, { otherArchiveScope: 0, moment: 2, query: 0 });
+assert.equal(handover.entries.some(x => x.id === "lesson-000018"), true);
+assert.equal(handover.entries.some(x => x.id === "lesson-000015"), false);
 const arc = "arc-000001";
-call(project, ["arc", "create", "--ideal", "Recipient receives the report.", "--criteria",
-  JSON.stringify([{ id: "ISC-1", criterion: "Recipient reads the report." }])]);
+const createdArc = call(project, ["arc", "create", "--ideal", "Recipient receives the report.", "--criteria",
+  JSON.stringify([{ id: "ISC-1", criterion: "Recipient reads the report." }])], 0, true);
+assert.deepEqual(momentsOf(createdArc.meta.cta), ["planning"]);
+const shownBeforePlan = call(project, ["arc", "show", arc], 0, true);
+assert.deepEqual(momentsOf(shownBeforePlan.meta.cta), ["planning"]);
 const prediction = {
   goal: "Recipient reads report", observation: "Request sent", hypothesis: "Recipient reads it",
   alternative: "Only queued", intervention: "Read the report", falsifier: "Recipient has no report",
@@ -132,12 +154,12 @@ const prediction = {
 };
 const planned = call(project, ["arc", "plan", arc, "--question", "Did the recipient read it?",
   "--prediction", JSON.stringify(prediction)], 0, true);
-assert.ok(planned.meta.cta.commands.some(c => /prepare --moment tool-choice/.test(c.command)));
+assert.deepEqual(momentsOf(planned.meta.cta), ["handover"]);
 const first = call(project, ["arc", "assign", arc, "--target", "report", "--revision", "rev1"]);
 const incomplete = call(project, ["arc", "observe", arc, "--address", first.address, "--facts",
   JSON.stringify([{ id: "check-0001", outcome: "NOT_RUN", reason: "Recipient absent" }])], 0, true);
 assert.equal(incomplete.data.result.status, "INCOMPLETE");
-assert.ok(incomplete.meta.cta.commands.some(c => /prepare --moment deviation/.test(c.command)));
+assert.deepEqual(momentsOf(incomplete.meta.cta), ["deviation"]);
 call(project, ["arc", "plan", arc, "--question", "Did the recipient read it?", "--prediction",
   JSON.stringify({ ...prediction, hypothesis: "Recipient reads it after a readback", lessonRefs: ["lesson-000016"] })]);
 const second = call(project, ["arc", "assign", arc, "--hypothesis", "Recipient reads it after a readback",
@@ -145,10 +167,40 @@ const second = call(project, ["arc", "assign", arc, "--hypothesis", "Recipient r
 const satisfied = call(project, ["arc", "observe", arc, "--address", second.address, "--facts",
   JSON.stringify([{ id: "check-0001", outcome: "PASS", observed: "Recipient read it.", evidence: "fixture:report" }])], 0, true);
 assert.equal(satisfied.data.result.status, "SATISFIED");
-assert.ok(satisfied.meta.cta.commands.some(c => /prepare --moment assessment/.test(c.command)));
-const history = snapshot(project);
+assert.deepEqual(momentsOf(satisfied.meta.cta), ["assessment"]);
 assert.deepEqual(call(project, ["arc", "show", arc]).loops[0].turns[1].lessonRefs, ["lesson-000016"]);
-checks["ISC-2"] = "multi-moment lesson tagged tool-choice+assessment; assessment view 16/17 matched with 1 moment omission; old lessons remain unmarked candidates; plan/receipt CTAs offer tool-choice, deviation and assessment before choice without changing history";
+// MCP parity: before planning and before transfer only the upcoming moment is named.
+const mcpCta = spawn(exe, ["--mcp"], { cwd: project, env, stdio: ["pipe", "pipe", "pipe"] });
+const mcpCtaExit = new Promise(resolve => mcpCta.once("exit", resolve));
+const ctaLines = createInterface({ input: mcpCta.stdout })[Symbol.asyncIterator]();
+let ctaSeq = 0;
+async function ctaRpc(method, params) {
+  const id = ++ctaSeq;
+  mcpCta.stdin.write(JSON.stringify({ jsonrpc: "2.0", id, method, params }) + "\n");
+  for (;;) {
+    const row = await ctaLines.next();
+    assert.equal(row.done, false);
+    const reply = JSON.parse(row.value);
+    if (reply.id === id) return reply;
+  }
+}
+await ctaRpc("initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "accept-41-cta", version: "1" } });
+mcpCta.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
+const secondArc = await ctaRpc("tools/call", { name: "arc_create", arguments: {
+  ideal: "Second promise for CTA parity.", criteria: [{ id: "ISC-1", criterion: "Second recipient reads it." }],
+} });
+assert.deepEqual(momentsOf(secondArc.result._meta?.cta), ["planning"]);
+const secondId = "arc-000002";
+const mcpShown = await ctaRpc("tools/call", { name: "arc_show", arguments: { arc: secondId } });
+assert.deepEqual(momentsOf(mcpShown.result._meta?.cta), ["planning"]);
+const mcpPlanned = await ctaRpc("tools/call", { name: "arc_plan", arguments: {
+  arc: secondId, question: "Will the second recipient read it?", prediction: { ...prediction, checks: ["Second recipient reads it."] },
+} });
+assert.deepEqual(momentsOf(mcpPlanned.result._meta?.cta), ["handover"]);
+mcpCta.stdin.end();
+await mcpCtaExit;
+const history = snapshot(project);
+checks["ISC-2"] = "multi-moment lesson tagged tool-choice+assessment; assessment view 16/18 matched with 2 moment omissions; old lessons remain unmarked candidates; full view keeps same metadata; CLI/MCP CTAs name planning before plan, handover before transfer, deviation/assessment after receipts without changing history";
 
 // ISC-3: optional guide selects from the project's memory; disable removes its
 // actions while plan/lesson history stays readable; re-enable makes no duplicates;
@@ -162,7 +214,7 @@ const selected = call(project, ["tools", "call", "experience-guide", "--payload"
   JSON.stringify({ moment: "assessment", situation: "send acknowledgement before accepting report" })]).result;
 assert.equal(selected.scope, "candidate-lessons-not-transfer-decision");
 assert.deepEqual(selected.candidates.map(x => x.id), assessment.entries.map(x => x.id));
-assert.equal(selected.omissions.moment, 1);
+assert.equal(selected.omissions.moment, 2);
 assert.match(selected.questions[0], /forbids transfer/);
 assert.deepEqual(snapshot(project), history, "candidate selection wrote nothing");
 
@@ -206,14 +258,14 @@ assert.match(JSON.stringify(stale), /TOOL_NOT_ACTIVE/);
 assert.deepEqual(snapshot(project), history, "disable preserved all records");
 assert.deepEqual(call(project, ["arc", "show", arc]).loops[0].turns[1].lessonRefs, ["lesson-000016"]);
 assert.equal(call(project, ["memory", "show", "lesson-000016"]).statement, applicable.statement);
-assert.equal(call(project, ["memory", "list"]).entries.length, 17);
+assert.equal(call(project, ["memory", "list"]).entries.length, 18);
 call(project, ["tools", "enable", "@arc-loop/experience-guide"]);
 const reattached = call(project, ["tools", "list"]).filter(x => x.id === "experience-guide");
 assert.equal(reattached.length, 1);
 assert.equal(reattached[0].state, "active");
 assert.deepEqual(snapshot(project), history, "re-enable preserved records");
-assert.equal(call(project, ["memory", "list"]).entries.length, 17);
-assert.equal(call(project, ["tools", "call", "experience-guide", "--payload", "{}"]).result.candidates.length, 17);
+assert.equal(call(project, ["memory", "list"]).entries.length, 18);
+assert.equal(call(project, ["tools", "call", "experience-guide", "--payload", "{}"]).result.candidates.length, 18);
 child.stdin.end();
 await exited;
 
@@ -224,7 +276,7 @@ assert.deepEqual(isolated.candidates, []);
 assert.equal(isolated.total, 0);
 assert.deepEqual(snapshot(project), history);
 assert.equal(existsSync(join(other, ".arc-loop")), false);
-checks["ISC-3"] = "guide opt-in; CLI/MCP candidates match memory; disable removes action and rejects stale MCP leaf, plan lessonRefs and memory show/list still readable; re-enable keeps one connection and 17 lessons; second installed project has zero lessons";
+checks["ISC-3"] = "guide opt-in; CLI/MCP candidates match memory; disable removes action and rejects stale MCP leaf, plan lessonRefs and memory show/list still readable; re-enable keeps one connection and 18 lessons; second installed project has zero lessons";
 
 const report = {
   arc: "arc-000041", version: installed.version, archive: tgz, archiveSha256: hash(readFileSync(tgz)),
