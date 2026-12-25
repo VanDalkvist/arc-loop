@@ -64,6 +64,14 @@ test("strict Effect manifest, published JSON and native Zod roundtrip agree on c
     ["null editor pointer", { ...manifest, $schema: null }, false],
     ["nested editor pointer is not a descriptor field", withField("$schema", "https://example.invalid/manifest.schema.json"), false],
     ["independent role/execution axes", { tools: [{ ...descriptor, role: "gate", execution: "inferential" }] }, true],
+    ["provider measurement declaration", { tools: [{ ...descriptor, measurement: {
+      contract: "fixture-clean", criterion: "The assigned file is clean.",
+      entry: "./contract", input: "input", interpret: "interpret",
+    } }] }, true],
+    ["measurement without interpret", { tools: [{ ...descriptor, measurement: {
+      contract: "fixture-clean", criterion: "The assigned file is clean.",
+      entry: "./contract", input: "input",
+    } }] }, false],
     ["empty", { tools: [] }, false],
     ["outer extra", { ...manifest, extra: true }, false],
     ["descriptor extra", withField("extra", "x"), false],

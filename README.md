@@ -11,7 +11,7 @@
 В отдельном временном каталоге, в одной POSIX-оболочке:
 
 ```sh
-git clone --depth 1 --branch v0.33.0 https://github.com/VanDalkvist/arc-loop.git arc-loop-release
+git clone --depth 1 --branch v0.33.1 https://github.com/VanDalkvist/arc-loop.git arc-loop-release
 cd arc-loop-release
 git rev-parse HEAD
 ```
@@ -27,8 +27,8 @@ archive="$PWD/$(npm pack --silent)"
 
 ```sh
 mkdir -p vendor
-cp -n "$archive" vendor/arc-loop-0.33.0.tgz
-cmp "$archive" vendor/arc-loop-0.33.0.tgz && npm install --save-dev ./vendor/arc-loop-0.33.0.tgz
+cp -n "$archive" vendor/arc-loop-0.33.1.tgz
+cmp "$archive" vendor/arc-loop-0.33.1.tgz && npm install --save-dev ./vendor/arc-loop-0.33.1.tgz
 ```
 
 Только после успешной установки:
@@ -53,7 +53,7 @@ npm exec -- arc-loop arc show arc-000001 --json
 
 После паузы без ID и ключевого слова `prepare` без темы даёт краткую постраничную ориентацию `arcs`: обещание, критерии, последнюю оценку с проверенным основанием, факты вне неё, ожидаемый возврат с адресом и недостающими проверками и явный вопрос владельца. Границы выборки (`total`, `matched`, `shown`, `offset`, `nextOffset`, `status`) видны, у карточки и фактов есть точный источник `arc show`/файл записи. Ориентация ничего не пишет и не запускает обработчики; ноль буквальных совпадений не создаёт арку.
 
-### Договор измерения · 0.33.0
+### Договор измерения · 0.33.1
 
 Правило интерпретации локального измерения принадлежит владельцу договора — пакету поставщика. В его `tools.json` объявлен необязательный `measurement` (`contract`, `criterion`, `entry`, `input`, `interpret`), а отдельный чистый CommonJS-модуль `contract.cjs` строит вход из назначенного файла и превращает сырой ответ в `PASS`/`FAIL`/`INCONCLUSIVE` с проверкой охвата. Ядро и общий skill не содержат ветвей по пакету, версии или тексту критерия Effect. `arc check <arc> --target <path>` сам находит активный сенсор по точному критерию из плана; критерий и назначение видны в `arc-loop tools call <id> --schema`, `tools list` и `prepare`. Так через один общий путь работают Effect и независимый договор `@arc-loop/arch-boundary` ([интеграция](integrations/arch-boundary/README.md)): другой формат ответа, role и SHA-256 исходника.
 

@@ -113,3 +113,25 @@ test("declared contracts require a resolvable CommonJS module with both pure exp
     assert.throws(() => tools.contract(noContract), /MEASUREMENT_CONTRACT_NOT_AVAILABLE/);
   }
 });
+
+test("contract fingerprint covers the selected input/interpret exports as well as module bytes", t => {
+  const dir = fixture(t), pkg = provider(dir, "selector"), catalog = join(pkg, "catalog.json");
+  writeFileSync(join(pkg, "contract.cjs"), `"use strict";
+const pick = (tag) => (response, {target}) => ({ outcome: "PASS", observed: tag, coverage: { target } });
+const recipe = ({target}) => ({ value: target });
+exports.input = recipe;
+exports.interpret = pick("strict");
+exports.loose = pick("loose");
+`);
+  const withInterpret = (interpret: string) => json(catalog, { tools: [{ ...descriptor,
+    measurement: { ...descriptor.measurement, input: "input", interpret } }] });
+  withInterpret("interpret");
+  const first = createProjectTools(dir, { presentInputSchema: presentToolInput });
+  const [strict] = first.add("selector");
+  first.remove("selector", "measure-a");
+  withInterpret("loose");
+  const second = createProjectTools(dir, { presentInputSchema: presentToolInput });
+  const [loose] = second.add("selector");
+  assert.notEqual(strict.measurement?.fingerprint, loose.measurement?.fingerprint);
+  assert.equal((second.contract(loose).interpret({}, { target: "a.ts", revision: "r" }) as { observed: string }).observed, "loose");
+});

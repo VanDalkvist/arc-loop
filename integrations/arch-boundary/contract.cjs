@@ -19,11 +19,13 @@ exports.interpret = function interpret(response, { target, revision }) {
     return {
       outcome: "FAIL",
       observed: `AP-020 boundary sensor reported ${findings.length} finding(s) for the assigned file in role application.`,
+      coverage: { target, revision: response.sha256 },
     };
   if (response.status === "pattern-not-found" && Array.isArray(findings) && findings.length === 0)
     return {
       outcome: "PASS",
       observed: "AP-020 boundary sensor checked the assigned file in role application; no matching pattern.",
+      coverage: { target, revision: response.sha256 },
     };
   return { outcome: "INCONCLUSIVE", observed: "Coverage of the assigned file in role application is not confirmed." };
 };

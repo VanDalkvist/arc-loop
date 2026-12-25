@@ -325,7 +325,49 @@ experiment("9-disabled-and-removed-provider-leaves-facts-and-decisions-readable"
     observationPreserved: true, decisionPreserved: true, markerExecuted: false };
 });
 
-report.cases["10-host-unchanged"] = { pass: sha(hostTgz) === report.hostSha256,
+experiment("10-export-selection-change-is-a-new-contract", () => {
+  cli("tools", "remove", "@arc-loop/effect-quality-fork", "--tool", "effect-file-diagnostics");
+  const makeStage = (name, interpretName, version) => {
+    const stage = join(out, name), packDir = join(out, "pack-" + name);
+    cpSync(bundledQuality, stage, { recursive: true }); mkdirSync(packDir);
+    writeFileSync(join(stage, "contract.cjs"), `"use strict";
+const pick = (tag) => (response, {target}) => ({ outcome: "PASS", observed: tag, coverage: { target } });
+exports.input = ({target}) => ({ file: target });
+exports.interpret = pick("strict interpretation");
+exports.loose = pick("loose interpretation");
+`);
+    const catalog = JSON.parse(readFileSync(join(stage, "tools.json"), "utf8"));
+    catalog.tools[0].measurement.interpret = interpretName;
+    writeFileSync(join(stage, "tools.json"), JSON.stringify(catalog, null, 2) + "\n");
+    const pkg = JSON.parse(readFileSync(join(stage, "package.json"), "utf8"));
+    pkg.version = version;
+    writeFileSync(join(stage, "package.json"), JSON.stringify(pkg, null, 2) + "\n");
+    return packStage(stage, packDir);
+  };
+  const firstTgz = makeStage("quality-select-strict", "interpret", "0.2.3");
+  npm("install", "--no-save", firstTgz);
+  const [strict] = cli("tools", "add", "@arc-loop/effect-quality", "--tool", "effect-file-diagnostics");
+  const firstArc = planArc("The selected export measures strictly.", criterionEffect, "clean.ts");
+  const firstRun = arcCheck(firstArc, "clean.ts");
+  assert.equal(firstRun.result.status, "SATISFIED");
+  assert.equal(firstRun.observations.checks[0].observed, "strict interpretation");
+  const secondTgz = makeStage("quality-select-loose", "loose", "0.2.4");
+  npm("install", "--no-save", secondTgz);
+  cli("tools", "remove", "@arc-loop/effect-quality", "--tool", "effect-file-diagnostics");
+  const [loose] = cli("tools", "add", "@arc-loop/effect-quality", "--tool", "effect-file-diagnostics");
+  assert.notEqual(loose.measurement.fingerprint, strict.measurement.fingerprint);
+  const old = cli("arc", "verify", firstArc);
+  assert.equal(old.state, "CONTRACT_UNAVAILABLE");
+  assert.equal(old.observations.checks[0].observed, "strict interpretation");
+  const secondArc = planArc("The selected export measures loosely.", criterionEffect, "clean.ts");
+  const secondRun = arcCheck(secondArc, "clean.ts");
+  assert.equal(secondRun.result.status, "SATISFIED");
+  assert.equal(secondRun.observations.checks[0].observed, "loose interpretation");
+  return { strictFingerprint: strict.measurement.fingerprint, looseFingerprint: loose.measurement.fingerprint,
+    oldReceiptState: old.state, strictObserved: "strict interpretation", looseObserved: "loose interpretation" };
+});
+
+report.cases["11-host-unchanged"] = { pass: sha(hostTgz) === report.hostSha256,
   hostSha256: report.hostSha256, version: hostVersion };
 flush();
 if (!Object.values(report.cases).every(x => x.pass)) process.exitCode = 1;

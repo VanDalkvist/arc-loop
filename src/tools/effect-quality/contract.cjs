@@ -29,5 +29,6 @@ exports.interpret = function interpret(response, { target }) {
   return {
     outcome: summary.errors === 0 ? "PASS" : "FAIL",
     observed: `Effect checked 1/1 assigned files; ${summary.errors} errors.`,
+    coverage: { target },
   };
 };

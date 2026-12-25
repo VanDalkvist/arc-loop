@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000039",
+  "assignmentSha256": "58b8d8353b70d2c6a7592a4021e216aa1f4a2818373a895fec2eacc33c4b0df6",
+  "checks": [
+    {
+      "evidence": "commit 8668e71f29ef9625035fd8775db0cdaa33b8133a; src/tools/effect-quality/{contract.cjs,tools.json,package.json}; src/modules/evidence-delivery/index.ts; src/skills/arc-loop/SKILL.md:30; scripts/acceptance/measurement-contracts.mjs case 5; /tmp/arc39-pack/arc-loop-0.33.0.tgz sha256 5029e878f178e844502c521ebe80e40d57d74a66987f9881cb4697447faff91c; report /var/folders/jl/wlqvk7_17hv0_0mcd3pg0br00000gn/T/arc39-DRQpjF/report.json",
+      "id": "check-0001",
+      "observed": "Правило интерпретации Effect, критерий и рецепт входа вынесены в @arc-loop/effect-quality (contract.cjs + measurement в tools.json). В src/modules, src/composition, src/skills (кроме тестов и самого пакета-поставщика) grep по @arc-loop/effect-quality, effect-file-diagnostics, Effect diagnostics report no errors, effect-file-no-errors и 0.1.1 даёт 0 строк. Установленный @arc-loop/arch-boundary на a32efc0 (269c9bb) возвращает review с 1 находкой, а на новом dist/modules/evidence-delivery/index.js — pattern-not-found (26 файлов ядра и skill проверены на отсутствие токенов).",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "commit 8668e71f29ef9625035fd8775db0cdaa33b8133a; scripts/acceptance/measurement-contracts.mjs cases 1,2,3,6,7,8; report /var/folders/jl/wlqvk7_17hv0_0mcd3pg0br00000gn/T/arc39-DRQpjF/report.json; /tmp/arc39-pack/arc-loop-0.33.0.tgz sha256 5029e878f178e844502c521ebe80e40d57d74a66987f9881cb4697447faff91c; /tmp/arc39-pack/arc-loop-arch-boundary-0.2.0.tgz sha256 ad97f7e59f4fb312b6140fd4ebb9c50a0049d685f29e2c98102ac8c45056968f",
+      "id": "check-0002",
+      "observed": "В чистом потребителе 0.33.0 через один arc check: Effect clean.ts → SATISFIED/PASS (contract effect-file-no-errors), floating.ts → FAILED/FAIL; второй независимый @arc-loop/arch-boundary boundary-clean.ts → SATISFIED/PASS (contract ap-020-file-boundary, другой SHA отпечатка), boundary-bad.ts → FAILED/FAIL. Совместимая упаковка Effect 0.2.1 (изменены package.json/README, те же tools.json и contract.cjs) на том же неизменном tgz ядра прошла новый замер 0.2.1, а старый receipt остался VERIFIED. Изменённый contract.cjs (0.2.2) и переименованный пакет fork с тем же fingerprint не дали старому receipt VERIFIED (CONTRACT_UNAVAILABLE), новые замеры прошли VERIFIED.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "commit 8668e71f29ef9625035fd8775db0cdaa33b8133a; src/modules/evidence-delivery/index.ts; src/modules/project-tools/index.ts; src/modules/evidence-delivery/evidence.test.ts; src/modules/project-tools/measurement.test.ts; src/tools/effect-quality/contract.test.mjs; integrations/arch-boundary/contract.test.mjs; report case 4; target/commit tests 79/79 earlier and isolated 3/3",
+      "id": "check-0003",
+      "observed": "Ядро сверяет assignmentSha256/checkId/target/revision/before и identity package+tool до interpret, записывает сырой response и пересчитывает наблюдение через активный договор. Тесты: чужое назначение → MEASUREMENT_ASSIGNMENT_MISMATCH; after=null или after≠before → INCONCLUSIVE; неизвестный contractSha/mapping/package/tool → UNKNOWN_MEASUREMENT_CONTRACT; два сенсора с одним критерием → AMBIGUOUS_MEASUREMENT_CONTRACT; подмена outcome в observations → MEASUREMENT_OBSERVATION_MISMATCH. Установленный Effect без плагина → INCOMPLETE/INCONCLUSIVE; контрактные тесты Effect и arch-boundary отвергают неполный охват, чужую ревизию/роль и самопровозглашённый PASS.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "commit 8668e71f29ef9625035fd8775db0cdaa33b8133a; src/modules/inquiry/index.ts; src/modules/evidence-delivery/index.ts; scripts/acceptance/measurement-contracts.mjs cases 7,8,9; report /var/folders/jl/wlqvk7_17hv0_0mcd3pg0br00000gn/T/arc39-DRQpjF/report.json; /tmp/arc39-pack/arc-loop-0.33.0.tgz sha256 5029e878f178e844502c521ebe80e40d57d74a66987f9881cb4697447faff91c; /tmp/arc39-npmtest.log",
+      "id": "check-0004",
+      "observed": "После tools disable @arc-loop/arch-boundary подменены его contract.cjs и modules/effect-boundary/index.mjs на код с побочным маркером и throw; arc show и arc verify вернули исходные observations, resultSha256, decisions и position без маркера, state=CONTRACT_UNAVAILABLE. После tools remove и удаления каталога пакета show/verify читают те же факт и решение с CONTRACT_UNAVAILABLE. Актуальный пересчёт помечается VERIFIED, иной инструмент — HISTORICAL. npm test: 87/89 с двумя таймаутами 60s при concurrency=3; review-journey+transport отдельно 3/3; effect-recovery 6/6 и actions.mjs EXIT=0 на том же tgz.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

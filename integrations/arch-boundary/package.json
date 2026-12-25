@@ -1,14 +1,22 @@
 {
   "name": "@arc-loop/arch-boundary",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
-  "files": ["tools.json", "modules/effect-boundary/index.mjs", "contract.cjs"],
+  "files": [
+    "tools.json",
+    "modules/effect-boundary/index.mjs",
+    "contract.cjs"
+  ],
   "exports": {
     "./arc-loop-tools": "./tools.json",
     "./sensor": "./modules/effect-boundary/index.mjs",
     "./contract": "./contract.cjs"
   },
-  "dependencies": { "typescript": "^5.9.3" },
-  "scripts": { "test": "node --test boundary.test.mjs contract.test.mjs" }
+  "dependencies": {
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "test": "node --test boundary.test.mjs contract.test.mjs"
+  }
 }

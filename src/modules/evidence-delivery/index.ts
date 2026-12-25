@@ -9,9 +9,14 @@ import { decodeMeasurement, type Measurement } from "./schema.ts";
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 const fail = (why: string): never => { throw Error(why); };
 
+const Coverage = S.Struct({
+  target: S.String.check(S.isPattern(/\S/u)),
+  revision: S.optionalKey(S.String.check(S.isPattern(/\S/u))),
+});
 const Interpretation = S.Struct({
   outcome: S.Literals(["PASS", "FAIL", "INCONCLUSIVE"]),
   observed: S.String.check(S.isPattern(/\S/u)),
+  coverage: S.optionalKey(Coverage),
 });
 const decodeInterpretation = S.decodeUnknownSync(Interpretation, { onExcessProperty: "error" });
 
@@ -22,12 +27,28 @@ export type MeasurementVerification =
 type ContractPort = Pick<ProjectTools, "available" | "contract">;
 type Resolved = { readonly binding: ToolBinding; readonly contract: MeasurementContract };
 
-function interpret(contract: MeasurementContract, response: unknown, context: { target: string; revision: string }) {
-  let raw;
+function interpret(contract: MeasurementContract, response: unknown,
+  context: { target: string; revision: string }): { outcome: "PASS" | "FAIL" | "INCONCLUSIVE"; observed: string } {
+  interface InterpretationResult {
+    readonly outcome: "PASS" | "FAIL" | "INCONCLUSIVE";
+    readonly observed: string;
+    readonly coverage?: { readonly target: string; readonly revision?: string };
+  }
+  let raw: unknown;
   try { raw = contract.interpret(response, context); }
   catch (cause) { throw Error("INVALID_MEASUREMENT_INTERPRETATION", { cause }); }
-  try { return decodeInterpretation(raw); }
+  let result: InterpretationResult;
+  try { result = decodeInterpretation(raw); }
   catch (cause) { throw Error("INVALID_MEASUREMENT_INTERPRETATION", { cause }); }
+  // A non-conclusive provider claim must also name the assigned target (and
+  // revision when it carries one); otherwise the core itself refuses PASS/FAIL.
+  if (result.outcome !== "INCONCLUSIVE") {
+    const covered = result.coverage;
+    if (!covered || covered.target !== context.target ||
+        (covered.revision !== undefined && covered.revision !== context.revision))
+      return { outcome: "INCONCLUSIVE", observed: "Measurement contract did not confirm coverage of the assigned target." };
+  }
+  return { outcome: result.outcome, observed: result.observed };
 }
 
 // Common mechanism: the assigned check, target, revision and the provider's

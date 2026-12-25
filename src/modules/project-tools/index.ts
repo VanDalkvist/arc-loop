@@ -137,6 +137,8 @@ function describe(projectDir: string, checkTransport: CheckTransport, packageNam
       const fingerprint = hash(canonical({
         contract: d.measurement.contract,
         criterion: d.measurement.criterion,
+        input: d.measurement.input,
+        interpret: d.measurement.interpret,
         moduleSha256: hash(readFileSync(contractTarget)),
       }));
       measurement = {

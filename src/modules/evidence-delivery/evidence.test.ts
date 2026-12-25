@@ -23,7 +23,8 @@ const contractOf = (id: string, pkg: string, fingerprint: string): MeasurementCo
     const r = response as { status?: string; file?: string; errors?: number } | null;
     if (!r || r.file !== target || r.status !== "observed" || !Number.isSafeInteger(r.errors) || (r.errors ?? 0) < 0)
       return { outcome: "INCONCLUSIVE", observed: id + ": no confirmed observation for the assigned file." };
-    return { outcome: r.errors === 0 ? "PASS" : "FAIL", observed: `${id} checked 1/1; ${r.errors} errors.` };
+    return { outcome: r.errors === 0 ? "PASS" : "FAIL", observed: `${id} checked 1/1; ${r.errors} errors.`,
+      coverage: { target } };
   },
 });
 
@@ -105,12 +106,23 @@ test("one common path captures, delivers and verifies two independent measuremen
   assert.throws(() => mappedObservation(firstA.assignment, { ...receiptA, tool: { ...receiptA.tool, id: "other-tool" } },
     contracts.get("tool-a")!), /UNKNOWN_MEASUREMENT_CONTRACT/);
   assert.equal(mappedObservation(firstA.assignment, { ...receiptA, after: null }, contracts.get("tool-a")!).outcome, "INCONCLUSIVE");
+  const baseContract = contracts.get("tool-a")!;
+  const selfOnly = { ...baseContract,
+    interpret: () => ({ outcome: "PASS" as const, observed: "provider self-assessment only" }) };
+  const selfObservation = mappedObservation(firstA.assignment, receiptA, selfOnly);
+  assert.equal(selfObservation.outcome, "INCONCLUSIVE");
+  assert.match(selfObservation.observed, /did not confirm coverage of the assigned target/);
+  const wrongCoverage = { ...baseContract,
+    interpret: () => ({ outcome: "PASS" as const, observed: "ok", coverage: { target: "other.ts" } }) };
+  assert.equal(mappedObservation(firstA.assignment, receiptA, wrongCoverage).outcome, "INCONCLUSIVE");
+  const wrongRevision = { ...baseContract,
+    interpret: () => ({ outcome: "PASS" as const, observed: "ok", coverage: { target: "a.ts", revision: "e".repeat(64) } }) };
+  assert.equal(mappedObservation(firstA.assignment, receiptA, wrongRevision).outcome, "INCONCLUSIVE");
 
   // The recorded response is re-interpreted through the contract; tampering with the observation fails.
   assert.throws(() => q.record({ ...firstA.observations,
     checks: [{ ...mappedObservation(firstA.assignment, receiptA, contracts.get("tool-a")!), outcome: "FAIL" }] }),
     /MEASUREMENT_OBSERVATION_MISMATCH/);
-
   // Revision change after capture is inconclusive rather than clean.
   const changed = { ...receiptA, after: "d".repeat(64) };
   assert.equal(mappedObservation(firstA.assignment, changed, contracts.get("tool-a")!).outcome, "INCONCLUSIVE");
