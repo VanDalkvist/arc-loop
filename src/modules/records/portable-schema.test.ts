@@ -45,6 +45,13 @@ const fixtures = () => {
     archive: { schemaVersion: 3, lessonId: lesson.lessonId, lessonSha256: sha, reason: "Interface retired." },
     arcCriteria: criteria, arcAssessment: { schemaVersion: 3, ...arcKey, decisionId: "decision-000001",
       verdict: "open", summary: "Only a request was observed.", evidence: [link] },
+    criterionReview: { schemaVersion: 1, reviewId: "review-000001", sequence: 1, ...arcKey,
+      decisionId: "decision-000001", visionCriterionId: "ISC-1",
+      visionBase: { version: "vision-000001", sha256: sha },
+      conditionSha256: sha, factsSha256: sha, seenResults: [sha],
+      facts: [{ criterionId: "ISC-1", loopId: runKey.loopId, turnId: runKey.turnId, runId: runKey.runId, checkId: "check-0001", resultSha256: sha,
+        observation: { id: "check-0001", outcome: "NOT_RUN", reason: "Awaiting receipt" } }],
+      outcome: "confirm", verification: "Receipt read", reason: "The cited observation supports it." },
   };
 };
 const importPortable = (document: JsonSchema.JsonSchema) =>
@@ -77,6 +84,7 @@ test("the distributed Draft document is derived from the canonical Effect schema
     assert.equal(importPortable(recordSchema(kind))(extra)._tag, "Failure", kind);
   }
   // Alternate legal branches: an actual observation, a run lesson, and turn-bound criteria.
+  const { verification: _confirmVerification, ...reviewBase } = input.criterionReview;
   const alternatives = [
     { ...input.arcAssessment, evidence: [], ownerDecision: {question:"May we proceed?",reason:"Authority required"} },
     { ...input.arcAssessment, ownerDecision: {question:"May we proceed?",reason:"Authority required"} },
@@ -89,6 +97,10 @@ test("the distributed Draft document is derived from the canonical Effect schema
       turnId: input.plan.turnId, runId: input.result.runId, resultSha256: "a".repeat(64) } },
     { ...input.arcCriteria, criteria: { kind: "turn", loopId: input.loop.loopId,
       turnId: input.plan.turnId, planSha256: "a".repeat(64), bindings: [{ id: "ISC-1", checkId: "check-0001" }] } },
+    { ...reviewBase, outcome: "revoke" },
+    { ...reviewBase, outcome: "retain", previousVerification: "Earlier receipt" },
+    { ...reviewBase, outcome: "open", missing: "No recipient view.", continuation: "Open the report as recipient." },
+    { ...reviewBase, outcome: "authority", question: "Who may admit this evidence?" },
   ];
   for (const record of alternatives) {
     assert.equal(native(record)._tag, "Success");
@@ -142,6 +154,11 @@ test("strict records reject malformed branches, bad patterns, duplicate array it
     { ...x.arcCriteria, criteria: { kind: "declared", items: [
       x.arcCriteria.criteria.items[0], { criterion: "The recipient reads the result.", id: "ISC-1" },
     ] } },
+    { ...x.criterionReview, reviewId: "review-1" },
+    { ...x.criterionReview, outcome: "retain", verification: "Conflicting branch" },
+    { ...x.criterionReview, outcome: "open", missing: "Gap only" },
+    { ...x.criterionReview, sequence: 0.5 },
+    { ...x.criterionReview, factsSha256: "not a digest" },
   ];
   for (const record of invalid) {
     assert.equal(native(record)._tag, "Failure", JSON.stringify(record));

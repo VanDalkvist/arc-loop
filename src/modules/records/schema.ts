@@ -14,6 +14,7 @@ const turnId = named("turnId", fixed(/^turn-[0-9]{6}$/u, 11));
 const runId = named("runId", fixed(/^run-[0-9]{6}$/u, 10));
 const lessonId = named("lessonId", fixed(/^lesson-[0-9]{6}$/u, 13));
 const decisionId = named("decisionId", fixed(/^decision-[0-9]{6}$/u, 15));
+const reviewId = named("reviewId", fixed(/^review-[0-9]{6}$/u, 13));
 const checkId = named("checkId", fixed(/^check-[0-9]{4}$/u, 10));
 const digest = named("digest", fixed(/^[a-f0-9]{64}$/u, 64));
 export const visionId = named("visionId", fixed(/^vision-[0-9]{6}$/u, 13));
@@ -31,6 +32,9 @@ const runKey = { ...turnKey, runId };
 const schema2 = { schemaVersion: S.Literal(2) };
 const schema3 = { schemaVersion: S.Literal(3) };
 
+const verificationSource = named("visionVerificationSource", S.Struct({
+  kind: S.Literal("criterionReview"), reviewId, arcId, decisionId,
+}));
 const check = S.Struct({ id: checkId, criterion: text });
 const checks = named("checks", many(check));
 const proposalFields = {
@@ -91,6 +95,7 @@ const visionCriterion = S.Struct({
   id: iscId, criterion: text,
   probe: S.Struct({ type: text, check: text, threshold: text, tool: text }),
   verification: S.optionalKey(text),
+  verificationSource: S.optionalKey(verificationSource),
   archive: S.optionalKey(S.Struct({ reason: text })),
 });
 const vision = named("vision", S.Struct({
@@ -108,7 +113,19 @@ const vision = named("vision", S.Struct({
 }));
 
 export const idSchemas = {
-  arc: arcId, loop: loopId, turn: turnId, run: runId, lesson: lessonId, decision: decisionId, vision: visionId,
+  arc: arcId, loop: loopId, turn: turnId, run: runId, lesson: lessonId, decision: decisionId, review: reviewId, vision: visionId,
+};
+const criterionReviewFact = named("criterionReviewFact", S.Struct({
+  criterionId: iscId, loopId, turnId, runId, checkId,
+  resultSha256: digest, observation,
+}));
+const criterionReviewFields = {
+  schemaVersion: S.Literal(1), reviewId, sequence: count, arcId, decisionId,
+  visionCriterionId: iscId,
+  visionBase: S.Struct({ version: visionId, sha256: digest }),
+  conditionSha256: digest, factsSha256: digest,
+  facts: S.Array(criterionReviewFact), seenResults: S.Array(digest),
+  reason: text,
 };
 export const recordSchemas = {
   vision,
@@ -154,6 +171,13 @@ export const recordSchemas = {
       ownerDecision: S.Struct({ question: text, reason: text }),
     }),
   ], { mode: "oneOf" })),
+  criterionReview: named("criterionReview", S.Union([
+    S.Struct({ ...criterionReviewFields, outcome: S.Literal("confirm"), verification: text }),
+    S.Struct({ ...criterionReviewFields, outcome: S.Literal("revoke") }),
+    S.Struct({ ...criterionReviewFields, outcome: S.Literal("retain"), previousVerification: text }),
+    S.Struct({ ...criterionReviewFields, outcome: S.Literal("open"), missing: text, continuation: text }),
+    S.Struct({ ...criterionReviewFields, outcome: S.Literal("authority"), question: text }),
+  ], { mode: "oneOf" })),
 };
 export type Records = { [K in keyof typeof recordSchemas]: typeof recordSchemas[K]["Type"] };
 export type Artifact = Exclude<keyof Records, "proposal">;
@@ -180,6 +204,7 @@ export type ArcCriterion = typeof arcCriterion.Type;
 export type ArcCriteria = Records["arcCriteria"];
 export type ArcEvidence = typeof arcEvidence.Type;
 export type ArcAssessment = Records["arcAssessment"];
+export type CriterionReview = Records["criterionReview"];
 
 export const recordEnvelope = S.Union(Object.values(recordSchemas), { mode: "oneOf" });
 

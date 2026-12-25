@@ -4,6 +4,7 @@ import {arcCommands} from './arc.ts';
 import type {createActions} from '../arc-actions/index.ts';
 import type {createPlanning} from '../arc-actions/planning.ts';
 import type { createArcOutcomes } from "../arc-outcome/index.ts";
+import type { createReviews } from "../review/index.ts";
 import type { createMemory } from "../memory/index.ts";
 import { parse, recordSchema, type Records } from "../records/index.ts";
 
@@ -14,6 +15,7 @@ type CliPorts = {
   version: string;
   syncSkills?: boolean;
   actions:ReturnType<typeof createActions>;
+  reviews:ReturnType<typeof createReviews>;
 };
 // Incur transports argv as strings and MCP tool parameters as objects.
 // Both enter the same codec, derived from the canonical wire schema.
@@ -51,7 +53,12 @@ function renderOverview(value: unknown): string {
     "at-open": "зафиксированы при открытии", "separately-declared": "объявлены отдельно",
     "separately-bound-to-turn": "связаны с прежним витком", "not-recorded": "не зафиксированы",
   } as const;
-  return data.arcs.map(({ arcId, idealState, criteria, criteriaOrigin, vision, position, work, matches }) => [
+  return data.arcs.map(arc => {
+    const { arcId, idealState, criteria, criteriaOrigin, vision, position, work, matches } = arc;
+    const reassessment = (arc as typeof arc & { reassessment?: {
+      pendingCriterionIds: string[]; openCriterionIds: string[]; authorityCriterionIds: string[];
+    } }).reassessment;
+    return [
     arcId,
     `  Идеальный результат: ${idealState}`,
     ...(vision ? [
@@ -64,13 +71,19 @@ function renderOverview(value: unknown): string {
     `    ${position.summary}`,
     `  Работу начали: ${work.started ? "да" : "нет"}`,
     ...(work.ownerDecision ? [`  Требуется решение владельца: ${work.ownerDecision.question} (${work.ownerDecision.reason})`] : ["  Необходимость решения владельца не установлена"]),
+    ...(reassessment ? [
+      `  Проектные условия без вывода: ${reassessment.pendingCriterionIds.join(", ") || "нет"}`,
+      ...(reassessment.openCriterionIds.length ? [`  Проектные условия с открытым пробелом: ${reassessment.openCriterionIds.join(", ")}`] : []),
+      ...(reassessment.authorityCriterionIds.length ? [`  Проектные условия с вопросом владельцу: ${reassessment.authorityCriterionIds.join(", ")}`] : []),
+    ] : []),
     ...work.questions.flatMap(q => [`    ${q.loopId}: ${q.question}`, ...q.turns.flatMap(t => t.runs.filter(r => r.state !== "RETURN_RECORDED").map(r => `      ${t.turnId}/${r.runId}: ${r.state}`))]),
     ...(matches ?? []).map(m => `  Совпадение ${m.field}: ${m.text}`),
     `  Подробнее: arc-loop ${work.nextRead}`,
     `  Основания: ${position.evidence.length}`,
     ...position.evidence.map(({ criterionId, arcId, loopId, turnId, runId, checkId }) =>
       `    ${criterionId}: ${arcId}/${loopId}/${turnId}/${runId} • ${checkId}`),
-  ].join("\n")).join("\n\n");
+  ].join("\n");
+  }).join("\n\n");
 }
 
 export function createCli({
@@ -80,8 +93,21 @@ export function createCli({
   version,
   syncSkills = true,
   actions,
+  reviews,
 }: CliPorts) {
-  const overview = (arcId?: string, query?:string) => operation(() => arcOutcomes.overview(arcId, query));
+  const overview = (arcId?: string, query?: string) => operation(() => {
+    const value = arcOutcomes.overview(arcId, query);
+    return { ...value, arcs: value.arcs.map(arc => {
+      const reassessment = reviews.reassessment(arc.arcId);
+      return reassessment ? { ...arc, reassessment: {
+        assessment: reassessment.assessment, linkCount: reassessment.linkCount,
+        distinctCount: reassessment.distinctCount, pendingCriterionIds: reassessment.pendingCriterionIds,
+        openCriterionIds: reassessment.openCriterionIds, authorityCriterionIds: reassessment.authorityCriterionIds,
+        staleCriterionIds: reassessment.staleCriterionIds, archivedCriterionIds: reassessment.archivedCriterionIds,
+        allConcluded: reassessment.allConcluded,
+      } } : arc;
+    }) };
+  });
   const cmd = Cli.create("arc-loop", {
     version,
     description: "See project arcs, their intended outcomes, criteria and recorded position.",
@@ -111,5 +137,5 @@ export function createCli({
       options: z.object({ reason: z.string().regex(/\S/).describe("Why the lesson no longer applies") }),
       run: ({ args, options }) => operation(() => memory.archive(args.lesson, options.reason)),
     });
-  return cmd.command(arcCommands(planning,actions,arcOutcomes,renderOverview)).command(lessons);
+  return cmd.command(arcCommands(planning,actions,arcOutcomes,reviews,renderOverview)).command(lessons);
 }

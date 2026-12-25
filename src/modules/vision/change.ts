@@ -7,10 +7,12 @@ const id = S.String.check(S.isPattern(/^ISC-[1-9][0-9]*$/u));
 const probe = S.Struct({type:text,check:text,threshold:text,tool:text});
 const criterion = S.Struct({id,criterion:text,probe});
 const milestone = S.Struct({name:text,criteria:S.Array(id).check(S.isMinLength(1),S.isUnique()),context:text});
+const source = S.Struct({kind:S.Literal("criterionReview"),reviewId:S.String.check(S.isPattern(/^review-[0-9]{6}$/u)),
+  arcId:S.String.check(S.isPattern(/^arc-[0-9]{6}$/u)),decisionId:S.String.check(S.isPattern(/^decision-[0-9]{6}$/u))});
 const operation = S.Union([
   S.Struct({kind:S.Literal("revise"),idealState:S.Struct({l1:text,l2:text,l3:text})}),
   S.Struct({kind:S.Literal("add"),criterion}),
-  S.Struct({kind:S.Literal("confirm"),id,verification:text}),
+  S.Struct({kind:S.Literal("confirm"),id,verification:text,source:S.optionalKey(source)}),
   S.Struct({kind:S.Literal("archive"),id,milestone:S.optionalKey(milestone)}),
   S.Struct({kind:S.Literal("replace"),id,criterion,milestone:S.optionalKey(milestone)}),
   S.Struct({kind:S.Literal("revoke"),id}),
@@ -37,8 +39,9 @@ export function applyChange(source:Vision, change:Change):Vision {
   switch(op.kind){
     case "revise": idealState=op.idealState; break;
     case "add":add(op.criterion);label+=" "+op.criterion.id;break;
-    case "confirm": {const i=existing(op.id); criteria[i]={...criteria[i],verification:op.verification};label+=" "+op.id;break;}
-    case "revoke": {const i=existing(op.id);const {verification,...rest}=criteria[i];if(verification===undefined)fail("VISION_ISC_NOT_CONFIRMED");criteria[i]=rest;label+=" "+op.id;break;}
+    case "confirm": {const i=existing(op.id);const {verification:old,verificationSource:oldSource,...rest}=criteria[i];
+      criteria[i]={...rest,verification:op.verification,...(op.source?{verificationSource:op.source}:{})};label+=" "+op.id;break;}
+    case "revoke": {const i=existing(op.id);const {verification,verificationSource,...rest}=criteria[i];if(verification===undefined)fail("VISION_ISC_NOT_CONFIRMED");criteria[i]=rest;label+=" "+op.id;break;}
     case "archive":
     case "replace": {
       const i=existing(op.id); criteria[i]={...criteria[i],archive:{reason:op.kind==="replace"?change.reason+"; replacement: "+op.criterion.id:change.reason}};

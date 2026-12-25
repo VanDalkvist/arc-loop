@@ -2,9 +2,10 @@ import { Cli, z } from "incur";
 import { Schema } from "effect";
 import {operation} from "./operation.ts";
 import { payloadOptions } from "./index.ts";
-import { parse, type Arc } from "../records/index.ts";
+import { parse } from "../records/index.ts";
 import { changeSchema } from "../vision/change.ts";
 import type { createVision } from "../vision/index.ts";
+import type { createReviews } from "../review/index.ts";
 
 const doc=Schema.toJsonSchemaDocument(changeSchema,{onExcessProperty:"error"});
 const shape=z.fromJSONSchema({...doc.schema,$defs:doc.definitions});
@@ -16,7 +17,28 @@ const changeCodec=z.codec(z.union([shape,z.string()]),shape,{
   },
   encode:value=>value,
 });
-export function createVisionCommands(vision: ReturnType<typeof createVision>,readArc:(arcId:string)=>Arc) {
+const text=z.string().regex(/\S/);
+const reviewShape=z.strictObject({
+  schemaVersion:z.literal(1).optional(),
+  decisionId:text.optional(),
+  visionCriterionId:text,
+  base:z.strictObject({version:text,sha256:text}),
+  outcome:z.enum(["confirm","revoke","retain","open","authority"]),
+  reason:text,
+  verification:text.optional(),
+  missing:text.optional(),
+  continuation:text.optional(),
+  question:text.optional(),
+});
+const reviewCodec=z.codec(z.union([reviewShape,z.string()]),reviewShape,{
+  decode:(value,ctx)=>{
+    if(typeof value!=="string")return value;
+    try{return parse(Buffer.from(value)) as z.infer<typeof reviewShape>}
+    catch(error){ctx.issues.push({code:"custom",input:value,message:String(error)});return z.NEVER}
+  },
+  encode:value=>value,
+});
+export function createVisionCommands(vision: ReturnType<typeof createVision>, reviews: ReturnType<typeof createReviews>) {
   return Cli.create("vision", { description: "Versioned project ISA; exact historical versions remain available." })
     .command("show", {
       description: "Read the current ISA or a pinned version, its digest, and derived progress.",
@@ -34,8 +56,14 @@ export function createVisionCommands(vision: ReturnType<typeof createVision>,rea
       run:({options})=>operation(()=>vision.change(options.payload)),
     })
     .command("compare",{
-      description:"Compare an arc's pinned ISA criteria with their current state, without changing its original promise.",
+      description:"Compare an arc's pinned ISA criteria with their current state, without changing its original promise. Also shows per distinct linked project ISC the original/current revisions, probe, threshold, standing confirmation, exact cited observations or absence reason, and the latest reasoned conclusion or gap.",
       args:z.object({arc:z.string()}),
-      run:({args})=>operation(()=>vision.compareArc(readArc(args.arc))),
+      run:({args})=>operation(()=>reviews.compareArc(args.arc)),
+    })
+    .command("review", {
+      description: "Authorized owner or delegate: record one reasoned conclusion for a linked project ISC after arc assessment. confirm or revoke applies to the exact current ISA revision with a source; retain, open (with missing and continuation) or authority leaves the ISA unchanged.",
+      args: z.object({ arc: z.string().describe("Arc whose latest assessment facts are reviewed, e.g. arc-000001") }),
+      options: z.object({ payload: reviewCodec }),
+      run: ({ args, options }) => operation(() => reviews.review(args.arc, options.payload)),
     });
 }
