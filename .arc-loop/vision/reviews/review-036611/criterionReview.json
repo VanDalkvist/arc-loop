@@ -1,0 +1,37 @@
+{
+  "arcId": "arc-000038",
+  "conditionSha256": "0cd9a3f1a722b0e51f5fff6f3660adef0ebd22ecb3b9dd9e00f8820f528d1132",
+  "decisionId": "decision-000002",
+  "facts": [
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "installed 0.31.0 f9e4653 tarball b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic fleet-summary r3; prepare + no_match",
+        "id": "check-0003",
+        "observed": "В исходной выдаче 1 и 5 unknown, 3 open с вопросом владельцу, 4 open до второго случая без вопроса. Вне зоны — no_match, 5/0, новых арок нет.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "bcc25f9fe50dc157b4b03a58c42725b7f6c1ec2b83a10e08c1cc058e1d7e3003",
+  "outcome": "authority",
+  "question": "Подтвердить ISC-31 в проектной ISA? Полномочие менять глобальный зачёт не делегировано.",
+  "reason": "Различены отсутствие оценки, обычное ожидание и вопрос владельцу.",
+  "reviewId": "review-036611",
+  "schemaVersion": 1,
+  "seenResults": [
+    "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+    "796db2a65e9accf0554839749dbac15d738c0541a8b0b859ce0f72e9fe3205df"
+  ],
+  "sequence": 11,
+  "visionBase": {
+    "sha256": "3c72b6f87b0d207f4e30d85c0054b4d656a24caa8154c235f2e0e484bd67b8d8",
+    "version": "vision-000009"
+  },
+  "visionCriterionId": "ISC-31"
+}

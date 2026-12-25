@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000038",
+  "decisionId": "decision-000002",
+  "evidence": [
+    {
+      "arcId": "arc-000038",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "resultSha256": "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000038",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "resultSha256": "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000038",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000002",
+      "resultSha256": "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000038",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "resultSha256": "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Самостоятельный выбор по пяти карточкам установлен отдельно от исполнения. Первый проход смешивал источники; на повторе преемник получил только штатную выдачу, верно выбрал адрес и объяснил пробел. Доставку на повторе исполнил оператор с исправленным именем поля. Не утверждаем безошибочное составление команды. Чтение CLI/MCP проверено с маркером.",
+  "verdict": "reached"
+}

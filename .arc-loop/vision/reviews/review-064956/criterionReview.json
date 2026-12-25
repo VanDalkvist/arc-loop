@@ -1,0 +1,37 @@
+{
+  "arcId": "arc-000038",
+  "conditionSha256": "90f7e7283503e0c4ca179711d31b7914702da10b2209f40997fd26cc390284a9",
+  "decisionId": "decision-000002",
+  "facts": [
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "installed 0.31.0 f9e4653 tarball b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic fleet-summary r3; src/modules/cli/returning-agent.test.ts",
+        "id": "check-0004",
+        "observed": "Установленный CLI и stdio MCP: контроль повторён против установленного entry по src/modules/cli/returning-agent.test.ts, без записей и импорта/вызова marker. Для пяти карточек limit 2 offset 1: truncated, nextOffset 3, адрес первичного чтения.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "0edcfd0c3f25a7f0023326d75b06fcfae88cc31a4d68488ccf38ab1b3674abf5",
+  "outcome": "authority",
+  "question": "Подтвердить ISC-17 в проектной ISA? Полномочие менять глобальный зачёт не делегировано.",
+  "reason": "В установленной версии повторены проверки неизменности снимка и отсутствия импорта обработчика.",
+  "reviewId": "review-064956",
+  "schemaVersion": 1,
+  "seenResults": [
+    "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+    "796db2a65e9accf0554839749dbac15d738c0541a8b0b859ce0f72e9fe3205df"
+  ],
+  "sequence": 12,
+  "visionBase": {
+    "sha256": "3c72b6f87b0d207f4e30d85c0054b4d656a24caa8154c235f2e0e484bd67b8d8",
+    "version": "vision-000009"
+  },
+  "visionCriterionId": "ISC-17"
+}

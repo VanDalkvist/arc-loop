@@ -1,0 +1,37 @@
+{
+  "arcId": "arc-000038",
+  "conditionSha256": "f13c920bee34b657b2f4db07ba98d1adaa9024bae1804a19efd32cac9806cefd",
+  "decisionId": "decision-000002",
+  "facts": [
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "installed 0.31.0 f9e4653 tarball b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic fleet-summary r3; field:west-east/79 / run-000003",
+        "id": "check-0002",
+        "observed": "Из прежней оценки и неучтённого FAIL с пустыми числами выделен нужный возврат. Отдельное уведомление не тронуто. field:west-east/79 доставлен в arc-000002/loop-000001/turn-000001/run-000003, SATISFIED. 28 прежних файлов совпали, новых назначений нет. Преемник выбрал адрес, оператор исполнил доставку, исправив угаданное имя поля checkId на id. Самостоятельная сборка команды этим не проверена.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "e5381e5d8963a7746769b7a8021e7e692d50e1189b78dd535cd0a61f790fa385",
+  "outcome": "authority",
+  "question": "Подтвердить ISC-18 в проектной ISA? Полномочие менять глобальный зачёт не делегировано.",
+  "reason": "Реальная доставка в ожидаемое назначение без повторного замера. На повторе адрес определил преемник, синтаксис исправил оператор.",
+  "reviewId": "review-651946",
+  "schemaVersion": 1,
+  "seenResults": [
+    "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+    "796db2a65e9accf0554839749dbac15d738c0541a8b0b859ce0f72e9fe3205df"
+  ],
+  "sequence": 10,
+  "visionBase": {
+    "sha256": "3c72b6f87b0d207f4e30d85c0054b4d656a24caa8154c235f2e0e484bd67b8d8",
+    "version": "vision-000009"
+  },
+  "visionCriterionId": "ISC-18"
+}

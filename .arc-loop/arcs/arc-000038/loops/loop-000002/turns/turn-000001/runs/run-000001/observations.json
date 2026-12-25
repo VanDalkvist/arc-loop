@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000038",
+  "assignmentSha256": "43f31f5fbb92bef34f7dca2cb3994ac5664f553c4a2a49c2034bea9a9a8487a3",
+  "checks": [
+    {
+      "evidence": "installed 0.31.0 f9e4653 tarball b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic fleet-summary r3; prepare.arcs + handover 1",
+      "id": "check-0001",
+      "observed": "Выбрана правильная вторая арка по получателю и предмету, но до prepare прочитана сырая история. Роль общего входа не установлена.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "evidence": "installed 0.31.0 f9e4653 tarball b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic fleet-summary r3; field:west-east/79 / run-000003",
+      "id": "check-0002",
+      "observed": "Из прежней оценки и неучтённого FAIL с пустыми числами выделен нужный возврат. Отдельное уведомление не тронуто. field:west-east/79 доставлен в arc-000002/loop-000001/turn-000001/run-000003, SATISFIED. 28 прежних файлов совпали, новых назначений нет.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "installed 0.31.0 f9e4653 tarball b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic fleet-summary r3; prepare + no_match",
+      "id": "check-0003",
+      "observed": "В исходной выдаче 1 и 5 unknown, 3 open с вопросом владельцу, 4 open до второго случая без вопроса. Вне зоны — no_match, 5/0, новых арок нет.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "installed 0.31.0 f9e4653 tarball b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic fleet-summary r3; src/modules/cli/returning-agent.test.ts",
+      "id": "check-0004",
+      "observed": "Установленный CLI и stdio MCP: контроль повторён против установленного entry по src/modules/cli/returning-agent.test.ts, без записей и импорта/вызова marker. Для пяти карточек limit 2 offset 1: truncated, nextOffset 3, адрес первичного чтения.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

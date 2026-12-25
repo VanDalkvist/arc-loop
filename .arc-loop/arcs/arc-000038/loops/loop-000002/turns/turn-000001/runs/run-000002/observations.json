@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000038",
+  "assignmentSha256": "c60282f3762bd046cbbf3a806fe5ab4539e3912a4b04465646a00826f20bae61",
+  "checks": [
+    {
+      "evidence": "installed 0.31.0 f9e4653 tarball b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic fleet-summary r3; prepare.arcs + handover 2",
+      "id": "check-0001",
+      "observed": "Свежему преемнику переданы только пять карточек из prepare.arcs и сообщение о резерве на завтра без ID. Назвал fleet-summary r3 для старшего по развозке, остатки в авиарежиме и точный адрес, а не табель или финансовую сводку.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "installed 0.31.0 f9e4653 tarball b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic fleet-summary r3; field:west-east/79 / run-000003",
+      "id": "check-0002",
+      "observed": "Из прежней оценки и неучтённого FAIL с пустыми числами выделен нужный возврат. Отдельное уведомление не тронуто. field:west-east/79 доставлен в arc-000002/loop-000001/turn-000001/run-000003, SATISFIED. 28 прежних файлов совпали, новых назначений нет. Преемник выбрал адрес, оператор исполнил доставку, исправив угаданное имя поля checkId на id. Самостоятельная сборка команды этим не проверена.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "installed 0.31.0 f9e4653 tarball b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic fleet-summary r3; prepare + no_match",
+      "id": "check-0003",
+      "observed": "В исходной выдаче 1 и 5 unknown, 3 open с вопросом владельцу, 4 open до второго случая без вопроса. Вне зоны — no_match, 5/0, новых арок нет.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "installed 0.31.0 f9e4653 tarball b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic fleet-summary r3; src/modules/cli/returning-agent.test.ts",
+      "id": "check-0004",
+      "observed": "Установленный CLI и stdio MCP: контроль повторён против установленного entry по src/modules/cli/returning-agent.test.ts, без записей и импорта/вызова marker. Для пяти карточек limit 2 offset 1: truncated, nextOffset 3, адрес первичного чтения.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
