@@ -14,6 +14,7 @@ import { createProjectTools, type ToolBinding } from "../modules/project-tools/i
 import { openStore } from "../modules/artifact-store/index.ts";
 import { createInquiry } from "../modules/inquiry/index.ts";
 import { createArcOutcomes } from "../modules/arc-outcome/index.ts";
+import { createReviews } from "../modules/review/index.ts";
 import { createMemory, readProjectLesson } from "../modules/memory/index.ts";
 import { type Instrument } from "../modules/records/index.ts";
 import { identifyInstrument } from "../modules/instrument/index.ts";
@@ -47,12 +48,14 @@ const projectTools = createProjectTools(process.cwd(), {
 });
 const memory=createMemory(store,inquiry.readReceipt);
 const arcOutcomes=createArcOutcomes(store,inquiry);
+const reviews=createReviews(store,inquiry,vision,arcOutcomes);
 const delivery=createEvidenceDelivery(process.cwd(),projectTools,inquiry.writableAssignment,inquiry.record);
 const cli = createCli({
   planning:createPlanning(inquiry,vision.show),
   actions:createActions(store,inquiry,arcOutcomes,delivery),
   syncSkills: skillCommand || help,
   arcOutcomes,
+  reviews,
   memory,
   version: ownerPackage.version,
 });
@@ -62,7 +65,7 @@ if (!skillCommand) {
   const registered = new Map<string, ToolBinding>();
   cli.command(createToolsCommands(projectTools, { owner: ownerShell, onRegistered: binding => registered.set(binding.id, binding) }));
   cli.command(createPrepareCommand(createPrepare(process.cwd(),vision.show,memory.list,projectTools.catalog,()=>inquiry.arcIds().map(arcId=>inquiry.arc({arcId})),registered)));
-  cli.command(createVisionCommands(vision, arcId => inquiry.arc({arcId})));
+  cli.command(createVisionCommands(vision, reviews));
 }
 
 export default cli;

@@ -51,7 +51,7 @@ test("install exactly the authored skill; discover the project MCP tools and rej
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
   const listing = await rpc("tools/list", {});
   const tools = listing.result.tools as { name: string; inputSchema: { properties: Record<string, unknown> } }[];
-  assert.deepEqual(tools.map(x => x.name).sort(), ["arc_assess","arc_assign","arc_check","arc_create","arc_decide","arc_list","arc_observe","arc_plan","arc_show","arc_verify", "memory_add", "memory_archive", "memory_list", "prepare", "tools_call_git-release-claim", "tools_call_git-release-observation", "tools_call_isa-draft-guide", "tools_call_isa-draft-review", "tools_call_semver-change-guide", "vision_change", "vision_compare", "vision_record", "vision_show"]);
+  assert.deepEqual(tools.map(x => x.name).sort(), ["arc_assess","arc_assign","arc_check","arc_create","arc_decide","arc_list","arc_observe","arc_plan","arc_show","arc_verify", "memory_add", "memory_archive", "memory_list", "prepare", "tools_call_git-release-claim", "tools_call_git-release-observation", "tools_call_isa-draft-guide", "tools_call_isa-draft-review", "tools_call_semver-change-guide", "vision_change", "vision_compare", "vision_record", "vision_review", "vision_show"]);
   for (const [name, field] of [["arc_assess", "criterionId"], ["arc_plan", "hypothesis"], ["arc_observe", "observed"], ["arc_decide", "reason"], ["memory_add", "appliesWhen"], ["vision_record", "criteria"]]) {
     const tool = tools.find(x => x.name === name)!;
     assert.ok(tool.inputSchema.properties, name);

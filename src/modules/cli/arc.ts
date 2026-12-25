@@ -2,6 +2,7 @@ import { Cli, z } from "incur";
 import type { createActions } from "../arc-actions/index.ts";
 import type { createPlanning } from "../arc-actions/planning.ts";
 import type { createArcOutcomes } from "../arc-outcome/index.ts";
+import type { createReviews } from "../review/index.ts";
 import { parse, recordSchema } from "../records/index.ts";
 import { operation, failure } from "./operation.ts";
 
@@ -65,10 +66,32 @@ function json<T extends z.ZodType>(shape: T) {
     encode: (value) => value,
   });
 }
+type Reassessment = NonNullable<ReturnType<ReturnType<typeof createReviews>["reassessment"]>>;
+const reviewSummary = (r: Reassessment) => ({
+  assessment: r.assessment, linkCount: r.linkCount, distinctCount: r.distinctCount,
+  pendingCriterionIds: r.pendingCriterionIds,
+  openCriterionIds: r.openCriterionIds,
+  authorityCriterionIds: r.authorityCriterionIds,
+  staleCriterionIds: r.staleCriterionIds,
+  archivedCriterionIds: r.archivedCriterionIds,
+  allConcluded: r.allConcluded,
+});
+function reassessmentText(r: Reassessment | null) {
+  if (!r) return null;
+  const parts = [
+    ...(r.pendingCriterionIds.length ? [`Нет вывода по проектным условиям: ${r.pendingCriterionIds.join(", ")}.`] : []),
+    ...(r.staleCriterionIds.length ? [`Требует пересмотра после смены ISA: ${r.staleCriterionIds.join(", ")}.`] : []),
+    ...(r.openCriterionIds.length ? [`Зафиксирован конкретный пробел: ${r.openCriterionIds.join(", ")}.`] : []),
+    ...(r.authorityCriterionIds.length ? [`Нужно решение владельца: ${r.authorityCriterionIds.join(", ")}.`] : []),
+  ];
+  if (!parts.length) return "Все затронутые проектные условия имеют сохранённый вывод; это не даёт новых полномочий.";
+  return parts.join(" ") + " Сверьте исходную и текущую редакции, пробу, порог, прежнее подтверждение и точные наблюдения через vision compare; обоснованный вывод или пробел фиксируется отдельно vision review в пределах полномочий. Локальная оценка сама ISA не меняет.";
+}
 export function arcCommands(
   planning: ReturnType<typeof createPlanning>,
   actions: ReturnType<typeof createActions>,
   outcomes: ReturnType<typeof createArcOutcomes>,
+  reviews: ReturnType<typeof createReviews>,
   render: (value: unknown) => string,
 ) {
   return Cli.create("arc", {
@@ -77,13 +100,23 @@ export function arcCommands(
     .command("list", {
       description: "Find promises by literal text in outcomes, criteria and questions. No writes.",
       options: z.object({ query: text.optional() }),
-      run: ({ options }) => operation(() => outcomes.overview(undefined, options.query)),
+      run: ({ options }) => operation(() => {
+        const value = outcomes.overview(undefined, options.query);
+        return { ...value, arcs: value.arcs.map(arc => {
+          const reassessment = reviews.reassessment(arc.arcId);
+          return reassessment ? { ...arc, reassessment: reviewSummary(reassessment) } : arc;
+        }) };
+      }),
       render,
     })
     .command("show", {
-      description: "Read the promise, questions, predictions, pending deliveries, facts and cited grounds.",
+      description: "Read the promise, questions, predictions, pending deliveries, facts, cited grounds and linked project criteria awaiting a conclusion.",
       args,
-      run: ({ args }) => operation(() => outcomes.ledger(args.arc)),
+      run: ({ args }) => operation(() => {
+        const ledger = outcomes.ledger(args.arc);
+        const reassessment = reviews.reassessment(args.arc);
+        return reassessment ? { ...ledger, reassessment } : ledger;
+      }),
     })
     .command("create", {
       description:
@@ -161,9 +194,28 @@ export function arcCommands(
       output: z.fromJSONSchema(recordSchema("arcAssessment")).meta({ type: "object" }),
       run: (c) => {
         const record = operation(() => actions.assess(c.args.arc, c.options.judgement));
+        const reassessment = operation(() => reviews.reassessment(record.arcId));
+        const projectNote = reassessmentText(reassessment);
+        type Command = { command: string; args?: Record<string, string>; description?: string };
+        const projectRead: Command[] = reassessment ? [{
+          command: "vision compare",
+          args: { arc: record.arcId },
+          description: "Read the linked project criteria, original/current editions, probes, previous confirmations and exact observations or their absence.",
+        }] : [];
+        const withProject = (cta?: { description: string; commands: Command[] }) => {
+          if (!cta) return projectNote && reassessment ? c.ok(record, {
+            cta: { description: projectNote, commands: projectRead },
+          }) : c.ok(record);
+          return c.ok(record, {
+            cta: { ...cta, description: cta.description + (projectNote ? " " + projectNote : ""),
+              commands: [...cta.commands, ...projectRead] },
+          });
+        };
         // A question reserved for the owner is already explicit in the assessment.
-        // Do not suggest starting work to answer it.
-        if ("ownerDecision" in record) return c.ok(record);
+        // Do not suggest starting work to answer it. Project-criterion review is
+        // a factual read, not a suggestion to start separate work.
+        if ("ownerDecision" in record)
+          return reassessment ? withProject({ description: "The owner decision is still open; no separate work is suggested.", commands: [] }) : c.ok(record);
         const recover = {
           command: "arc show",
           args: { arc: record.arcId },
@@ -176,27 +228,21 @@ export function arcCommands(
         // These are optional read operations only. The recorded verdict is not a mandate;
         // it may also be a replay of an older decision. The agent makes the semantic choice.
         if (record.verdict === "open")
-          return c.ok(record, {
-            cta: {
-              description:
-                "If the same result is unresolved, recover its current question and missing fact; continue only within authority. No separate work is required.",
-              commands: [recover],
-            },
+          return withProject({
+            description:
+              "If the same result is unresolved, recover its current question and missing fact; continue only within authority. No separate work is required.",
+            commands: [recover],
           });
         if (record.verdict === "not_reached")
-          return c.ok(record, {
-            cta: {
-              description:
-                "Stop with the negative result, or continue the same promise if justified. A separate outcome needs independent value, authority and resources; check existing promises first.",
-              commands: [recover, compare],
-            },
-          });
-        return c.ok(record, {
-          cta: {
+          return withProject({
             description:
-              "The recorded outcome is reached. Stop if no useful authorized work remains; otherwise compare existing promises before any separate action. A suggestion grants no authority.",
-            commands: [compare],
-          },
+              "Stop with the negative result, or continue the same promise if justified. A separate outcome needs independent value, authority and resources; check existing promises first.",
+            commands: [recover, compare],
+          });
+        return withProject({
+          description:
+            "The recorded outcome is reached. Stop if no useful authorized work remains; otherwise compare existing promises before any separate action. A suggestion grants no authority.",
+          commands: [compare],
         });
       },
     });

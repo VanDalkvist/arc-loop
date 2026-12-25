@@ -26,6 +26,8 @@ function transition(value: Vision, previous?: Vision) {
     const current = criteria.get(old.id);
     assert(!!current && old.criterion === current.criterion && same(old.probe, current.probe),
       "IMMUTABLE_VISION_CRITERION:" + old.id);
+    if (current) assert(current.verification !== undefined || current.verificationSource === undefined,
+      "INVALID_VISION_VERIFICATION_SOURCE:" + old.id);
     if (old.archive) assert(same(old, current), "ARCHIVED_VISION_CRITERION:" + old.id);
   }
 }
@@ -71,7 +73,7 @@ export function createVision(store: Store) {
     if (previous) {
       const priorIds = new Set(previous.criteria.map(c => c.id));
       for (const current of value.criteria)
-        assert(priorIds.has(current.id) || current.verification === undefined,
+        assert(priorIds.has(current.id) || (current.verification === undefined && current.verificationSource === undefined),
           "NEW_VISION_CRITERION_VERIFIED:" + current.id);
     }
     // Historical snapshots remain readable; new revocation must include an explicit reason.

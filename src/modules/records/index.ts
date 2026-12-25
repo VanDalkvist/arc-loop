@@ -6,7 +6,7 @@ import { idSchemas, recordSchemas, type Records, type IdKind, portableRecordSche
 export type {
   ArcKey, LoopKey, TurnKey, RunKey, Arc, Loop, Check, Proposal, Plan,
   Instrument, Assignment, Observation, Observations, Result, LessonSource, Lesson,
-  Archive, Decision, ArcCriterion, ArcCriteria, ArcEvidence, ArcAssessment, Records,
+  Archive, Decision, ArcCriterion, ArcCriteria, ArcEvidence, ArcAssessment, CriterionReview, Records,
   Artifact, IdKind,
 } from "./schema.ts";
 

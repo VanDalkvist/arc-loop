@@ -48,6 +48,9 @@
     },
     {
       "$ref": "#/$defs/arcAssessment"
+    },
+    {
+      "$ref": "#/$defs/criterionReview"
     }
   ],
   "$defs": {
@@ -70,6 +73,51 @@
     "iscId": {
       "type": "string",
       "pattern": "^ISC-[1-9][0-9]*$"
+    },
+    "reviewId": {
+      "type": "string",
+      "pattern": "^review-[0-9]{6}$",
+      "minLength": 7,
+      "maxLength": 13
+    },
+    "arcId": {
+      "type": "string",
+      "pattern": "^arc-[0-9]{6}$",
+      "minLength": 5,
+      "maxLength": 10
+    },
+    "decisionId": {
+      "type": "string",
+      "pattern": "^decision-[0-9]{6}$",
+      "minLength": 8,
+      "maxLength": 15
+    },
+    "visionVerificationSource": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "criterionReview"
+          ]
+        },
+        "reviewId": {
+          "$ref": "#/$defs/reviewId"
+        },
+        "arcId": {
+          "$ref": "#/$defs/arcId"
+        },
+        "decisionId": {
+          "$ref": "#/$defs/decisionId"
+        }
+      },
+      "required": [
+        "kind",
+        "reviewId",
+        "arcId",
+        "decisionId"
+      ],
+      "additionalProperties": false
     },
     "vision": {
       "type": "object",
@@ -184,6 +232,9 @@
               "verification": {
                 "$ref": "#/$defs/text"
               },
+              "verificationSource": {
+                "$ref": "#/$defs/visionVerificationSource"
+              },
               "archive": {
                 "type": "object",
                 "properties": {
@@ -275,12 +326,6 @@
         "references"
       ],
       "additionalProperties": false
-    },
-    "arcId": {
-      "type": "string",
-      "pattern": "^arc-[0-9]{6}$",
-      "minLength": 5,
-      "maxLength": 10
     },
     "historicalArcDirection": {
       "type": "object",
@@ -1122,12 +1167,6 @@
       ],
       "additionalProperties": false
     },
-    "decisionId": {
-      "type": "string",
-      "pattern": "^decision-[0-9]{6}$",
-      "minLength": 8,
-      "maxLength": 15
-    },
     "decision": {
       "type": "object",
       "properties": {
@@ -1531,6 +1570,617 @@
             "summary",
             "evidence",
             "ownerDecision"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "criterionReviewFact": {
+      "type": "object",
+      "properties": {
+        "criterionId": {
+          "$ref": "#/$defs/iscId"
+        },
+        "loopId": {
+          "$ref": "#/$defs/loopId"
+        },
+        "turnId": {
+          "$ref": "#/$defs/turnId"
+        },
+        "runId": {
+          "$ref": "#/$defs/runId"
+        },
+        "checkId": {
+          "$ref": "#/$defs/checkId"
+        },
+        "resultSha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "observation": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^check-[0-9]{4}$"
+                },
+                "outcome": {
+                  "type": "string",
+                  "enum": [
+                    "PASS",
+                    "FAIL",
+                    "INCONCLUSIVE"
+                  ]
+                },
+                "evidence": {
+                  "$ref": "#/$defs/text"
+                },
+                "observed": {
+                  "$ref": "#/$defs/text"
+                },
+                "measurement": {
+                  "type": "object",
+                  "properties": {
+                    "assignmentSha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "checkId": {
+                      "type": "string",
+                      "pattern": "^check-[0-9]{4}$"
+                    },
+                    "target": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "revision": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "mapping": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "tool": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "package": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "version": {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        "revision": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "sensor"
+                          ]
+                        },
+                        "execution": {
+                          "type": "string",
+                          "enum": [
+                            "computational"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "package",
+                        "version",
+                        "revision",
+                        "role",
+                        "execution"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "before": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "after": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "response": {}
+                  },
+                  "required": [
+                    "assignmentSha256",
+                    "checkId",
+                    "target",
+                    "revision",
+                    "mapping",
+                    "tool",
+                    "before",
+                    "after",
+                    "response"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "outcome",
+                "evidence",
+                "observed"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^check-[0-9]{4}$"
+                },
+                "outcome": {
+                  "type": "string",
+                  "enum": [
+                    "BLOCKED",
+                    "NOT_RUN"
+                  ]
+                },
+                "reason": {
+                  "$ref": "#/$defs/text"
+                }
+              },
+              "required": [
+                "id",
+                "outcome",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "criterionId",
+        "loopId",
+        "turnId",
+        "runId",
+        "checkId",
+        "resultSha256",
+        "observation"
+      ],
+      "additionalProperties": false
+    },
+    "criterionReview": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schemaVersion": {
+              "type": "number",
+              "enum": [
+                1
+              ]
+            },
+            "reviewId": {
+              "$ref": "#/$defs/reviewId"
+            },
+            "sequence": {
+              "type": "number",
+              "multipleOf": 1,
+              "minimum": 0
+            },
+            "arcId": {
+              "$ref": "#/$defs/arcId"
+            },
+            "decisionId": {
+              "$ref": "#/$defs/decisionId"
+            },
+            "visionCriterionId": {
+              "$ref": "#/$defs/iscId"
+            },
+            "visionBase": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "$ref": "#/$defs/visionId"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/digest"
+                }
+              },
+              "required": [
+                "version",
+                "sha256"
+              ],
+              "additionalProperties": false
+            },
+            "conditionSha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "factsSha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "facts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/criterionReviewFact"
+              }
+            },
+            "reason": {
+              "$ref": "#/$defs/text"
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "confirm"
+              ]
+            },
+            "verification": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "reviewId",
+            "sequence",
+            "arcId",
+            "decisionId",
+            "visionCriterionId",
+            "visionBase",
+            "conditionSha256",
+            "factsSha256",
+            "facts",
+            "reason",
+            "outcome",
+            "verification"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schemaVersion": {
+              "type": "number",
+              "enum": [
+                1
+              ]
+            },
+            "reviewId": {
+              "$ref": "#/$defs/reviewId"
+            },
+            "sequence": {
+              "type": "number",
+              "multipleOf": 1,
+              "minimum": 0
+            },
+            "arcId": {
+              "$ref": "#/$defs/arcId"
+            },
+            "decisionId": {
+              "$ref": "#/$defs/decisionId"
+            },
+            "visionCriterionId": {
+              "$ref": "#/$defs/iscId"
+            },
+            "visionBase": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "$ref": "#/$defs/visionId"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/digest"
+                }
+              },
+              "required": [
+                "version",
+                "sha256"
+              ],
+              "additionalProperties": false
+            },
+            "conditionSha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "factsSha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "facts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/criterionReviewFact"
+              }
+            },
+            "reason": {
+              "$ref": "#/$defs/text"
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "revoke"
+              ]
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "reviewId",
+            "sequence",
+            "arcId",
+            "decisionId",
+            "visionCriterionId",
+            "visionBase",
+            "conditionSha256",
+            "factsSha256",
+            "facts",
+            "reason",
+            "outcome"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schemaVersion": {
+              "type": "number",
+              "enum": [
+                1
+              ]
+            },
+            "reviewId": {
+              "$ref": "#/$defs/reviewId"
+            },
+            "sequence": {
+              "type": "number",
+              "multipleOf": 1,
+              "minimum": 0
+            },
+            "arcId": {
+              "$ref": "#/$defs/arcId"
+            },
+            "decisionId": {
+              "$ref": "#/$defs/decisionId"
+            },
+            "visionCriterionId": {
+              "$ref": "#/$defs/iscId"
+            },
+            "visionBase": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "$ref": "#/$defs/visionId"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/digest"
+                }
+              },
+              "required": [
+                "version",
+                "sha256"
+              ],
+              "additionalProperties": false
+            },
+            "conditionSha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "factsSha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "facts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/criterionReviewFact"
+              }
+            },
+            "reason": {
+              "$ref": "#/$defs/text"
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "retain"
+              ]
+            },
+            "previousVerification": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "reviewId",
+            "sequence",
+            "arcId",
+            "decisionId",
+            "visionCriterionId",
+            "visionBase",
+            "conditionSha256",
+            "factsSha256",
+            "facts",
+            "reason",
+            "outcome",
+            "previousVerification"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schemaVersion": {
+              "type": "number",
+              "enum": [
+                1
+              ]
+            },
+            "reviewId": {
+              "$ref": "#/$defs/reviewId"
+            },
+            "sequence": {
+              "type": "number",
+              "multipleOf": 1,
+              "minimum": 0
+            },
+            "arcId": {
+              "$ref": "#/$defs/arcId"
+            },
+            "decisionId": {
+              "$ref": "#/$defs/decisionId"
+            },
+            "visionCriterionId": {
+              "$ref": "#/$defs/iscId"
+            },
+            "visionBase": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "$ref": "#/$defs/visionId"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/digest"
+                }
+              },
+              "required": [
+                "version",
+                "sha256"
+              ],
+              "additionalProperties": false
+            },
+            "conditionSha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "factsSha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "facts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/criterionReviewFact"
+              }
+            },
+            "reason": {
+              "$ref": "#/$defs/text"
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "open"
+              ]
+            },
+            "missing": {
+              "$ref": "#/$defs/text"
+            },
+            "continuation": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "reviewId",
+            "sequence",
+            "arcId",
+            "decisionId",
+            "visionCriterionId",
+            "visionBase",
+            "conditionSha256",
+            "factsSha256",
+            "facts",
+            "reason",
+            "outcome",
+            "missing",
+            "continuation"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schemaVersion": {
+              "type": "number",
+              "enum": [
+                1
+              ]
+            },
+            "reviewId": {
+              "$ref": "#/$defs/reviewId"
+            },
+            "sequence": {
+              "type": "number",
+              "multipleOf": 1,
+              "minimum": 0
+            },
+            "arcId": {
+              "$ref": "#/$defs/arcId"
+            },
+            "decisionId": {
+              "$ref": "#/$defs/decisionId"
+            },
+            "visionCriterionId": {
+              "$ref": "#/$defs/iscId"
+            },
+            "visionBase": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "$ref": "#/$defs/visionId"
+                },
+                "sha256": {
+                  "$ref": "#/$defs/digest"
+                }
+              },
+              "required": [
+                "version",
+                "sha256"
+              ],
+              "additionalProperties": false
+            },
+            "conditionSha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "factsSha256": {
+              "$ref": "#/$defs/digest"
+            },
+            "facts": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/criterionReviewFact"
+              }
+            },
+            "reason": {
+              "$ref": "#/$defs/text"
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "authority"
+              ]
+            },
+            "question": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "schemaVersion",
+            "reviewId",
+            "sequence",
+            "arcId",
+            "decisionId",
+            "visionCriterionId",
+            "visionBase",
+            "conditionSha256",
+            "factsSha256",
+            "facts",
+            "reason",
+            "outcome",
+            "question"
           ],
           "additionalProperties": false
         }
