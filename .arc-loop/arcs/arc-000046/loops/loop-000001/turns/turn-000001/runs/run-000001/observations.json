@@ -1,0 +1,37 @@
+{
+  "arcId": "arc-000046",
+  "assignmentSha256": "8906e4e436c86b24b93d3e416e642db2ecb28ccd5d72d5d6e1453e6651341f96",
+  "checks": [
+    {
+      "evidence": "8777c3d:src/modules/review/index.ts:459–486; установленный архив eca4eb7d36c24b080133b22fa5b8adfdc2721525cffba011d7fa55e8c64fe367, копия ISA 9, ISC-43",
+      "id": "check-0001",
+      "observed": "Открытая оценка без наблюдений: confirm No evidence yet принят, facts.length=0; 9/42 → 10/42.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "8777c3d:src/modules/review/index.ts:213–226,267–270; CLI из того же архива, копия ISA 9",
+      "id": "check-0002",
+      "observed": "После rev a PASS, reached и confirm у ISC-42 новый rev b FAILED виден в arc show. В vision compare confirmed, pending=[], allConcluded=true, текст нового факта отсутствует.",
+      "outcome": "FAIL"
+    },
+    {
+      "id": "check-0003",
+      "outcome": "NOT_RUN",
+      "reason": "Адресная перепроверка после исправления"
+    },
+    {
+      "id": "check-0004",
+      "outcome": "NOT_RUN",
+      "reason": "Адресная перепроверка после исправления"
+    },
+    {
+      "id": "check-0005",
+      "outcome": "NOT_RUN",
+      "reason": "Отдельный эксперимент с новым исполнителем отложен"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
