@@ -1,0 +1,72 @@
+{
+  "arcId": "arc-000040",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000040",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "6cb3944dc9a553c1012c29996cb2649a2e869ec45ef27b2c6b0b74d4eff0f9db",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000040",
+      "checkId": "check-0001",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "6cb3944dc9a553c1012c29996cb2649a2e869ec45ef27b2c6b0b74d4eff0f9db",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000040",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "6cb3944dc9a553c1012c29996cb2649a2e869ec45ef27b2c6b0b74d4eff0f9db",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000040",
+      "checkId": "check-0003",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "6cb3944dc9a553c1012c29996cb2649a2e869ec45ef27b2c6b0b74d4eff0f9db",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000040",
+      "checkId": "check-0002",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "6cb3944dc9a553c1012c29996cb2649a2e869ec45ef27b2c6b0b74d4eff0f9db",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000040",
+      "checkId": "check-0004",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "6cb3944dc9a553c1012c29996cb2649a2e869ec45ef27b2c6b0b74d4eff0f9db",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000040",
+      "checkId": "check-0005",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "6cb3944dc9a553c1012c29996cb2649a2e869ec45ef27b2c6b0b74d4eff0f9db",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Локальный исход Arc 40 достигнут в проверенной поставке v0.34.1 (1f6a6ea). Контекст помогает выбрать смысловой инструмент из декларации без переноса known criterion в Plan, Check сохраняет договор, а точное продолжение адресует тот Plan и не подменяет выбранный договор после отзыва. CLI/MCP, холодный C с реальным Effect и отдельным отрицательным EUR outcome, повтор обеих установленных suites, 39/37 и независимый 42/ P1/P2 ACCEPT. Проверка не утверждает универсальность смыслового поиска, автономный запуск, новые полномочия, устранение формулировки самого Arc или автоматически достигнутую глобальную ISA. Два старых отрицательных Run остаются в истории, подтверждение относится к исправленной ревизии.",
+  "verdict": "reached"
+}
