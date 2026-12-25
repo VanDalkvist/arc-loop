@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000040",
+  "assignmentSha256": "f5dd65d5fa6d6c0c8df4344be9d28fc5034854a10b78866f8e287a04616caa60",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1e32188eea4b461c22a75b5160d6d3b94098b293/src/modules/cli/contextual-guidance.test.ts ; node --test src/modules/cli/contextual-guidance.test.ts src/modules/prepare/prepare.test.ts src/modules/cli/transport.test.ts (3/3 PASS)",
+      "id": "check-0001",
+      "observed": "На исходниках 0.34.0 новое prepare без темы: not_requested, 0 карточек, видны только счётчики guide 2/sensor 2/gate 1; --tool-role guide --query draft вернул один ISA guide с буквальным основанием. Синтетический контроль двух вычислительных средств PASS. Независимые холодные потребители ещё не вернулись, поэтому общий выбор не установлен.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1e32188eea4b461c22a75b5160d6d3b94098b293/src/modules/cli/contextual-guidance.test.ts ; focus test PASS",
+      "id": "check-0002",
+      "observed": "Синтетический CLI/MCP реальный транспорт: выбранное средства прошло через arc plan --sensor, без поля checks, Plan содержит точное условие; ложный sensor замера отвергнут; FAILED, SATISFIED, INCOMPLETE и повтор без второго измерения наблюдались. Пока нет свидетельства холодного агента и реального Effect на установленном архиве.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1e32188eea4b461c22a75b5160d6d3b94098b293/src/modules/cli/contextual-guidance.test.ts ; https://github.com/VanDalkvist/arc-loop/blob/1e32188eea4b461c22a75b5160d6d3b94098b293/src/modules/prepare/prepare.test.ts",
+      "id": "check-0003",
+      "observed": "На исходной кандидатной версии тесты contextual-guidance и prepare PASS: повтор plan и чтение не изменили историю/маркер; неправильный и отозванный sensor вернули MEASUREMENT_TOOL_MISMATCH / MEASUREMENT_TOOL_NOT_AVAILABLE без записи/вызова; поздно подключённый direct MCP leaf требует reconnect, прежний отозванный leaf отвергнут; 0/1 synthetic coverage INCOMPLETE. Граница: это тестовые поставщики и source-level процессы, а не все возможные реальные внешние эффекты.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1e32188eea4b461c22a75b5160d6d3b94098b293/src/modules/cli/contextual-guidance.test.ts",
+      "id": "check-0004",
+      "observed": "Новый внешний scope-draft guide найден по role/purpose, явно вызван; до вызова маркер отсутствовал. Исходная реализация проходит тест. Осталась проверка установленного кандидата и холодного поведения, не выдавать source-level тест за поставку.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1e32188eea4b461c22a75b5160d6d3b94098b293/src/modules/cli/journeys.test.ts#L60-L63 ; https://github.com/VanDalkvist/arc-loop/blob/1e32188eea4b461c22a75b5160d6d3b94098b293/src/modules/project-tools/onboarding.test.ts ; npm test завершён exit 1, 2026-12-25 UTC, 96.3 s",
+      "id": "check-0005",
+      "observed": "Полный npm test на 0.34.0 Node24.24.0/npm11.21.3: 88 PASS/91, 3 FAIL. journeys проверял отсутствие служебных assignmentSha256/measurements во всей --schema arc observe; теперь ответ имеет output schema для нативной MCP structuredContent, вход по-прежнему args/options с facts. Надо сохранить отрицательную проверку именно входа (выходная квитанция нужна проверяемости), дополнить противопробы отсутствия hash в агентском вводе. onboarding 2/2 FAIL: README source tag ещё v0.33.2; синхронизировать версию кандидата и README по правилу поставки, не заявляя тега до приёмки. Новые холодные пробы ещё не проведены.",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
