@@ -1,0 +1,50 @@
+{
+  "arcId": "arc-000040",
+  "conditionSha256": "12fd607f661c7367a7d832f19ba5e67ff5eb952e84fefc55f9154b5c53b519d1",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "https://github.com/VanDalkvist/arc-loop/blob/a475b8234c87a18b400f1ba36729b27425bbc310/docs/research/2026-12-25/arc-40-selected-contract-verification.md#независимый-повтор-p1p2",
+        "id": "check-0002",
+        "observed": "Сохранённый contract связан с Check Plan/Assignment. Независимые CLI/MCP P1 после A→B с тем же коротким id/criterion, изменённого текста, другого package same fingerprint, stale карточки до Plan, отзыва до первого Run и нового sample отказали без записи/вызова B. Совместимый repack B 1.0.1 допустим; ранее зарегистрированная MCP сессия не подменяет A. Установленный тег: обе native suites (entry path only) 2/2 PASS.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "6cb3944dc9a553c1012c29996cb2649a2e869ec45ef27b2c6b0b74d4eff0f9db",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "https://github.com/VanDalkvist/arc-loop/blob/a475b8234c87a18b400f1ba36729b27425bbc310/docs/research/2026-12-25/arc-40-selected-contract-verification.md#остальные-guards-и-границы",
+        "id": "check-0004",
+        "observed": "При отзыве A во время измерения ответ A сохранён, delivery UNKNOWN_MEASUREMENT_CONTRACT, result отсутствует. Retry/new sample без вызова, после восстановления A первоначальный FAIL с 1 фактическим вызовом; старая история 0.34.0 FAILED/HISTORICAL, байты неизменны. C не смешал sensor PASS с независимым recipient 100 USD вместо EUR, внешний Run FAILED. Установленный 37 actions и effect-recovery exit 0, 821 старых файлов без изменения, 6 handler/6 LS, unknown не replay. Чтение CTA не создаёт эффект.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "6cb3944dc9a553c1012c29996cb2649a2e869ec45ef27b2c6b0b74d4eff0f9db",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    }
+  ],
+  "factsSha256": "50823867b16b41119346d1d397ff02b1d71e16a9498174edf9e1098cca4b1fe0",
+  "outcome": "confirm",
+  "reason": "Проверены отказ, повтор в новом процессе и сознательный выбор после восстановления доступа. Не утверждаю наличие механизма контроля всех полномочий.",
+  "reviewId": "review-580305",
+  "schemaVersion": 1,
+  "seenResults": [
+    "6cb3944dc9a553c1012c29996cb2649a2e869ec45ef27b2c6b0b74d4eff0f9db"
+  ],
+  "sequence": 36,
+  "verification": "40, проверки 2–4, плюс CLI 0.34.1: после disable прежний check отвергнут без эффекта, повтор плана предлагает чтение вместо запуска. После enable явный вызов и повтор не удвоили измерение. Повтор reached и отдельное чтение не изменили историю; предложения не включали настройку инструментов.",
+  "visionBase": {
+    "sha256": "da54a3f85c3be6cf79aac39984048afbfdec750d575b292fa29bdf962213dbad",
+    "version": "vision-000023"
+  },
+  "visionCriterionId": "ISC-41"
+}

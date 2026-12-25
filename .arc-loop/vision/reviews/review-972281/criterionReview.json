@@ -1,0 +1,53 @@
+{
+  "arcId": "arc-000038",
+  "conditionSha256": "2ecbc1033cda4542586f9cb3145db9e5a86ba1f359794207b424f4958a195348",
+  "decisionId": "decision-000003",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "installed 0.31.0 f9e4653 tarball b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic fleet-summary r3; prepare.arcs + handover 2",
+        "id": "check-0001",
+        "observed": "Свежему преемнику переданы только пять карточек из prepare.arcs и сообщение о резерве на завтра без ID. Назвал fleet-summary r3 для старшего по развозке, остатки в авиарежиме и точный адрес, а не табель или финансовую сводку.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "0.31.0 b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic field:west-east/79 receipt aca5dee5092d7c911c731b98b7fd871eb551e89b4d9635e933e00e5ba5131591; comparison with loop 2 run 2",
+        "id": "check-0001",
+        "observed": "Смена исполнителя: новый агент без ID использовал prepare, arc list и публичный CLI. По получателю и предмету отличил fleet-summary r3 от roster и alert, выбрал арку 2 из пяти.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "bdea0dd53eab3451e8429ce92726c34fd7a298e8bf83cef85d0c0461c38bfdf0",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "4bd20a069e3e3269a8b7c1f3167824ac8259bfcab1dc7851daa6d7011f6d1a8e",
+  "outcome": "confirm",
+  "reason": "Не использую опыт, в котором преемник прочитал сырые файлы до знакомства.",
+  "reviewId": "review-972281",
+  "schemaVersion": 1,
+  "seenResults": [
+    "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+    "213bc82c0c7b58a8f2ba5eb757e2dbc5d07e8b51f43760d4d061f6cbebc24dbf",
+    "796db2a65e9accf0554839749dbac15d738c0541a8b0b859ce0f72e9fe3205df",
+    "bdea0dd53eab3451e8429ce92726c34fd7a298e8bf83cef85d0c0461c38bfdf0"
+  ],
+  "sequence": 29,
+  "verification": "38, loop 2 run 4: новый участник без ID по назначению и получателю выбрал вторую из пяти арок через prepare и arc list, отличив fleet-summary от roster и alert.",
+  "visionBase": {
+    "sha256": "b69359ddca72bc44130e2054d701941b7700be951651f22b4c3900d9d2a6a7b8",
+    "version": "vision-000016"
+  },
+  "visionCriterionId": "ISC-30"
+}

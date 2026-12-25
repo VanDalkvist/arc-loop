@@ -1,0 +1,53 @@
+{
+  "arcId": "arc-000038",
+  "conditionSha256": "f13c920bee34b657b2f4db07ba98d1adaa9024bae1804a19efd32cac9806cefd",
+  "decisionId": "decision-000003",
+  "facts": [
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "installed 0.31.0 f9e4653 tarball b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic fleet-summary r3; field:west-east/79 / run-000003",
+        "id": "check-0002",
+        "observed": "Из прежней оценки и неучтённого FAIL с пустыми числами выделен нужный возврат. Отдельное уведомление не тронуто. field:west-east/79 доставлен в arc-000002/loop-000001/turn-000001/run-000003, SATISFIED. 28 прежних файлов совпали, новых назначений нет. Преемник выбрал адрес, оператор исполнил доставку, исправив угаданное имя поля checkId на id. Самостоятельная сборка команды этим не проверена.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "0.31.0 b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic field:west-east/79 receipt aca5dee5092d7c911c731b98b7fd871eb551e89b4d9635e933e00e5ba5131591; comparison with loop 2 run 2",
+        "id": "check-0002",
+        "observed": "Без помощи оператора доставил field:west-east/79 в arc-000002/loop-000001/turn-000001/run-000003 через arc observe, сверил прежнее open, FAIL и ожидающее уведомление. Две попытки команды, один результат SATISFIED. 28 прежних файлов совпали, добавлены только observations и result.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "bdea0dd53eab3451e8429ce92726c34fd7a298e8bf83cef85d0c0461c38bfdf0",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "5fd49972864acf8e4f354ca626fe1dbbd83bc22858bea726d484db8bea46cfb7",
+  "outcome": "confirm",
+  "reason": "Учитываю самостоятельную передачу, а не ранний опыт с исправлением команды оператором.",
+  "reviewId": "review-040028",
+  "schemaVersion": 1,
+  "seenResults": [
+    "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+    "213bc82c0c7b58a8f2ba5eb757e2dbc5d07e8b51f43760d4d061f6cbebc24dbf",
+    "796db2a65e9accf0554839749dbac15d738c0541a8b0b859ce0f72e9fe3205df",
+    "bdea0dd53eab3451e8429ce92726c34fd7a298e8bf83cef85d0c0461c38bfdf0"
+  ],
+  "sequence": 24,
+  "verification": "38, decision-000003, loop 2 run 4: преемник нашёл fleet-summary r3 среди двух вопросов, вернул field:west-east/79. Один результат, без нового назначения и повтора старого замера; 28 прежних файлов сохранены.",
+  "visionBase": {
+    "sha256": "65efb2efa45d90ac5ad5b12775c42028698b92f81603f90e30c1641ee9b2409a",
+    "version": "vision-000011"
+  },
+  "visionCriterionId": "ISC-18"
+}

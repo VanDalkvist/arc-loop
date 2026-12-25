@@ -1,0 +1,50 @@
+{
+  "arcId": "arc-000045",
+  "conditionSha256": "1c39a8801a2b0cb103a4285b807b8b567fd4b6d7198a3d7c51bf7edcf3a88b94",
+  "decisionId": "decision-000002",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "git archive a32efc0244f82f0ed74e5dd1f0a9b0f54b8b6a86 src/modules/evidence-delivery/index.ts; integrations/arch-boundary/consumer.test.mjs tools call",
+        "id": "check-0001",
+        "observed": "{\"tool\":{\"id\":\"effect-boundary\",\"package\":\"@arc-loop/arch-boundary\",\"version\":\"0.1.1\",\"revision\":\"ca936907d8947a25908978c8f2ac4918aa10ac7a0567f4957f38d5252d0e8c32\",\"role\":\"sensor\",\"execution\":\"computational\"},\"result\":{\"rule\":\"https://github.com/ai-meatbags/arch-rules/blob/7071d05cb9c099e42f3923111700401cc0dbfe65/rules/modularity/AP-020.md\",\"file\":\"src/modules/evidence-delivery/index.ts\",\"role\":\"application\",\"sha256\":\"77092d11f8d2468a3cd189e6fb940514901a75aa36c2964f898388485040dbee\",\"scope\":\"One supplied TypeScript module and declared role. Local syntax only; no runtime, cross-file or full AP-020 verdict.\",\"status\":\"review\",\"findings\":[{\"function\":\"mappedObservation\",\"provider\":{\"line\":31,\"column\":7},\"versionCheck\":{\"line\":31,\"column\":63},\"allowedVersions\":[\"0.1.0\",\"0.1.1\"],\"versionPolicy\":{\"line\":14,\"column\":32},\"decision\":{\"line\":56,\"column\":15},\"reason\":\"Application restricts @arc-loop/effect-quality versions and maps response.summary.errors === 0 to PASS, otherwise FAIL. Repackaging or changing the diagnostic shape can require use-case edits. Review the adapter boundary.\"}]}}",
+        "outcome": "PASS"
+      },
+      "resultSha256": "da6562d2b8961160ee04b54bba51a610901b42d1743d36c80528565c4186a394",
+      "runId": "run-000002",
+      "turnId": "turn-000002"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "integrations/arch-boundary/boundary.test.mjs и consumer.test.mjs; TypeScript 5.9.3 getModifiers/AsyncKeyword, 0.1.1. Отрицательная проба 0.1.0 в этом витке run-000001 check-0002.",
+        "id": "check-0002",
+        "observed": "4/4 npm test: before с async accepts без await → pattern-not-found, исходный синхронный и с посторонним async → review. 7/7 контролей в установленном CLI: в исходнике a32efc0 изменён только модификатор supportedEffectVersion → pattern-not-found; composition, adapter, history → outside-application, без роли unknown-role, комментарий и исправленное делегирование → pattern-not-found.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "da6562d2b8961160ee04b54bba51a610901b42d1743d36c80528565c4186a394",
+      "runId": "run-000002",
+      "turnId": "turn-000002"
+    }
+  ],
+  "factsSha256": "9df2cc7ae515c30c9347507e2eadd7b3cda45870f46f0f34a4c030cadd9072b8",
+  "outcome": "confirm",
+  "reason": "Подтверждается конкретная граница AP-020, не полнота анализа архитектуры.",
+  "reviewId": "review-150670",
+  "schemaVersion": 1,
+  "seenResults": [
+    "da6562d2b8961160ee04b54bba51a610901b42d1743d36c80528565c4186a394"
+  ],
+  "sequence": 34,
+  "verification": "45, decision-000002: внешний effect-boundary указал проверку версии в mappedObservation на a32efc0, отличил допустимую композицию, делегирование и async-контроль. Семь контролей установленного инструмента.",
+  "visionBase": {
+    "sha256": "765bd361af559f9b68f35dbc56302a95440592c6aa78bebd234a4ce0566a00db",
+    "version": "vision-000021"
+  },
+  "visionCriterionId": "ISC-51"
+}

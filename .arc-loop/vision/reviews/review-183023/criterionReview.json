@@ -1,0 +1,64 @@
+{
+  "arcId": "arc-000040",
+  "conditionSha256": "1598ac5d732bf1bbd38beb5850a49f631d027e95bac2df2dffd809df69bdb73b",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "https://github.com/VanDalkvist/arc-loop/blob/a475b8234c87a18b400f1ba36729b27425bbc310/docs/research/2026-12-25/arc-40-selected-contract-verification.md#независимый-повтор-p1p2",
+        "id": "check-0002",
+        "observed": "Сохранённый contract связан с Check Plan/Assignment. Независимые CLI/MCP P1 после A→B с тем же коротким id/criterion, изменённого текста, другого package same fingerprint, stale карточки до Plan, отзыва до первого Run и нового sample отказали без записи/вызова B. Совместимый repack B 1.0.1 допустим; ранее зарегистрированная MCP сессия не подменяет A. Установленный тег: обе native suites (entry path only) 2/2 PASS.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "6cb3944dc9a553c1012c29996cb2649a2e869ec45ef27b2c6b0b74d4eff0f9db",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "https://github.com/VanDalkvist/arc-loop/blob/a475b8234c87a18b400f1ba36729b27425bbc310/docs/research/2026-12-25/arc-40-selected-contract-verification.md#независимый-повтор-p1p2",
+        "id": "check-0003",
+        "observed": "Точный argv retry после замены/смены текста/отзыва вернул первоначальный Plan без новой записи и без ложной arc check CTA. Новый выбор B дал отдельный Turn/PASS. Для одинаковых Q/H, разных falsifier точный --plan направляет check и assign в правильный Turn; без выбора AMBIGUOUS_PLAN. Независимый late external return в обратном порядке сохранён по своим адресам; установленный native regression 2/2.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "6cb3944dc9a553c1012c29996cb2649a2e869ec45ef27b2c6b0b74d4eff0f9db",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "https://github.com/VanDalkvist/arc-loop/blob/a475b8234c87a18b400f1ba36729b27425bbc310/docs/research/2026-12-25/arc-40-selected-contract-verification.md",
+        "id": "check-0005",
+        "observed": "1f6a6ea full 92/92; 8 targeted. Публичный tag v0.34.1 указывает ровно на 1f6a6ea; независимый checkout/npm ci/pack, cmp PASS, archive SHA256 1d3cc779317731212584fe302a1a88bc0698109deb7d513937ae83178f6f883a; clean install --version 0.34.1. Installed 39 real Effect/AP-020 10/10 (both PASS/FAIL, missing coverage INCOMPLETE), 37 installed actions/effect-recovery PASS. Independent 14/14 selected + real Effect/AP-020 and scoped 42 PASS (on source, archive SHA сверено), narrow ACCEPT P1/P2. Installed Arc40 native tests 2/2 + cold C; old 0.34.0 negative Runs remain. Controlled consumers and local Arc only, not global ISA or actual external product.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "6cb3944dc9a553c1012c29996cb2649a2e869ec45ef27b2c6b0b74d4eff0f9db",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    }
+  ],
+  "factsSha256": "3c1f987f5fd7d45d7aeaa06caa6e6252a8a37eedbb5fbcf7e2a9de546236a401",
+  "outcome": "confirm",
+  "reason": "Переходы проверены по смыслу подсказок и последствиям остановки, не по числу команд.",
+  "reviewId": "review-183023",
+  "schemaVersion": 1,
+  "seenResults": [
+    "6cb3944dc9a553c1012c29996cb2649a2e869ec45ef27b2c6b0b74d4eff0f9db"
+  ],
+  "sequence": 27,
+  "verification": "40, проверки 1, 3–5 и контроль CLI 0.34.1: от карточки к плану, от выбранного договора к check, после результата к чтению оснований. На reached допустима остановка. После повтора и повторного чтения снимок истории прежний; MCP plan/check даёт адресное продолжение.",
+  "visionBase": {
+    "sha256": "4bc8fa867aa523d91e336bbc07d3a30f11c58be5006d9cda161658eda8c7cc93",
+    "version": "vision-000014"
+  },
+  "visionCriterionId": "ISC-52"
+}

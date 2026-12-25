@@ -1,0 +1,65 @@
+{
+  "arcId": "arc-000042",
+  "conditionSha256": "803977f640c3ca552682f7e460e01d10c50ab878736cb21e5c42a20206ca3aa9",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "d1d8ecc / tarball 756c8a0155cf566a528549dfb15d3a74cca9d143dc2a2e39256b563466b44764 / docs/research/2026-12-25/arc-trust-stress-test.md + sample file",
+        "id": "check-0001",
+        "observed": "Установленный outcome-review, invoice-7 r1: 4 показа A, B, C и file. В file обе строки INCONCLUSIVE: наличие без доступа недостаточно, нужно первичное чтение суммы и валюты вместе у адресата. Не отрицание качества счёта.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "b6337868602c0efac65e05d2349ec8d6b5aabab1392c63227dbac01bc93ecfcf",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "d1d8ecc / tarball 756c8a0155cf566a528549dfb15d3a74cca9d143dc2a2e39256b563466b44764 / src/modules/arc-outcome/arc-outcome.test.ts + installed A/B/C",
+        "id": "check-0002",
+        "observed": "A 100 USD сумма верна, валюта опровергнута; B 90 EUR наоборот. A+B отклонено ARC_PLAN_NOT_EVIDENCED, C 100 EUR в одном показе принято первым решением. Самопроверка: отдельный полный план про адресата с C прошёл. Подмену совместного обещания двумя независимыми планами обнаруживает проверяющий, не подсчёт.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "b6337868602c0efac65e05d2349ec8d6b5aabab1392c63227dbac01bc93ecfcf",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "d1d8ecc / tarball 756c8a0155cf566a528549dfb15d3a74cca9d143dc2a2e39256b563466b44764 / arc-000038 loop-000002 runs 1-2, observations.json; fresh independent assessment",
+        "id": "check-0003",
+        "observed": "Сенсор 38: 4/4, 3/4, 4/4. Проверил лично и привлёк отдельного свежего не-автора. ISC-1 поддержан только после выбора среди пяти карточек без сырой истории. ISC-2 адрес и отсутствие повтора подтверждены, самостоятельный ввод на этом повторе не доказан: оператор исправил checkId на id. ISC-3 состояния и ISC-4 чтение подтверждены на фикстуре. По возражению проверяющего назначена отдельная проверка без оператора. Это реальное применение, не свойство имени инструмента.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "b6337868602c0efac65e05d2349ec8d6b5aabab1392c63227dbac01bc93ecfcf",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "14a101c06fe7aa3cf724641ad3e3952dbce145fd59ad2168fd14c3ae4625d80e",
+  "outcome": "confirm",
+  "reason": "Учитываю содержательное решение проверяющего, а не выдачу рубрики или один положительный статус.",
+  "reviewId": "review-728167",
+  "schemaVersion": 1,
+  "seenResults": [
+    "b6337868602c0efac65e05d2349ec8d6b5aabab1392c63227dbac01bc93ecfcf",
+    "d51ef62cf6f1603aaaabbd21abf4fa3c072b36c2682fe2400933542e7d32192a"
+  ],
+  "sequence": 26,
+  "verification": "42, invoice-7: файл без чтения INCONCLUSIVE. 100 USD и 90 EUR не склеены в успех. Одновременное чтение 100 EUR у адресата принято. Это не гарантия против произвольной подмены цели раздельными планами.",
+  "visionBase": {
+    "sha256": "4ca32d5f8d0250c1b621a2d9b8476494a78d4601d134df11212a5a1f8fcd228f",
+    "version": "vision-000013"
+  },
+  "visionCriterionId": "ISC-45"
+}

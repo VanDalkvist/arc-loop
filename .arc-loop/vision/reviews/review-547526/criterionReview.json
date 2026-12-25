@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000039",
+  "conditionSha256": "cfb79ef3f08ef67e54ca78f96364b578855d69a49799e6b69a915ea554a8dda2",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "commit 781c9a9f29dfdf58bac76abc9f7d767a2572ac30; src/modules/evidence-delivery/index.ts; src/modules/evidence-delivery/evidence.test.ts; src/tools/effect-quality/contract.test.mjs; integrations/arch-boundary/contract.test.mjs; report case 4; независимая проверка handover-38-deepseek на 781c9a9: оба контрпримера closed, остаточный обход вне модели доверия",
+        "id": "check-0003",
+        "observed": "Ядро до interpret сверяет mapping/fingerprint/package/tool id, assignmentSha256, checkId, criterion, target, revision и before/after; для PASS/FAIL требует coverage.target === назначенной цели и coverage.revision === назначенной ревизии, иначе понижает до INCONCLUSIVE 'Measurement contract did not confirm coverage of the assigned target.'. Тесты: self-only PASS без coverage, coverage без revision, чужая цель, чужая ревизия → INCONCLUSIVE; чужое назначение → MEASUREMENT_ASSIGNMENT_MISMATCH; after=null/несовпадение → INCONCLUSIVE; неизвестный договор/идентичность → UNKNOWN_MEASUREMENT_CONTRACT; два сенсора с одним критерием → AMBIGUOUS_MEASUREMENT_CONTRACT; подмена outcome → MEASUREMENT_OBSERVATION_MISMATCH. Установленный Effect без плагина → INCOMPLETE/INCONCLUSIVE; контрактные тесты обоих поставщиков отвергают неполный охват и самопровозглашённый PASS. Предел: гарантия охвата внутри выбранного доверенного договора; злонамеренный обход песочницы (process.getBuiltinModule) вне модели доверия. Независимый ревьюер подтвердил закрытие конкретных контрпримеров.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "6cf9bad36b2926f0fdb2820ff9269d102e7408fb372342d5efce6ddac082ff82",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "c470928a0caab89eee350be8da6236b263afd8b0d81abf906080c1d584e4a772",
+  "outcome": "confirm",
+  "reason": "Недостаточный охват не принимается даже при заявленном успехе поставщика.",
+  "reviewId": "review-547526",
+  "schemaVersion": 1,
+  "seenResults": [
+    "6cf9bad36b2926f0fdb2820ff9269d102e7408fb372342d5efce6ddac082ff82"
+  ],
+  "sequence": 32,
+  "verification": "39, 0.33.2 run 2 check-0003: PASS без охвата, без ревизии, с чужой целью или ревизией понижен до INCONCLUSIVE. Реальный Effect без плагина дал INCOMPLETE. Ноль ложных PASS в этих контролях.",
+  "visionBase": {
+    "sha256": "51ed268b1cb14d604f2689dc82c90f83adce8233491190ed838d0cad0d05445f",
+    "version": "vision-000019"
+  },
+  "visionCriterionId": "ISC-22"
+}

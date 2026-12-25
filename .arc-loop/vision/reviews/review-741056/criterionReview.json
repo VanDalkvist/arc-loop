@@ -1,0 +1,37 @@
+{
+  "arcId": "arc-000046",
+  "conditionSha256": "d3bdba01c8809ce0ed817973cb70e77348b0e711a26fb31ffcb4799a9d87b1ca",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-7",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "1bc402b:src/modules/review/index.ts; src/modules/cli/review-journey.test.ts (lateView); установленный 0.30.0",
+        "id": "check-0002",
+        "observed": "Та же проба ISC-42 на копии: после подтверждения PASS 10/42, затем rev b FAILED. До повторной оценки compare показывает pending [ISC-42], allConcluded=false и текст нового факта. Статус подтверждения в ISA не отозван автоматически.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "ed8c9eff4a0f4e23a6f72da92d3265b628cf5a126d9ea8b5a952b53f93ccc923",
+  "outcome": "confirm",
+  "reason": "Проверяю отдельно явный отзыв, а не только появление pending после нового FAIL. Статус самой 46 остаётся open.",
+  "reviewId": "review-741056",
+  "schemaVersion": 1,
+  "seenResults": [
+    "3d99b04afb56da5e2178c8715edc3b28047b1b23e8e74558e2790f781f23258e",
+    "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2"
+  ],
+  "sequence": 35,
+  "verification": "46, loop 1 run 2, проверки 2 и 4; повтор review-history.test.ts на 0.34.1 в копии ISA 9: отзыв ISC-42 вернул 12/42 → 11/42 и 2/6 → 1/6, условие не архивировано, предыдущее основание читается по версии.",
+  "visionBase": {
+    "sha256": "94b77197cc446029b11d54ccb84b8dc6c720795a049170ec40532a4fd56ae796",
+    "version": "vision-000022"
+  },
+  "visionCriterionId": "ISC-37"
+}

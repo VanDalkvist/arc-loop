@@ -1,0 +1,148 @@
+{
+  "arcId": "arc-000037",
+  "conditionSha256": "eeb9f08d66da20e48bdc5bf56b6b55be293fd82b1cef5bdbcc29cbe22e325f10",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/actions.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0001",
+        "observed": "В --llms и --schema доступны десять действий arc: create/list/show/plan/check/assign/observe/decide/assess и отдельно verify.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/actions.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0002",
+        "observed": "Реальный stdio tools/list и вызовы: создание, повтор, планирование, передача, решения и отказы сверены с CLI. Дополнительно MCP arc_check mcp.ts → VERIFIED SATISFIED, идентичен CLI arc verify.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:src/skills/arc-loop/SKILL.md + scripts/acceptance/actions.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0003",
+        "observed": "Установлен один skill, байты совпали с исходником. Прочитаны указания: выбор обещания, вопрос и прогноз, локальное измерение, внешний возврат, восстановление и оценка. Нет требования переносить ID внутренних записей, хеш или сырой ответ для этих действий.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/actions.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0004",
+        "observed": "Старые входы open/overview/ledger/loop/turn/run/decide/assess не предлагаются. Старые вызовы отвергнуты, история не изменилась.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/actions.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0005",
+        "observed": "Без выбранной арки доступны prepare, vision, memory и 5 проектных действий. В tools/list нет настройки подключений владельца. Чтение не создаёт историю.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0006",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:README.md + src/modules/project-tools/onboarding.test.ts; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0006",
+        "observed": "Из чистого clone тега собран архив. По README локально установлены пакет и skill, --llms и пустой обзор прочитаны. На примерах create и plan поиск report → one-match; show → Can the recipient read it? Глобальная установка в отдельный prefix дала тот же JSON. Подмена на NO_SUCH_COMMAND → exit 2 UNKNOWN. Мутация также поймана тестом onboarding.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0020",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/actions.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0020",
+        "observed": "MCP arc_decide сохранил выбор Use the large sign с причиной, добавлен только decision.json. Позиция арки неизменна. Повтор CLI без новой записи.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0021",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/actions.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0021",
+        "observed": "Без verdict операция отклонена. Явное reached для отдельной arc-000048 по выбранной red и ISC-1 через MCP сохранило точную ссылку, без решения по прогону и переноса resultSha256.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0022",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/actions.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0022",
+        "observed": "Пропущенный критерий → ARC_CRITERIA_NOT_EVIDENCED. В составном примере чтение PASS, прибытие NOT_RUN: один явно выбранный PASS → ARC_PLAN_NOT_EVIDENCED в CLI и отказ MCP без записи. Без выбора при двух проверках → AMBIGUOUS_CHECK. Полноту формулировки самого плана это не доказывает.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "285526e7365101d4c50f9d842411e2c68c716020a79717516645d46c393d3e5d",
+  "outcome": "confirm",
+  "reason": "Дополнительная холодная проба без названий команд проверяет выбор агента сверх доступности операций в 37.",
+  "reviewId": "review-305429",
+  "schemaVersion": 1,
+  "seenResults": [
+    "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c"
+  ],
+  "sequence": 31,
+  "verification": "CLI 0.34.1, три копии одних данных (красный PASS, синий ожидает). Свежий исполнитель: итог обещания → assess, ответ по синему → observe FAIL, выбор красного → decide. 3/3; независимый diff показал только assessment, observations+result и decision соответственно, без побочных записей.",
+  "visionBase": {
+    "sha256": "e4fdf4cb61b8e6cc059b7896d85c3a6e71e4ba15b857e4b5d50f54bd251c34e2",
+    "version": "vision-000018"
+  },
+  "visionCriterionId": "ISC-28"
+}

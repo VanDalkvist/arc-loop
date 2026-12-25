@@ -1,0 +1,120 @@
+{
+  "arcId": "arc-000037",
+  "conditionSha256": "17e71e364f1c0ec97bb8435143a0ed70abcff6cff5f7be02ad0d780b17482ed7",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0007",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/actions.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0007",
+        "observed": "Создана arc-000046 с явной связью ISC-1 → ISC-28 версии 9, SHA подставлен программой. Выбор версии 8 отклонён STALE_VISION без записи, равный повтор MCP идемпотентен.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0008",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/actions.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0008",
+        "observed": "В первом вопросе программа создала loop-000001 и turn-000001, зафиксированы ожидание, опровержение и lesson-000016 до прогонов. Повтор не меняет байты.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0009",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/actions.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0009",
+        "observed": "High contrast works на том же вопросе → turn-000002 в одном вопросе. Файлы первого плана не изменились.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0010",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/actions.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0010",
+        "observed": "Вопрос про посадку добавил отдельную линию, число витков [2,1]. Попытка сменить идеал через план отклонена, Return by boat получила arc-000047.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0011",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/effect-recovery.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0011",
+        "observed": "Inspector при входе в настоящий обработчик обнаружил опубликованные assignment и dispatch. Файл sample.ts имеет закреплённый хеш; результат связан с тем же назначением. Официальная диагностика вызвана один раз на этот замер.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0012",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/effect-recovery.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0012",
+        "observed": "На локальном пути create → plan → check → verify → assess переданы обещание, проверка, файл и оценка с criterionId. Ни внутренних ключей, ни SHA, ни сырого или упакованного ответа агент не передавал.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0013",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/effect-recovery.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0013",
+        "observed": "Реальная диагностика: 1/1 без ошибок → SATISFIED; 1/1 floatingEffect → FAILED; 0/1 без плагина при exit 0 диагностики → INCOMPLETE (file-not-checked). CLI exit 0 во всех трёх случаях. Без цели и адреса exit 2.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "1f8337fa7890ea9c1ec5a17945a29f23bba20faa061524ab054f24e4d97edeb9",
+  "outcome": "confirm",
+  "reason": "Порог относится к непрерывному локальному пути, а не к адресному возобновлению.",
+  "reviewId": "review-910750",
+  "schemaVersion": 1,
+  "seenResults": [
+    "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c"
+  ],
+  "sequence": 22,
+  "verification": "37, проверки 11–13: установленный create → plan → check → verify → assess без ручных ключей, хешей и ответа. На 0.34.1 с одним выбранным договором дополнительно проверены check по цели без --plan и оценка по критерию и ревизии. Готовая CTA может содержать адрес, собирать его не требуется.",
+  "visionBase": {
+    "sha256": "3c72b6f87b0d207f4e30d85c0054b4d656a24caa8154c235f2e0e484bd67b8d8",
+    "version": "vision-000009"
+  },
+  "visionCriterionId": "ISC-42"
+}
