@@ -153,7 +153,8 @@ async function mcp(name, args = {}, refuse = false) {
   const error = r.error || r.result?.isError;
   assert.equal(!!error, refuse, `${name} ${JSON.stringify(r).slice(0, 450)}`);
   if (refuse) return JSON.stringify(r);
-  return r.result.structuredContent ?? JSON.parse(r.result.content[0].text);
+  const data = r.result.structuredContent ?? JSON.parse(r.result.content[0].text);
+  return name !== "arc_assess" && r.result._meta?.cta ? {...data,cta:r.result._meta.cta} : data;
 }
 const arc = (op, id, options = {}, refuse = false) =>
   cli(

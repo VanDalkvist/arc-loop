@@ -70,7 +70,8 @@ test("recording and verification are successful for every valid outcome on both 
   const success = async (name:string, args:unknown) => {
     const reply = await tool(name, args);
     assert.equal(reply.result.isError ?? false, false, JSON.stringify(reply));
-    return JSON.parse(reply.result.content[0].text);
+    const data=reply.result.structuredContent??JSON.parse(reply.result.content[0].text);
+    return reply.result._meta?.cta?{...data,cta:reply.result._meta.cta}:data;
   };
   const observeInput=(o:any)=>({arc:ARC,address:o.address,facts:o.checks});
   const recordArgs=(o:any)=>["arc","observe",ARC,"--address",o.address??"missing","--facts",JSON.stringify(o.checks??[])];

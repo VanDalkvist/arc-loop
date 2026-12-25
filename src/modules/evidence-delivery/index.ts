@@ -26,6 +26,8 @@ export type MeasurementVerification =
 
 type ContractPort = Pick<ProjectTools, "available" | "contract">;
 type Resolved = { readonly binding: ToolBinding; readonly contract: MeasurementContract };
+// Exact expectation for a newly requested local measurement; history stays unchanged.
+export type MeasurementExpectation = {readonly id:string;readonly package:string;readonly version:string;readonly revision:string;readonly criterion:string};
 
 function interpret(contract: MeasurementContract, response: unknown,
   context: { target: string; revision: string }): { outcome: "PASS" | "FAIL" | "INCONCLUSIVE"; observed: string } {
@@ -100,7 +102,7 @@ function fileRevision(projectDir: string, target: string) {
 
 export function createEvidenceDelivery(projectDir: string, tools: ContractPort & Pick<ProjectTools, "invoke">,
   readAssignment: (k: RunKey, expect: string) => Assignment, record: (o: unknown) => unknown) {
-  async function capture(k: RunKey, expect: string, checkId: string, claim?: () => void): Promise<Measurement> {
+  async function capture(k: RunKey, expect: string, checkId: string, claim?: () => void, expected?: MeasurementExpectation): Promise<Measurement> {
     const a = readAssignment(k, expect);
     const check = a.checks.find(c => c.id === checkId) ?? fail("NO_EXPLICIT_MEASUREMENT_MAPPING");
     const file = targetFile(projectDir, a.target);
@@ -111,7 +113,10 @@ export function createEvidenceDelivery(projectDir: string, tools: ContractPort &
       t.measurement?.criterion === check.criterion);
     if (matches.length !== 1)
       return fail(matches.length ? "AMBIGUOUS_MEASUREMENT_CONTRACT" : "MEASUREMENT_TOOL_NOT_AVAILABLE");
-    const binding = matches[0]!, contract = tools.contract(binding);
+    const binding = matches[0]!;
+    if (expected && (expected.id !== binding.id || expected.package !== binding.package || expected.revision !== binding.revision || expected.version !== binding.version))
+      return fail("MEASUREMENT_TOOL_MISMATCH: selected sensor differs from the active mapping");
+    const contract = tools.contract(binding);
     const payload = contract.input({ target: a.target, revision: a.revision, source: sourceBytes.toString("utf8") });
     claim?.();
     const response = await tools.invoke(binding, payload);

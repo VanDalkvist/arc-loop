@@ -61,6 +61,7 @@ const cli = createCli({
   reviews,
   memory,
   version: ownerPackage.version,
+  availableTools: projectTools.available,
 });
 // Owner verbs are not part of the embedded instance or agent-facing discovery.
 const ownerShell = oneShotShell && !agentDiscovery && !skillCommand && command !== "mcp";

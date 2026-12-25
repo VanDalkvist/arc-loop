@@ -5,6 +5,8 @@ import type { createArcOutcomes } from "../arc-outcome/index.ts";
 import type { createReviews } from "../review/index.ts";
 import { parse, recordSchema } from "../records/index.ts";
 import { operation, failure } from "./operation.ts";
+import type { ToolBinding } from "../project-tools/index.ts";
+import { selectedMeasurement, matchingSensor, nextAfterPlan, nextAfterReceipt } from "./guidance.ts";
 
 const text = z.string().regex(/\S/);
 const args = z.object({ arc: text.describe("Promise to work on, e.g. arc-000001") });
@@ -29,7 +31,7 @@ const prediction = z.strictObject({
   alternative: text,
   intervention: text,
   falsifier: text,
-  checks: z.array(text).min(1),
+  checks: z.array(text).min(1).optional().describe("Explicit criterion texts. Omit only when --sensor selects one declared measurement."),
   lessonRefs: z.array(text).min(1).optional(),
 });
 const manual = z
@@ -45,6 +47,13 @@ const manual = z
     ]),
   )
   .min(1);
+const receiptOutput = z.object({
+  assignment: z.fromJSONSchema(recordSchema("assignment")),
+  observations: z.fromJSONSchema(recordSchema("observations")),
+  result: z.fromJSONSchema(recordSchema("result")),
+  state: z.enum(["VERIFIED","HISTORICAL","CONTRACT_UNAVAILABLE"]),
+  contractUnavailable: z.array(text).readonly().optional(),
+}).meta({type:"object"});
 const judgement = z.strictObject({
   summary: text,
   verdict: z.enum(["open", "not_reached", "reached"]),
@@ -93,6 +102,7 @@ export function arcCommands(
   outcomes: ReturnType<typeof createArcOutcomes>,
   reviews: ReturnType<typeof createReviews>,
   render: (value: unknown) => string,
+  available: () => readonly ToolBinding[],
 ) {
   return Cli.create("arc", {
     description: "Choose a promise, plan a question, measure and judge the outcome.",
@@ -126,26 +136,47 @@ export function arcCommands(
     })
     .command("plan", {
       description:
-        "Freeze a prediction before intervening. Repeat the exact question for another hypothesis. Checks are ordered criterion texts.",
+        "Freeze a prediction before intervening. Choose explicit checks, or select one advertised computational sensor and omit checks to use its declared measurement. Repeat the exact question for another hypothesis.",
       args,
-      options: z.object({ question: text, prediction: json(prediction) }),
-      run: ({ args, options }) =>
-        operation(() => planning.plan(args.arc, options.question, options.prediction)),
+      options: z.object({ question: text, prediction: json(prediction), sensor: text.optional().describe("An active computational measurement action selected by the agent. Its declared check is incorporated once by the host.") }),
+      output: z.fromJSONSchema(recordSchema("plan")).meta({ type: "object" }),
+      run: c => {
+        const {question, prediction: {checks, ...prediction}, sensor} = c.options;
+        const chosen = operation(() => {
+          if (sensor && checks || !sensor && !checks) throw Error("CHOOSE_CHECKS_OR_SENSOR: specify checks or select a measurement sensor, not both");
+          return sensor ? selectedMeasurement(available, sensor) : undefined;
+        });
+        const plan = operation(() => planning.plan(c.args.arc, question, {
+          ...prediction, checks: chosen ? [chosen.criterion] : checks!,
+        }));
+        return c.ok(plan, {cta:{description:"Choose a useful next action, or stop. No suggestion runs a tool or grants authority.",
+          commands:nextAfterPlan(c.args.arc,question,prediction.hypothesis,chosen?.binding.id ?? matchingSensor(plan.checks,available))}});
+      },
     })
     .command("assign", {
       description:
         "Reserve external work and return its stable address. Specify question or hypothesis when several plans match.",
       args,
       options: z.object({ ...target, ...focus }),
-      run: ({ args, options }) => operation(() => actions.assign(args.arc, options)),
+      output: z.object({address:text,assignment:z.fromJSONSchema(recordSchema("assignment"))}).meta({type:"object"}),
+      run: c => {
+        const assigned = operation(() => actions.assign(c.args.arc,c.options));
+        return c.ok(assigned,{cta:{description:"When the external fact arrives, deliver it to this address. Waiting or stopping is valid.",
+          commands:[{command:"arc observe",args:{arc:c.args.arc},options:{address:assigned.address,facts:true},
+            description:"Return observed facts and their sources; no measurement is invoked."}]}});
+      },
     })
     .command("observe", {
       description:
         "Deliver external facts and sources without invoking a sensor. Supply the assignment address if ambiguous.",
       args,
       options: z.object({ address: text.optional(), revision: text.optional(), facts: json(manual) }),
-      run: ({ args, options: { facts, ...where } }) =>
-        operation(() => actions.observe(args.arc, where, facts)),
+      output: receiptOutput,
+      run: c => {
+        const {facts,...where}=c.options;
+        const receipt=operation(()=>actions.observe(c.args.arc,where,facts));
+        return c.ok(receipt,{cta:{description:"Inspect the returned evidence; stop, revise, or evaluate only as warranted.",commands:nextAfterReceipt(c.args.arc)}});
+      },
     })
     .command("check", {
       description:
@@ -155,15 +186,22 @@ export function arcCommands(
         target: text.optional(),
         address: text.optional(),
         sample: target.sample,
+        sensor: text.optional().describe("Explicitly selected active measurement. Refuse a different provider for this call."),
         ...focus,
       }),
-      run: async ({ args, options }) => {
+      output: receiptOutput,
+      run: async (c) => {
         try {
-          const { address, target, sample, question, hypothesis } = options;
-          if (address && !target && !sample && !question && !hypothesis)
-            return await actions.check(args.arc, { address });
-          if (!address && target)
-            return await actions.check(args.arc, { target, sample, question, hypothesis });
+          const { address, target, sample, question, hypothesis, sensor } = c.options;
+          if (address && !target && !sample && !question && !hypothesis && !sensor) {
+            const receipt=await actions.check(c.args.arc,{address});
+            return c.ok(receipt,{cta:{description:"Inspect the returned evidence; stop, revise, or evaluate only as warranted.",commands:nextAfterReceipt(c.args.arc)}});
+          }
+          if (!address && target) {
+            const expected = sensor ? selectedMeasurement(available,sensor).expectation : undefined;
+            const receipt=await actions.check(c.args.arc,{target,sample,question,hypothesis,expected});
+            return c.ok(receipt,{cta:{description:"Inspect the returned evidence; stop, revise, or evaluate only as warranted.",commands:nextAfterReceipt(c.args.arc)}});
+          }
           throw Error("SELECT_TARGET_OR_ADDRESS");
         } catch (e) {
           return failure(e);
@@ -175,7 +213,11 @@ export function arcCommands(
         "Read an existing receipt only. VERIFIED recomputes; HISTORICAL checks links under a different instrument; CONTRACT_UNAVAILABLE preserves the original fact when the old contract cannot be recomputed. No measurement.",
       args,
       options: selector,
-      run: ({ args, options }) => operation(() => actions.verify(args.arc, options)),
+      output: receiptOutput,
+      run: c => {
+        const receipt=operation(()=>actions.verify(c.args.arc,c.options));
+        return c.ok(receipt,{cta:{description:"Inspect the returned evidence; stop, revise, or evaluate only as warranted.",commands:nextAfterReceipt(c.args.arc)}});
+      },
     })
     .command("decide", {
       description: "Explain a choice on one result. Does not execute it or assess the promise.",

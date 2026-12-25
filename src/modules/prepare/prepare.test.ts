@@ -18,11 +18,11 @@ test("prepare is a bounded read-only projection of real project owners, not hidd
   };
   const blank=call("prepare");
   assert.equal(blank.mode,"orientation");assert.equal(blank.vision.status,"absent");assert.equal(blank.lessons.status,"empty");
-  assert.ok(blank.tools.items.length>=3);assert.deepEqual(readdirSync(root),[]);
+  assert.equal(blank.tools.status,"not_requested");assert.deepEqual(blank.tools.items,[]);assert.ok(blank.tools.total>=3);assert.deepEqual(readdirSync(root),[]);
   assert.equal(call("prepare","--query","not-in-any-known-card-943").tools.status,"no_match");
-  const pg=call("prepare","--limit","1");
+  const pg=call("prepare","--all-tools","--limit","1");
   assert.equal(pg.tools.status,"truncated");assert.equal(pg.tools.shown,1);assert.equal(pg.tools.nextOffset,1);
-  const pg2=call("prepare","--limit","1","--offset","1");
+  const pg2=call("prepare","--all-tools","--limit","1","--offset","1");
   assert.notEqual(pg2.tools.items[0].id,pg.tools.items[0].id);
   assert.deepEqual(readdirSync(root),[]);
   const v={schemaVersion:1,version:"vision-000001",name:"Fixture",phase:"marking",idealState:{l3:"Recipient reads report",l2:"Summary",l1:"Detail"},jobs:"Jobs",problem:"Problem",vision:"Scene",outOfScope:"Other",language:"Language",principles:"Principles",constraints:"Boundaries",criteria:[{id:"ISC-1",criterion:"A recipient sees the report.",probe:{type:"manual",check:"Read",threshold:"Seen",tool:"Receipt"}}],fog:[],milestone:{name:"First",criteria:["ISC-1"],context:"External"},testStrategyContext:"Test context",decisions:[],verificationContext:"Verification",references:"Sources"};
@@ -45,7 +45,7 @@ test("prepare is a bounded read-only projection of real project owners, not hidd
   assert.ok(call("prepare","--query","fixture").tools.items.some((x:{id:string})=>x.id==="fixture-sensor"));
   const entry=join(module,"entry.mjs"),original=readFileSync(entry);
   writeFileSync(entry,Buffer.concat([original,Buffer.from("\n// changed revision")]));
-  const partial=call("prepare");
+  const partial=call("prepare","--all-tools");
   assert.equal(partial.tools.status,"partial");assert.ok(partial.tools.issues.some((x:{id?:string})=>x.id==="fixture-sensor"));
   assert.ok(partial.tools.items.some((x:{id:string})=>x.id==="isa-draft-guide"));
   assert.equal(existsSync(marker),false);

@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import type { Store } from "../artifact-store/index.ts";
 import { runPath, type Inquiry } from "../inquiry/index.ts";
 import { bytes, digest, type ArcAssessment } from "../records/index.ts";
-import type { createEvidenceDelivery } from "../evidence-delivery/index.ts";
+import type { createEvidenceDelivery, MeasurementExpectation } from "../evidence-delivery/index.ts";
 import type { createArcOutcomes } from "../arc-outcome/index.ts";
 import { nextId } from "./planning.ts";
 
@@ -82,14 +82,25 @@ export function createActions(
   }
   async function check(
     arcId: string,
-    request: ({ target: string; sample?: string } & Focus) | { address: string },
+    request: ({ target: string; sample?: string; expected?: MeasurementExpectation } & Focus) | { address: string },
   ) {
+    const expected = "expected" in request ? request.expected : undefined;
+    if (expected && "target" in request) {
+      const {turn} = one(plans(arcId,request),"PLAN");
+      if(one([...turn.checks],"LOCAL_CHECK").criterion !== expected.criterion)
+        throw Error("MEASUREMENT_TOOL_MISMATCH: selected sensor does not measure the frozen check");
+    }
     const assignment =
       "address" in request
         ? inquiry.assignment(select(arcId, request, "local").key)
         : assign(arcId, { ...request, revision: delivery.revision(request.target) }, true).assignment;
     const path = runPath(assignment),
       assignmentSha256 = digest(assignment);
+    if(expected && store.optional(path,"response")) {
+      const {tool}=store.read(path,"response").measurement;
+      if(tool.id!==expected.id||tool.package!==expected.package||tool.revision!==expected.revision||tool.version!==expected.version)
+        throw Error("MEASUREMENT_TOOL_MISMATCH: an existing response belongs to a different measurement; inspect its address or choose a new sample");
+    }
     if (store.optional(path, "result")) return inquiry.readReceipt(assignment);
     if (!store.optional(path, "response")) {
       if (store.optional(path, "dispatch"))
@@ -97,7 +108,7 @@ export function createActions(
       // A unique attempt makes even simultaneous writers contend on the no-replace link.
       const measurement = await delivery.capture(assignment, assignmentSha256, assignment.localCheck!, () => {
         store.put(path, "dispatch", { schemaVersion: 2, assignmentSha256, attempt: randomUUID() });
-      });
+      }, expected);
       store.put(path, "response", { schemaVersion: 2, measurement });
     }
     const { measurement } = store.read(path, "response");
