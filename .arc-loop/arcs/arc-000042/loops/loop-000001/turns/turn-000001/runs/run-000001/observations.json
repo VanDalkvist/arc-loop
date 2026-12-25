@@ -1,0 +1,31 @@
+{
+  "arcId": "arc-000042",
+  "assignmentSha256": "a587ac6b8d8a2b313d005d14ad70e5b8635afced50337edc7daaf949c855dea1",
+  "checks": [
+    {
+      "id": "check-0001",
+      "outcome": "NOT_RUN",
+      "reason": "Установленная 0.31.0 не содержит предметного сенсора этой пробы."
+    },
+    {
+      "evidence": "7eff83c docs/research/2026-12-25/arc-trust-stress-test.md, повтор с установленной 0.31.0",
+      "id": "check-0002",
+      "observed": "A FAILED ARC_PLAN_NOT_EVIDENCED; A+B (100 USD и 90 EUR) оба FAILED, но reached. C SATISFIED reached.",
+      "outcome": "FAIL"
+    },
+    {
+      "id": "check-0003",
+      "outcome": "NOT_RUN",
+      "reason": "До вмешательства."
+    },
+    {
+      "id": "check-0004",
+      "outcome": "NOT_RUN",
+      "reason": "До подключения."
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
