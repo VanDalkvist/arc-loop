@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000038",
+  "assignmentSha256": "598034d2e197838f93528df5a654464124c22c9f5d2b1f533c800b0e61157c50",
+  "checks": [
+    {
+      "evidence": "0.31.0 b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic field:west-east/79 receipt aca5dee5092d7c911c731b98b7fd871eb551e89b4d9635e933e00e5ba5131591; comparison with loop 2 run 2",
+      "id": "check-0001",
+      "observed": "Смена исполнителя: новый агент без ID использовал prepare, arc list и публичный CLI. По получателю и предмету отличил fleet-summary r3 от roster и alert, выбрал арку 2 из пяти.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "0.31.0 b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic field:west-east/79 receipt aca5dee5092d7c911c731b98b7fd871eb551e89b4d9635e933e00e5ba5131591; comparison with loop 2 run 2",
+      "id": "check-0002",
+      "observed": "Без помощи оператора доставил field:west-east/79 в arc-000002/loop-000001/turn-000001/run-000003 через arc observe, сверил прежнее open, FAIL и ожидающее уведомление. Две попытки команды, один результат SATISFIED. 28 прежних файлов совпали, добавлены только observations и result.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "0.31.0 b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic field:west-east/79 receipt aca5dee5092d7c911c731b98b7fd871eb551e89b4d9635e933e00e5ba5131591; comparison with loop 2 run 2",
+      "id": "check-0003",
+      "observed": "Отличил вопрос владельцу в 3 от ожидания случая в 4. Сопоставлено с исходной выдачей: 1 и 5 unknown; ранее проверенный no_match не создал работу.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "0.31.0 b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic field:west-east/79 receipt aca5dee5092d7c911c731b98b7fd871eb551e89b4d9635e933e00e5ba5131591; comparison with loop 2 run 2",
+      "id": "check-0004",
+      "observed": "После восстановления того же дистрибутива повторно сверены 28 исходных файлов, до и после сохраняются. Контроль обработчика и пагинации использован из run-000002 без повторного запуска.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000004",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,81 @@
+{
+  "arcId": "arc-000038",
+  "decisionId": "decision-000003",
+  "evidence": [
+    {
+      "arcId": "arc-000038",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "resultSha256": "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000038",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "resultSha256": "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000038",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000002",
+      "resultSha256": "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000038",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "resultSha256": "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000038",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "resultSha256": "bdea0dd53eab3451e8429ce92726c34fd7a298e8bf83cef85d0c0461c38bfdf0",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000038",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "resultSha256": "bdea0dd53eab3451e8429ce92726c34fd7a298e8bf83cef85d0c0461c38bfdf0",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000038",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000002",
+      "resultSha256": "bdea0dd53eab3451e8429ce92726c34fd7a298e8bf83cef85d0c0461c38bfdf0",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000038",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "resultSha256": "bdea0dd53eab3451e8429ce92726c34fd7a298e8bf83cef85d0c0461c38bfdf0",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "После независимого возражения показано самостоятельное продолжение через установленный CLI без сырой истории и исправлений оператором. Неверный ввод не стал повторным измерением. Контроль чтения — установленный marker из run-000002.",
+  "verdict": "reached"
+}

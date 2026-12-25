@@ -1,0 +1,53 @@
+{
+  "arcId": "arc-000038",
+  "conditionSha256": "90f7e7283503e0c4ca179711d31b7914702da10b2209f40997fd26cc390284a9",
+  "decisionId": "decision-000003",
+  "facts": [
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "installed 0.31.0 f9e4653 tarball b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic fleet-summary r3; src/modules/cli/returning-agent.test.ts",
+        "id": "check-0004",
+        "observed": "Установленный CLI и stdio MCP: контроль повторён против установленного entry по src/modules/cli/returning-agent.test.ts, без записей и импорта/вызова marker. Для пяти карточек limit 2 offset 1: truncated, nextOffset 3, адрес первичного чтения.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "0.31.0 b430e4cbaf28d165810085c042ffda283d24732e1ab4305a2dfc1c38d65ebb53; synthetic field:west-east/79 receipt aca5dee5092d7c911c731b98b7fd871eb551e89b4d9635e933e00e5ba5131591; comparison with loop 2 run 2",
+        "id": "check-0004",
+        "observed": "После восстановления того же дистрибутива повторно сверены 28 исходных файлов, до и после сохраняются. Контроль обработчика и пагинации использован из run-000002 без повторного запуска.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "bdea0dd53eab3451e8429ce92726c34fd7a298e8bf83cef85d0c0461c38bfdf0",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "7ab8b52720bc249af228433ae9d6e113619be0508cabd30e738692acda888217",
+  "outcome": "authority",
+  "question": "Подтвердить ISC-17 по decision-000003? Права изменять проектный зачёт не делегированы.",
+  "reason": "28 прежних файлов целы, установленный marker не исполнялся при ориентации.",
+  "reviewId": "review-975447",
+  "schemaVersion": 1,
+  "seenResults": [
+    "1e5aa2d6f696aca0cd4f5a4c53ebb553b8c58b2414864bbae723886ca87deeb2",
+    "213bc82c0c7b58a8f2ba5eb757e2dbc5d07e8b51f43760d4d061f6cbebc24dbf",
+    "796db2a65e9accf0554839749dbac15d738c0541a8b0b859ce0f72e9fe3205df",
+    "bdea0dd53eab3451e8429ce92726c34fd7a298e8bf83cef85d0c0461c38bfdf0"
+  ],
+  "sequence": 18,
+  "visionBase": {
+    "sha256": "3c72b6f87b0d207f4e30d85c0054b4d656a24caa8154c235f2e0e484bd67b8d8",
+    "version": "vision-000009"
+  },
+  "visionCriterionId": "ISC-17"
+}
