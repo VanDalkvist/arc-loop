@@ -1,0 +1,15 @@
+{
+  "tools": [{
+    "id": "outcome-review",
+    "role": "sensor",
+    "execution": "inferential",
+    "purpose": "Before accepting a promise, inspect all attempts including failures against the original criteria. The reviewer applies the rubric; no model, dispatch, verdict or independence certification.",
+    "entry": "./entry",
+    "export": "review",
+    "inputSchema": {
+      "type": "object", "additionalProperties": false,
+      "required": ["arc"],
+      "properties": {"arc": {"type": "string", "pattern": "^arc-[0-9]{6}$"}}
+    }
+  }]
+}

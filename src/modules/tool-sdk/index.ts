@@ -44,7 +44,10 @@ function manifestOf<D extends Schema.Constraint>(descriptor: D) {
 export const ToolManifest = manifestOf(ToolDescriptor);
 export type ToolManifest = typeof ToolManifest.Type;
 
+/** Read-only snapshot for an explicitly invoked sensor. Never a command dispatcher. */
+export type ReadArc = (arcId: string) => unknown;
 export const ToolContext = Schema.Struct({
+  readArc: Schema.optionalKey(Schema.declare((x): x is ReadArc => typeof x === "function")),
   projectDir: Schema.String,
   settings: Schema.JsonObject,
 });

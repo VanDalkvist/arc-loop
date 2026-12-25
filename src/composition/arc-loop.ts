@@ -42,12 +42,13 @@ const inquiry = createInquiry(store, () => identity ??= identifyInstrument(), (i
 const ownerPackage = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")) as {
   version: string; bundleDependencies: string[]; arcLoop: { defaultTools: string[] };
 };
+const arcOutcomes=createArcOutcomes(store,inquiry);
 const projectTools = createProjectTools(process.cwd(), {
+  readArc: arcOutcomes.ledger,
   presentInputSchema: presentToolInput,
   distribution: { root: fileURLToPath(new URL("../../", import.meta.url)), packages: ownerPackage.bundleDependencies, defaults: ownerPackage.arcLoop.defaultTools },
 });
 const memory=createMemory(store,inquiry.readReceipt);
-const arcOutcomes=createArcOutcomes(store,inquiry);
 const reviews=createReviews(store,inquiry,vision,arcOutcomes);
 const delivery=createEvidenceDelivery(process.cwd(),projectTools,inquiry.writableAssignment,inquiry.record);
 const cli = createCli({

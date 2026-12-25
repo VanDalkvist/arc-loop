@@ -186,7 +186,7 @@ export function arcCommands(
     })
     .command("assess", {
       description:
-        "Authorized arc evaluator: record an explicit, evidence-linked assessment of the whole arc. Optional read-only continuation suggestions are not execution, a new outcome or authority.",
+        "Authorized arc evaluator: for reached, cite every check of each supporting run as PASS. Never pool partial samples. Optional read-only continuation suggestions are not execution, a new outcome or authority.",
       args,
       options: z.object({ judgement: json(judgement) }),
       // Both canonical union branches are objects. Native Incur only publishes MCP

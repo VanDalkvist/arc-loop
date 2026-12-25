@@ -121,20 +121,14 @@ const admitNew: Admission = (record, criteria, evidence, receipts) => {
   const supported = new Set(evidence.filter(fact => fact.observation.outcome === "PASS")
     .map(fact => fact.reference.criterionId));
   if (criteria.some(c => !supported.has(c.id))) fail("ARC_CRITERIA_NOT_EVIDENCED");
-  // The evaluator selects the supporting plans, not a subset of a frozen prediction.
-  // Combine explicit citations only for the same plan, subject and revision. Other
-  // work (including negative context) has no bearing on this structural check.
-  const remaining = new Map<string, Set<string>>();
-  for (const {reference,observation} of evidence) {
-    if (observation.outcome !== "PASS") continue;
-    const {assignment} = receipts[runIdentity(reference)];
-    const key = bytes([assignment.planSha256,assignment.target,assignment.revision]);
-    const missing = remaining.get(key) ?? new Set(assignment.checks.map(check=>check.id));
-    missing.delete(reference.checkId);
-    remaining.set(key,missing);
-  }
-  for (const missing of remaining.values()) {
-    if (missing.size) fail("ARC_PLAN_NOT_EVIDENCED: missing positive citations for " + [...missing].join(", "));
+  // One prediction is tested as a whole in one attempt. A sample is not a
+  // continuation of another sample. Independent predictions remain independent.
+  const positive = Arr.filter(evidence, fact => fact.observation.outcome === "PASS");
+  const byRun = Arr.groupBy(positive, fact => runIdentity(fact.reference));
+  for (const [address, facts] of Rec.toEntries(byRun)) {
+    const {assignment} = receipts[address];
+    const missing = Arr.difference(assignment.checks.map(c => c.id), facts.map(f => f.reference.checkId));
+    if (missing.length) fail(`ARC_PLAN_NOT_EVIDENCED: ${address} needs PASS citations in this run for ${missing.join(", ")}; do not combine partial samples. Plan independent questions separately.`);
   }
 };
 

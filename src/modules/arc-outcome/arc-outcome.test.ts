@@ -262,3 +262,31 @@ test("each assessment consumes the verified receipt once, not a separately rerea
     assert.ok([...reads].filter(([key])=>key.endsWith("/"+suffix)).every(([,n])=>n===1));
   }
 });
+
+test("no joint witness from two failed samples; separate predictions can each supply their own witness", t => {
+  const {inquiry, api} = fixture(t);
+  const goal = "One rendering shows 100 EUR";
+  inquiry.open(arcId, goal, [{id:"ISC-1",criterion:goal}]);
+  function predict(loopId: string, names: string[]) {
+    const turn = {...ids, loopId};
+    const checks = names.map((criterion,i)=>({id:`check-000${i+1}`,criterion}));
+    inquiry.openLoop(turn, names.join(" and ") + "?");
+    inquiry.propose({schemaVersion:2,...turn,goal,observation:"Unseen",hypothesis:"Displayed",
+      alternative:"Incorrect",intervention:"Read",falsifier:"Mismatch",checks});
+    return (n:number, observed:string, outcomes:string[])=>{
+      const key = {...turn, runId:`run-00000${n}`};
+      const run = inquiry.start(key,"invoice","r1",{sample:String(n)});
+      const receipt = inquiry.record({...run.observations,checks:checks.map(({id},i)=>({
+        id,observed,outcome:outcomes[i],evidence:`fixture:${n}`}))});
+      return checks.map(({id})=>({...key,checkId:id,criterionId:"ISC-1",resultSha256:digest(receipt)}));
+    };
+  }
+  const sample=predict(loopId,["Amount 100","Currency EUR"]);
+  const a=sample(1,"100 USD",["PASS","FAIL"]), b=sample(2,"90 EUR",["FAIL","PASS"]);
+  const decision={schemaVersion:3,arcId,decisionId:"decision-000001",summary:"One rendering",verdict:"reached"};
+  assert.throws(()=>api.assess({...decision,evidence:[a[0],b[1]]}),/ARC_PLAN_NOT_EVIDENCED.*run-000001.*check-0002/);
+  assert.equal(api.ledger(arcId).position.verdict,"unknown");
+  const c=sample(3,"100 EUR",["PASS","PASS"]);
+  const extra=predict("loop-000002",["Receipt belongs to the intended recipient"])(1,"Recipient verified",["PASS"]);
+  assert.equal(api.assess({...decision,evidence:[...c,...extra]}).verdict,"reached");
+});

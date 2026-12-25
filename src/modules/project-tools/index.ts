@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Schema } from "effect";
-import { ToolDescriptorFields, ToolId, compileToolInputSchema, decodeToolManifest } from "../tool-sdk/index.ts";
+import { type ReadArc, ToolDescriptorFields, ToolId, compileToolInputSchema, decodeToolManifest } from "../tool-sdk/index.ts";
 
 type JsonObject = Record<string, unknown>;
 const PackageName = Schema.String.check(Schema.isPattern(/^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/u));
@@ -127,6 +127,7 @@ function inspectError(error: unknown): string {
 
 export interface ProjectToolOptions {
   presentInputSchema: CheckTransport;
+  readArc?: ReadArc;
   /** Distribution-owned coordinates; external packages remain unrestricted. */
   distribution?: { root: string; packages: readonly string[]; defaults: readonly string[] };
 }
@@ -319,7 +320,8 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
     if (typeof fn !== "function") return fail("MISSING_PROVIDER_EXPORT");
     const { id, package: pkg, version, revision, role, execution } = provider.binding;
     return { tool: { id, package: pkg, version, revision, role, execution },
-      result: await fn(payload, { settings: row.settings, projectDir: root }) };
+      result: await fn(payload, { settings: row.settings, projectDir: root,
+        ...(role === "sensor" && options.readArc ? {readArc: options.readArc} : {}) }) };
   }
   return { add, setEnabled, remove, archive, list, available, catalog, invoke };
 }
