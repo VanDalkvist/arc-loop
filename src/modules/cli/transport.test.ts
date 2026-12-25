@@ -99,6 +99,15 @@ test("recording and verification are successful for every valid outcome on both 
     await error("arc_observe",observeInput(payload));
     assert.deepEqual(snapshot(),before);
   }
+  // Receipt identities are output, not caller assertions. Reject attempts to
+  // courier or fabricate them through both input routes before recording.
+  const forged=[{...first,assignmentSha256:"0".repeat(64)},runs[0].check];
+  shell(recordArgs({...pending,checks:forged}),2);
+  await error("arc_observe",observeInput({...pending,checks:forged}));
+  const forgedMeasurement=[{...first,measurement:{tool:"invented"}},runs[0].check];
+  shell(recordArgs({...pending,checks:forgedMeasurement}),2);
+  await error("arc_observe",observeInput({...pending,checks:forgedMeasurement}));
+  assert.deepEqual(snapshot(),before);
   shell(["arc","verify",ARC,"--address",pending.address],2);
   await error("arc_verify",{arc:ARC,address:pending.address});
   assert.equal(shell(verifyArgs(runs[0],"foreign"),2).code,"NO_MATCHING_ASSIGNMENT");

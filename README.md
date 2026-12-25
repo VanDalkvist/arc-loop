@@ -8,10 +8,12 @@
 
 Нужны Node ≥22.18, совместимый npm и локальная POSIX-файловая система. Для разработки и проверки поставки используйте последние **стабильные** Node и npm, не alpha. В npm registry пакет не опубликован. npm 12 по умолчанию запрещает Git-зависимости. Вместо ослабления политики соберите один архив из проверенного тега. Проверьте происхождение тега и код сборки до `npm ci`: в исходниках выполняется `prepare`.
 
+Команды ниже закреплены за версией текущего package.json. Если main содержит незавершённый срез и такой тег ещё не существует, не считайте его выпущенным релизом; используйте ранее проверенный выпуск.
+
 В отдельном временном каталоге, в одной POSIX-оболочке:
 
 ```sh
-git clone --depth 1 --branch v0.33.2 https://github.com/VanDalkvist/arc-loop.git arc-loop-release
+git clone --depth 1 --branch v0.34.0 https://github.com/VanDalkvist/arc-loop.git arc-loop-release
 cd arc-loop-release
 git rev-parse HEAD
 ```
@@ -27,8 +29,8 @@ archive="$PWD/$(npm pack --silent)"
 
 ```sh
 mkdir -p vendor
-cp -n "$archive" vendor/arc-loop-0.33.2.tgz
-cmp "$archive" vendor/arc-loop-0.33.2.tgz && npm install --save-dev ./vendor/arc-loop-0.33.2.tgz
+cp -n "$archive" vendor/arc-loop-0.34.0.tgz
+cmp "$archive" vendor/arc-loop-0.34.0.tgz && npm install --save-dev ./vendor/arc-loop-0.34.0.tgz
 ```
 
 Только после успешной установки:

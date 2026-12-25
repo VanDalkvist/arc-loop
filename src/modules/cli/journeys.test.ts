@@ -59,8 +59,12 @@ test("native discovery without creating state; no v1 commands", () => {
   for(const name of ["create","show","list","assign","check","observe","plan","verify","decide","assess"]) assert.ok(discovery.includes("arc-loop arc "+name));
   for(const name of ["open","loop","turn","overview","ledger","run","decide","assess"]) assert.equal(raw([name,"--json"]).status,2);
   assert.ok(call(["arc","verify","--schema"]).args.properties.arc);
-  const shape=JSON.stringify(call(["arc","observe","--schema"]));
-  assert.match(shape,/observed/);assert.doesNotMatch(shape,/assignmentSha256|measurements/);
+  const observeSchema=call(["arc","observe","--schema"]);
+  const inputShape=JSON.stringify({args:observeSchema.args,options:observeSchema.options});
+  assert.match(inputShape,/observed/);assert.doesNotMatch(inputShape,/assignmentSha256|measurements/);
+  // Native structured output can expose immutable receipt identities. They are
+  // not input requirements, and a caller must not manufacture them.
+  assert.match(JSON.stringify(observeSchema.output),/assignmentSha256/);
   assert.equal(raw(["memory","add","--payload","{}"]).status,2);
   assert.deepEqual(call(["memory", "list"]).entries, []);
   assert.equal(raw(["memory", "list", arc]).status, 2, "old arc-scoped invocation must not silently return all lessons");
