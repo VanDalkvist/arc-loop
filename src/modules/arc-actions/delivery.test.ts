@@ -6,11 +6,8 @@ import { join } from "node:path";
 import { openStore } from "../artifact-store/index.ts";
 import { createInquiry } from "../inquiry/index.ts";
 import { createArcOutcomes } from "../arc-outcome/index.ts";
-import {
-  createEvidenceDelivery,
-  effectCriterion,
-  verifyMeasuredObservations,
-} from "../evidence-delivery/index.ts";
+import { createEvidenceDelivery } from "../evidence-delivery/index.ts";
+import type { MeasurementContract } from "../project-tools/index.ts";
 import { createActions } from "./index.ts";
 import { createPlanning } from "./planning.ts";
 import { createVision } from "../vision/index.ts";
@@ -21,49 +18,59 @@ test("lost response vs stored response vs lost confirmation; independent work an
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const target = "f.ts";
   writeFileSync(join(root, target), "const x=1;");
+  const fingerprint = "a".repeat(64);
+  const criterion = "Diagnostics clean.";
   const binding: ToolBinding = {
-    id: "effect-file-diagnostics",
-    package: "@arc-loop/effect-quality",
-    version: "0.1.1",
+    id: "fixture-sensor",
+    package: "@fixture/sensor",
+    version: "1.0.0",
     revision: "2".repeat(64),
     role: "sensor",
     execution: "computational",
     purpose: "diagnostics",
     inputSchema: { type: "object" },
+    measurement: { contract: "fixture-clean", criterion, fingerprint },
+  };
+  const contract: MeasurementContract = {
+    tool: { id: binding.id, package: binding.package },
+    contract: "fixture-clean",
+    criterion,
+    fingerprint,
+    input: ({ target }) => ({ file: target }),
+    interpret: (response, context) => {
+      const report = response as { status?: string; file?: string } | null;
+      return report?.status === "observed" && report.file === context.target
+        ? { outcome: "PASS", observed: "fixture checked 1/1; 0 errors." }
+        : { outcome: "INCONCLUSIVE", observed: "No confirmed observation." };
+    },
   };
   let calls = 0,
     stop = "before-record";
   function session() {
     const store = openStore(root);
+    let delivery: ReturnType<typeof createEvidenceDelivery>;
     const inquiry = createInquiry(
       store,
       () => ({ sourceSha256: "1".repeat(64) }),
       () => null,
       undefined,
-      verifyMeasuredObservations,
+      (assignment, observations) => delivery.verify(assignment, observations),
     );
     const outcomes = createArcOutcomes(store, inquiry);
-    const delivery = createEvidenceDelivery(
+    delivery = createEvidenceDelivery(
       root,
       {
         available: () => [binding],
+        contract: () => contract,
         invoke: async () => {
           calls++;
           const runs = outcomes.ledger("arc-000001").loops[0].turns[0].runs;
           assert.equal(runs.at(-1)?.delivery, "OUTCOME_UNKNOWN");
           if (stop === "lost") throw Error("lost");
-          const { purpose, inputSchema, ...tool } = binding;
+          const { purpose: _purpose, inputSchema: _inputSchema, measurement: _measurement, ...tool } = binding;
           return {
             tool,
-            result: {
-              status: "observed",
-              scope: "configured-effect-diagnostics-for-one-file",
-              file: target,
-              versions: { effect: "4", typescript: "5", "@effect/language-service": "0.87.5" },
-              exitCode: 0,
-              summary: { filesChecked: 1, totalFiles: 1, errors: 0, warnings: 0, messages: 0 },
-              diagnostics: [],
-            },
+            result: { status: "observed", file: target },
           };
         },
       },
@@ -89,7 +96,7 @@ test("lost response vs stored response vs lost confirmation; independent work an
     alternative: "invalid",
     intervention: "check",
     falsifier: "errors",
-    checks: [effectCriterion],
+    checks: [criterion],
   };
   api.plan(a, "Clean?", prediction);
   await assert.rejects(api.check(a, { target }), /interrupted/);

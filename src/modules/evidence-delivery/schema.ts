@@ -7,6 +7,7 @@ export const Measurement = S.Struct({
   target: text,
   revision: text,
   mapping: text,
+  contractSha256: S.optionalKey(digest),
   tool: S.Struct({
     id: text, package: text,
     version: text, revision: digest,

@@ -207,6 +207,39 @@
           "export": {
             "type": "string",
             "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$"
+          },
+          "measurement": {
+            "type": "object",
+            "properties": {
+              "contract": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,62}$"
+              },
+              "criterion": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "entry": {
+                "type": "string",
+                "pattern": "^\\.\\/[a-zA-Z0-9][a-zA-Z0-9._-]*(?:\\/[a-zA-Z0-9][a-zA-Z0-9._-]*)*$"
+              },
+              "input": {
+                "type": "string",
+                "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$"
+              },
+              "interpret": {
+                "type": "string",
+                "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$"
+              }
+            },
+            "required": [
+              "contract",
+              "criterion",
+              "entry",
+              "input",
+              "interpret"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [

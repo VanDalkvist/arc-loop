@@ -86,6 +86,7 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
     const c=read(()=>catalog());
     const tools=c.status==="error"?c:{...page(c.value.tools,c.value.tools.filter(t=>literal(t.id,t.package,t.purpose,t.role,t.execution)).map(t=>({
       id:t.id,package:t.package,version:t.version,revision:t.revision,role:t.role,execution:t.execution,purpose:t.purpose,reason,
+      ...(t.measurement ? { measurement: t.measurement } : {}),
       judgement:t.execution==="inferential" ? "Agent interprets the returned help; not acceptance or authorization." :
         t.role==="gate" ? "Only the provider's declared claim is checked; never authorizes other work." :
           "Interpret the measured fact and its coverage; not acceptance or authorization.",

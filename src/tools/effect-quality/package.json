@@ -1,6 +1,6 @@
 {
   "name": "@arc-loop/effect-quality",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Opt-in read-only observations from the project's official Effect language service.",
@@ -10,11 +10,13 @@
   },
   "exports": {
     "./arc-loop-tools": "./tools.json",
-    "./entry": "./entry.mjs"
+    "./entry": "./entry.mjs",
+    "./contract": "./contract.cjs"
   },
   "files": [
     "tools.json",
     "entry.mjs",
+    "contract.cjs",
     "README.md",
     "LICENSE"
   ],

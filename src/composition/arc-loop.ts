@@ -3,7 +3,7 @@ import {createActions} from '../modules/arc-actions/index.ts';
 import {createPlanning} from '../modules/arc-actions/planning.ts';
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { createEvidenceDelivery, verifyMeasuredObservations } from "../modules/evidence-delivery/index.ts";
+import { createEvidenceDelivery } from "../modules/evidence-delivery/index.ts";
 import { createPrepare } from "../modules/prepare/index.ts";
 import { createPrepareCommand } from "../modules/cli/prepare.ts";
 import { createVision } from "../modules/vision/index.ts";
@@ -37,8 +37,9 @@ const agentDiscovery = argv.includes("--llms") || argv.includes("--llms-full");
 const store = openStore(process.cwd());
 const vision = createVision(store);
 let identity: Instrument | undefined;
+let delivery: ReturnType<typeof createEvidenceDelivery> | undefined;
 const inquiry = createInquiry(store, () => identity ??= identifyInstrument(), (id) => readProjectLesson(store, id),
-  version => vision.show(version), verifyMeasuredObservations);
+  version => vision.show(version), (assignment, observations) => delivery!.verify(assignment, observations));
 const ownerPackage = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")) as {
   version: string; bundleDependencies: string[]; arcLoop: { defaultTools: string[] };
 };
@@ -50,10 +51,11 @@ const projectTools = createProjectTools(process.cwd(), {
 });
 const memory=createMemory(store,inquiry.readReceipt);
 const reviews=createReviews(store,inquiry,vision,arcOutcomes);
-const delivery=createEvidenceDelivery(process.cwd(),projectTools,inquiry.writableAssignment,inquiry.record);
+const readyDelivery = createEvidenceDelivery(process.cwd(),projectTools,inquiry.writableAssignment,inquiry.record);
+delivery = readyDelivery;
 const cli = createCli({
   planning:createPlanning(inquiry,vision.show),
-  actions:createActions(store,inquiry,arcOutcomes,delivery),
+  actions:createActions(store,inquiry,arcOutcomes,readyDelivery),
   syncSkills: skillCommand || help,
   arcOutcomes,
   reviews,

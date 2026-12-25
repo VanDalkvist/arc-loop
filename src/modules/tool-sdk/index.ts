@@ -18,14 +18,29 @@ export const ToolInputSchema = Schema.StructWithRest(
 );
 export type ToolInputSchema = typeof ToolInputSchema.Type;
 
+const MemberPath = Schema.String.check(Schema.isPattern(/^\.\/[a-zA-Z0-9][a-zA-Z0-9._-]*(?:\/[a-zA-Z0-9][a-zA-Z0-9._-]*)*$/u));
+export const ToolContractId = Schema.String.check(Schema.isPattern(/^[a-z][a-z0-9-]{0,62}$/u));
+export type ToolContractId = typeof ToolContractId.Type;
+/** A provider-owned measurement contract: which check text it maps, how to build the
+ * tool input from an assigned local target, and the pure response interpreter. */
+export const ToolMeasurement = Schema.Struct({
+  contract: ToolContractId,
+  criterion: Schema.String.check(Schema.isPattern(/\S/u)),
+  entry: MemberPath,
+  input: Schema.String.check(Schema.isPattern(/^[A-Za-z_$][A-Za-z0-9_$]*$/u)),
+  interpret: Schema.String.check(Schema.isPattern(/^[A-Za-z_$][A-Za-z0-9_$]*$/u)),
+});
+export type ToolMeasurement = typeof ToolMeasurement.Type;
+
 export const ToolDescriptorFields = {
   id: ToolId,
   role: ToolRole,
   execution: ToolExecution,
   purpose: Schema.String.check(Schema.isPattern(/\S/u)),
   inputSchema: ToolInputSchema,
-  entry: Schema.String.check(Schema.isPattern(/^\.\/[a-zA-Z0-9][a-zA-Z0-9._-]*(?:\/[a-zA-Z0-9][a-zA-Z0-9._-]*)*$/u)),
+  entry: MemberPath,
   export: Schema.String.check(Schema.isPattern(/^[A-Za-z_$][A-Za-z0-9_$]*$/u)),
+  measurement: Schema.optionalKey(ToolMeasurement),
 } as const;
 
 export const ToolDescriptor = Schema.Struct(ToolDescriptorFields);

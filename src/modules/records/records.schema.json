@@ -789,6 +789,10 @@
               "type": "string",
               "pattern": "\\S"
             },
+            "contractSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
             "tool": {
               "type": "object",
               "properties": {
@@ -939,6 +943,10 @@
                       "mapping": {
                         "type": "string",
                         "pattern": "\\S"
+                      },
+                      "contractSha256": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
                       },
                       "tool": {
                         "type": "object",
@@ -1641,6 +1649,10 @@
                     "mapping": {
                       "type": "string",
                       "pattern": "\\S"
+                    },
+                    "contractSha256": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
                     },
                     "tool": {
                       "type": "object",

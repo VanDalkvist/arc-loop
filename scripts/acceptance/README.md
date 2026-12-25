@@ -15,3 +15,16 @@ node scripts/acceptance/effect-recovery.mjs "$archive"
 `effect-recovery.mjs` counts handler entry with Node Inspector and the official language-service process via diagnostics channels. It interrupts only its own disposable children using SIGKILL around publication of response and result. This checks process interruption on the current local filesystem, not machine power loss, remote exactly-once execution, or a malicious provider. The observer depends on the current entry and no-replace link implementation. It does not replace the sensor output.
 
 The assessment gate covers cited checks of a frozen prediction, not completeness of natural-language requirements. The installed control rejects citing only the successful part of a two-check prediction. A prediction that omitted the second part altogether remains an evaluator's responsibility.
+
+# Arc 39 · measurement contracts
+
+Use Node 26, npm 12 and a trusted POSIX checkout after `npm run build`. The opt-in probe installs the built Arc Loop archive, `@arc-loop/effect-quality` (from the host package) and the packed `integrations/arch-boundary` package into a disposable consumer:
+
+```sh
+pack=$(mktemp -d)
+npm pack --silent --pack-destination "$pack"
+(cd integrations/arch-boundary && npm pack --silent --pack-destination "$pack")
+node scripts/acceptance/measurement-contracts.mjs "$pack/arc-loop-0.33.0.tgz" "$pack/arc-loop-arch-boundary-0.2.0.tgz"
+```
+
+`measurement-contracts.mjs` checks both contracts through the same installed `arc check` path (Effect diagnostics and the separate AP-020 boundary contract), incomplete coverage, absence of provider branches in the installed core and skill while the AP-020 control still fires on the old source, a compatible packaging repack without rebuilding core, a changed contract and renamed package identity, and reading the original observation and decision after disabling and removing the provider without executing its replaced code. It prints the evidence directory and `report.json` path.

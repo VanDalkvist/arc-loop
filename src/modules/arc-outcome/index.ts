@@ -18,6 +18,7 @@ type FactDetail =
   | { readonly outcome: "PASS" | "FAIL" | "INCONCLUSIVE"; readonly observed: string;
       readonly evidence: string; readonly observedTruncated?: true }
   | { readonly outcome: "BLOCKED" | "NOT_RUN"; readonly reason: string; readonly observedTruncated?: true };
+type ReceiptState = "VERIFIED" | "HISTORICAL" | "CONTRACT_UNAVAILABLE";
 export type ArcBasisFact = FactDetail & {
   readonly criterionId: string;
   readonly loopId: string;
@@ -25,7 +26,7 @@ export type ArcBasisFact = FactDetail & {
   readonly runId: string;
   readonly checkId: string;
   readonly resultSha256: string;
-  readonly receipt: "VERIFIED" | "HISTORICAL";
+  readonly receipt: ReceiptState;
   readonly source: string;
 };
 export type ArcUnassessedFact = FactDetail & {
@@ -35,7 +36,7 @@ export type ArcUnassessedFact = FactDetail & {
   readonly checkId: string;
   readonly criterion: string | null;
   readonly resultSha256: string;
-  readonly receipt: "VERIFIED" | "HISTORICAL";
+  readonly receipt: ReceiptState;
   readonly address: string;
   readonly source: string;
 };
@@ -110,7 +111,7 @@ type Position = {
   evidence: readonly ArcEvidence[]; decisionId?: string; ownerDecision?: Extract<ArcAssessment, {ownerDecision: unknown}>["ownerDecision"];
 };
 
-type VerifiedEvidence = { readonly reference: ArcEvidence; readonly observation: Observation; readonly state: "VERIFIED" | "HISTORICAL" };
+type VerifiedEvidence = { readonly reference: ArcEvidence; readonly observation: Observation; readonly state: ReceiptState };
 type Receipts = Readonly<Record<string,ReturnType<Inquiry["readReceipt"]>>>;
 type Admission = (record: ArcAssessment, criteria: readonly ArcCriterion[], evidence: readonly VerifiedEvidence[], receipts:Receipts) => void;
 

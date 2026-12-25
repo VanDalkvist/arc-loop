@@ -172,7 +172,7 @@ export function arcCommands(
     })
     .command("verify", {
       description:
-        "Read an existing receipt only. VERIFIED recomputes; HISTORICAL checks links under a different instrument. No measurement.",
+        "Read an existing receipt only. VERIFIED recomputes; HISTORICAL checks links under a different instrument; CONTRACT_UNAVAILABLE preserves the original fact when the old contract cannot be recomputed. No measurement.",
       args,
       options: selector,
       run: ({ args, options }) => operation(() => actions.verify(args.arc, options)),

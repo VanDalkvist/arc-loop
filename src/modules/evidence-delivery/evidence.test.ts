@@ -7,48 +7,144 @@ import { join } from "node:path";
 import { createInquiry } from "../inquiry/index.ts";
 import { openStore } from "../artifact-store/index.ts";
 import { digest } from "../records/index.ts";
-import { createEvidenceDelivery, effectCriterion, mappedObservation, verifyMeasuredObservations } from "./index.ts";
-import type { ToolBinding } from "../project-tools/index.ts";
-for (const providerVersion of ["0.1.0","0.1.1"]) test(`capture ${providerVersion} once, replay delivery, reject foreign assignment and unknown versions`,async t=>{
-  const root=mkdtempSync(join(tmpdir(),"arc-measurement-"));
-  t.after(()=>rmSync(root,{recursive:true,force:true}));
-  writeFileSync(join(root,"f.ts"),"const x=1;");
-  const revision=createHash("sha256").update(readFileSync(join(root,"f.ts"))).digest("hex");
-  const q=createInquiry(openStore(root),()=>({sourceSha256:"1".repeat(64)}),()=>null,undefined,verifyMeasuredObservations);
-  const k={arcId:"arc-000001",loopId:"loop-000001",turnId:"turn-000001",runId:"run-000001"};
-  q.open(k.arcId,"Measure evidence",[{id:"ISC-1",criterion:"Receipt measured."}]);
-  q.openLoop(k,"Can a known measurement be delivered independently?");
-  const {runId:_,...turn}=k;
-  q.propose({...turn,schemaVersion:2,goal:"Measure",observation:"No receipt yet",hypothesis:"One response",alternative:"Another response",intervention:"capture",falsifier:"two calls",checks:[{id:"check-0001",criterion:effectCriterion}]});
-  const first=q.start(k,"f.ts",revision), next={...k,runId:"run-000002"}, neighbour=q.start(next,"f.ts",revision);
-  const binding:ToolBinding={id:"effect-file-diagnostics",package:"@arc-loop/effect-quality",version:providerVersion,revision:"2".repeat(64),role:"sensor",execution:"computational",purpose:"diagnostics",inputSchema:{type:"object"}};
-  let calls=0;
-  const report={status:"observed",scope:"configured-effect-diagnostics-for-one-file",file:"f.ts",versions:{effect:"4",typescript:"5","@effect/language-service":"0.87.5"},exitCode:0,summary:{filesChecked:1,totalFiles:1,errors:0,warnings:0,messages:0},diagnostics:[]};
-  const api=createEvidenceDelivery(root,{available:()=>[binding],invoke:async()=>{calls++;return {tool:{id:binding.id,package:binding.package,version:binding.version,revision:binding.revision,role:binding.role,execution:binding.execution},result:report};}},q.assignment,q.record);
-  const receipt=await api.capture(k,first.observations.assignmentSha256,"check-0001");
-  assert.equal(receipt.tool.version,providerVersion);
-  assert.equal(q.ledger(k).loops[0]!.turns[0]!.runs[0]!.state,"AWAITING_RETURN");
-  assert.equal(calls,1);
-  const delivered=api.deliver(k,digest(first.assignment),{measurements:[receipt],manual:[]});
-  assert.deepEqual(api.deliver(k,digest(first.assignment),{measurements:[receipt],manual:[]}),delivered);
-  assert.equal(q.verify(k,digest(first.assignment)).status,"SATISFIED");
-  assert.equal(calls,1);
-  assert.throws(()=>api.deliver(next,digest(neighbour.assignment),{measurements:[receipt],manual:[]}),/MEASUREMENT_ASSIGNMENT_MISMATCH/);
-  assert.equal(q.ledger(k).loops[0]!.turns[0]!.runs[1]!.state,"AWAITING_RETURN");
-  assert.throws(()=>mappedObservation(first.assignment,{...receipt,tool:{...receipt.tool,version:"0.1.2"}}),/UNKNOWN_MEASUREMENT_MAPPING/);
-  const unsupported=createEvidenceDelivery(root,{available:()=>[{...binding,version:"0.1.2"}],invoke:async()=>assert.fail("unreviewed provider invoked")},q.assignment,q.record);
-  await assert.rejects(unsupported.capture(next,digest(neighbour.assignment),"check-0001"),/MEASUREMENT_TOOL_NOT_AVAILABLE/);
-  const anotherRevision=createEvidenceDelivery(root,{available:()=>[binding],invoke:async()=>({tool:{...receipt.tool,revision:"3".repeat(64)},result:report})},q.assignment,q.record);
-  await assert.rejects(anotherRevision.capture(next,digest(neighbour.assignment),"check-0001"),/MEASUREMENT_TOOL_MISMATCH/);
-  assert.equal(mappedObservation(first.assignment,{...receipt,after:null}).outcome,"INCONCLUSIVE");
-  assert.equal(mappedObservation(first.assignment,{...receipt,response:{...report,summary:{...report.summary,filesChecked:0}}}).outcome,"INCONCLUSIVE");
-  assert.equal(mappedObservation(first.assignment,{...receipt,response:{...report,file:"wrong.ts"}}).outcome,"INCONCLUSIVE");
-  assert.equal(mappedObservation(first.assignment,{...receipt,response:{...report,exitCode:1,summary:{...report.summary,errors:1},diagnostics:[{file:"f.ts",severity:"error"}]}}).outcome,"FAIL");
-  assert.throws(()=>q.record({...first.observations,checks:[{...mappedObservation(first.assignment,receipt),outcome:"FAIL"}]}),/MEASUREMENT_OBSERVATION_MISMATCH/);
-  writeFileSync(join(root,"f.ts"),"const x=2;");
-  await assert.rejects(api.capture(next,digest(neighbour.assignment),"check-0001"),/MEASUREMENT_REVISION_MISMATCH/);
-  assert.equal(calls,1);
-  api.deliver(next,digest(neighbour.assignment),{measurements:[],manual:[{outcome:"INCONCLUSIVE",observed:"Manual review",evidence:"fixture:manual"}]});
-  assert.equal(q.verify(next).status,"INCOMPLETE");
-  assert.equal(q.verify(k).status,"SATISFIED");
+import { createEvidenceDelivery, mappedObservation, type MeasurementVerification } from "./index.ts";
+import type { MeasurementContract, ToolBinding } from "../project-tools/index.ts";
+
+const revisionOf = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+const bindingOf = (id: string, pkg: string, fingerprint: string): ToolBinding => ({
+  id, package: pkg, version: "1.2.3", revision: "2".repeat(64), role: "sensor", execution: "computational",
+  purpose: "fixture", inputSchema: { type: "object" },
+  measurement: { contract: "contract-" + id, criterion: "Criterion for " + id + " is confirmed.", fingerprint },
+});
+const contractOf = (id: string, pkg: string, fingerprint: string): MeasurementContract => ({
+  tool: { id, package: pkg }, contract: "contract-" + id, criterion: "Criterion for " + id + " is confirmed.", fingerprint,
+  input: ({ target }: { target: string }) => ({ file: target }),
+  interpret: (response: unknown, { target }: { target: string; revision: string }) => {
+    const r = response as { status?: string; file?: string; errors?: number } | null;
+    if (!r || r.file !== target || r.status !== "observed" || !Number.isSafeInteger(r.errors) || (r.errors ?? 0) < 0)
+      return { outcome: "INCONCLUSIVE", observed: id + ": no confirmed observation for the assigned file." };
+    return { outcome: r.errors === 0 ? "PASS" : "FAIL", observed: `${id} checked 1/1; ${r.errors} errors.` };
+  },
+});
+
+test("one common path captures, delivers and verifies two independent measurement contracts", async t => {
+  const root = mkdtempSync(join(tmpdir(), "arc-measurement-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  writeFileSync(join(root, "a.ts"), "const a=1;");
+  writeFileSync(join(root, "b.md"), "# b\n");
+  const printing = ["a".repeat(64), "b".repeat(64)];
+  const bindings = [bindingOf("tool-a", "pkg-a", printing[0]!), bindingOf("tool-b", "pkg-b", printing[1]!)];
+  const contracts = new Map([[bindings[0]!.id, contractOf("tool-a", "pkg-a", printing[0]!)],
+    [bindings[1]!.id, contractOf("tool-b", "pkg-b", printing[1]!)]]);
+  let available = [...bindings], calls = 0, contractLoads = 0;
+  let response = { status: "observed", errors: 0, file: "a.ts" };
+  const port = {
+    available: () => [...available],
+    contract: (b: ToolBinding) => {
+      contractLoads++;
+      const c = contracts.get(b.id);
+      if (!c) throw Error("MEASUREMENT_CONTRACT_NOT_AVAILABLE");
+      return c;
+    },
+    invoke: async (binding: ToolBinding, input: unknown) => {
+      calls++;
+      if (binding.id === "tool-b") response = { status: "observed", errors: 0, file: "b.md" };
+      else response = { status: "observed", errors: 0, file: "a.ts" };
+      return { tool: { id: binding.id, package: binding.package, version: binding.version,
+        revision: binding.revision, role: binding.role, execution: binding.execution }, result: response };
+    },
+  };
+  let delivery: ReturnType<typeof createEvidenceDelivery>;
+  const q = createInquiry(openStore(root), () => ({ sourceSha256: "1".repeat(64) }), () => null, undefined,
+    (a, o): MeasurementVerification => delivery.verify(a, o));
+  delivery = createEvidenceDelivery(root, port, q.writableAssignment, q.record);
+  const open = (arcId: string, file: string, criterion: string, k: { arcId: string; loopId: string; turnId: string; runId: string }) => {
+    q.open(arcId, "Measure " + file, [{ id: "ISC-1", criterion: "Receipt measured." }]);
+    q.openLoop(k, "Can a known measurement be delivered independently?");
+    const { runId: _, ...turn } = k;
+    q.propose({ ...turn, schemaVersion: 2, goal: "Measure", observation: "No receipt yet", hypothesis: "One response",
+      alternative: "Another response", intervention: "capture", falsifier: "two calls",
+      checks: [{ id: "check-0001", criterion }] });
+    return q.start(k, file, revisionOf(join(root, file)));
+  };
+  const ka = { arcId: "arc-000001", loopId: "loop-000001", turnId: "turn-000001", runId: "run-000001" };
+  const kb = { arcId: "arc-000002", loopId: "loop-000001", turnId: "turn-000001", runId: "run-000001" };
+  const firstA = open(ka.arcId, "a.ts", bindings[0]!.measurement!.criterion, ka);
+  const nextA = { ...ka, runId: "run-000002" };
+  const neighbourA = q.start(nextA, "a.ts", revisionOf(join(root, "a.ts")));
+  const firstB = open(kb.arcId, "b.md", bindings[1]!.measurement!.criterion, kb);
+
+  const receiptA = await delivery.capture(ka, firstA.observations.assignmentSha256, "check-0001");
+  assert.equal(receiptA.mapping, "contract-tool-a");
+  assert.equal(receiptA.contractSha256, printing[0]);
+  assert.equal(receiptA.tool.version, "1.2.3");
+  assert.equal(calls, 1);
+  const deliveredA = delivery.deliver(ka, digest(firstA.assignment), { measurements: [receiptA], manual: [] });
+  assert.deepEqual(delivery.deliver(ka, digest(firstA.assignment), { measurements: [receiptA], manual: [] }), deliveredA);
+  assert.equal(q.verify(ka, digest(firstA.assignment)).status, "SATISFIED");
+  assert.equal(calls, 1);
+  assert.equal(q.readReceipt(ka).state, "VERIFIED");
+
+  const receiptB = await delivery.capture(kb, firstB.observations.assignmentSha256, "check-0001");
+  assert.equal(receiptB.mapping, "contract-tool-b");
+  assert.equal(receiptB.contractSha256, printing[1]);
+  delivery.deliver(kb, digest(firstB.assignment), { measurements: [receiptB], manual: [] });
+  assert.equal(q.verify(kb, digest(firstB.assignment)).status, "SATISFIED");
+  assert.equal(q.readReceipt(kb).state, "VERIFIED");
+  assert.equal(calls, 2);
+
+  // A foreign assignment, replaced identity or unconfirmed contract cannot be delivered or become PASS.
+  assert.throws(() => delivery.deliver(nextA, digest(neighbourA.assignment), { measurements: [receiptA], manual: [] }),
+    /MEASUREMENT_ASSIGNMENT_MISMATCH/);
+  assert.throws(() => delivery.deliver(ka, digest(firstA.assignment),
+    { measurements: [{ ...receiptA, contractSha256: "c".repeat(64) }], manual: [] }), /UNKNOWN_MEASUREMENT_CONTRACT/);
+  assert.throws(() => delivery.deliver(ka, digest(firstA.assignment),
+    { measurements: [{ ...receiptA, tool: { ...receiptA.tool, package: "pkg-other" } }], manual: [] }), /UNKNOWN_MEASUREMENT_CONTRACT/);
+  assert.throws(() => delivery.deliver(ka, digest(firstA.assignment),
+    { measurements: [{ ...receiptA, mapping: "unknown-contract" }], manual: [] }), /UNKNOWN_MEASUREMENT_CONTRACT/);
+  assert.throws(() => mappedObservation(firstA.assignment, { ...receiptA, tool: { ...receiptA.tool, id: "other-tool" } },
+    contracts.get("tool-a")!), /UNKNOWN_MEASUREMENT_CONTRACT/);
+  assert.equal(mappedObservation(firstA.assignment, { ...receiptA, after: null }, contracts.get("tool-a")!).outcome, "INCONCLUSIVE");
+
+  // The recorded response is re-interpreted through the contract; tampering with the observation fails.
+  assert.throws(() => q.record({ ...firstA.observations,
+    checks: [{ ...mappedObservation(firstA.assignment, receiptA, contracts.get("tool-a")!), outcome: "FAIL" }] }),
+    /MEASUREMENT_OBSERVATION_MISMATCH/);
+
+  // Revision change after capture is inconclusive rather than clean.
+  const changed = { ...receiptA, after: "d".repeat(64) };
+  assert.equal(mappedObservation(firstA.assignment, changed, contracts.get("tool-a")!).outcome, "INCONCLUSIVE");
+
+  // A compatible packaging change keeps the same contract fingerprint and identity: the old fact still verifies.
+  available = [{ ...bindings[0]!, version: "1.2.4", revision: "3".repeat(64) }, bindings[1]!];
+  assert.equal(q.readReceipt(ka).state, "VERIFIED");
+
+  // Unknown/disabled provider: stored fact and result remain readable, distinct from current verification.
+  available = [];
+  const before = contractLoads;
+  const readable = q.readReceipt(ka);
+  assert.equal(readable.state, "CONTRACT_UNAVAILABLE");
+  assert.ok("contractUnavailable" in readable);
+  assert.deepEqual(readable.contractUnavailable, ["check-0001"]);
+  assert.equal(readable.result.status, "SATISFIED");
+  assert.equal(contractLoads, before);
+  assert.throws(() => delivery.deliver(ka, digest(firstA.assignment), { measurements: [receiptA], manual: [] }),
+    /UNKNOWN_MEASUREMENT_CONTRACT/);
+
+  // Provider returning an ambiguous contradiction for one check cannot be captured twice.
+  available = [bindings[0]!, { ...bindings[0]!, id: "tool-a2", package: "pkg-a2" }];
+  await assert.rejects(delivery.capture(nextA, digest(neighbourA.assignment), "check-0001"), /AMBIGUOUS_MEASUREMENT_CONTRACT/);
+  available = [bindings[0]!];
+  const mismatch = createEvidenceDelivery(root, { ...port, invoke: async () => ({
+    tool: { id: bindings[0]!.id, package: bindings[0]!.package, version: "9.9.9",
+      revision: bindings[0]!.revision, role: "sensor", execution: "computational" },
+    result: response }) }, q.writableAssignment, q.record);
+  await assert.rejects(mismatch.capture(nextA, digest(neighbourA.assignment), "check-0001"), /MEASUREMENT_TOOL_MISMATCH/);
+  writeFileSync(join(root, "a.ts"), "const a=2;");
+  await assert.rejects(delivery.capture(nextA, digest(neighbourA.assignment), "check-0001"), /MEASUREMENT_REVISION_MISMATCH/);
+  assert.equal(calls, 2);
+  delivery.deliver(nextA, digest(neighbourA.assignment), { measurements: [],
+    manual: [{ outcome: "INCONCLUSIVE", observed: "Manual review", evidence: "fixture:manual" }] });
+  assert.equal(q.verify(nextA).status, "INCOMPLETE");
+  assert.equal(q.verify(ka).status, "SATISFIED");
 });

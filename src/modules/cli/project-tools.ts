@@ -104,7 +104,8 @@ function registerOwnerTools(tools: ProjectTools, commands: ReturnType<typeof Cli
 }
 
 function description(binding: ToolBinding): string {
-  return `${binding.purpose}\nRole: ${binding.role}; execution: ${binding.execution}.`;
+  return `${binding.purpose}\nRole: ${binding.role}; execution: ${binding.execution}.` +
+    (binding.measurement ? `\nMeasurement criterion: ${binding.measurement.criterion}` : "");
 }
 
 /** One native command per active binding; this discovery snapshot grants no execution authority. */

@@ -15,6 +15,13 @@
       "additionalProperties": false
     },
     "entry": "./sensor",
-    "export": "inspect"
+    "export": "inspect",
+    "measurement": {
+      "contract": "ap-020-file-boundary",
+      "criterion": "AP-020 boundary sensor reports no finding for the assigned file.",
+      "entry": "./contract",
+      "input": "input",
+      "interpret": "interpret"
+    }
   }]
 }

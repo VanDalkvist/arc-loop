@@ -58,12 +58,16 @@ const runFiles = [
 // The caller freezes direction and the question; each turn owns its prediction,
 // each distinct run owns an assignment and a return. Nothing here accepts a product.
 type ReadVisionVersion = (version: string) => { readonly vision: Vision; readonly sha256: string };
+export type MeasurementVerification =
+  | { readonly state: "VERIFIED" }
+  | { readonly state: "CONTRACT_UNAVAILABLE"; readonly checks: readonly string[] };
+type VerifyMeasurements = (a: Assignment, o: Observations) => MeasurementVerification;
 export function createInquiry(
   store: Store,
   instrument: () => Instrument,
   readLesson: (id: string) => unknown,
   readVisionVersion?: ReadVisionVersion,
-  verifyMeasurements?: (a: Assignment, o: Observations) => void,
+  verifyMeasurements?: VerifyMeasurements,
 ) {
   function verifyVision(a: Arc) {
     if (a.schemaVersion !== 4 || !a.vision) return;
@@ -232,17 +236,13 @@ export function createInquiry(
       observations: { ...key(k), assignmentSha256: digest(a) },
     };
   }
-  function evaluate(a: Assignment, obs: Observations) {
+  function settle(a: Assignment, obs: Observations) {
     requireInstrument(a);
     const observation = { ...obs, checks: ordered(obs.checks) };
     if (a.localCheck) {
       const saved = store.read(runPath(a),"response").measurement;
       const fact = observation.checks.find(c=>c.id === a.localCheck);
       if (!fact || !("measurement" in fact) || bytes(fact.measurement)!==bytes(saved)) mismatch("RESPONSE_MISMATCH");
-    }
-    if (observation.checks.some(c => 'measurement' in c && c.measurement !== undefined)) {
-      if (!verifyMeasurements) mismatch('MEASUREMENT_VERIFIER_UNAVAILABLE');
-      verifyMeasurements!(a, observation);
     }
     const assignmentSha256 = digest(a);
     const value = EffectResult.getOrThrowWith(observeCoverage(a, assignmentSha256, observation), code => Error(code));
@@ -254,6 +254,18 @@ export function createInquiry(
       ...value,
     });
     return { observation, result };
+  }
+  function verifyObserved(a: Assignment, observation: Observations): MeasurementVerification {
+    if (!observation.checks.some(c => 'measurement' in c && c.measurement !== undefined))
+      return { state: "VERIFIED" };
+    if (!verifyMeasurements) mismatch('MEASUREMENT_VERIFIER_UNAVAILABLE');
+    return verifyMeasurements!(a, observation);
+  }
+  function evaluate(a: Assignment, obs: Observations) {
+    const settled = settle(a, obs);
+    const verification = verifyObserved(a, settled.observation);
+    if (verification.state !== "VERIFIED") mismatch("MEASUREMENT_CONTRACT_UNAVAILABLE");
+    return settled;
   }
   function record(input: unknown) {
     const o = validate("observations", input),
@@ -268,13 +280,15 @@ export function createInquiry(
   function verifiedReturn(a: Assignment) {
     const p = runPath(a);
     const obs = store.read(p, "observations");
-    const { observation, result } = evaluate(a, obs);
+    const { observation, result } = settle(a, obs);
     if (
       bytes(observation) !== bytes(obs) ||
       bytes(store.read(p, "result")) !== bytes(result)
     )
       mismatch("RESULT_MISMATCH");
-    return { assignment: a, result, observations: obs };
+    const verification = verifyObserved(a, observation);
+    return { assignment: a, result, observations: obs, state: verification.state,
+      ...(verification.state === "CONTRACT_UNAVAILABLE" ? { contractUnavailable: verification.checks } : {}) };
   }
   function verify(k: RunKey, expect?: string): Result {
     return verifiedReturn(assignment(k, expect)).result;
@@ -283,7 +297,7 @@ export function createInquiry(
   // Every consumer gets the actual assignment and observations whose identities were verified.
   function receiptFor(a: Assignment) {
     const p = runPath(a);
-    if (sameInstrument(a)) return { ...verifiedReturn(a), state: "VERIFIED" as const };
+    if (sameInstrument(a)) return verifiedReturn(a);
     const o = store.read(p, "observations"), r = store.read(p, "result");
     if (bytes(key(o)) !== bytes(key(a)) || bytes(key(r)) !== bytes(key(a)) ||
         o.assignmentSha256 !== digest(a) || r.assignmentSha256 !== digest(a) ||
@@ -332,8 +346,9 @@ export function createInquiry(
       if (bytes(key(o)) !== bytes(key(k)) || o.assignmentSha256 !== digest(a))
         mismatch("ASSIGNMENT_MISMATCH");
       if (sameInstrument(a)) {
-        const { observation } = evaluate(a, o);
+        const { observation } = settle(a, o);
         if (bytes(observation) !== bytes(o)) mismatch("OBSERVATIONS_MISMATCH");
+        verifyObserved(a, o);
       }
       return { ...row, state: "AWAITING_RESULT" as const, observations: o.checks };
     }

@@ -4,16 +4,20 @@ import { createRequire } from "node:module";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Schema } from "effect";
-import { type ReadArc, ToolDescriptorFields, ToolId, compileToolInputSchema, decodeToolManifest } from "../tool-sdk/index.ts";
+import { type ReadArc, ToolContractId, ToolDescriptorFields, ToolId, compileToolInputSchema, decodeToolManifest } from "../tool-sdk/index.ts";
 
 type JsonObject = Record<string, unknown>;
 const PackageName = Schema.String.check(Schema.isPattern(/^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/u));
 const PackageVersion = Schema.String.check(Schema.isPattern(/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/u));
 const Revision = Schema.String.check(Schema.isPattern(/^[a-f0-9]{64}$/u));
 const Nonblank = Schema.String.check(Schema.isPattern(/\S/u));
-const { entry: _entry, export: _export, ...metadata } = ToolDescriptorFields;
+const { entry: _entry, export: _export, measurement: _measurement, ...metadata } = ToolDescriptorFields;
+const MeasurementBinding = Schema.Struct({
+  contract: ToolContractId, criterion: Nonblank, fingerprint: Revision,
+});
 const Binding = Schema.Struct({
-  ...metadata, package: PackageName, version: PackageVersion, revision: Revision,
+  ...metadata, measurement: Schema.optionalKey(MeasurementBinding),
+  package: PackageName, version: PackageVersion, revision: Revision,
 });
 const StoredConnection = Schema.Struct({
   ...Binding.fields, state: Schema.Literals(["active", "disabled", "archived"]),
@@ -25,7 +29,19 @@ const ConfigSchema = Schema.Struct({
 export type ToolBinding = typeof Binding.Type;
 export type Connection = typeof StoredConnection.Type;
 export type ConnectionView = Connection & { issue?: string };
-type Provider = { binding: ToolBinding; target: string; exportName: string };
+type Provider = {
+  binding: ToolBinding; target: string; exportName: string;
+  contract?: { target: string; inputName: string; interpretName: string };
+};
+/** A provider-owned pure measurement contract, loaded only for an active pinned binding. */
+export type MeasurementContract = {
+  readonly tool: { readonly id: string; readonly package: string };
+  readonly contract: string;
+  readonly criterion: string;
+  readonly fingerprint: string;
+  readonly input: (context: { readonly target: string; readonly revision: string; readonly source: string }) => unknown;
+  readonly interpret: (response: unknown, context: { readonly target: string; readonly revision: string }) => unknown;
+};
 type Config = { schemaVersion: (typeof ConfigSchema.Type)["schemaVersion"]; connections: Connection[] };
 const decodeConfig = Schema.decodeUnknownSync(ConfigSchema, { onExcessProperty: "error" });
 const decodeJsonObject = Schema.decodeUnknownSync(Schema.JsonObject, { onExcessProperty: "error" });
@@ -43,6 +59,7 @@ const selected = (row: Connection) => row.state !== "archived";
 const toolBinding = (row: ToolBinding): ToolBinding => ({
   id: row.id, package: row.package, version: row.version, revision: row.revision,
   role: row.role, execution: row.execution, purpose: row.purpose, inputSchema: row.inputSchema,
+  ...(row.measurement ? { measurement: row.measurement } : {}),
 });
 function validPackage(packageName: string) {
   if (!Schema.is(PackageName)(packageName)) fail("EXPECTED_INSTALLED_PACKAGE_NAME");
@@ -108,16 +125,41 @@ function describe(projectDir: string, checkTransport: CheckTransport, packageNam
         }
       }
     }
+    let measurement: {
+      binding: { contract: string; criterion: string; fingerprint: string };
+      target: string; inputName: string; interpretName: string;
+    } | undefined;
+    if (d.measurement) {
+      const contractTarget = inside(d.measurement.entry.slice(2));
+      // The synchronous contract interpreter is a plain CommonJS module so a repin
+      // in one process can drop its require cache entry and load the new bytes.
+      if (extname(contractTarget) !== ".cjs") fail("EXPECTED_PROVIDER_CONTRACT_CJS");
+      const fingerprint = hash(canonical({
+        contract: d.measurement.contract,
+        criterion: d.measurement.criterion,
+        moduleSha256: hash(readFileSync(contractTarget)),
+      }));
+      measurement = {
+        binding: { contract: d.measurement.contract, criterion: d.measurement.criterion, fingerprint },
+        target: contractTarget, inputName: d.measurement.input, interpretName: d.measurement.interpret,
+      };
+    }
     const revision = hash(canonical({
       manifestSha256: hash(manifestBytes),
       descriptorSha256: hash(catalogBytes),
       entry: relative(packageRoot, target),
       entrySha256: hash(readFileSync(target)),
+      ...(measurement ? {
+        contract: relative(packageRoot, measurement.target),
+        contractSha256: hash(readFileSync(measurement.target)),
+      } : {}),
     }));
     return { binding: {
       id: d.id, package: packageName, version: manifest.version, revision,
       role: d.role, execution: d.execution, purpose: d.purpose.trim(), inputSchema: d.inputSchema,
-    }, target, exportName: d.export };
+      ...(measurement ? { measurement: measurement.binding } : {}),
+    }, target, exportName: d.export,
+    ...(measurement ? { contract: { target: measurement.target, inputName: measurement.inputName, interpretName: measurement.interpretName } } : {}) };
   });
 }
 function inspectError(error: unknown): string {
@@ -298,14 +340,16 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
     };
   }
   function available(): ToolBinding[] { return catalog().tools; }
+  const contractModules = new Map<string, { sha256: string; module: Record<string, unknown> }>();
+  const projectRequire = createRequire(join(root, "package.json"));
+  function active(binding: ToolBinding) {
+    const row = read().connections.find(row => row.state === "active" &&
+      canonical(toolBinding(row)) === canonical(toolBinding(binding)));
+    if (!row) return fail("TOOL_NOT_ACTIVE");
+    return { row, provider: checked(row) };
+  }
   async function invoke(binding: ToolBinding, input: unknown) {
-    function current() {
-      const row = read().connections.find(row => row.state === "active" &&
-        canonical(toolBinding(row)) === canonical(toolBinding(binding)));
-      if (!row) return fail("TOOL_NOT_ACTIVE");
-      return { row, provider: checked(row) };
-    }
-    const { provider } = current();
+    const { provider } = active(binding);
     const validate = validSchema(provider.binding.inputSchema, presentInputSchema);
     let payload;
     try { payload = decodeJsonObject(input); }
@@ -315,7 +359,7 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
     const url = pathToFileURL(provider.target);
     url.searchParams.set("arcLoopRevision", provider.binding.revision);
     const module = await import(url.href);
-    const { row } = current();
+    const { row } = active(binding);
     const fn = module[provider.exportName];
     if (typeof fn !== "function") return fail("MISSING_PROVIDER_EXPORT");
     const { id, package: pkg, version, revision, role, execution } = provider.binding;
@@ -323,6 +367,30 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
       result: await fn(payload, { settings: row.settings, projectDir: root,
         ...(role === "sensor" && options.readArc ? {readArc: options.readArc} : {}) }) };
   }
-  return { add, setEnabled, remove, archive, list, available, catalog, invoke };
+  /** Load the pure interpreter only for a currently active, exactly pinned provider binding. */
+  function contract(binding: ToolBinding): MeasurementContract {
+    const { provider } = active(binding);
+    const declared = provider.binding.measurement;
+    if (!declared || !provider.contract || !binding.measurement ||
+        canonical(declared) !== canonical(binding.measurement)) return fail("MEASUREMENT_CONTRACT_NOT_AVAILABLE");
+    const key = projectRequire.resolve(provider.contract.target);
+    const sha256 = hash(readFileSync(key));
+    const cached = contractModules.get(key);
+    let module: Record<string, unknown>;
+    if (cached && cached.sha256 === sha256) module = cached.module;
+    else {
+      if (cached) { delete projectRequire.cache[key]; delete projectRequire.cache[provider.contract.target]; }
+      module = projectRequire(key) as Record<string, unknown>;
+      contractModules.set(key, { sha256, module });
+    }
+    const input = module[provider.contract.inputName], interpret = module[provider.contract.interpretName];
+    if (typeof input !== "function" || typeof interpret !== "function") return fail("MISSING_PROVIDER_EXPORT");
+    return {
+      tool: { id: binding.id, package: binding.package },
+      contract: declared.contract, criterion: declared.criterion, fingerprint: declared.fingerprint,
+      input: input as MeasurementContract["input"], interpret: interpret as MeasurementContract["interpret"],
+    };
+  }
+  return { add, setEnabled, remove, archive, list, available, catalog, invoke, contract };
 }
 export type ProjectTools = ReturnType<typeof createProjectTools>;

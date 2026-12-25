@@ -1,5 +1,5 @@
 {
-  "$schema": "https://raw.githubusercontent.com/VanDalkvist/arc-loop/v0.15.0/src/modules/tool-sdk/manifest.schema.json",
+  "$schema": "https://raw.githubusercontent.com/VanDalkvist/arc-loop/v0.33.0/src/modules/tool-sdk/manifest.schema.json",
   "tools": [
     {
       "id": "effect-file-diagnostics",
@@ -22,7 +22,14 @@
         "additionalProperties": false
       },
       "entry": "./entry",
-      "export": "observe"
+      "export": "observe",
+      "measurement": {
+        "contract": "effect-file-no-errors",
+        "criterion": "Effect diagnostics report no errors for the assigned file.",
+        "entry": "./contract",
+        "input": "input",
+        "interpret": "interpret"
+      }
     }
   ]
 }
