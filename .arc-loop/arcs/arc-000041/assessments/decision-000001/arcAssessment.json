@@ -1,0 +1,54 @@
+{
+  "arcId": "arc-000041",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000041",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "3850b7e2d4b8b477ecb2c43573f60fa37a0f27d02f9fb3cb17dccbcd5db6bc38",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    },
+    {
+      "arcId": "arc-000041",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "3850b7e2d4b8b477ecb2c43573f60fa37a0f27d02f9fb3cb17dccbcd5db6bc38",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    },
+    {
+      "arcId": "arc-000041",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "3850b7e2d4b8b477ecb2c43573f60fa37a0f27d02f9fb3cb17dccbcd5db6bc38",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    },
+    {
+      "arcId": "arc-000041",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "3850b7e2d4b8b477ecb2c43573f60fa37a0f27d02f9fb3cb17dccbcd5db6bc38",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    },
+    {
+      "arcId": "arc-000041",
+      "checkId": "check-0005",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "3850b7e2d4b8b477ecb2c43573f60fa37a0f27d02f9fb3cb17dccbcd5db6bc38",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Локальный исход Arc 41 достигнут на исправленном кандидате 0.35.2 (7072671, архив 777b3769, тег v0.35.2). Полный компактный индекс и memory list --full сохраняют условия, метаданные и omissions; старые уроки читаются; моменты точечно подсказываются до выбора, включая новый вопрос и перепланирование в открытой арке (CLI и MCP), pending return идёт первым, reached planning не предлагает; отключаемый @arc-loop/experience-guide не теряет план и урок, возврат без дублей, второй проект пуст; readLessons только guide и строго отвергает пустой, неизвестный и не-object аргумент. Независимый повтор 7072671/777b3769 без блокеров; холодная пара на 0.35.2 поддерживает ISC-4, но не ISC-5, не спонтанность и не причинность Guide; ISC-5 остаётся на следующую реальную работу. Локальный reached не меняет ISA; эпизоды удаления ошибочного назначения f3115f60 и артефакта arc-000048 зафиксированы отдельно принимающим.",
+  "verdict": "reached"
+}

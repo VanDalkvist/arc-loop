@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000041",
+  "assignmentSha256": "1830f33450f5785515131799a8d42b26139405d039a08d79c742da798b624fad",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-26/arc-41-verification.md; scripts/acceptance/experience.mjs на архиве 777b3769; независимый повтор 7072671/777b3769.",
+      "id": "check-0001",
+      "observed": "0.35.2 (7072671): полный компактный индекс и memory list --full сохраняют total/matched/scope/omissions; старые уроки и memory show читаются; readLessons отклоняет пустой/неизвестный moment (INVALID_LESSON_MOMENT), не-object аргумент (INVALID_LESSON_OPTIONS) и доступен только guide. Независимый повтор подтвердил, что readLessons(\"assessment\") отвергнут.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "Независимый повтор 0.35.2 (7072671/777b3769); docs/research/2026-12-26/arc-41-verification.md; scripts/acceptance/experience.mjs на 777b3769.",
+      "id": "check-0002",
+      "observed": "Независимый повтор на 7072671/777b3769 без блокеров: на прежних данных 2 loops/3 turns до нового вопроса planning есть в CLI и MCP, история цела; открытая арка с pending возвратом — первым точный observe, затем planning; reached+pending — только observe, поздний SATISFIED даёт unassessedFacts 0→1 без изменения reached и дубля; reached без pending — нет CTA. Копия 2-loop потребителя на 0.35.2: arc show CTA prepare --moment planning, prepare --moment planning даёт 13 из 17 кандидатов; обычное чтение не требует planning.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "scripts/acceptance/experience.mjs на архиве 777b3769; независимый повтор 7072671/777b3769.",
+      "id": "check-0003",
+      "observed": "Отключение подключаемого подбора убирает действия (CLI COMMAND_NOT_FOUND, prepare no_match, старый MCP leaf TOOL_NOT_ACTIVE), старый план с lessonRefs и исходный урок читаются, enable возвращает одно соединение без дублей, второй проект пуст; readLessons только проверить guide; живая MCP-граница после disable/reconnect документирована. Проверено установленной приёмкой и независимым повтором.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "Независимая парная проба 0.35.2 (777b3769); docs/research/2026-12-26/arc-41-verification.md.",
+      "id": "check-0004",
+      "observed": "На 0.35.2 (777b3769) пара перепроверена заново: два fresh max, одинаковые 16 уроков и 6 средств, различались только факты. A (только квитанция очереди) не принимает до чтения получателем; B (есть чтение с суммой и валютой) применяет reconsiderWhen и принимает. Оба через prepare нашли lesson-000016, раскрыли содержание, вызвали experience-guide (assessment matched 15/16, lesson в выводах); 17/17 файлов побайтно целы; оба делали pwd/ls, B также find дерева .arc-loop после чтения урока через CLI, сырые JSON не читали (не строго CLI-only). Поддержан ISC-4; не спонтанность, не причинность Guide, не ISC-5.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-26/arc-41-verification.md; тег v0.35.2; архив 777b3769.",
+      "id": "check-0005",
+      "observed": "0.35.2 (7072671, архив 777b3769): npm test 98/98 на исходниках до назначения; установленный experience.mjs PASS (включая независимый прогон принимающего ISC-1–3); после назначения measurement-contracts 10/10, actions PASS (821 старый файл), effect-recovery PASS (handlers=6, diagnostics=6); тег v0.35.2 указывает на 7072671, чистый checkout тега, npm ci --offline и pack побайтно совпали с 777b3769, установка даёт 0.35.2. Независимый повтор без блокеров. Границы: локальный reached не меняет ISA; ISC-5 следующей реальной работы не доказан.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000003"
+}
