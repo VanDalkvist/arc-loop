@@ -1,0 +1,30 @@
+{
+  "arcId": "arc-000038",
+  "assignmentSha256": "2fcc776d2057aadd19fd8011347414a29dd2276ce3c091160dd2d2aa1de33497",
+  "checks": [
+    {
+      "id": "check-0001",
+      "outcome": "BLOCKED",
+      "reason": "CLI not found (exit 127). npm install --offline pruned extraneous fixture in node_modules. https://docs.npmjs.com/cli/v12/commands/npm-prune/"
+    },
+    {
+      "id": "check-0002",
+      "outcome": "NOT_RUN",
+      "reason": "CLI unavailable"
+    },
+    {
+      "id": "check-0003",
+      "outcome": "NOT_RUN",
+      "reason": "CLI unavailable"
+    },
+    {
+      "id": "check-0004",
+      "outcome": "NOT_RUN",
+      "reason": "CLI unavailable"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000003",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
