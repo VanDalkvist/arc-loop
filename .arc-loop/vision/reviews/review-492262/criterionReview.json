@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000045",
+  "conditionSha256": "b01c43f037a79c428b8c8d1247b3ab1750d758237f22ef5ef508849418b92733",
+  "decisionId": "decision-000002",
+  "facts": [
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "integrations/arch-boundary/consumer.test.mjs, consumer arc-000001 loop-000001 turn-000001 run-000001",
+        "id": "check-0004",
+        "observed": "После disable все пять прежних записей совпали по ID и содержанию, действие исчезло из tools call --help. После удаления обработчика ledger вернул полное совпадение строки check-0001. {\"initial\":[\"git-release-claim\",\"git-release-observation\",\"isa-draft-guide\",\"isa-draft-review\",\"semver-change-guide\"],\"controls\":7,\"restoredBytes\":1096,\"state\":\"VERIFIED\",\"resultSha256\":\"bf0b0f8e4f3c9965b766d34737ce300365181353624b6f0913c2be8835b3b51b\"}",
+        "outcome": "PASS"
+      },
+      "resultSha256": "da6562d2b8961160ee04b54bba51a610901b42d1743d36c80528565c4186a394",
+      "runId": "run-000002",
+      "turnId": "turn-000002"
+    }
+  ],
+  "factsSha256": "f2db4f12a0bb5409e1d24637b2ba6e1749e48f035284c75409ffe13205b86c9b",
+  "outcome": "retain",
+  "previousVerification": "[арка 2, check-0002](https://github.com/VanDalkvist/arc-loop/blob/e31c28911021ab8a4599492c7caa285663a9e41c/.arc-loop/arcs/arc-000002/loops/loop-000001/turns/turn-000002/runs/run-000001/observations.json): из 17 имён осталось 16, пропал ровно выбранный sensor; соседний gate ответил, старый MCP-вызов получил TOOL_NOT_ACTIVE.",
+  "reason": "После отключения шестого инструмента прежние пять совпали, действие пропало. Установка и вызовы на 40 не показали противоречия прежней проверке соседнего средства.",
+  "reviewId": "review-492262",
+  "schemaVersion": 1,
+  "seenResults": [
+    "da6562d2b8961160ee04b54bba51a610901b42d1743d36c80528565c4186a394"
+  ],
+  "sequence": 41,
+  "visionBase": {
+    "sha256": "1b908dbae6060893bd6a2fec9568aefd6232f4bd04a4ae8c16458aceb4fb33ca",
+    "version": "vision-000024"
+  },
+  "visionCriterionId": "ISC-9"
+}

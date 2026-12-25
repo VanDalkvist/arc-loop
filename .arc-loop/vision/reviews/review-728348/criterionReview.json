@@ -1,0 +1,78 @@
+{
+  "arcId": "arc-000037",
+  "conditionSha256": "f13c920bee34b657b2f4db07ba98d1adaa9024bae1804a19efd32cac9806cefd",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0016",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/effect-recovery.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0016",
+        "observed": "SIGKILL после response.json до observations.json → RESPONSE_AVAILABLE. Доставка в новом процессе по адресу переиспользовала тот же ответ 0243ca0f08e51a52675edb21c3d37235907b3fe6ba1a9141cb4601f36e6b3797, SATISFIED; один вызов на весь случай.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0017",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/effect-recovery.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0017",
+        "observed": "SIGKILL после результата → RECORDED. Повтор по адресу и цели, затем verify: те же SHA, inode, mtime, один вызов. Внешняя конфликтующая доставка отклонена CONFLICT без замены.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0018",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/effect-recovery.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0018",
+        "observed": "SIGKILL после выхода диагностики до сохранения ответа → OUTCOME_UNKNOWN. Есть только назначение и отметка вызова. Повторы по цели и адресу дали exit 2, новых вызовов и наблюдений нет.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0019",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/effect-recovery.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0019",
+        "observed": "Изменённый sample.ts измерен заново, два различных прогона и ревизии одного витка, прежнее наблюдение сохранено. Всего в сценариях Effect runner 6 входов и 6 запусков диагностики.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "5cabf6afed63572d76a0d38bda5a7586de78eeb6b9bc7f6396fce84db1816a63",
+  "outcome": "retain",
+  "previousVerification": "38, decision-000003, loop 2 run 4: преемник нашёл fleet-summary r3 среди двух вопросов, вернул field:west-east/79. Один результат, без нового назначения и повтора старого замера; 28 прежних файлов сохранены.",
+  "reason": "Сохраняю зачёт 38 по холодному преемнику. В 37 проверен технический механизм: после RESPONSE_AVAILABLE и RECORDED повтор не вызвал измерение, при OUTCOME_UNKNOWN не выдуман результат.",
+  "reviewId": "review-728348",
+  "schemaVersion": 1,
+  "seenResults": [
+    "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c"
+  ],
+  "sequence": 37,
+  "visionBase": {
+    "sha256": "1b908dbae6060893bd6a2fec9568aefd6232f4bd04a4ae8c16458aceb4fb33ca",
+    "version": "vision-000024"
+  },
+  "visionCriterionId": "ISC-18"
+}

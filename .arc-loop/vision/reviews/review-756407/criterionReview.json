@@ -1,0 +1,49 @@
+{
+  "arcId": "arc-000046",
+  "conditionSha256": "803977f640c3ca552682f7e460e01d10c50ab878736cb21e5c42a20206ca3aa9",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "id": "check-0005",
+        "outcome": "NOT_RUN",
+        "reason": "Обычное поручение свежему агенту без подсказки проверяется отдельным следующим экспериментом. Самопроверка разработчика не заменяет его."
+      },
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "observation": {
+        "id": "check-0005",
+        "outcome": "NOT_RUN",
+        "reason": "Обычное поручение свежему агенту без подсказки проверяется отдельным следующим экспериментом. Самопроверка разработчика не заменяет его."
+      },
+      "resultSha256": "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "4083e1c4f4778036a6f7cb9d4aae19f6cf390199378e0e69593adaca670b0810",
+  "outcome": "retain",
+  "previousVerification": "42, invoice-7: файл без чтения INCONCLUSIVE. 100 USD и 90 EUR не склеены в успех. Одновременное чтение 100 EUR у адресата принято. Это не гарантия против произвольной подмены цели раздельными планами.",
+  "reason": "В 46 не было самостоятельной проверки достаточности. Сохраняю подтверждение по 42: файл без чтения не принят, показ 100 EUR принят. NOT_RUN в 46 не засчитываю за PASS.",
+  "reviewId": "review-756407",
+  "schemaVersion": 1,
+  "seenResults": [
+    "3d99b04afb56da5e2178c8715edc3b28047b1b23e8e74558e2790f781f23258e",
+    "e0a53a552b164df892e32f345976fc6c615f3a23bb58104a2569cadbfaecaaf2"
+  ],
+  "sequence": 44,
+  "visionBase": {
+    "sha256": "1b908dbae6060893bd6a2fec9568aefd6232f4bd04a4ae8c16458aceb4fb33ca",
+    "version": "vision-000024"
+  },
+  "visionCriterionId": "ISC-45"
+}

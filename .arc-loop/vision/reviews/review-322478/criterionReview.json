@@ -1,0 +1,37 @@
+{
+  "arcId": "arc-000042",
+  "conditionSha256": "12fd607f661c7367a7d832f19ba5e67ff5eb952e84fefc55f9154b5c53b519d1",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "d1d8ecc / tarball 756c8a0155cf566a528549dfb15d3a74cca9d143dc2a2e39256b563466b44764 / src/tools/outcome-review/entry.mjs + installed tools_call_outcome-review",
+        "id": "check-0004",
+        "observed": "Установленная 0.32.0: CLI и stdio MCP вернули одинаковые исходные условия и факты для 38, в т.ч. неопределённые; снимок 468 файлов не изменён. После отключения та же сессия вернула TOOL_NOT_ACTIVE. Проверен код локального обработчика: нет модели, диспетчеризации, выдачи прав или записи. Существующий reached читается. Полный прогон 83/86 при изменении HEAD (VERIFIED → HISTORICAL, INSTRUMENT_MISMATCH); все три затронутых файла на неподвижном архиве d1d8ecc прошли 4/4.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "b6337868602c0efac65e05d2349ec8d6b5aabab1392c63227dbac01bc93ecfcf",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "84744d6ff614cd802fac52130405c498e552b18805daf5ecb785bc28faeb38e3",
+  "outcome": "retain",
+  "previousVerification": "40, проверки 2–4, плюс CLI 0.34.1: после disable прежний check отвергнут без эффекта, повтор плана предлагает чтение вместо запуска. После enable явный вызов и повтор не удвоили измерение. Повтор reached и отдельное чтение не изменили историю; предложения не включали настройку инструментов.",
+  "reason": "Сохраняю зачёт по 40: повтор и отзыв проверены в новом процессе. Прежний пробел 42 закрыт дополнительной проверкой, в самой 42 чтение оставило 468 файлов и после отключения вернуло TOOL_NOT_ACTIVE.",
+  "reviewId": "review-322478",
+  "schemaVersion": 1,
+  "seenResults": [
+    "b6337868602c0efac65e05d2349ec8d6b5aabab1392c63227dbac01bc93ecfcf",
+    "d51ef62cf6f1603aaaabbd21abf4fa3c072b36c2682fe2400933542e7d32192a"
+  ],
+  "sequence": 42,
+  "visionBase": {
+    "sha256": "1b908dbae6060893bd6a2fec9568aefd6232f4bd04a4ae8c16458aceb4fb33ca",
+    "version": "vision-000024"
+  },
+  "visionCriterionId": "ISC-41"
+}
