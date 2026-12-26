@@ -1,0 +1,573 @@
+{
+  "snapshot": "560903762fd695febc28f6bc73e32de1df00baea",
+  "scope": "One historical research projection. Not a ledger. Paths relative to Git root at snapshot. File hashes cover stored bytes; archive hashes are assignment claims. Digest edges checked in the direction named, not necessarily the direction of storage. Audit and proposal links are not proofs of cause. No per-call exhaust.",
+  "nodes": {
+    "41": {
+      "path": ".arc-loop/arcs/arc-000041/arc.json",
+      "sha256": "baf85c66a103e7f8eb5c4a11bba2b9c569eb863a1ee848731a65e62db49f70af"
+    },
+    "loop": {
+      "path": ".arc-loop/arcs/arc-000041/loops/loop-000001/loop.json",
+      "sha256": "7acaff0e36e39bcafe79af921c76d74b173a12e8dadeb3d15a30dc8ddf73f0f1"
+    },
+    "ISA9": {
+      "path": ".arc-loop/vision/versions/vision-000009/vision.json",
+      "sha256": "3c72b6f87b0d207f4e30d85c0054b4d656a24caa8154c235f2e0e484bd67b8d8"
+    },
+    "ISA27": {
+      "path": ".arc-loop/vision/versions/vision-000027/vision.json",
+      "sha256": "b0eb37195f74f99e628acd60077b4e4724d8a7f3740931af365a86a977d94ee6"
+    },
+    "reached": {
+      "path": ".arc-loop/arcs/arc-000041/assessments/decision-000001/arcAssessment.json",
+      "sha256": "6b3beab609af8d04faa1ffd5b7f5ab7132c1d9a3e240215db465974632d55539"
+    },
+    "verification": {
+      "path": "docs/research/2026-12-26/arc-41-verification.md",
+      "sha256": "73ffba1e5940df5360e7ac5ea8a273bfc38cc2f496a0ab323c8d299ab4686447"
+    },
+    "history": {
+      "path": "docs/research/2026-12-26/arc-41-session-review.md",
+      "sha256": "9b835e85f8dece603fcdb57206121ca6efd344313c7283c4c3bdd47c3695007e"
+    },
+    "map": {
+      "path": "docs/research/2026-12-26/arc-41-session-map.md",
+      "sha256": "a7293632a8137b84b8e8d0707b0dbb11de5f1635b968fcaf7b13d686a95b4674"
+    },
+    "test": {
+      "path": "scripts/acceptance/experience.mjs",
+      "sha256": "f100b1886ef2f8eb8a38b5f134f5ab234e707b38e1a1f27f7ff5994583f76e03"
+    },
+    "lost": {
+      "path": "docs/research/2026-12-26/arc-41-superseded-assignment.json",
+      "sha256": "039b9c89c713f6978c85761e56fcc57c3817e59d179f906d3fa60920b1f3d964",
+      "scope": "Recovered from CLI return. Not a second active Run.",
+      "address": "arc-000041/loop-000001/turn-000001/run-000001"
+    },
+    "plan1": {
+      "path": ".arc-loop/arcs/arc-000041/loops/loop-000001/turns/turn-000001/plan.json",
+      "sha256": "ec309899b87fc63444fdd24edd3524b474aea3bf17683e415c5acd5efccd907c"
+    },
+    "lesson-000003": {
+      "path": ".arc-loop/memory/lesson-000003/lesson.json",
+      "sha256": "4d9f75b011824b648632a87b0f0e338e492346cd1e1d3421cf6af72c282ec53a"
+    },
+    "lesson-000008": {
+      "path": ".arc-loop/memory/lesson-000008/lesson.json",
+      "sha256": "60627922e11df60ddb5d9d41af3e4e0ec8682bd67a6a0c60d9d2d4bfb6941828"
+    },
+    "lesson-000009": {
+      "path": ".arc-loop/memory/lesson-000009/lesson.json",
+      "sha256": "06221b174d44c4fb52c07ef72d8048218e77f36e5c71d6efb8235137088182a9"
+    },
+    "lesson-000014": {
+      "path": ".arc-loop/memory/lesson-000014/lesson.json",
+      "sha256": "7d557d5aca71bf85b4685be7f789e56a3e8e5f77e7c1052e0753f79a39702a59"
+    },
+    "lesson-000015": {
+      "path": ".arc-loop/memory/lesson-000015/lesson.json",
+      "sha256": "ba1c0924a08d017b99ec71bec89ca4d5a9a87c087cae9c3e951df96e298ec396"
+    },
+    "lesson-000016": {
+      "path": ".arc-loop/memory/lesson-000016/lesson.json",
+      "sha256": "50ef9d215672dc1d01b6b86215adf01f704a21c7f8e24e1ae2e2c25c99f11e2d"
+    },
+    "lesson-000017": {
+      "path": ".arc-loop/memory/lesson-000017/lesson.json",
+      "sha256": "b6abd953460007d77bd5220dc2c987133a008e547109c8bcad3cf32578279591"
+    },
+    "assignment1": {
+      "path": ".arc-loop/arcs/arc-000041/loops/loop-000001/turns/turn-000001/runs/run-000001/assignment.json",
+      "sha256": "09c4a458f1491f4790da1d32c16aa2e61b96d481d2b0f70df14be2980650b2cb",
+      "address": "arc-000041/loop-000001/turn-000001/run-000001"
+    },
+    "candidate1": {
+      "commit": "1fb1f817260172f591b7db62ec24ea10b1baa7d3",
+      "declaredArchiveSha256": "aab868a998d66a53f78fb2ff7f7a1c123f5cb105744d7c276ec526d26a486d0d",
+      "version": "0.35.0"
+    },
+    "facts1": {
+      "path": ".arc-loop/arcs/arc-000041/loops/loop-000001/turns/turn-000001/runs/run-000001/observations.json",
+      "sha256": "0c27edd988016852cfddcfbb73584225695fdeacd0d31db6d742a0cd5ddead84",
+      "checks": {
+        "check-0001": "FAIL",
+        "check-0002": "FAIL",
+        "check-0003": "PASS",
+        "check-0004": "PASS",
+        "check-0005": "INCONCLUSIVE"
+      }
+    },
+    "result1": {
+      "path": ".arc-loop/arcs/arc-000041/loops/loop-000001/turns/turn-000001/runs/run-000001/result.json",
+      "sha256": "7fbdeb7e8ca9c4bb9e5f89ae62ce644aaf543b38cc5ffa2772d7b1a7ad1435ce",
+      "status": "FAILED",
+      "counts": {
+        "BLOCKED": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 1,
+        "NOT_RUN": 0,
+        "PASS": 2
+      }
+    },
+    "plan2": {
+      "path": ".arc-loop/arcs/arc-000041/loops/loop-000001/turns/turn-000002/plan.json",
+      "sha256": "519c3d4b1851935a93cee3e52ae24c8714b5089830e5de85f568e4e5a35a65be"
+    },
+    "assignment2": {
+      "path": ".arc-loop/arcs/arc-000041/loops/loop-000001/turns/turn-000002/runs/run-000001/assignment.json",
+      "sha256": "ffe36999fd8c43c4526e355e925dce7988003011dc0f52732e46080ec2393361",
+      "address": "arc-000041/loop-000001/turn-000002/run-000001"
+    },
+    "candidate2": {
+      "commit": "4de759689e5b606c6df47dd231574122ee3683bc",
+      "declaredArchiveSha256": "30b2be7d71407b46979c0f8d8bee1e29165e84461aba3762d3127a860478a8a8",
+      "version": "0.35.1"
+    },
+    "facts2": {
+      "path": ".arc-loop/arcs/arc-000041/loops/loop-000001/turns/turn-000002/runs/run-000001/observations.json",
+      "sha256": "dccc7e50678fbfb58ebb012d2e13b6d955554152790fbd6112b6a76602233d64",
+      "checks": {
+        "check-0001": "PASS",
+        "check-0002": "FAIL",
+        "check-0003": "PASS",
+        "check-0004": "PASS",
+        "check-0005": "INCONCLUSIVE"
+      }
+    },
+    "result2": {
+      "path": ".arc-loop/arcs/arc-000041/loops/loop-000001/turns/turn-000002/runs/run-000001/result.json",
+      "sha256": "d4487ebfcedd3aeb084c4103c36d1bfaa6154b1dc59cff7fc811f559effe69d3",
+      "status": "FAILED",
+      "counts": {
+        "BLOCKED": 0,
+        "FAIL": 1,
+        "INCONCLUSIVE": 1,
+        "NOT_RUN": 0,
+        "PASS": 3
+      }
+    },
+    "plan3": {
+      "path": ".arc-loop/arcs/arc-000041/loops/loop-000001/turns/turn-000003/plan.json",
+      "sha256": "a2c75bc05125bb692ad7f3679ed1b1d6ccb7aa586d1202794d7aa2be9f78c010"
+    },
+    "assignment3": {
+      "path": ".arc-loop/arcs/arc-000041/loops/loop-000001/turns/turn-000003/runs/run-000001/assignment.json",
+      "sha256": "1830f33450f5785515131799a8d42b26139405d039a08d79c742da798b624fad",
+      "address": "arc-000041/loop-000001/turn-000003/run-000001"
+    },
+    "candidate3": {
+      "commit": "7072671bf9bd0598829781603b7ebb68f7455f03",
+      "declaredArchiveSha256": "777b37692273cbfb4560a1594cdfed5b0342f972065983b71525edb3d991574f",
+      "version": "0.35.2"
+    },
+    "facts3": {
+      "path": ".arc-loop/arcs/arc-000041/loops/loop-000001/turns/turn-000003/runs/run-000001/observations.json",
+      "sha256": "a5a185960dda06288162ef12af756c7e673267d3b5df0371ecae884d7e055872",
+      "checks": {
+        "check-0001": "PASS",
+        "check-0002": "PASS",
+        "check-0003": "PASS",
+        "check-0004": "PASS",
+        "check-0005": "PASS"
+      }
+    },
+    "result3": {
+      "path": ".arc-loop/arcs/arc-000041/loops/loop-000001/turns/turn-000003/runs/run-000001/result.json",
+      "sha256": "3850b7e2d4b8b477ecb2c43573f60fa37a0f27d02f9fb3cb17dccbcd5db6bc38",
+      "status": "SATISFIED",
+      "counts": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 5
+      }
+    },
+    "43": {
+      "path": ".arc-loop/arcs/arc-000043/arc.json",
+      "sha256": "61e3cec4b3b0434cbbd4bb75d18037069f0529c33fd75752b86cea5ce7600f53"
+    },
+    "44": {
+      "path": ".arc-loop/arcs/arc-000044/arc.json",
+      "sha256": "73044c21092bf9ec67125943791d6850ae46de32aa0b06c1e5e8a901453fc959"
+    },
+    "47": {
+      "path": ".arc-loop/arcs/arc-000047/arc.json",
+      "sha256": "464b6865f6d6a7b3f22c41e959553b077b679e16db55c92f3aeb5ea640eab87b"
+    }
+  },
+  "edges": [
+    {
+      "start": "41",
+      "relation": "question",
+      "end": "loop",
+      "basis": "digest"
+    },
+    {
+      "start": "41",
+      "relation": "pinned",
+      "end": "ISA9",
+      "basis": "digest"
+    },
+    {
+      "start": "ISA9",
+      "relation": "compared with",
+      "end": "ISA27",
+      "basis": "audit",
+      "pending": [
+        "ISC-46",
+        "ISC-47",
+        "ISC-5"
+      ]
+    },
+    {
+      "start": "41",
+      "relation": "intended contribution only",
+      "end": "ISA9",
+      "basis": "field",
+      "arcCriterionId": "ISC-1",
+      "visionCriterionId": "ISC-46"
+    },
+    {
+      "start": "41",
+      "relation": "intended contribution only",
+      "end": "ISA9",
+      "basis": "field",
+      "arcCriterionId": "ISC-2",
+      "visionCriterionId": "ISC-46"
+    },
+    {
+      "start": "41",
+      "relation": "intended contribution only",
+      "end": "ISA9",
+      "basis": "field",
+      "arcCriterionId": "ISC-3",
+      "visionCriterionId": "ISC-47"
+    },
+    {
+      "start": "41",
+      "relation": "intended contribution only",
+      "end": "ISA9",
+      "basis": "field",
+      "arcCriterionId": "ISC-4",
+      "visionCriterionId": "ISC-5"
+    },
+    {
+      "start": "41",
+      "relation": "local decision",
+      "end": "reached",
+      "basis": "field"
+    },
+    {
+      "start": "map",
+      "relation": "followed by",
+      "end": "history",
+      "basis": "audit"
+    },
+    {
+      "start": "history",
+      "relation": "analyses",
+      "end": "41",
+      "basis": "audit"
+    },
+    {
+      "start": "verification",
+      "relation": "reports",
+      "end": "41",
+      "basis": "audit"
+    },
+    {
+      "start": "loop",
+      "relation": "forecast",
+      "end": "plan1",
+      "basis": "digest"
+    },
+    {
+      "start": "plan1",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000003",
+      "basis": "field"
+    },
+    {
+      "start": "plan1",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000008",
+      "basis": "field"
+    },
+    {
+      "start": "plan1",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000009",
+      "basis": "field"
+    },
+    {
+      "start": "plan1",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000014",
+      "basis": "field"
+    },
+    {
+      "start": "plan1",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000015",
+      "basis": "field"
+    },
+    {
+      "start": "plan1",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000016",
+      "basis": "field"
+    },
+    {
+      "start": "plan1",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000017",
+      "basis": "field"
+    },
+    {
+      "start": "plan1",
+      "relation": "assigned",
+      "end": "assignment1",
+      "basis": "digest"
+    },
+    {
+      "start": "plan1",
+      "relation": "also assigned",
+      "end": "lost",
+      "basis": "digest"
+    },
+    {
+      "start": "lost",
+      "relation": "same address, different object",
+      "end": "assignment1",
+      "basis": "audit"
+    },
+    {
+      "start": "assignment1",
+      "relation": "subject",
+      "end": "candidate1",
+      "basis": "assignment text"
+    },
+    {
+      "start": "assignment1",
+      "relation": "observed",
+      "end": "facts1",
+      "basis": "digest"
+    },
+    {
+      "start": "facts1",
+      "relation": "evaluated",
+      "end": "result1",
+      "basis": "digest"
+    },
+    {
+      "start": "result1",
+      "relation": "counterexample addressed in next turn",
+      "end": "plan2",
+      "basis": "audit",
+      "failed": [
+        "check-0001",
+        "check-0002"
+      ]
+    },
+    {
+      "start": "loop",
+      "relation": "forecast",
+      "end": "plan2",
+      "basis": "digest"
+    },
+    {
+      "start": "plan2",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000003",
+      "basis": "field"
+    },
+    {
+      "start": "plan2",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000008",
+      "basis": "field"
+    },
+    {
+      "start": "plan2",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000009",
+      "basis": "field"
+    },
+    {
+      "start": "plan2",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000014",
+      "basis": "field"
+    },
+    {
+      "start": "plan2",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000016",
+      "basis": "field"
+    },
+    {
+      "start": "plan2",
+      "relation": "assigned",
+      "end": "assignment2",
+      "basis": "digest"
+    },
+    {
+      "start": "assignment2",
+      "relation": "subject",
+      "end": "candidate2",
+      "basis": "assignment text"
+    },
+    {
+      "start": "assignment2",
+      "relation": "observed",
+      "end": "facts2",
+      "basis": "digest"
+    },
+    {
+      "start": "facts2",
+      "relation": "evaluated",
+      "end": "result2",
+      "basis": "digest"
+    },
+    {
+      "start": "result2",
+      "relation": "counterexample addressed in next turn",
+      "end": "plan3",
+      "basis": "audit",
+      "failed": [
+        "check-0002"
+      ]
+    },
+    {
+      "start": "loop",
+      "relation": "forecast",
+      "end": "plan3",
+      "basis": "digest"
+    },
+    {
+      "start": "plan3",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000003",
+      "basis": "field"
+    },
+    {
+      "start": "plan3",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000008",
+      "basis": "field"
+    },
+    {
+      "start": "plan3",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000009",
+      "basis": "field"
+    },
+    {
+      "start": "plan3",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000014",
+      "basis": "field"
+    },
+    {
+      "start": "plan3",
+      "relation": "cited, effect unknown",
+      "end": "lesson-000016",
+      "basis": "field"
+    },
+    {
+      "start": "plan3",
+      "relation": "assigned",
+      "end": "assignment3",
+      "basis": "digest"
+    },
+    {
+      "start": "assignment3",
+      "relation": "subject",
+      "end": "candidate3",
+      "basis": "assignment text"
+    },
+    {
+      "start": "assignment3",
+      "relation": "observed",
+      "end": "facts3",
+      "basis": "digest"
+    },
+    {
+      "start": "facts3",
+      "relation": "evaluated",
+      "end": "result3",
+      "basis": "digest"
+    },
+    {
+      "start": "facts3",
+      "relation": "mentions",
+      "end": "test",
+      "basis": "evidence text"
+    },
+    {
+      "start": "facts3",
+      "relation": "mentions",
+      "end": "verification",
+      "basis": "evidence text"
+    },
+    {
+      "start": "reached",
+      "relation": "relies on",
+      "end": "result3",
+      "basis": "digest",
+      "criterion": "ISC-1",
+      "check": "check-0001"
+    },
+    {
+      "start": "reached",
+      "relation": "relies on",
+      "end": "result3",
+      "basis": "digest",
+      "criterion": "ISC-2",
+      "check": "check-0002"
+    },
+    {
+      "start": "reached",
+      "relation": "relies on",
+      "end": "result3",
+      "basis": "digest",
+      "criterion": "ISC-3",
+      "check": "check-0003"
+    },
+    {
+      "start": "reached",
+      "relation": "relies on",
+      "end": "result3",
+      "basis": "digest",
+      "criterion": "ISC-4",
+      "check": "check-0004"
+    },
+    {
+      "start": "reached",
+      "relation": "relies on",
+      "end": "result3",
+      "basis": "digest",
+      "criterion": "ISC-2",
+      "check": "check-0005"
+    },
+    {
+      "start": "history",
+      "relation": "candidate for reuse, not applied",
+      "end": "43",
+      "basis": "proposal"
+    },
+    {
+      "start": "history",
+      "relation": "candidate for reuse, not applied",
+      "end": "44",
+      "basis": "proposal"
+    },
+    {
+      "start": "history",
+      "relation": "candidate for reuse, not applied",
+      "end": "47",
+      "basis": "proposal"
+    }
+  ]
+}
