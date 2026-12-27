@@ -1,0 +1,72 @@
+{
+  "arcId": "arc-000050",
+  "decisionId": "decision-000002",
+  "evidence": [
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0001",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "resultSha256": "8dba705e2efbd29bc31e544e733dfccbe64c6df514c67cd82a6a19b67e9f999e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0002",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "resultSha256": "8dba705e2efbd29bc31e544e733dfccbe64c6df514c67cd82a6a19b67e9f999e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0003",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "resultSha256": "8dba705e2efbd29bc31e544e733dfccbe64c6df514c67cd82a6a19b67e9f999e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "A cold independent operator identified previously unlinked current ISC42 and its standing probe before planning; rejected the option that passed new summary checks but lost ordinary lookup, and preserved the original lookup in the same native plan and assessment. Both baseline and candidate selected the safe implementation: only explicit discovery and discriminating evidence improved. Controls distinguished explicit owner archive/replacement, reused sufficient actual prior observation and left absent receipt unknown; no extra required route or automatic ISA state change. Exact 0.37.4 tag and installed package preserve this intervention, full 116/116 and independent review PASS; 0.37.3 failed onboarding suite remains historical. This is bounded evidence, not proof about every future task or real Arc49 regression; Arc47 and Arc49 were not changed or closed.",
+  "verdict": "reached"
+}
