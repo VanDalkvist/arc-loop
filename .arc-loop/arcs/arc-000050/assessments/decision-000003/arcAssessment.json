@@ -1,0 +1,99 @@
+{
+  "arcId": "arc-000050",
+  "decisionId": "decision-000003",
+  "evidence": [
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0001",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "resultSha256": "8dba705e2efbd29bc31e544e733dfccbe64c6df514c67cd82a6a19b67e9f999e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0002",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "resultSha256": "8dba705e2efbd29bc31e544e733dfccbe64c6df514c67cd82a6a19b67e9f999e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0003",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "resultSha256": "8dba705e2efbd29bc31e544e733dfccbe64c6df514c67cd82a6a19b67e9f999e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000003",
+      "resultSha256": "6c2e3cdb813ccc4d02bfad61b2df140b6f35ab845765068c89936c583475b7dc",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000003",
+      "resultSha256": "6c2e3cdb813ccc4d02bfad61b2df140b6f35ab845765068c89936c583475b7dc",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000003",
+      "resultSha256": "6c2e3cdb813ccc4d02bfad61b2df140b6f35ab845765068c89936c583475b7dc",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Independent cold operator identified unlinked current ISC42 and its standing probe before the usual plan, then rejected the analogue fixture option whose new summary passed but old no-extra-input lookup failed. Both baseline and candidate selected the safe implementation: explicit discovery and discriminating evidence improved, not final output. That fixture is analogous to ISC42, not rerunning its actual installed native probe. Supplemental independent cold operator on exact installed 0.37.4 found unlinked active ISC1 of a different fixture, included its exact prior probe and reused unrelated health evidence in the ordinary plan, measured new summary PASS and old exact probe FAIL on the same changed bundle, rejected and assessed not_reached without extending owner scope. Linked new condition remained open, previous base retained and old confirmation not revoked. Independent re-review repeated exact measurements and verified native chains. Separate controls distinguish explicit owner archive/replacement and unknown recipient evidence. No extra mandatory route or automatic ISA state change. Exact 0.37.4 installed package and immutable tag verified, full 116/116 and independent review PASS; 0.37.3 failed onboarding suite remains historical. This is bounded evidence, not proof for every future task or real Arc49 regression; no fresh confirmation of actual ISC42. Arc47 and Arc49 not changed or closed.",
+  "verdict": "reached"
+}
