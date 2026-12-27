@@ -1,0 +1,235 @@
+{
+  "snapshots": [
+    {
+      "ref": "94febe465ac8704b383ae089207932fccfa10e7b",
+      "productionFiles": 35,
+      "productionLOC": 5284,
+      "coreFiles": 27,
+      "coreLOC": 4424,
+      "importsEffect": [
+        "src/modules/arc-outcome/index.ts",
+        "src/modules/cli/vision.ts",
+        "src/modules/evidence-delivery/index.ts",
+        "src/modules/evidence-delivery/schema.ts",
+        "src/modules/inquiry/index.ts",
+        "src/modules/project-tools/index.ts",
+        "src/modules/records/index.ts",
+        "src/modules/records/schema.ts",
+        "src/modules/run/index.ts",
+        "src/modules/tool-sdk/index.ts",
+        "src/modules/tool-sdk/input-schema.ts",
+        "src/modules/vision/change.ts"
+      ],
+      "localFailDefinitions": [
+        "src/modules/arc-outcome/index.ts",
+        "src/modules/evidence-delivery/index.ts",
+        "src/modules/project-tools/index.ts",
+        "src/modules/review/index.ts",
+        "src/modules/vision/change.ts"
+      ],
+      "sharedFailureImports": [],
+      "messageParserFiles": [
+        "src/modules/cli/operation.ts",
+        "src/modules/cli/project-tools.ts",
+        "src/modules/prepare/index.ts",
+        "src/modules/project-tools/index.ts"
+      ],
+      "coreFailRefusalCallSites": 113,
+      "providerFailRefusalCallSites": 0,
+      "coreFailureCodeSites": 0,
+      "directCoreThrowErrorSites": [
+        "src/composition/arc-loop.ts:52",
+        "src/composition/arc-loop.ts:54",
+        "src/modules/arc-actions/index.ts:20",
+        "src/modules/arc-actions/index.ts:68",
+        "src/modules/arc-actions/index.ts:100",
+        "src/modules/arc-actions/index.ts:116",
+        "src/modules/arc-actions/index.ts:132",
+        "src/modules/arc-actions/planning.ts:21",
+        "src/modules/arc-actions/planning.ts:40",
+        "src/modules/arc-actions/planning.ts:71",
+        "src/modules/arc-actions/planning.ts:80",
+        "src/modules/arc-outcome/index.ts:12",
+        "src/modules/artifact-store/index.ts:39",
+        "src/modules/artifact-store/index.ts:48",
+        "src/modules/artifact-store/index.ts:52",
+        "src/modules/artifact-store/index.ts:81",
+        "src/modules/artifact-store/index.ts:87",
+        "src/modules/artifact-store/index.ts:104",
+        "src/modules/artifact-store/index.ts:117",
+        "src/modules/artifact-store/index.ts:130",
+        "src/modules/artifact-store/index.ts:148",
+        "src/modules/cli/arc.ts:182",
+        "src/modules/cli/arc.ts:237",
+        "src/modules/cli/guidance.ts:19",
+        "src/modules/evidence-delivery/index.ts:10",
+        "src/modules/evidence-delivery/index.ts:39",
+        "src/modules/evidence-delivery/index.ts:42",
+        "src/modules/inquiry/index.ts:47",
+        "src/modules/instrument/index.ts:15",
+        "src/modules/instrument/index.ts:26",
+        "src/modules/instrument/index.ts:30",
+        "src/modules/instrument/index.ts:36",
+        "src/modules/memory/index.ts:13",
+        "src/modules/memory/index.ts:41",
+        "src/modules/memory/index.ts:48",
+        "src/modules/memory/index.ts:74",
+        "src/modules/prepare/index.ts:61",
+        "src/modules/prepare/index.ts:62",
+        "src/modules/project-tools/index.ts:48",
+        "src/modules/records/index.ts:25",
+        "src/modules/records/index.ts:32",
+        "src/modules/records/index.ts:79",
+        "src/modules/records/index.ts:86",
+        "src/modules/review/index.ts:54",
+        "src/modules/tool-sdk/index.ts:99",
+        "src/modules/tool-sdk/input-schema.ts:52",
+        "src/modules/vision/change.ts:26",
+        "src/modules/vision/index.ts:10",
+        "src/modules/vision/index.ts:91",
+        "src/modules/vision/index.ts:100",
+        "src/modules/vision/index.ts:106",
+        "src/modules/vision/index.ts:114"
+      ]
+    },
+    {
+      "ref": "f51ae033416ff75285833f6dffddac3e80224089",
+      "productionFiles": 36,
+      "productionLOC": 5334,
+      "coreFiles": 28,
+      "coreLOC": 4473,
+      "importsEffect": [
+        "src/modules/arc-outcome/index.ts",
+        "src/modules/cli/vision.ts",
+        "src/modules/evidence-delivery/index.ts",
+        "src/modules/evidence-delivery/schema.ts",
+        "src/modules/failure/index.ts",
+        "src/modules/inquiry/index.ts",
+        "src/modules/project-tools/index.ts",
+        "src/modules/records/index.ts",
+        "src/modules/records/schema.ts",
+        "src/modules/run/index.ts",
+        "src/modules/tool-sdk/index.ts",
+        "src/modules/tool-sdk/input-schema.ts",
+        "src/modules/vision/change.ts"
+      ],
+      "localFailDefinitions": [
+        "src/modules/failure/index.ts"
+      ],
+      "sharedFailureImports": [
+        "src/composition/arc-loop.ts",
+        "src/modules/arc-actions/index.ts",
+        "src/modules/arc-actions/planning.ts",
+        "src/modules/arc-outcome/index.ts",
+        "src/modules/artifact-store/index.ts",
+        "src/modules/cli/arc.ts",
+        "src/modules/cli/guidance.ts",
+        "src/modules/cli/operation.ts",
+        "src/modules/cli/project-tools.ts",
+        "src/modules/evidence-delivery/index.ts",
+        "src/modules/inquiry/index.ts",
+        "src/modules/instrument/index.ts",
+        "src/modules/memory/index.ts",
+        "src/modules/prepare/index.ts",
+        "src/modules/project-tools/index.ts",
+        "src/modules/records/index.ts",
+        "src/modules/review/index.ts",
+        "src/modules/vision/change.ts",
+        "src/modules/vision/index.ts"
+      ],
+      "messageParserFiles": [
+        "src/modules/failure/index.ts"
+      ],
+      "coreFailRefusalCallSites": 159,
+      "providerFailRefusalCallSites": 6,
+      "coreFailureCodeSites": 4,
+      "directCoreThrowErrorSites": [
+        "src/modules/tool-sdk/index.ts:99",
+        "src/modules/vision/index.ts:101"
+      ]
+    },
+    {
+      "ref": "ee403fde43ad060a317a3e1245674675fbd6df36",
+      "productionFiles": 36,
+      "productionLOC": 5339,
+      "coreFiles": 28,
+      "coreLOC": 4478,
+      "importsEffect": [
+        "src/modules/arc-outcome/index.ts",
+        "src/modules/cli/vision.ts",
+        "src/modules/evidence-delivery/index.ts",
+        "src/modules/evidence-delivery/schema.ts",
+        "src/modules/failure/index.ts",
+        "src/modules/inquiry/index.ts",
+        "src/modules/project-tools/index.ts",
+        "src/modules/records/index.ts",
+        "src/modules/records/schema.ts",
+        "src/modules/run/index.ts",
+        "src/modules/tool-sdk/index.ts",
+        "src/modules/tool-sdk/input-schema.ts",
+        "src/modules/vision/change.ts"
+      ],
+      "localFailDefinitions": [
+        "src/modules/failure/index.ts"
+      ],
+      "sharedFailureImports": [
+        "src/composition/arc-loop.ts",
+        "src/modules/arc-actions/index.ts",
+        "src/modules/arc-actions/planning.ts",
+        "src/modules/arc-outcome/index.ts",
+        "src/modules/artifact-store/index.ts",
+        "src/modules/cli/arc.ts",
+        "src/modules/cli/guidance.ts",
+        "src/modules/cli/operation.ts",
+        "src/modules/cli/project-tools.ts",
+        "src/modules/evidence-delivery/index.ts",
+        "src/modules/inquiry/index.ts",
+        "src/modules/instrument/index.ts",
+        "src/modules/memory/index.ts",
+        "src/modules/prepare/index.ts",
+        "src/modules/project-tools/index.ts",
+        "src/modules/records/index.ts",
+        "src/modules/review/index.ts",
+        "src/modules/vision/change.ts",
+        "src/modules/vision/index.ts"
+      ],
+      "messageParserFiles": [],
+      "coreFailRefusalCallSites": 160,
+      "providerFailRefusalCallSites": 6,
+      "coreFailureCodeSites": 4,
+      "directCoreThrowErrorSites": [
+        "src/modules/tool-sdk/index.ts:99"
+      ]
+    }
+  ],
+  "diffs": [
+    {
+      "from": "94febe465ac8704b383ae089207932fccfa10e7b",
+      "to": "f51ae033416ff75285833f6dffddac3e80224089",
+      "production": {
+        "files": 25,
+        "added": 127,
+        "removed": 77
+      },
+      "tests": {
+        "files": 4,
+        "added": 184,
+        "removed": 1
+      }
+    },
+    {
+      "from": "94febe465ac8704b383ae089207932fccfa10e7b",
+      "to": "ee403fde43ad060a317a3e1245674675fbd6df36",
+      "production": {
+        "files": 26,
+        "added": 169,
+        "removed": 114
+      },
+      "tests": {
+        "files": 4,
+        "added": 187,
+        "removed": 1
+      }
+    }
+  ]
+}
