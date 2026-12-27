@@ -40,7 +40,11 @@
 
 ## Проверка
 
-Авторские проверки и точный архив фиксируются ниже после сборки и установки. Независимая проверка неавтора выполняется отдельным назначением; её возврат и ограничения будут добавлены сюда без переписывания фактов.
+Кандидат: коммит `78bf88b` (tag `v0.38.0`, `origin/main` на момент публикации), архив `arc-loop-0.38.0.tgz` SHA-256 `4d69284a92e2357788881a19218a6ab041720d998abc2f6f9b0ff1c487b4526c`. Авторские проверки выполнялись на чистом снимке этого коммита и на установленном из архива продукте (Node v26.13.1, npm 12.2.3):
+
+- `npm run check -- 44` — успешно; `npm run build` — успешно; `npm test` — 128/128 PASS (`docs/research/2026-12-28/arc44-verification/check.txt`, `build.txt`, `test.txt`).
+- `node scripts/acceptance/intent-transfer.mjs <archive> <snapshot>` — установленный CLI и MCP: `arc show` с `appliedLessons` и `research`, `vision show --isc/--decision`, `decisionsSincePin`, `vision compare`, `prepare --isc`, отрицательные случаи (`absent`, `INVALID_PROJECT_RESEARCH_FILE`, `UNKNOWN_VISION_ISC`, `INVALID_VISION_DECISION_ADDRESS`), неизменность всех `.arc-loop` записей и `arc.json`, а также прогон на снимке реальной истории 24/37/44 (`docs/research/2026-12-28/arc44-verification/acceptance-report.json`; код — `scripts/acceptance/intent-transfer.mjs`).
+- Независимая проверка неавтора (`independent-44-max`) выполняется отдельным назначением; её возврат и ограничения добавляются сюда без переписывания фактов.
 
 ## Границы
 
