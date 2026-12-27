@@ -71,7 +71,7 @@ function validSchema(inputSchema: JsonObject, checkTransport: CheckTransport) {
   // Admission also requires the declared schema to be presentable by Incur.
   // This is transport compatibility; runtime input authority belongs to Effect.
   try { checkTransport(inputSchema); }
-  catch (cause) { return fail("INVALID_PROVIDER_INPUT_SCHEMA: unsupported by the Incur transport: " + message(cause), { cause }); }
+  catch (cause) { return fail("INVALID_PROVIDER_INPUT_SCHEMA", "INVALID_PROVIDER_INPUT_SCHEMA: unsupported by the Incur transport: " + message(cause), { cause }); }
   return validate;
 }
 
@@ -109,7 +109,7 @@ function describe(projectDir: string, checkTransport: CheckTransport, packageNam
   catch { return fail("INVALID_PROVIDER_DESCRIPTOR"); }
   const ids = new Set<string>();
   for (const d of parsed.tools) {
-    if (ids.has(d.id)) fail("DUPLICATE_PROVIDER_TOOL:" + d.id);
+    if (ids.has(d.id)) fail("DUPLICATE_PROVIDER_TOOL", "DUPLICATE_PROVIDER_TOOL:" + d.id);
     ids.add(d.id);
   }
   return parsed.tools.filter(d => toolId === undefined || d.id === toolId).map(d => {
@@ -207,7 +207,7 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
       try { providers = describe(distributionRoot!, presentInputSchema, name); }
       catch (error) { report?.({package:name,code:issueCode(error)}); continue; } // A missing installation cannot supply a tool or suppress a neighbor.
       for (const p of providers) {
-        if (ids.has(p.binding.id)) fail("DUPLICATE_DISTRIBUTION_TOOL_ID:" + p.binding.id);
+        if (ids.has(p.binding.id)) fail("DUPLICATE_DISTRIBUTION_TOOL_ID", "DUPLICATE_DISTRIBUTION_TOOL_ID:" + p.binding.id);
         ids.add(p.binding.id);
         rows.push({ ...p.binding, state: "active", settings: {} });
       }
@@ -303,7 +303,7 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
         if (config.connections.some(row => row.state === "archived" && key(row) === key(p.binding)))
           fail("ARCHIVED_REVISION");
         if (config.connections.some(row => selected(row) && row.id === p.binding.id))
-          fail("TOOL_ID_ALREADY_CONNECTED:" + p.binding.id);
+          fail("TOOL_ID_ALREADY_CONNECTED", "TOOL_ID_ALREADY_CONNECTED:" + p.binding.id);
         return { ...p.binding, state: "active" as const, settings: settingsValue };
       });
       config.connections.push(...rows);

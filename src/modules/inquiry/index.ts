@@ -252,7 +252,7 @@ export function createInquiry(
       if (!fact || !("measurement" in fact) || bytes(fact.measurement)!==bytes(saved)) mismatch("RESPONSE_MISMATCH");
     }
     const assignmentSha256 = digest(a);
-    const value = EffectResult.getOrThrowWith(observeCoverage(a, assignmentSha256, observation), code => refusal(code));
+    const value = EffectResult.getOrThrowWith(observeCoverage(a, assignmentSha256, observation), failure => refusal(failure.code, failure.message));
     const result = validate("result", {
       ...key(a),
       assignmentSha256,

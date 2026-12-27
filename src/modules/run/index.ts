@@ -17,7 +17,7 @@ export const observeCoverage = (
     observations.runId !== assignment.runId ||
     observations.assignmentSha256 !== digest
   )
-    return Result.fail("ASSIGNMENT_MISMATCH");
+    return Result.fail({ code: "ASSIGNMENT_MISMATCH", message: "ASSIGNMENT_MISMATCH" });
   const expected = new Set(assignment.checks.map((x) => x.id));
   const seen = new Set<string>();
   const counts = {
@@ -29,8 +29,8 @@ export const observeCoverage = (
   };
   const failedIds: string[] = [], unresolvedIds: string[] = [];
   for (const { id, outcome } of ordered(observations.checks)) {
-    if (!expected.has(id)) return Result.fail(`UNEXPECTED:${id}`);
-    if (seen.has(id)) return Result.fail(`DUPLICATE:${id}`);
+    if (!expected.has(id)) return Result.fail({ code: "UNEXPECTED", message: `UNEXPECTED:${id}` });
+    if (seen.has(id)) return Result.fail({ code: "DUPLICATE", message: `DUPLICATE:${id}` });
     seen.add(id);
     counts[outcome]++;
     if (outcome === "FAIL") failedIds.push(id);
@@ -38,7 +38,7 @@ export const observeCoverage = (
   }
   const missing = [...expected].filter((id) => !seen.has(id));
   if (missing.length)
-    return Result.fail(`MISSING:${missing.join(",")}`);
+    return Result.fail({ code: "MISSING", message: `MISSING:${missing.join(",")}` });
   return Result.succeed({ counts, failedIds, unresolvedIds });
 };
 

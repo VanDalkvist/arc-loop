@@ -180,7 +180,7 @@ export function arcCommands(
       run: c => {
         const {question, prediction: {checks, ...prediction}, sensor} = c.options;
         const plan = operation(() => {
-          if (sensor && checks || !sensor && !checks) fail("CHOOSE_CHECKS_OR_SENSOR: specify checks or select a measurement sensor, not both");
+          if (sensor && checks || !sensor && !checks) fail("CHOOSE_CHECKS_OR_SENSOR", "CHOOSE_CHECKS_OR_SENSOR: specify checks or select a measurement sensor, not both");
           return sensor ? planning.planSelected(c.args.arc,question,prediction,sensor,()=>selectedMeasurement(available,sensor)) :
             planning.plan(c.args.arc,question,{...prediction,checks:checks!});
         });

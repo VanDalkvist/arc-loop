@@ -129,7 +129,7 @@ const admitNew: Admission = (record, criteria, evidence, receipts) => {
   for (const [address, facts] of Rec.toEntries(byRun)) {
     const {assignment} = receipts[address];
     const missing = Arr.difference(assignment.checks.map(c => c.id), facts.map(f => f.reference.checkId));
-    if (missing.length) fail(`ARC_PLAN_NOT_EVIDENCED: ${address} needs PASS citations in this run for ${missing.join(", ")}; do not combine partial samples. Plan independent questions separately.`);
+    if (missing.length) fail("ARC_PLAN_NOT_EVIDENCED", `ARC_PLAN_NOT_EVIDENCED: ${address} needs PASS citations in this run for ${missing.join(", ")}; do not combine partial samples. Plan independent questions separately.`);
   }
 };
 
@@ -205,7 +205,7 @@ export function createArcOutcomes(
     // today's acceptance policy governs new decisions only.
     if (store.optional(path, "arcAssessment")) {
       const { record: existing } = readAssessment(record.arcId, record.decisionId, criteria);
-      if (bytes(existing) !== bytes(record)) fail("CONFLICT:arcAssessment");
+      if (bytes(existing) !== bytes(record)) fail("CONFLICT", "CONFLICT:arcAssessment");
       return existing;
     }
     const {facts,receipts} = verifyBasis(record, criteria);

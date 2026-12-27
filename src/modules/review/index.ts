@@ -73,7 +73,7 @@ function decodeInput(raw: unknown): ReviewInput {
     "schemaVersion", "decisionId", "visionCriterionId", "base", "outcome", "reason",
     "verification", "missing", "continuation", "question",
   ]);
-  for (const key of Object.keys(value)) if (!allowed.has(key)) fail("UNKNOWN_REVIEW_FIELD:" + key);
+  for (const key of Object.keys(value)) if (!allowed.has(key)) fail("UNKNOWN_REVIEW_FIELD", "UNKNOWN_REVIEW_FIELD:" + key);
   if (value.schemaVersion !== undefined && value.schemaVersion !== 1) fail("INVALID_REVIEW_SCHEMA");
   if (value.decisionId !== undefined && (typeof value.decisionId !== "string" || !/^decision-[0-9]{6}$/u.test(value.decisionId)))
     fail("INVALID_REVIEW_DECISION");
@@ -82,7 +82,7 @@ function decodeInput(raw: unknown): ReviewInput {
   const base = value.base;
   if (!base || typeof base !== "object" || Array.isArray(base)) fail("INVALID_REVIEW_BASE");
   const b = base as Record<string, unknown>;
-  for (const key of Object.keys(b)) if (key !== "version" && key !== "sha256") fail("UNKNOWN_REVIEW_BASE_FIELD:" + key);
+  for (const key of Object.keys(b)) if (key !== "version" && key !== "sha256") fail("UNKNOWN_REVIEW_BASE_FIELD", "UNKNOWN_REVIEW_BASE_FIELD:" + key);
   if (typeof b.version !== "string" || !/^vision-[0-9]{6}$/u.test(b.version)) fail("INVALID_REVIEW_BASE_VERSION");
   if (typeof b.sha256 !== "string" || !/^[a-f0-9]{64}$/u.test(b.sha256)) fail("INVALID_REVIEW_BASE_SHA256");
   const outcome = value.outcome;
@@ -95,7 +95,7 @@ function decodeInput(raw: unknown): ReviewInput {
   const question = optionalText(value.question, "question");
   const only = (...names: ("verification" | "missing" | "continuation" | "question")[]) => {
     for (const name of ["verification", "missing", "continuation", "question"] as const)
-      if ((value[name] !== undefined) && !names.includes(name)) fail("UNEXPECTED_REVIEW_FIELD:" + name);
+      if ((value[name] !== undefined) && !names.includes(name)) fail("UNEXPECTED_REVIEW_FIELD", "UNEXPECTED_REVIEW_FIELD:" + name);
   };
   switch (outcome) {
     case "confirm": if (!verification) fail("MISSING_REVIEW_VERIFICATION"); only("verification"); break;
@@ -213,7 +213,7 @@ export function createReviews(
   }
   function factsFor(arc: BoundArc, ledger: Ledger, visionCriterionId: string) {
     const contributions = arc.vision.contributions.filter(l => l.visionCriterionId === visionCriterionId);
-    if (!contributions.length) fail("UNLINKED_VISION_CRITERION:" + visionCriterionId);
+    if (!contributions.length) fail("UNLINKED_VISION_CRITERION", "UNLINKED_VISION_CRITERION:" + visionCriterionId);
     const localIds = new Set(contributions.map(l => l.arcCriterionId));
     const facts: Fact[] = sortFacts(ledger.assessmentBasis
       .filter(f => localIds.has(f.reference.criterionId))
@@ -239,7 +239,7 @@ export function createReviews(
     return { contributions, facts, related };
   }
   function reasonForLink(arc: BoundArc, ledger: Ledger, localId: string, facts: readonly Fact[]) {
-    const local = arc.criteria.find(c => c.id === localId) ?? fail("UNKNOWN_LOCAL_CRITERION:" + localId);
+    const local = arc.criteria.find(c => c.id === localId) ?? fail("UNKNOWN_LOCAL_CRITERION", "UNKNOWN_LOCAL_CRITERION:" + localId);
     const mine = facts.filter(f => f.criterionId === localId);
     if (mine.length) return { criterion: local.criterion, facts: mine, factReason: null };
     const reason = !ledger.position.decisionId
@@ -401,7 +401,7 @@ export function createReviews(
       contributions: compare.contributions.map(contribution => {
         const item = byCriterion.get(contribution.visionCriterionId)!;
         const link = item.links.find(candidate => candidate.arcCriterionId === contribution.arcCriterionId);
-        if (!link) fail("MISSING_VISION_LINK:" + contribution.arcCriterionId);
+        if (!link) fail("MISSING_VISION_LINK", "MISSING_VISION_LINK:" + contribution.arcCriterionId);
         return {
           ...contribution,
           facts: link.facts,
@@ -460,25 +460,25 @@ export function createReviews(
     if (read.schemaVersion !== 4 || !read.vision) fail("NO_PROJECT_CRITERIA");
     const arc = read as BoundArc;
     if (!arc.vision.contributions.some(l => l.visionCriterionId === input.visionCriterionId))
-      fail("UNLINKED_VISION_CRITERION:" + input.visionCriterionId);
+      fail("UNLINKED_VISION_CRITERION", "UNLINKED_VISION_CRITERION:" + input.visionCriterionId);
     const ledger = outcomes.ledger(arcId);
     const latest = vision.show();
     const assessmentDecisionId = ledger.position.decisionId;
     if (!assessmentDecisionId) fail("NO_ARC_ASSESSMENT");
     if (input.decisionId !== undefined && input.decisionId !== assessmentDecisionId)
-      fail("STALE_ASSESSMENT_DECISION:" + assessmentDecisionId);
+      fail("STALE_ASSESSMENT_DECISION", "STALE_ASSESSMENT_DECISION:" + assessmentDecisionId);
     const currentCriterion = latest.vision.criteria.find(c => c.id === input.visionCriterionId)
-      ?? fail("UNKNOWN_VISION_CRITERION:" + input.visionCriterionId);
+      ?? fail("UNKNOWN_VISION_CRITERION", "UNKNOWN_VISION_CRITERION:" + input.visionCriterionId);
     const base = vision.show(input.base.version);
     if (base.sha256 !== input.base.sha256) fail("VISION_BASE_MISMATCH");
     const baseCriterion = base.vision.criteria.find(c => c.id === input.visionCriterionId)
-      ?? fail("UNKNOWN_VISION_CRITERION:" + input.visionCriterionId);
-    if (baseCriterion.archive) fail("VISION_CRITERION_ARCHIVED:" + input.visionCriterionId);
+      ?? fail("UNKNOWN_VISION_CRITERION", "UNKNOWN_VISION_CRITERION:" + input.visionCriterionId);
+    if (baseCriterion.archive) fail("VISION_CRITERION_ARCHIVED", "VISION_CRITERION_ARCHIVED:" + input.visionCriterionId);
     if (digest(conditionOf(baseCriterion)) !== digest(conditionOf(currentCriterion)))
-      fail("VISION_CRITERION_CHANGED:" + input.visionCriterionId);
+      fail("VISION_CRITERION_CHANGED", "VISION_CRITERION_CHANGED:" + input.visionCriterionId);
     const { facts, related } = factsFor(arc, ledger, input.visionCriterionId);
     if (input.outcome === "confirm" && !facts.some(f => f.observation.outcome === "PASS"))
-      fail("REVIEW_MISSING_POSITIVE_EVIDENCE:" + input.visionCriterionId);
+      fail("REVIEW_MISSING_POSITIVE_EVIDENCE", "REVIEW_MISSING_POSITIVE_EVIDENCE:" + input.visionCriterionId);
     const seenResults = related.map(r => r.resultSha256).sort();
     const conditionSha256 = digest(conditionOf(currentCriterion));
     const factsSha256 = digest(facts);
@@ -528,9 +528,9 @@ export function createReviews(
         return result(saved, before, changed, state, saved.reviewId !== record.reviewId || existingAfter !== undefined);
       }
       if (input.base.version !== latest.vision.version || input.base.sha256 !== latest.sha256)
-        fail("STALE_VISION_BASE:" + latest.vision.version);
+        fail("STALE_VISION_BASE", "STALE_VISION_BASE:" + latest.vision.version);
       if (latest.vision.criteria.find(c => c.id === input.visionCriterionId)?.archive)
-        fail("VISION_CRITERION_ARCHIVED:" + input.visionCriterionId);
+        fail("VISION_CRITERION_ARCHIVED", "VISION_CRITERION_ARCHIVED:" + input.visionCriterionId);
       const reviewId = nextReviewId(semantic);
       const all = allReviews();
       const sequence = (all.reduce((max, r) => Math.max(max, r.sequence), 0)) + 1;

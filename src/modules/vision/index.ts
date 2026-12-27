@@ -8,7 +8,7 @@ export type Vision = Records["vision"];
 const parent = ["vision", "versions"];
 const location = (version: string) => [...parent, checkId("vision", version)];
 const next = (n: number) => "vision-" + String(n).padStart(6, "0");
-const assert = (ok: boolean, reason: string) => { if (!ok) fail(reason); };
+const assert = (ok: boolean, code: string, message = code) => { if (!ok) fail(code, message); };
 const same = (a: unknown, b: unknown) => bytes(a) === bytes(b);
 
 function transition(value: Vision, previous?: Vision) {
@@ -26,10 +26,10 @@ function transition(value: Vision, previous?: Vision) {
   for (const old of previous.criteria) {
     const current = criteria.get(old.id);
     assert(!!current && old.criterion === current.criterion && same(old.probe, current.probe),
-      "IMMUTABLE_VISION_CRITERION:" + old.id);
+      "IMMUTABLE_VISION_CRITERION", "IMMUTABLE_VISION_CRITERION:" + old.id);
     if (current) assert(current.verification !== undefined || current.verificationSource === undefined,
-      "INVALID_VISION_VERIFICATION_SOURCE:" + old.id);
-    if (old.archive) assert(same(old, current), "ARCHIVED_VISION_CRITERION:" + old.id);
+      "INVALID_VISION_VERIFICATION_SOURCE", "INVALID_VISION_VERIFICATION_SOURCE:" + old.id);
+    if (old.archive) assert(same(old, current), "ARCHIVED_VISION_CRITERION", "ARCHIVED_VISION_CRITERION:" + old.id);
   }
 }
 function projection(vision: Vision) {
@@ -50,7 +50,7 @@ export function createVision(store: Store) {
       // next trailing slot can be unpublished; never skip a gap or unknown data.
       if (!store.optional(path, "vision")) {
         assert(id === ids.at(-1) && id === next(values.length + 1),
-          "MISSING_VISION_REVISION:" + id);
+          "MISSING_VISION_REVISION", "MISSING_VISION_REVISION:" + id);
         try { store.restrict(path, []); }
         catch (error) { if (!store.optional(path, "vision")) throw error; }
         if (!store.optional(path, "vision")) continue;
@@ -66,7 +66,7 @@ export function createVision(store: Store) {
     const value=validate("vision",input);
     const values=history();
     const existing=values.find(v=>v.version===value.version);
-    if(existing){assert(same(existing,value),"CONFLICT:vision");return projection(existing);}
+    if(existing){assert(same(existing,value),"CONFLICT","CONFLICT:vision");return projection(existing);}
     const previous=values.at(-1);
     transition(value,previous);
     // Apply current admission only to new writes. Earlier snapshots, including
@@ -75,13 +75,13 @@ export function createVision(store: Store) {
       const priorIds = new Set(previous.criteria.map(c => c.id));
       for (const current of value.criteria)
         assert(priorIds.has(current.id) || (current.verification === undefined && current.verificationSource === undefined),
-          "NEW_VISION_CRITERION_VERIFIED:" + current.id);
+          "NEW_VISION_CRITERION_VERIFIED", "NEW_VISION_CRITERION_VERIFIED:" + current.id);
     }
     // Historical snapshots remain readable; new revocation must include an explicit reason.
     if(previous) for(const old of previous.criteria){
       const current=value.criteria.find(c=>c.id===old.id);
       if(old.verification!==undefined && current?.verification===undefined && !current?.archive)
-        assert(value.decisions.some(d=>!previous.decisions.includes(d)&&d.startsWith("revoke "+old.id+": ")&&d.slice(("revoke "+old.id+": ").length).trim().length>0),"MISSING_REVOCATION_REASON:"+old.id);
+        assert(value.decisions.some(d=>!previous.decisions.includes(d)&&d.startsWith("revoke "+old.id+": ")&&d.slice(("revoke "+old.id+": ").length).trim().length>0),"MISSING_REVOCATION_REASON", "MISSING_REVOCATION_REASON:"+old.id);
     }
     return projection(store.put(location(value.version),"vision",value));
   }
@@ -98,7 +98,7 @@ export function createVision(store: Store) {
       const pin=arc.vision, values=history();
       const pinned=values.find(v=>v.version===pin.version);
       const latest=values.at(-1);
-      if(!pinned||!latest||digest(pinned)!==pin.sha256)throw Error("VISION_PIN_MISMATCH");
+      if(!pinned||!latest||digest(pinned)!==pin.sha256)fail("VISION_PIN_MISMATCH");
       return {arcId,binding:"recorded" as const,pinned:{version:pinned.version,sha256:pin.sha256},
         current:{version:latest.version,sha256:digest(latest)},
         contributions:pin.contributions.map(link=>{

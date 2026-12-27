@@ -23,14 +23,16 @@ export function recordSchema(kind: keyof Records | "arcCriteriaItems" | "arcVisi
 
 export function checkId(kind: IdKind, value: string) {
   if (Schema.decodeUnknownResult(idSchemas[kind], strict)(value)._tag === "Failure")
-    fail("INVALID_ID:" + kind);
+    fail("INVALID_ID", "INVALID_ID:" + kind);
   return value;
 }
 export function validate<K extends keyof Records>(kind: K, value: unknown): Records[K] {
   const definition: Schema.Decoder<Records[K]> = definitions[kind];
   const checked = Schema.decodeUnknownResult(definition, strict)(value);
-  if (checked._tag === "Failure")
-    fail("INVALID_" + kind.toUpperCase() + ": " + checked.failure.message);
+  if (checked._tag === "Failure") {
+    const code = "INVALID_" + kind.toUpperCase();
+    fail(code, code + ": " + checked.failure.message);
+  }
   return checked.success;
 }
 export function bytes(value: unknown): string {

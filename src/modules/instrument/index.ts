@@ -13,7 +13,7 @@ export function identifyInstrument(): Instrument {
   const root = fileURLToPath(new URL("../../../", import.meta.url));
   const runtime = relative(root, fileURLToPath(new URL("../../", import.meta.url)));
   if (runtime !== "src" && runtime !== "dist")
-    fail("UNSUPPORTED_INSTRUMENT_FILE:" + runtime);
+    fail("UNSUPPORTED_INSTRUMENT_FILE", "UNSUPPORTED_INSTRUMENT_FILE:" + runtime);
   const directories = [runtime];
   const dependencyInput = runtime === "src" ? "package-lock.json" : "dist/dependency-input.json";
   const files = ["package.json"];
@@ -24,17 +24,17 @@ export function identifyInstrument(): Instrument {
     !path.endsWith(".test.ts") && !path.endsWith(".test.js");
   for (const path of [...files, dependencyInput]) {
     if (!lstatSync(join(root, path)).isFile())
-      fail("UNSUPPORTED_INSTRUMENT_FILE:" + path);
+      fail("UNSUPPORTED_INSTRUMENT_FILE", "UNSUPPORTED_INSTRUMENT_FILE:" + path);
   }
   function walk(dir: string) {
     if (!lstatSync(join(root, dir)).isDirectory())
-      fail("UNSUPPORTED_INSTRUMENT_FILE:" + dir);
+      fail("UNSUPPORTED_INSTRUMENT_FILE", "UNSUPPORTED_INSTRUMENT_FILE:" + dir);
     for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
       const path = join(dir, entry.name);
       if (!production(path)) continue;
       if (entry.isDirectory()) walk(path);
       else if (entry.isFile()) files.push(path);
-      else fail("UNSUPPORTED_INSTRUMENT_FILE:" + path);
+      else fail("UNSUPPORTED_INSTRUMENT_FILE", "UNSUPPORTED_INSTRUMENT_FILE:" + path);
     }
   }
   directories.forEach(walk);

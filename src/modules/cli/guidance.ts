@@ -17,7 +17,7 @@ export function selectedMeasurement(available: () => readonly ToolBinding[], add
     if(selection&&measurementAddress(selection)===address)
       return {selection,criterion:binding.measurement!.criterion};
   }
-  fail("MEASUREMENT_TOOL_NOT_AVAILABLE: refresh discovery and select an active measurement card by its offered address");
+  fail("MEASUREMENT_TOOL_NOT_AVAILABLE", "MEASUREMENT_TOOL_NOT_AVAILABLE: refresh discovery and select an active measurement card by its offered address");
 }
 
 // Experience help appears before the next choice without applying anything:

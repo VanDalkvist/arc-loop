@@ -37,7 +37,7 @@ export function openStore(base: string) {
           if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
         }
       }
-      if (!lstatSync(dir).isDirectory()) fail("NOT_DIRECTORY:" + part);
+      if (!lstatSync(dir).isDirectory()) fail("NOT_DIRECTORY", "NOT_DIRECTORY:" + part);
     }
     return dir;
   }
@@ -46,11 +46,11 @@ export function openStore(base: string) {
     name: K,
   ): Records[K] {
     const file = join(directory(parts), name + ".json");
-    if (!lstatSync(file).isFile()) fail("NOT_FILE:" + name);
+    if (!lstatSync(file).isFile()) fail("NOT_FILE", "NOT_FILE:" + name);
     const raw = readFileSync(file);
     const record = validate(name, parse(raw));
     if (!raw.equals(Buffer.from(bytes(record))))
-      fail("NON_CANONICAL:" + name);
+      fail("NON_CANONICAL", "NON_CANONICAL:" + name);
     return record;
   }
   function put<K extends Artifact>(
@@ -79,13 +79,13 @@ export function openStore(base: string) {
       unlinkSync(temp);
     }
     const saved = read(parts, name);
-    if (bytes(saved) !== encoded) fail("CONFLICT:" + name);
+    if (bytes(saved) !== encoded) fail("CONFLICT", "CONFLICT:" + name);
     return saved;
   }
   function optional(parts: readonly string[], kind: Artifact) {
     try {
       const stat = lstatSync(join(directory(parts), kind + ".json"));
-      if (!stat.isFile()) fail("NOT_FILE:" + kind);
+      if (!stat.isFile()) fail("NOT_FILE", "NOT_FILE:" + kind);
       return true;
     } catch (e) {
       if ((e as NodeJS.ErrnoException).code === "ENOENT") return false;
@@ -102,7 +102,7 @@ export function openStore(base: string) {
     }
     return entries
       .map((x) => {
-        if (!x.isDirectory()) fail("UNEXPECTED_ENTRY:" + x.name);
+        if (!x.isDirectory()) fail("UNEXPECTED_ENTRY", "UNEXPECTED_ENTRY:" + x.name);
         return checkId(kind, x.name);
       })
       .sort();
@@ -115,7 +115,7 @@ export function openStore(base: string) {
         !allow.includes(entry.name) ||
         (entry.name.endsWith(".json") ? !entry.isFile() : !entry.isDirectory())
       )
-        fail("UNEXPECTED_ENTRY:" + entry.name);
+        fail("UNEXPECTED_ENTRY", "UNEXPECTED_ENTRY:" + entry.name);
     }
   }
   // Only an empty, immediately next trailing directory can be an

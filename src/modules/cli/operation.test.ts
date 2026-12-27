@@ -5,7 +5,7 @@ import { refusal } from "../failure/index.ts";
 
 test("CLI failure keeps the domain code and native cause independent of message wording", () => {
   const native = new TypeError("provider native detail");
-  const wrapped = refusal("Human wording A", { code: "PROVIDER_FAILED", cause: native });
+  const wrapped = refusal("PROVIDER_FAILED", "Human wording A", { cause: native });
   assert.throws(() => failure(wrapped), (error: unknown) => {
     const receipt = error as { code?: string; message?: string; cause?: unknown; exitCode?: number };
     assert.equal(receipt.code, "PROVIDER_FAILED");
@@ -15,7 +15,7 @@ test("CLI failure keeps the domain code and native cause independent of message 
     assert.equal(receipt.exitCode, 2);
     return true;
   });
-  const rewritten = refusal("Human wording B", { code: "PROVIDER_FAILED", cause: native });
+  const rewritten = refusal("PROVIDER_FAILED", "Human wording B", { cause: native });
   assert.throws(() => operation(() => { throw rewritten; }), (error: unknown) => {
     assert.equal((error as { code?: string }).code, "PROVIDER_FAILED");
     return true;

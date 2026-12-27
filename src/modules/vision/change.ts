@@ -29,7 +29,7 @@ export function applyChange(source:Vision, change:Change):Vision {
   const op=change.operation;
   const criteria=[...source.criteria];
   const find=(id:string)=>criteria.findIndex(c=>c.id===id&&!c.archive);
-  const existing=(id:string)=>{const index=find(id);if(index<0)fail("UNKNOWN_ACTIVE_VISION_ISC:"+id);return index};
+  const existing=(id:string)=>{const index=find(id);if(index<0)fail("UNKNOWN_ACTIVE_VISION_ISC", "UNKNOWN_ACTIVE_VISION_ISC:"+id);return index};
   const add=(c:typeof criterion.Type)=>{
     if(criteria.some(old=>old.id===c.id))fail("DUPLICATE_VISION_CRITERION");
     criteria.push(c);

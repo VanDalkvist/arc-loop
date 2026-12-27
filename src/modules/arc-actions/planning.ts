@@ -19,7 +19,7 @@ export function createPlanning(inquiry: Inquiry, current: ReturnType<typeof crea
   function create(idealState: string, criteria: readonly ArcCriterion[], contribution?: Contribution) {
     const source = contribution && current();
     if (source && source.vision.version !== contribution?.version)
-      fail("STALE_VISION: read vision show");
+      fail("STALE_VISION", "STALE_VISION: read vision show");
     const vision = source && { ...contribution, sha256: source.sha256 };
     const ids = inquiry.arcIds();
     const intent = { idealState, criteria, vision };

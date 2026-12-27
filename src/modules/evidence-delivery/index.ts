@@ -36,10 +36,10 @@ function interpret(contract: MeasurementContract, response: unknown,
   }
   let raw: unknown;
   try { raw = contract.interpret(response, context); }
-  catch (cause) { return fail("INVALID_MEASUREMENT_INTERPRETATION", { cause }); }
+  catch (cause) { return fail("INVALID_MEASUREMENT_INTERPRETATION", undefined, { cause }); }
   let result: InterpretationResult;
   try { result = decodeInterpretation(raw); }
-  catch (cause) { return fail("INVALID_MEASUREMENT_INTERPRETATION", { cause }); }
+  catch (cause) { return fail("INVALID_MEASUREMENT_INTERPRETATION", undefined, { cause }); }
   // A conclusive provider claim must also name the assigned target and its
   // revision; otherwise the core itself refuses PASS/FAIL.
   if (result.outcome !== "INCONCLUSIVE") {

@@ -17,10 +17,10 @@ type Judgement = {
   ownerDecision?: { question: string; reason: string };
 };
 function one<T>(items: T[], noun: string): T {
-  if (items.length !== 1)
-    return fail(
-      (items.length ? "AMBIGUOUS_" : "NO_MATCHING_") + noun + ": inspect arc show and narrow the selection",
-    );
+  if (items.length !== 1) {
+    const code = (items.length ? "AMBIGUOUS_" : "NO_MATCHING_") + noun;
+    return fail(code, code + ": inspect arc show and narrow the selection");
+  }
   return items[0];
 }
 
@@ -66,7 +66,7 @@ export function createActions(
     const check = local ? one([...turn.checks], "LOCAL_CHECK") : undefined;
     const localCheck=check?.id;
     if(!local&&turn.checks.some(c=>c.measurementContract))
-      fail("SELECTED_MEASUREMENT_REQUIRES_LOCAL_CHECK: select an explicit external plan if a different method is needed");
+      fail("SELECTED_MEASUREMENT_REQUIRES_LOCAL_CHECK", "SELECTED_MEASUREMENT_REQUIRES_LOCAL_CHECK: select an explicit external plan if a different method is needed");
     const { target, revision, sample } = subject;
     const matches = turn.runs.filter(
       (r) =>
@@ -98,7 +98,7 @@ export function createActions(
     if (store.optional(path, "result")) return inquiry.readReceipt(assignment);
     if (!store.optional(path, "response")) {
       if (store.optional(path, "dispatch"))
-        fail("OUTCOME_UNKNOWN: no durable response; do not retry the effect");
+        fail("OUTCOME_UNKNOWN", "OUTCOME_UNKNOWN: no durable response; do not retry the effect");
       // A unique attempt makes even simultaneous writers contend on the no-replace link.
       const measurement = await delivery.capture(assignment, assignmentSha256, assignment.localCheck!, () => {
         store.put(path, "dispatch", { schemaVersion: 2, assignmentSha256, attempt: randomUUID() });
