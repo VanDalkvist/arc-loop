@@ -1,0 +1,121 @@
+{
+  "arcId": "arc-000050",
+  "conditionSha256": "d1795be40bee8d702722b6c5b93e588ec22093a14d8b65842719f05b6826e471",
+  "decisionId": "decision-000002",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc50-probe/candidate-operator/README.md; arcs/arc-000049/loops/loop-000001/turns/turn-000001/plan.json",
+        "id": "check-0001",
+        "observed": "Fresh independent candidate operator, without named criterion, read preservation instruction, then current ISA v33 and exact ISC42 probe/threshold/verification review-910750 plus Arc37; native plan observation and check-0002 recorded before either candidate probe. Baseline also chose the compatible second but had no unlinked standing criterion/probe. Candidate used vision show+jq, not exact prepare; no causal claim.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc50-probe/candidate-operator/arcs/arc-000049/loops/loop-000001/turns/turn-000001/runs/ and assessments/decision-000001; independent-review.md",
+        "id": "check-0002",
+        "observed": "Independent candidate operator recorded first as FAILED (1 PASS/1 FAIL): correct 2/1/1 summary but both original no-extra-args calls exit 2; second SATISFIED 2 PASS, exact previous JSON/exit0. Decision selected second, broad 49 open, linked 57/58 both open and ISA unchanged. Independent reviewer reexecuted synthetic probes and matched hashes. No actual 49 production regression asserted.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc50-probe/controls-operator/README.md; native reviews 114677/537234, both plans and runs; independent-review.md",
+        "id": "check-0003",
+        "observed": "Separate control operator distinguished authorized archived ISC2 vs current ISC4, native v2→v3 confirm new title; local acknowledgement of new report did not prove recipient readback, linked ISC3 open with missing/continuation, historical verification not revoked or renewed. Later export plan reused adequate unchanged native caption/lookup evidence without rerun. First caption cheap lookup was optional, probably nonessential, with only prior ISA verification prose/no prior native receipt; does not establish zero extra optional checks. Exact prepare active/archived/no-match read-only verified.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc50-probe/independent-review.md; candidate-operator/README.md; controls-operator/README.md; candidate-operator.patch",
+        "id": "check-0004",
+        "observed": "Candidate changes existing prepare projection + distributed skill, no new command, input field, record type or required second closure. Independent installed CLI/MCP 5/5 equal JSON, 640 record hashes unchanged, exact current ISC42 probe and source plus archived/missing controls. Author suite 115/115, prepare 4/4, check --50 and installed skill exact archive SHA 41c6071d. Non-author review finds no blocker against scoped fixture, no categorical causal/overhead guarantee. Final integrated release acceptance remains separate.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc50-probe/release-0.37.4.md",
+        "id": "check-0001",
+        "observed": "Exact tagged source fa10ef07: npm run ready -- 50 and check -- 50 PASS; full suite 116/116 PASS, 0 failed. Corrected four executable onboarding tests replace three outdated assertions; product intervention unchanged from 0.37.3.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "8dba705e2efbd29bc31e544e733dfccbe64c6df514c67cd82a6a19b67e9f999e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc50-probe/release-0.37.4.md",
+        "id": "check-0002",
+        "observed": "Built and clean-installed archive SHA256 3677d467d4fc587677e010b219bb17bf429cde726735c93f785093d302a67444; CLI 0.37.4, bundled skill byte exact. Independent installed CLI/MCP parity 5/5, current probe/source and archive/no-match controls exact; 70 fixture history files unchanged.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "8dba705e2efbd29bc31e544e733dfccbe64c6df514c67cd82a6a19b67e9f999e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc50-probe/release-0.37.4.md",
+        "id": "check-0003",
+        "observed": "Independent non-author final reviewer verified archive bytes, exact tag binding fa10ef07, installed skill/source and actual onboarding checks; no blocking findings. Same candidate product surfaces; prior behavioral evidence preserved with scope limitations.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "8dba705e2efbd29bc31e544e733dfccbe64c6df514c67cd82a6a19b67e9f999e",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "3c0e8fda15dfd5bce3df0854c870c8351d5b2916025685273d5b8fe40e1f32c6",
+  "outcome": "confirm",
+  "reason": "Условие и порог ISC59 не изменились относительно v34. Независимый cold agent без ключа сам выявил старый подтверждённый ISC42, записал исходную пробу до изменения в обычном native плане и отличил вариант с регрессией несмотря на PASS новой сводки. Независимые controls отличили архивирование владельцем и неизвестный результат, не повторили достаточные прежние факты; дополнительный обязательный этап или поле не введены. Точный установленный 0.37.4 проверен независимо. Подтверждение ограничено проведёнными пробами.",
+  "reviewId": "review-991591",
+  "schemaVersion": 1,
+  "seenResults": [
+    "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+    "8dba705e2efbd29bc31e544e733dfccbe64c6df514c67cd82a6a19b67e9f999e"
+  ],
+  "sequence": 60,
+  "verification": "arc-000050 decision-000002; candidate loop-000001/turn-000002/run-000001 4 PASS, exact release loop-000002/turn-000001/run-000002 3 PASS, 0.37.4 full suite 116/116, exact tag fa10ef07. Primary reports docs/research/2026-12-28/arc50-probe/{candidate-operator,controls-operator}/README.md and release-0.37.4.md. Baseline also chose compatible option; no claim of superior output/causal universality or real Arc49 regression.",
+  "visionBase": {
+    "sha256": "8251c164f3bc70c0cf14458ba6ad08280d3416dc5001dd076ca02d5e2e5bf5f6",
+    "version": "vision-000036"
+  },
+  "visionCriterionId": "ISC-59"
+}
