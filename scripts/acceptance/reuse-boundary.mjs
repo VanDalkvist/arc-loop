@@ -77,8 +77,11 @@ if (import.meta.main) {
     const added = spawnSync(process.execPath, [cli, "skills", "add", "--no-global", "--json"], { cwd: root, encoding: "utf8", timeout: 60_000 });
     assert.equal(added.status, 0, added.stdout + added.stderr);
     const skill = read(join(root, ".agents", "skills", "arc-loop", "SKILL.md"));
-    assert.match(skill, /Prefer a ready capability before building one/);
-    assert.match(skill, /installation, a card or a recommendation is not application/);
+    assert.match(skill, /Use what is already available before adding anything/);
+    assert.match(skill, /If they answer it, use them and stop without installing or adding anything/);
+    assert.match(skill, /Not installing is a valid outcome; never install to make a check or criterion pass or only to test it/);
+    assert.match(skill, /installation, availability or a card is not application/);
+    assert.doesNotMatch(skill, /install it with the standard mechanism for that project only within your authority/);
     report.cases.skill = { installed: true, guidance: true, sha256: sha(join(root, ".agents", "skills", "arc-loop", "SKILL.md")) };
     save();
   }

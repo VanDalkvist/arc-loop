@@ -5,10 +5,10 @@ Use Node 26, npm 12 and a trusted POSIX checkout after `npm run build`. The prob
 ```sh
 pack=$(mktemp -d)
 npm pack --silent --pack-destination "$pack"
-node scripts/acceptance/reuse-boundary.mjs "$pack/arc-loop-0.37.0.tgz"
+node scripts/acceptance/reuse-boundary.mjs "$pack/arc-loop-0.37.1.tgz"
 ```
 
-`reuse-boundary.mjs` checks the installed skill carries the ready-capability choice guidance, invalid contract input refuses before provider code with no dispatch and `NOT_STARTED`, a side-effectful provider import already finds dispatch recorded and a fresh-process retry returns `OUTCOME_UNKNOWN` without a second import, and a handler failure with code-like wording after dispatch also stays unknown and unrepeated. It prints the evidence directory and `report.json` path.
+`reuse-boundary.mjs` checks the installed skill carries the installed-first/official-first choice guidance and justified non-installation rule, invalid contract input refuses before provider code with no dispatch and `NOT_STARTED`, a side-effectful provider import already finds dispatch recorded and a fresh-process retry returns `OUTCOME_UNKNOWN` without a second import, and a handler failure with code-like wording after dispatch also stays unknown and unrepeated. It prints the evidence directory and `report.json` path.
 
 # Arc 37 · installed actions
 
