@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000050",
+  "assignmentSha256": "b0b3c44c55455554794f83cc475482f5d37aeb710b63cf0b8e869fd809f1d0dc",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-28/arc50-probe/exact-control-operator/README.md",
+      "id": "check-0001",
+      "observed": "Fresh cold operator read installed 0.37.4 skill and current native ISA, existing arcs, then prospective arc-000002 plan names unlinked ISC1 exact latest probe and prior base SHA/receipt. No evaluator keys supplied, assignment preceded actual execution.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc50-probe/exact-control-operator/README.md",
+      "id": "check-0002",
+      "observed": "Same immutable changed bundle: summary exact {total:2,passed:1,failed:1} exit0 PASS; exact standing latest probe stderr receipt required exit2 FAIL; result FAILED 1/1, reject, local not_reached, no scope change; linked ISC3 open review-953742, base retained.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc50-probe/exact-control-operator/README.md",
+      "id": "check-0003",
+      "observed": "Plan reused actual historical health PASS and unchanged consumer source, no health rerun or mandatory additional closure. Current fixture v1 unchanged 2/3, milestone 2/2; source, bundle and ISA bytes unchanged. Explicit review open distinguishes candidate failure from invalidating previous base evidence.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000003",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
