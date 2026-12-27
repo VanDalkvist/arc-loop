@@ -318,23 +318,34 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
   }
 
   // ---- Run sample projection ---------------------------------------------
-  const assignmentPattern = /^\.arc-loop\/arcs\/(arc-[0-9]{6})\/loops\/(loop-[0-9]{6})\/turns\/(turn-[0-9]{6})\/runs\/(run-[0-9]{6})\/assignment\.json$/u;
+  const runFilePattern = /^\.arc-loop\/arcs\/(arc-[0-9]{6})\/loops\/(loop-[0-9]{6})\/turns\/(turn-[0-9]{6})\/runs\/(run-[0-9]{6})\/(?:assignment|observations|result)\.json$/u;
   const assessmentPattern = /^\.arc-loop\/arcs\/(arc-[0-9]{6})\/assessments\/(decision-[0-9]{6})\/arcAssessment\.json$/u;
 
   function runSample(arcSelection?: readonly string[]) {
     const selected = arcSelection === undefined ? undefined : new Set(arcSelection);
-    const discovered = source.list(".arc-loop/arcs").flatMap(path => {
-      const match = assignmentPattern.exec(path);
-      return match ? [{ path, arcId: match[1]!, loopId: match[2]!, turnId: match[3]!, runId: match[4]! }] : [];
-    }).filter(item => !selected || selected.has(item.arcId))
+    const discoveredKeys = new Map<string, { arcId: string; loopId: string; turnId: string; runId: string }>();
+    const arcFiles = source.list(".arc-loop/arcs");
+    for (const path of arcFiles) {
+      const match = runFilePattern.exec(path);
+      if (!match) continue;
+      const key = { arcId: match[1]!, loopId: match[2]!, turnId: match[3]!, runId: match[4]! };
+      discoveredKeys.set(runAddress(key), key);
+    }
+    const discovered = [...discoveredKeys.values()].filter(item => !selected || selected.has(item.arcId))
       .sort((a, b) => runAddress(a).localeCompare(runAddress(b)));
     const issues: Issue[] = [];
-    const foundArcs = new Set(source.list(".arc-loop/arcs")
+    const foundArcs = new Set(arcFiles
       .map(path => /^\.arc-loop\/arcs\/(arc-[0-9]{6})\//u.exec(path)?.[1])
       .filter((value): value is string => value !== undefined));
     const missingArcs = arcSelection?.filter(id => !foundArcs.has(id)) ?? [];
     for (const id of missingArcs)
       issues.push({ code: "MISSING_ARC", path: ".arc-loop/arcs/" + id, message: "Selected arc is absent in this snapshot." });
+    for (const id of uniqueSorted(discovered.map(item => item.arcId))) {
+      const path = ".arc-loop/arcs/" + id + "/arc.json";
+      try { if (!store.optional(["arcs", id], "arc"))
+        issues.push({ code: "MISSING_ARC_RECORD", path, message: "The arc directory exists but its arc.json is missing." }); }
+      catch (error) { issues.push(issueOf(error, path)); }
+    }
 
     const rows: RunRow[] = [];
     for (const item of discovered) {
@@ -344,8 +355,14 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
       const planPath = sourcePath(tparts, "plan"), assignmentPath = sourcePath(parts, "assignment");
       const observationsPath = sourcePath(parts, "observations"), resultPath = sourcePath(parts, "result");
       let plan: Plan | undefined, assignment: Assignment | undefined, observations: Observations | undefined, result: Result | undefined;
-      try { plan = store.read(tparts, "plan"); } catch (error) { runIssues.push(issueOf(error, planPath, address)); }
-      try { assignment = store.read(parts, "assignment"); } catch (error) { runIssues.push(issueOf(error, assignmentPath, address)); }
+      const planRead = readOptional(() => store.read(tparts, "plan"));
+      if (planRead.error) runIssues.push(issueOf(planRead.error, planPath, address));
+      else if (!planRead.present) runIssues.push({ code: "MISSING_PLAN", path: planPath, run: address, message: "Plan record is missing." });
+      else plan = planRead.value;
+      const assignmentRead = readOptional(() => store.read(parts, "assignment"));
+      if (assignmentRead.error) runIssues.push(issueOf(assignmentRead.error, assignmentPath, address));
+      else if (!assignmentRead.present) runIssues.push({ code: "MISSING_ASSIGNMENT", path: assignmentPath, run: address, message: "Assignment record is missing." });
+      else assignment = assignmentRead.value;
       const obsCheck = readOptional(() => store.read(parts, "observations"));
       const hasObservations = obsCheck.present;
       if (obsCheck.error) runIssues.push(issueOf(obsCheck.error, observationsPath, address));
@@ -682,9 +699,12 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
     const onlyAfterCriteria = [...ap.criteria].filter(item => !bp.criteria.has(item)).sort();
     const beforeContracts = uniqueSorted([...bp.contracts.values()]);
     const afterContracts = uniqueSorted([...ap.contracts.values()]);
+    const contractChangedParts: string[] = [];
+    if (onlyBeforeCriteria.length || onlyAfterCriteria.length) contractChangedParts.push("criteria");
+    if (bytes(beforeContracts) !== bytes(afterContracts)) contractChangedParts.push("measurementContracts");
     const contract = {
-      equal: onlyBeforeCriteria.length === 0 && onlyAfterCriteria.length === 0 &&
-        bytes(beforeContracts) === bytes(afterContracts),
+      equal: contractChangedParts.length === 0,
+      changedParts: contractChangedParts,
       criteria: {
         before: bp.criteria.size, after: ap.criteria.size,
         onlyBefore: onlyBeforeCriteria.length, onlyAfter: onlyAfterCriteria.length,

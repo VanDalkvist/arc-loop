@@ -349,6 +349,17 @@ test("fixture: snapshot reading, dedupe, ordering and explicit integrity failure
   chmodSync(resultFile, 0o400);
   assert.deepEqual(contents(), beforeContents, "restoring the saved result restores the original file contents");
 
+  // A missing assignment is still discovered from its run files and flagged explicitly.
+  const run2 = join(f.root, ".arc-loop", "arcs", f.arcId, "loops", f.loopId, "turns", f.turnId, "runs", "run-000002");
+  const assignment2 = readFileSync(join(run2, "assignment.json"));
+  unlinkSync(join(run2, "assignment.json"));
+  const noAssignment = createHistory(f.root).runs();
+  assert.equal(noAssignment.counts.runs, 2);
+  assert.ok(noAssignment.integrity.issues.some(issue => issue.code === "MISSING_ASSIGNMENT" && issue.run === "arc-000001/loop-000001/turn-000001/run-000002"));
+  assert.equal(noAssignment.runs.find(row => row.address.endsWith("/run-000002"))!.state, "INCONSISTENT");
+  writeFileSync(join(run2, "assignment.json"), assignment2);
+  assert.deepEqual(contents(), beforeContents, "restoring the missing assignment restores the original file contents");
+
   // Unknown revision and malformed selections are explicit stable failures.
   assert.throws(() => createHistory(f.root, { revision: "no-such-revision" }), /UNKNOWN_REVISION/u);
   assert.throws(() => history.runs({ arcs: "arc-1" }), /INVALID_ARC_ID/u);
