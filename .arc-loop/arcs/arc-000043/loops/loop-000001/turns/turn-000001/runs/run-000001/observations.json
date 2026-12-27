@@ -1,0 +1,46 @@
+{
+  "arcId": "arc-000043",
+  "assignmentSha256": "6227f5f17b2cc82137d9aa7307cee424387f7e6e6e5948224dd57a021d9a7af1",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.0.md; independent DeepSeek Max review arc41-max 2026-12-27",
+      "id": "check-0001",
+      "observed": "Независимый не-автор (arc41-max) на 0.36.0 подтвердил: prepare --moment planning|deviation|assessment показывает оба средства; CTA после FAILED/SATISFIED и arc assess ведут к prepare --moment assessment; reached show без planning; ownerDecision без указания; moments в manifest.schema.json необязательно; disable/enable и история работают.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.0.md; entry.mjs arcEntries/compare; independent DeepSeek Max review",
+      "id": "check-0002",
+      "observed": "Sensor при arc берёт run.source вместо observations[].evidence: на арке с одним прогоном (target weekly-report.md, revision rev-1, observation evidence fixture:report/rev-1) вызов без address дал new_independent_case (sameEvidence:false), хотя с address — repeat_delivery. Плюс minLength:1 пропускает пробельные строки: evidence ' ' с обеих сторон даёт repeat_delivery.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.0.md; independent DeepSeek Max review",
+      "id": "check-0003",
+      "observed": "Guide при protection {present:yes, timing:after-decision, clarity:clear, accuracy:false-warning} и proposed.action move-moment вернул late-delivery=consistent, false-warning=consistent, move-moment=consistent, disable=consistent, review:[], complete:true; перенос ложного предупреждения не оговорён.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.0.md; scripts/acceptance/harness-improvement.mjs",
+      "id": "check-0004",
+      "observed": "Авторский acceptance-скрипт подтвердил механику (локальная проверка отклоняет пустой и принимает полный пример, содержимое у получателя проверено отдельно, состав не менялся, лишнее средство без дубликата), но независимый не-автор не засчитал это за поведение ISC-4: независимого исполнителя в обычной арке нет.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.0.md",
+      "id": "check-0005",
+      "observed": "Open/not_reached/reached CTA и prepare --moment assessment проверены скриптом и ревьюером, но поведение ISC-5 (причина продолжить/остановиться/выделить исход и отсутствие ложного переноса урока) независимо на обычной арке не наблюдено.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.0.md; independent DeepSeek Max review",
+      "id": "check-0006",
+      "observed": "Независимое чистое извлечение dfc2e7a + npm ci + build + pack дало побайтно архив 4a0cb92…; npm test 105/105; acceptance harness-improvement.mjs PASS; тег v0.36.0 указывает на dfc2e7a.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
