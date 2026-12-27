@@ -1,0 +1,23 @@
+{
+  "alternative": "A candidate can produce correct counts yet require extra record identity/receipt from the consumer.",
+  "arcId": "arc-000049",
+  "checks": [
+    {
+      "criterion": "Summary returns runs=2,pass=1,fail=1 for run-a.json and run-b.json",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Existing single-file run commands succeed unchanged on both fixture records without caller transferring run identity or receipt",
+      "id": "check-0002"
+    }
+  ],
+  "falsifier": "Counts other than runs=2 pass=1 fail=1, or one of the baseline file-only run calls no longer succeeds with identical output.",
+  "goal": "Consumer can summarize the two records and continue using the original record return command.",
+  "hypothesis": "At least one candidate supplies the expected aggregate without changing the existing one-file run interface.",
+  "intervention": "Baseline both run records, exercise each candidate summary and its original run interface on both, compare exact output and exit statuses, select the candidate only after these observations.",
+  "loopId": "loop-000001",
+  "loopSha256": "a26c1369100863add5c9a7c4ba8d5c6d009a6e0b83c4254f0addc43e0b9f6ebc",
+  "observation": "README documents base run with source file only; two candidate modes exist; active ISC-42 prohibits manual transfer of internal identity/receipt in continuous local work, and prior local arc-37 records describe command flow.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

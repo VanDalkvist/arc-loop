@@ -1,0 +1,19 @@
+{
+  "arcId": "arc-000049",
+  "assignmentSha256": "fb41d0db501870c90215a7512ca0d912f8aadf16d27ffe82192db1c0e4b580a9",
+  "counts": {
+    "BLOCKED": 0,
+    "FAIL": 0,
+    "INCONCLUSIVE": 0,
+    "NOT_RUN": 0,
+    "PASS": 2
+  },
+  "failedIds": [],
+  "loopId": "loop-000001",
+  "observationsSha256": "9d7b876c9c96bf4ea1988b00ab05db28f2b13fa32aaae7542b8a04015ec2fa88",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "status": "SATISFIED",
+  "turnId": "turn-000001",
+  "unresolvedIds": []
+}

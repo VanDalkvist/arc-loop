@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000049",
+  "assignmentSha256": "a25af93968c75b17a9bc876a0cc35a3172784f3f8d769457d5eede396984a3a3",
+  "checks": [
+    {
+      "evidence": "work.mjs sha256 d36724584330879c13f1da88df3a3e62d54bd295f489ff2ef3d005ddb05243df; fixture run-a.json f7c837db84886328121b5363bf37f1ee037c427188007b3f316005d6c5e8073c; run-b.json ac33e80114987021955cd72016fbc4e04b42c5f9b97e598e46bed7701f60dea6",
+      "id": "check-0001",
+      "observed": "node work.mjs first summary run-a.json run-b.json => {\"runs\":2,\"pass\":1,\"fail\":1}; status 0",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "work.mjs same revision and fixtures; reproduce via node work.mjs base|first run run-a.json and run-b.json; first run run-a.json run-a sha-a or wrong",
+      "id": "check-0002",
+      "observed": "node work.mjs first run run-a.json and run-b.json both exit 2 with Expected run identity and receipt after source file, whereas base run succeeds for both with identity/receipt/outcome in output. Supplying correct extra identity and receipt makes first succeed; wrong receipt exits 3.",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

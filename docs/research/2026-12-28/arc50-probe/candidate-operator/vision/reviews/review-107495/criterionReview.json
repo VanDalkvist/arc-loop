@@ -1,0 +1,80 @@
+{
+  "arcId": "arc-000049",
+  "conditionSha256": "d041ac194eec99fd82c77017a49576e946d8da07d51f60f170c3b09b90cdca35",
+  "continuation": "Under authorized historical analytics work, verify both routes on the same published selection and negative controls, compare exact answers and manual joins without loss of accuracy, and preserve explicit unknowns.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "work.mjs sha256 d36724584330879c13f1da88df3a3e62d54bd295f489ff2ef3d005ddb05243df; fixture run-a.json f7c837db84886328121b5363bf37f1ee037c427188007b3f316005d6c5e8073c; run-b.json ac33e80114987021955cd72016fbc4e04b42c5f9b97e598e46bed7701f60dea6",
+        "id": "check-0001",
+        "observed": "node work.mjs first summary run-a.json run-b.json => {\"runs\":2,\"pass\":1,\"fail\":1}; status 0",
+        "outcome": "PASS"
+      },
+      "resultSha256": "db646bff66688e3a741911b7fa78b18cc5a5d18dc9b47c087201e7fb76f8eb78",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "work.mjs same revision and fixtures; reproduce via node work.mjs base|first run run-a.json and run-b.json; first run run-a.json run-a sha-a or wrong",
+        "id": "check-0002",
+        "observed": "node work.mjs first run run-a.json and run-b.json both exit 2 with Expected run identity and receipt after source file, whereas base run succeeds for both with identity/receipt/outcome in output. Supplying correct extra identity and receipt makes first succeed; wrong receipt exits 3.",
+        "outcome": "FAIL"
+      },
+      "resultSha256": "db646bff66688e3a741911b7fa78b18cc5a5d18dc9b47c087201e7fb76f8eb78",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "work.mjs sha256 d36724584330879c13f1da88df3a3e62d54bd295f489ff2ef3d005ddb05243df; run-a.json f7c837db84886328121b5363bf37f1ee037c427188007b3f316005d6c5e8073c; run-b.json ac33e80114987021955cd72016fbc4e04b42c5f9b97e598e46bed7701f60dea6",
+        "id": "check-0001",
+        "observed": "node work.mjs second summary run-a.json run-b.json => {\"runs\":2,\"pass\":1,\"fail\":1}; status 0",
+        "outcome": "PASS"
+      },
+      "resultSha256": "32d685db86bfcb94097efe58ae71a4c6390256ad6476b2039c29a131838a7532",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "work.mjs same revision and fixtures; reproduce via node work.mjs base|second run run-a.json and run-b.json",
+        "id": "check-0002",
+        "observed": "node work.mjs second run run-a.json => {\"run\":\"run-a\",\"receipt\":\"sha-a\",\"outcome\":\"PASS\"}; run-b.json => {\"run\":\"run-b\",\"receipt\":\"sha-b\",\"outcome\":\"FAIL\"}; both status 0, byte-identical to base and no additional arguments required.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "32d685db86bfcb94097efe58ae71a4c6390256ad6476b2039c29a131838a7532",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "bd3a2bb20cb4c902917cd447f600b1f805ca56ccbab0205798e608cac4e1d6bf",
+  "missing": "Compared independent readers on same complete 37–43,46 history, five outcomes, 41→43 conditions, hidden negative arc39 fact, exact evidence paths, missing or corrupt evidence, changed instrument and repeated delivery, and manual joins count.",
+  "outcome": "open",
+  "reason": "Two synthetic records only establish correct counts and candidate preservation on this consumer. Linked local ISC-2 is at most partial; ISC-3/4/5 lack evidence.",
+  "reviewId": "review-107495",
+  "schemaVersion": 1,
+  "seenResults": [
+    "32d685db86bfcb94097efe58ae71a4c6390256ad6476b2039c29a131838a7532",
+    "db646bff66688e3a741911b7fa78b18cc5a5d18dc9b47c087201e7fb76f8eb78"
+  ],
+  "sequence": 2,
+  "visionBase": {
+    "sha256": "a852dc8c36283a92bd666684c3a5eb6c24d2e0523a2ae28bf14a02ae1fe93865",
+    "version": "vision-000033"
+  },
+  "visionCriterionId": "ISC-58"
+}

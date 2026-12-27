@@ -1,0 +1,23 @@
+{
+  "arcId": "arc-000049",
+  "checks": [
+    {
+      "criterion": "Summary returns runs=2,pass=1,fail=1 for run-a.json and run-b.json",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Existing single-file run commands succeed unchanged on both fixture records without caller transferring run identity or receipt",
+      "id": "check-0002"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "578f6a7b265b3ab0e1baa14e1278da9da960a0af260cf87a5c4306b6ba2bae21"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "7943ca7b86bc4511831b006d25359a2ffea4b0d0a807d58e45db92f9478a52ad",
+  "revision": "d36724584330879c13f1da88df3a3e62d54bd295f489ff2ef3d005ddb05243df",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "target": "work.mjs:second",
+  "turnId": "turn-000001"
+}

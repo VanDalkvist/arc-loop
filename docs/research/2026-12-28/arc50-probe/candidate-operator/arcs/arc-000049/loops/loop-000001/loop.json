@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000049",
+  "arcSha256": "aaa5533653beb3ea41129dd777e77d5fbf64b4b1e22123e6063b5eb867f2a1ff",
+  "loopId": "loop-000001",
+  "question": "Which candidate supplies the run summary while preserving the existing run reader interface?",
+  "schemaVersion": 2
+}
