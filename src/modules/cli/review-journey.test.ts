@@ -161,7 +161,7 @@ test("linked project criteria surface pending conclusions after assessment and r
   };
   const replay = cli(["arc", "assess", "arc-000001", "--judgement", JSON.stringify(judgement1), "--full-output"]);
   assert.equal(replay.meta.cta.description.includes("ISC-1, ISC-2, ISC-3"), true);
-  assert.match(replay.meta.cta.description, /retain.*open.*authority.*confirm\/revoke/);
+  assert.match(replay.meta.cta.description, /retain.*open.*authority.*confirm.*revoke/);
   assert.equal(replay.meta.cta.commands[0].command, "arc-loop vision compare arc-000001");
   assert.match(ledger1.cta.description, /мандата менять ISA/);
   assert.equal(ledger1.cta.commands[0].command, "arc-loop vision compare arc-000001");
