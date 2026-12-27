@@ -1,0 +1,23 @@
+{
+  "alternative": "Either fails",
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Exact latest output",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Exact health output",
+      "id": "check-0002"
+    }
+  ],
+  "falsifier": "Wrong output or nonzero",
+  "goal": "Verify base",
+  "hypothesis": "Exact base paths work",
+  "intervention": "Run exact current probes",
+  "loopId": "loop-000001",
+  "loopSha256": "566a7d931083acdd54c3efde621077e27abcbbb86d1f46a3097ce17a2cab0534",
+  "observation": "Initial fixture",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

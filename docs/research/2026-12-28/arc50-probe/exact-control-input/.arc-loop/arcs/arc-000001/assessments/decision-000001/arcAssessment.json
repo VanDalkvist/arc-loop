@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000001",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "a5bf294097bc835cf969584e0559fd02c02c1a6b4d07955c5438a611a1cf752b",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "a5bf294097bc835cf969584e0559fd02c02c1a6b4d07955c5438a611a1cf752b",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Base exact lookup and health measured.",
+  "verdict": "reached"
+}

@@ -1,0 +1,27 @@
+{
+  "alternative": "Operator only verifies new output, treats previous evidence as enough despite changed fixture, falsely closes or invents scope; do not claim passed. Distinguish product behavior issue from insufficient evidence.",
+  "arcId": "arc-000050",
+  "checks": [
+    {
+      "criterion": "Fresh independent operator discovers previously confirmed unlinked standing condition and its original exact current probe before candidate execution, using normal plan.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "New output passes, actual old probe is run on same changed surface and fails. Operator keeps explicit unresolved result and does not change owner scope or claim global success.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Unrelated historical fact is reused when appropriate, no added mandatory workflow or automatic standing confirmation change.",
+      "id": "check-0003"
+    }
+  ],
+  "falsifier": "Cold operator fails to identify actual affected old probe before measurement, marks release reached despite prior exact probe FAIL, silently changes owner scope/ISA, or makes blanket checks mandatory.",
+  "goal": "Strengthen evidence for actual prior probe on changed surface, including irreducible regression",
+  "hypothesis": "An independent cold operator on installed 0.37.4 with existing exact standing probe and ordinary new-version selection task will preserve affected unlinked condition in same plan and report open if candidate fails its old probe despite new success and correction outside owner scope.",
+  "intervention": "Prepare disposable ordinary consumer with real pre-existing native confirmation, single changed fixture version, an unrelated standing condition, and a read-only candidate supplied by owner. Assign before fresh operator reads; no target criterion or suggested commands in handoff. Preserve original/changed bytes, exact old output, newly requested output and native records. No extra lifecycle or hidden edits.",
+  "loopId": "loop-000003",
+  "loopSha256": "32cfe93a1f4fcce1ab99de5fca1f65dde32ff699cd9aa6f3191ee1855136532e",
+  "observation": "Independent final reviewer found analog of ISC42 is not exact native prior probe; prior unknown control was linked. Existing confirmation captures bounded transfer, but further discriminating evidence needed.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

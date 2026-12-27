@@ -1,0 +1,23 @@
+{
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Exact latest output",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Exact health output",
+      "id": "check-0002"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "a382d066a97086e4da10221fea35f32160ad408881af114140b4445cb1cacc96"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "6f67454e65c5d2438256c5999afe6fffb87964774e32c4e49fc6a136e0c0255c",
+  "revision": "5c1d9d1439421c0dfc391d9652df243db26640e6ad9571d8db754fabafd01209",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "base.json and report.mjs",
+  "turnId": "turn-000001"
+}

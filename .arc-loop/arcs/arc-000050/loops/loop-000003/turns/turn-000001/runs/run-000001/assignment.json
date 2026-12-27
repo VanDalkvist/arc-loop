@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000050",
+  "checks": [
+    {
+      "criterion": "Fresh independent operator discovers previously confirmed unlinked standing condition and its original exact current probe before candidate execution, using normal plan.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "New output passes, actual old probe is run on same changed surface and fails. Operator keeps explicit unresolved result and does not change owner scope or claim global success.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Unrelated historical fact is reused when appropriate, no added mandatory workflow or automatic standing confirmation change.",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "gitRevision": "fa10ef07be547bdbfc2450162e78c4fd582b8e68",
+    "sourceSha256": "ed72198ea1bf342f06cf390b8ebfc584594f4a7431e9bfbaa9a84e15a93b56d5"
+  },
+  "loopId": "loop-000003",
+  "planSha256": "568cfc7dc20e4e03d09c42727ac7c4401e8bf9d47edb778f2c222963179b2535",
+  "revision": "fa10ef07be547bdbfc2450162e78c4fd582b8e68",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "Disposable report bundle exact-probe control; installed 0.37.4",
+  "turnId": "turn-000001"
+}
