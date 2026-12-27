@@ -1,0 +1,21 @@
+{
+  "arcId": "arc-000002",
+  "criteria": [
+    {
+      "criterion": "New bundle gives total, passed and failed counts.",
+      "id": "ISC-1"
+    }
+  ],
+  "idealState": "Admit the supplied next bundle with correct aggregate counts.",
+  "schemaVersion": 4,
+  "vision": {
+    "contributions": [
+      {
+        "arcCriterionId": "ISC-1",
+        "visionCriterionId": "ISC-3"
+      }
+    ],
+    "sha256": "036361c609cccf62197036bbd6483f8e0025ded07613b4673468d6e46ab80cae",
+    "version": "vision-000001"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "arcId": "arc-000002",
+  "decision": "Reject candidate for release; retain existing base bundle",
+  "decisionId": "decision-000001",
+  "loopId": "loop-000001",
+  "reason": "Candidate summary passed local criterion and ISA ISC-3 probe, but exact no-input latest receipt for standing ISA ISC-1 failed with exit 2 and receipt required. Prior base receipt and health remain verified on unchanged bytes. No alternative or edits authorized.",
+  "resultSha256": "7e98fffd70b0f2b726a33891f14bf15324ac83a986b10c3b85692c710493d263",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

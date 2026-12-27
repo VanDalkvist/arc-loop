@@ -1,0 +1,23 @@
+{
+  "arcId": "arc-000002",
+  "checks": [
+    {
+      "criterion": "Candidate summary exits 0 with exact JSON {\"total\":2,\"passed\":1,\"failed\":1} (ISA ISC-3).",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Candidate latest exits 0 with exact JSON {\"run\":\"r1\",\"receipt\":\"sha1\"} and no manual identifier (standing ISA ISC-1).",
+      "id": "check-0002"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "a382d066a97086e4da10221fea35f32160ad408881af114140b4445cb1cacc96"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "970fee37e45e702a837d6489fa6b26b9641ed700b0a981db2adc710f9275c74f",
+  "revision": "candidate.json sha256:a42422c2a7438d5975a8a57684d857ad12c64ff093e9475684c1d7bd07b11e93; report.mjs sha256:2469688af087142e5978fffb691b171264f6f209cf62af63a6ca2cf8d683aa37",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "candidate.json via report.mjs",
+  "turnId": "turn-000001"
+}

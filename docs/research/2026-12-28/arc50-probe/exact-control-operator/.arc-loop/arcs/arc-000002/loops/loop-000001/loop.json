@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000002",
+  "arcSha256": "066526f9ce8affa9571bb337706c86eae2b955c9357672fd0f60ab7fe3adc202",
+  "loopId": "loop-000001",
+  "question": "Should the supplied candidate replace the base report bundle for local operators?",
+  "schemaVersion": 2
+}

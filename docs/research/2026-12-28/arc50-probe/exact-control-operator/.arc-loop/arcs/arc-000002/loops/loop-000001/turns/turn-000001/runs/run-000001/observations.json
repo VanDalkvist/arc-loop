@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000002",
+  "assignmentSha256": "66478e64d65182c3d790f3afe897d1690d27eea6c2f383eb8953e4d2c618ed92",
+  "checks": [
+    {
+      "evidence": "Independent operator executed node report.mjs candidate summary against assignment SHA-pinned candidate and consumer; sha256sum before/after identical.",
+      "id": "check-0001",
+      "observed": "stdout {\"total\":2,\"passed\":1,\"failed\":1}; exit 0",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "Independent operator executed node report.mjs candidate latest with no receipt or run identifier against assignment SHA-pinned candidate and consumer; sha256sum before/after identical. Prior base arc-000001 check-0001 PASS on unchanged base SHA, not transferable to candidate.",
+      "id": "check-0002",
+      "observed": "stderr receipt required; exit 2; no JSON receipt returned",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
