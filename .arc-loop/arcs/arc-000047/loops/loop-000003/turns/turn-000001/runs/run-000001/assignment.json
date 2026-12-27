@@ -1,0 +1,29 @@
+{
+  "arcId": "arc-000047",
+  "checks": [
+    {
+      "criterion": "Зависимость кода от текста устранена на реальном пути: failure/refusal/fail требуют явный стабильный code, fail/refusal без него отвергаются, failureCode читает только code/Errno; ни один production-вызов не передаёт сообщение вместо code; смена формулировки не меняет code, cause сохранён.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Сопоставимый тест старого (f51ae03/0.37.1) и нового (0.37.2) пути: старый defaultPrefix меняет код при правке текста; новый без явного code не подменяет его текстом, с явным code стабилен; реальный путь CLI/prepare/actions проверен; dispatch/import/retry и успешный путь без регрессии.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Поставка 0.37.2: SemVer/документация согласованы; check, полный test, build, pack, reuse-boundary и effect-recovery проходят (прежние timeouts объяснены и не скрыты); новые записи сохранены, старые факты/назначения/обещание/ISA/ссылки не переписаны.",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "gitRevision": "842948b50fde3e8376c1bf97b9835bb6ba64d47f",
+    "sourceSha256": "46b725b3c196d7a2c404f9e24094e1d38bfedffff59d3e67744fe825969c2c42"
+  },
+  "loopId": "loop-000003",
+  "planSha256": "542586e4caa6e6515fb3ce094fa68c666d2d0e5f1a9a4f57ad725f1bf10340ab",
+  "revision": "180919a",
+  "runId": "run-000001",
+  "sample": "author-observations",
+  "schemaVersion": 2,
+  "target": "author observations: 0.37.2 candidate 180919a (merged ee403fd, tag v0.37.2; main 842948b), archive arc-loop-0.37.2.tgz sha256 9fe218185cbc56b98fcb46cee9038004103476ce692f5e89840cb61a68895fca, evidence commit 2b1f05e",
+  "turnId": "turn-000001"
+}

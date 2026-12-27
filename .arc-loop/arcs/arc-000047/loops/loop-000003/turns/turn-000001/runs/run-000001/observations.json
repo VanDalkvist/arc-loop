@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000047",
+  "assignmentSha256": "e393fab901c2e2ff13805a5e9a83afdd20368e18921fc335d94307da3f3fdadf",
+  "checks": [
+    {
+      "evidence": "src/modules/failure/index.ts; src/modules/failure/failure.test.ts; docs/research/2026-12-28/arc47-compare-0.37.2/compare-f51ae03-180919a.json",
+      "id": "check-0001",
+      "observed": "В 0.37.2 failure/refusal/fail требуют явный code ^[A-Z][A-Z0-9_]*$ и отвергают строку-сообщение как код; failureCode читает только code/Errno; все production-вызовы src/modules и src/composition обновлены, статических разборов текста для кода не осталось (0 строк в compare JSON); сообщение меняется без смены code; cause сохранён.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc47-compare-0.37.2/compare-f51ae03-180919a.json; docs/research/2026-12-28/arc47-compare-0.37.2/typed-boundary.mjs; docs/research/2026-12-28/arc47-verification-0.37.2/reuse-boundary.txt",
+      "id": "check-0002",
+      "observed": "Сопоставимый симметричный тест f51ae03/180919a: старый неявный путь даёт OUTCOME_UNKNOWN/INVALID_INPUT и через адаптер, новый отвергает неявный вызов TypeError explicit stable code (оба вызова), отвергает code с двоеточием, явный code стабилен, cause сохранён, failureCode не читает текст. Реальный путь CLI/prepare/actions покрыт npm test 114/114; dispatch/import/retry/успешный путь подтверждены review-probe 0.37.0 и reuse-boundary 0.37.2.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc47-verification-0.37.2/; docs/research/2026-12-28/arc47-official-first-refusal.md",
+      "id": "check-0003",
+      "observed": "0.37.2: check status 0, npm test 114/114 (91 с; прежние 2 таймаута 0.37.1 под нагрузкой ревью объяснены и не скрыты), build 0, pack sha256 9fe218185cbc56b98fcb46cee9038004103476ce692f5e89840cb61a68895fca, reuse-boundary 0, effect-recovery 0 (handlers 6, diagnostics 6), harness-improvement 0.37.2 0. Старые записи/назначения/обещание/ISA/ссылки сохранены; новый независимый адрес arc-000047/loop-000003/turn-000001/run-000002 выдан.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000003",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
