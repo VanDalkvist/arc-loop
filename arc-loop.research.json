@@ -31,6 +31,16 @@
         "path": "docs/research/2026-12-25/intent-controls/history.json"
       }
     ],
+    "arc-000049": [
+      {
+        "title": "Реализация 0.39.0: read-only проекция истории, проверенные факты и RAT",
+        "path": "docs/research/2026-12-28/arc49-history-projection.md"
+      },
+      {
+        "title": "Слепые вопросы RAT и отдельный ключ оценщика",
+        "path": "docs/research/2026-12-28/arc49-rat/questions.md"
+      }
+    ],
     "arc-000044": [
       {
         "title": "Реализация 0.38.0: происхождение ISC, поздние решения и указатель исследований",

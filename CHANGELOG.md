@@ -6,6 +6,10 @@
 
 Пока без изменений продукта.
 
+## [0.39.0](https://github.com/VanDalkvist/arc-loop/tree/v0.39.0)
+
+- Read-only группа `history`: `history vision` (дельта двух ISA с цепочкой review→assessment→Run→observation), `history runs` (выборка Run/проверок, пять исходов, отрицательные/неполные Run, планы, оценки, источники и явная целостность), `history compare` (Git-порядок публикации отдельно от неизвестного native handoff; различия контракта, среды и выборки без причинности/времени/качества) и `history case` (оценки, связанные ISC с недостающей пробой, отдельные слои доступности/договора/применения/результата/переноса). `--revision <commit>` читает неизменяемый Git-снимок без checkout; записи не меняются, измерения не вызываются. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.38.0...v0.39.0).
+
 ## [0.38.0](https://github.com/VanDalkvist/arc-loop/tree/v0.38.0)
 
 - `vision show --isc` восстанавливает первую редакцию, изменения, вклады и исходные версии арок с явными неизвестными; `vision show --decision` и `decisionsSincePin` дают адреса решений. `arc show` раскрывает применённые `lessonRefs` как `appliedLessons` и читает проектный указатель исследований `arc-loop.research.json` (файлы, решения с подтверждением или явным пробелом, уроки) без записи в `arc.json`. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.37.4...v0.38.0).

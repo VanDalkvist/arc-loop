@@ -41,7 +41,7 @@
 | `case` 40/46 на e39e47c | 40: одна оценка reached; 46: open→reached сохранены; linked criteria (40: 3 confirmed + 1 retained; 46: 6 retained); invocation not_recorded, application/transfer unknown |
 | negative controls (fixture) | отсутствующий observations при result → `MISSING_OBSERVATIONS` + INCONSISTENT; изменённый outcome → `RESULT_COUNTS_MISMATCH`, `RESULT_STATUS_MISMATCH`, `OBSERVATIONS_DIGEST_MISMATCH`; изменённый result → `ASSESSMENT_EVIDENCE_MISMATCH`; удалённый assignment → `MISSING_ASSIGNMENT`; пустая выборка → `insufficient`, `delta:null`; `UNKNOWN_REVISION`/`INVALID_ARC_ID`/`EMPTY_ARC_SELECTION`; чтение не изменило файлы и не вывело абсолютный путь |
 
-Это факты автора; независимая проверка и слепой RAT ещё не завершены на момент этого среза. CLI-адаптер проверен smoke-командой в изоляции; подключение в composition root, версия/dist/тег и финальный итог будут записаны следующими срезами после освобождения общего слота arc44-max.
+Это факты автора; независимая проверка и слепой RAT ещё не завершены на момент этого среза. CLI-адаптер подключён в composition root после освобождения слота arc44-max: полный `npm test` — **130/130**, `npm run check -- 49`, сборка `dist` и установка архива `arc-loop-0.39.0.tgz` sha256 `517e5fe83a86e22fa01c6260d58ad0d84f6c9f2b46b57a46a74d29b05396d4c5` (установленный бинарь 0.39.0, skill побайтно совпал, `history runs` 26/158 через установленный архив). CLI/MCP parity и read-only проверены в `history.test.ts`; версия 0.39.0, тег v0.39.0 и CHANGELOG — в этом же срезе.
 
 ## RAT и независимая проверка
 

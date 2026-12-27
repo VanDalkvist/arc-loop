@@ -1,6 +1,8 @@
 import test, { type TestContext } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
+import { createInterface } from "node:readline";
+import { once } from "node:events";
 import { chmodSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -13,6 +15,7 @@ import { bytes, digest, type ArcAssessment, type Plan } from "../records/index.t
 import type { Vision } from "../vision/index.ts";
 
 const repoRoot = fileURLToPath(new URL("../../../", import.meta.url));
+const cliEntry = fileURLToPath(new URL("../../composition/arc-loop.ts", import.meta.url));
 const hasRevision = (revision: string) =>
   spawnSync("git", ["-C", repoRoot, "cat-file", "-e", revision + "^{commit}"], { stdio: "ignore" }).status === 0;
 
@@ -378,3 +381,90 @@ test("fixture: a case without an ISA binding keeps layers and unknowns explicit"
   assert.equal(value.capabilityLayers.transfer!.status, "unknown");
   assert.equal(value.capabilityLayers.recipientResult!.verdict, "reached");
 });
+
+test("CLI and MCP history commands expose the same read-only projection on the same snapshot", { timeout: 60000 }, async (t) => {
+  const f = fixture(t);
+  const before = Object.fromEntries(readdirSync(join(f.root, ".arc-loop"), { recursive: true }).map(String).sort().flatMap(name => {
+    const file = join(f.root, ".arc-loop", name), stat = statSync(file);
+    return stat.isFile() ? [[name, [readFileSync(file).toString("base64"), stat.ino, stat.mtimeMs]]] : [];
+  }));
+  const shell = (args: string[]) => {
+    const result = spawnSync(process.execPath, [cliEntry, ...args, "--json"], { cwd: f.root, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    return JSON.parse(result.stdout);
+  };
+  const moduleHistory = createHistory(f.root);
+  const runs = shell(["history", "runs"]);
+  assert.deepEqual(runs, moduleHistory.runs());
+  assert.equal(runs.counts.runs, 2);
+  const compare = shell(["history", "compare", "--before", f.arcId, "--after", f.arcId]);
+  assert.deepEqual(compare, moduleHistory.compare({ before: f.arcId, after: f.arcId }));
+  assert.deepEqual(compare.comparison.ordering.before.publishedBeforeObservation, { count: 1, total: 2 });
+  const arcCase = shell(["history", "case", f.arcId]);
+  assert.deepEqual(arcCase, moduleHistory.case(f.arcId));
+  assert.equal(arcCase.linkedCriteria.status, "not_recorded");
+
+  const child = spawn(process.execPath, [cliEntry, "--mcp"], { cwd: f.root, stdio: ["pipe", "pipe", "pipe"] });
+  let stderr = ""; child.stderr.setEncoding("utf8"); child.stderr.on("data", chunk => { stderr += chunk; });
+  const lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
+  const exited = once(child, "exit");
+  t.after(() => { child.stdin.destroy(); if (child.exitCode === null) child.kill(); });
+  let id = 0;
+  async function rpc(method: string, params: unknown) {
+    const requestId = ++id;
+    child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: requestId, method, params }) + "\n");
+    for (;;) {
+      const line = await lines.next();
+      assert.equal(line.done, false, "MCP closed before reply: " + stderr);
+      const reply = JSON.parse(line.value!);
+      if (reply.id === requestId) return reply;
+    }
+  }
+  const init = await rpc("initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "history-fixture", version: "1" } });
+  assert.ok(init.result, JSON.stringify(init));
+  child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
+  const discovery = await rpc("tools/list", {});
+  const names = discovery.result.tools.map((tool: { name: string }) => tool.name);
+  for (const name of ["history_vision", "history_runs", "history_compare", "history_case"]) assert.ok(names.includes(name), name);
+  const call = await rpc("tools/call", { name: "history_runs", arguments: { arcs: f.arcId } });
+  assert.equal(call.result.isError ?? false, false, JSON.stringify(call));
+  const data = call.result.structuredContent ?? JSON.parse(call.result.content[0].text);
+  assert.deepEqual(data, moduleHistory.runs({ arcs: f.arcId }));
+  const caseCall = await rpc("tools/call", { name: "history_case", arguments: { arc: f.arcId } });
+  assert.equal(caseCall.result.isError ?? false, false, JSON.stringify(caseCall));
+  assert.deepEqual(caseCall.result.structuredContent ?? JSON.parse(caseCall.result.content[0].text), moduleHistory.case(f.arcId));
+  child.stdin.end();
+  await exited;
+  const after = Object.fromEntries(readdirSync(join(f.root, ".arc-loop"), { recursive: true }).map(String).sort().flatMap(name => {
+    const file = join(f.root, ".arc-loop", name), stat = statSync(file);
+    return stat.isFile() ? [[name, [readFileSync(file).toString("base64"), stat.ino, stat.mtimeMs]]] : [];
+  }));
+  assert.deepEqual(after, before, "CLI and MCP reads must not modify any record byte, inode or mtime");
+  assert.ok(!JSON.stringify({ runs, compare, arcCase, data }).includes(f.root), "no absolute workspace path in output");
+});
+
+test("CLI history accepts an exact Git revision without touching the worktree", { skip: !hasRevision("e39e47c"), timeout: 60000 }, () => {
+  const shell = (args: string[]) => {
+    const result = spawnSync(process.execPath, [cliEntry, ...args, "--json"], { cwd: repoRoot, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    return JSON.parse(result.stdout);
+  };
+  const vision = shell(["history", "vision", "vision-000030", "vision-000031", "--revision", "e39e47c"]);
+  assert.deepEqual(vision.delta.confirmed.map((item: { id: string }) => item.id), ["ISC-39"]);
+  assert.equal(vision.delta.confirmed[0].proof.status, "verified");
+  assert.deepEqual(vision.source, { kind: "git", revision: "e39e47cc114756ab3b618062271d262373e365bf", requested: "e39e47c", readOnly: true });
+  const runs = shell(["history", "runs", "--arcs", "arc-000037,arc-000038,arc-000039,arc-000040,arc-000041,arc-000042,arc-000043,arc-000046", "--revision", "e39e47c"]);
+  assert.equal(runs.counts.runs, 26);
+  assert.equal(runs.counts.checks, 158);
+  const comparison = shell(["history", "compare", "--before", "arc-000041", "--after", "arc-000043", "--revision", "e39e47c"]);
+  assert.deepEqual(comparison.comparison.ordering.before.publishedBeforeObservation, { count: 2, total: 3 });
+  assert.deepEqual(comparison.comparison.ordering.after.publishedBeforeObservation, { count: 3, total: 3 });
+  assert.equal(comparison.comparison.handoff.before.status, "unknown");
+  const value = shell(["history", "case", "arc-000043", "--revision", "e39e47c"]);
+  assert.deepEqual(value.linkedCriteria.counts.confirmed, ["ISC-39"]);
+  assert.deepEqual([...value.linkedCriteria.counts.open].sort(), ["ISC-40", "ISC-48", "ISC-49"]);
+  const missing = spawnSync(process.execPath, [cliEntry, "history", "runs", "--revision", "no-such-revision", "--json"], { cwd: repoRoot, encoding: "utf8" });
+  assert.equal(missing.status, 2);
+  assert.match(missing.stdout, /UNKNOWN_REVISION/u);
+});
+

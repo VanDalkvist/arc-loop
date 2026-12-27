@@ -9,6 +9,7 @@ import { createPrepare } from "../modules/prepare/index.ts";
 import { createPrepareCommand } from "../modules/cli/prepare.ts";
 import { createVision } from "../modules/vision/index.ts";
 import { createVisionCommands } from "../modules/cli/vision.ts";
+import { createHistoryCommands } from "../modules/cli/history.ts";
 import { createCli } from "../modules/cli/index.ts";
 import { createToolsCommands, presentToolInput } from "../modules/cli/project-tools.ts";
 import { createProjectTools, type ToolBinding } from "../modules/project-tools/index.ts";
@@ -88,6 +89,7 @@ if (!skillCommand) {
   cli.command(createToolsCommands(projectTools, { owner: ownerShell, onRegistered: binding => registered.set(binding.id, binding) }));
   cli.command(createPrepareCommand(createPrepare(process.cwd(),vision.show,memory.index,projectTools.catalog,()=>inquiry.arcIds().map(arcId=>inquiry.arc({arcId})),arcId=>arcOutcomes.card(arcId),registered)));
   cli.command(createVisionCommands(vision, reviews, provenance));
+  cli.command(createHistoryCommands(process.cwd()));
 }
 
 export default cli;
