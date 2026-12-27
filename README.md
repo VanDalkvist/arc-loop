@@ -13,7 +13,7 @@
 В отдельном временном каталоге, в одной POSIX-оболочке:
 
 ```sh
-git clone --depth 1 --branch v0.36.2 https://github.com/VanDalkvist/arc-loop.git arc-loop-release
+git clone --depth 1 --branch v0.36.3 https://github.com/VanDalkvist/arc-loop.git arc-loop-release
 cd arc-loop-release
 git rev-parse HEAD
 ```
@@ -29,8 +29,8 @@ archive="$PWD/$(npm pack --silent)"
 
 ```sh
 mkdir -p vendor
-cp -n "$archive" vendor/arc-loop-0.36.2.tgz
-cmp "$archive" vendor/arc-loop-0.36.2.tgz && npm install --save-dev ./vendor/arc-loop-0.36.2.tgz
+cp -n "$archive" vendor/arc-loop-0.36.3.tgz
+cmp "$archive" vendor/arc-loop-0.36.3.tgz && npm install --save-dev ./vendor/arc-loop-0.36.3.tgz
 ```
 
 Только после успешной установки:
