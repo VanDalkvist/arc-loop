@@ -1,0 +1,65 @@
+{
+  "arcId": "arc-000043",
+  "conditionSha256": "506a1be7546164466376efe70e0f7f611a92d51e32b4adf85d8820b609661f31",
+  "continuation": "Use a naturally appropriate comparable case with the two settings and observe the agent's decision and delivery before handoff; do not claim new evidence from setup alone.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/harness-improvement-verification-0.36.1.md; final independent DeepSeek Max review arc41-max 2026-12-27; scripts/acceptance/harness-improvement.mjs",
+        "id": "check-0001",
+        "observed": "Независимая проверка 0.36.2 подтвердила поверхности ISC-1 без регрессий: prepare --moment planning/deviation/assessment показывает оба действия, CTA после FAILED/SATISFIED и arc assess ведут к prepare --moment assessment, reached show без planning, ownerDecision без указания; установленная приёмка PASS; отключение/включение и история работают.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    },
+    {
+      "checkId": "check-0006",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.1.md; final independent review arc41-max 2026-12-27; git tag v0.36.2; /tmp/arc43-clean2",
+        "id": "check-0006",
+        "observed": "0.36.2: тег v0.36.2 на 5ed782d; чистое извлечение v0.36.2 + npm ci + build + pack дало архив 7e6db4… побайтно; npm test 108/108 PASS; установленная приёмка PASS; @arc-loop/harness-improvement 0.1.1 и корень 0.36.2 синхронизированы в package.json/package-lock/README; независимый ревьюер: блокеров по 0.36.2 нет, обе находки 0.36.1 закрыты, нового контрпримера нет.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.1.md; final independent review; src/tools/harness-improvement/entry.mjs; scripts/acceptance/harness-improvement.mjs",
+        "id": "check-0002",
+        "observed": "На 0.36.2 Sensor сопоставляет observations[].evidence записанных прогонов без address (repeat_delivery, sameEvidence:true), различает similar_symptom и new_independent_case, отклоняет пробельные обязательные поля INVALID_TOOL_INPUT, оставляет причину и системное ограничение неизвестными; независимый ревьюер подтвердил отсутствие регрессий.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    }
+  ],
+  "factsSha256": "38eb796e977a911e23563518f31b0e2caba0ba0b46808b740e65ad88bbf70d46",
+  "missing": "Two comparable environments with the same defect, absent signal versus late signal, and observed changed moment of delivery in the latter.",
+  "outcome": "open",
+  "reason": "Arc43 reached confirms the contextual surfaces and distinction of recorded returns, not the actual agent decision to move a late existing signal rather than duplicate it. Guide outputs classify supplied timing, not a paired behavioral outcome.",
+  "reviewId": "review-832150",
+  "schemaVersion": 1,
+  "seenResults": [
+    "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf"
+  ],
+  "sequence": 46,
+  "visionBase": {
+    "sha256": "edaa6ae81bcb3c254e4e65848a3d0b6e9ea59846876666d9700934083e6ca1d2",
+    "version": "vision-000030"
+  },
+  "visionCriterionId": "ISC-48"
+}
