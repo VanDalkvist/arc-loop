@@ -1,0 +1,33 @@
+{
+  "alternative": "Совместимость источников/поставки нарушена новыми изменениями 47 или release packaging. Тогда оставить арку open, исправить на свежем base без подмены старых свидетельств. Не повторять все независимые поведенческие контролы если точно сохранены их существенные продуктовые поверхности; если они изменились, проверить фактическое изменение отдельно.",
+  "arcId": "arc-000050",
+  "checks": [
+    {
+      "criterion": "Точное совместимое применение patch на актуальном принятом main с сохранением чужих изменений и native plan/ready/check/full suite.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Чистая установленная итоговая версия отражает тот же scoped prepare/skill, CLI/MCP и standing/archive/no-match семантика на тех же входах, нет нового обязательного вызова/поля и history writes; exact installed artifact/package/source proof.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Независимый final readback проверяет сохранение связанного наблюдаемого поведения и границы прежних пробы; публикация source/version/tag имеет точный проверяемый статус.",
+      "id": "check-0003"
+    }
+  ],
+  "falsifier": "Финальная installed версия не содержит тот же skill/probe, CLI/MCP расходятся, exact historical/active/unknown projection ложна, чтение меняет записи, новый обязательный маршрут или чужие код/история изменены не в scope, package/tag не соответствует заявленной поставке. При невозможной проверке конкретная граница NOT_RUN либо open.",
+  "goal": "Проверить, что прошедшая 4/4 изолированная кандидатура сохраняет тот же механизм и обычную поверхность в итоговой установке на свежем принятыом main после параллельной Arc47, без переписывания её решений и исходных evidence.",
+  "hypothesis": "Тот же узкий patch на актуальном main, с корректной SemVer поставкой, сохраняет ранее проверенный ISA discovery, exact projection и read-only/CLI/MCP поведение; не заменяет native outcomes и не вводит другой обязательный route.",
+  "intervention": "После 47 завершения и README интеграции закрепить точный base, применить узкий patch, проверить diff/combined tests и native ready/check, версионировать существующим способом, build/package/install exact archive, сравнить installed skill bytes and exact CLI/MCP target projection with same current/archive/missing controls and read-only hashes. Проверить commit/readback и доступность неизменяемого тега (не считать package.json тегом). Fresh non-author reviewer сравнивает с исходным bound candidate; scope and limits сохраняются.",
+  "lessonRefs": [
+    "lesson-000004",
+    "lesson-000006",
+    "lesson-000009",
+    "lesson-000011"
+  ],
+  "loopId": "loop-000002",
+  "loopSha256": "b39d86c70107a10bd08fb282217c4f34c5057d66e6b9ec20323d72f6a1cf4636",
+  "observation": "Изолированный turn2/run1 4 PASS VERIFIED 1e23fffe, independent review docs/research/2026-12-28/arc50-probe/independent-review.md. Патч 4d42770b чисто применился к 0.37.2 f34a200, native ready/check + prepare 4/4. Candidate behavioral facts остаются историческими; новое измерение проверяет применимость к итоговому дистрибутиву. Arc47 и отдельная уборка README сейчас продолжаются.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
