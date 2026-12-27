@@ -1,6 +1,16 @@
 {
   "schemaVersion": 1,
   "arcs": {
+    "arc-000051": [
+      {
+        "title": "Effect вне ошибок: ручные механизмы входа, пробы 4.2.1 и ложнопохожие аналоги",
+        "path": "docs/research/2026-12-28/effect-beyond-errors.md"
+      },
+      {
+        "title": "Воспроизводимая проба Effect 4.2.1",
+        "path": "docs/research/2026-12-28/effect-beyond-errors-probe.mjs"
+      }
+    ],
     "arc-000024": [
       {
         "title": "Разбор после 0.28: почему не появилось arc и что осталось непроверенным",

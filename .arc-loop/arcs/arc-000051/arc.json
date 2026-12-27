@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000051",
+  "criteria": [
+    {
+      "criterion": "Вход vision review в ядре описан одной Effect Schema для всех пяти outcomes с обязательными и запрещёнными для них полями, форматами ISC-*, vision-*, sha256, decisionId и непустым текстом; ручной decodeInput удалён. На фиксированной матрице из не менее чем 20 допустимых и недопустимых payload (confirm без verification, revoke с question, open без continuation, лишнее поле top-level и base, неверные ISC/версия/sha/outcome/schemaVersion, не-объект, пустой reason) решение принять/отказать и прежний стабильный код отказа ядра совпадают, а недопустимый вход не пишет в .arc-loop.",
+      "id": "ISC-1"
+    },
+    {
+      "criterion": "Разбор arc-loop.tools.json в projectTools.read и arc-loop.research.json в createArcResearch.readManifest использует Schema.fromJsonString с существующей Effect Schema и строгими опциями: отсутствие файла сохраняет прежние defaults/absent, битый JSON, неверная форма и лишнее поле дают прежние INVALID_PROJECT_TOOLS_FILE и INVALID_PROJECT_RESEARCH_FILE; повторяющиеся ключи остаются last-wins как у JSON.parse и не переносятся на канонические записи.",
+      "id": "ISC-2"
+    },
+    {
+      "criterion": "Ложнопохожий контроль сохранён: Schema проверяет только форму. Доменные отказы vision review (REVIEW_MISSING_POSITIVE_EVIDENCE, VISION_BASE_MISMATCH, VISION_CRITERION_ARCHIVED, NO_EXISTING_CONFIRMATION, STALE_ASSESSMENT_DECISION, STALE_VISION_BASE), идемпотентный повтор и наблюдаемые CLI/MCP-коды недопустимых payload остаются прежними; records.parse с DUPLICATE_KEY и канонические bytes не заменяются Schema.fromJsonString; новых зависимостей и Effect Runtime нет.",
+      "id": "ISC-3"
+    },
+    {
+      "criterion": "Видно, какая ручная работа отпала: ручной декодер vision review и повторные JSON.parse+decode обёртки удалены, форма и ограничения задаются схемой в одном месте. Различающая проверка: изменение одного ограничения или поля в схеме меняет поведение ядра без правки второго ручного списка, а существующий сценарий review и CLI проходят без регрессий.",
+      "id": "ISC-4"
+    }
+  ],
+  "idealState": "Ядро Arc Loop больше не разбирает вручную JSON-вход и конфигурационные файлы: vision review, arc-loop.tools.json и arc-loop.research.json проверяются Effect Schema; недопустимые данные отвергаются до записи с прежними кодами, а доменные проверки и транспорт Incur не меняются.",
+  "schemaVersion": 4,
+  "vision": {
+    "contributions": [
+      {
+        "arcCriterionId": "ISC-1",
+        "visionCriterionId": "ISC-53"
+      },
+      {
+        "arcCriterionId": "ISC-2",
+        "visionCriterionId": "ISC-53"
+      },
+      {
+        "arcCriterionId": "ISC-3",
+        "visionCriterionId": "ISC-53"
+      },
+      {
+        "arcCriterionId": "ISC-4",
+        "visionCriterionId": "ISC-53"
+      }
+    ],
+    "sha256": "4bb5f8281c48529fff3f1473a41e37e1b038a3845d5ebb5a3ab8e4d8d50a5652",
+    "version": "vision-000037"
+  }
+}

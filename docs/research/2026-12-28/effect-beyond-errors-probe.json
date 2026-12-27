@@ -1,0 +1,348 @@
+{
+  "canonicalJson": {
+    "schemaStructEncoded": "{\"b\":1,\"a\":2}",
+    "schemaUnknownEncoded": "{\"b\":1,\"a\":2}",
+    "plainJsonObjectsDiffer": true,
+    "recordBytesSorted": "{\n  \"a\": 2,\n  \"b\": 1\n}\n",
+    "recordBytesEqualForDifferentInsertionOrder": true
+  },
+  "duplicateKeys": {
+    "schemaUnknownFromJsonString": {
+      "accepted": true,
+      "value": {
+        "a": 2
+      }
+    },
+    "effectEncodingJsonc": {
+      "accepted": true,
+      "value": {
+        "a": 2
+      }
+    },
+    "recordParse": "DUPLICATE_KEY"
+  },
+  "semver": [
+    {
+      "version": "1.2.3",
+      "currentRegexAccepts": true,
+      "effectSemVerAccepts": true
+    },
+    {
+      "version": "1.2.3-alpha.1",
+      "currentRegexAccepts": true,
+      "effectSemVerAccepts": true
+    },
+    {
+      "version": "1.2.3+build.5",
+      "currentRegexAccepts": true,
+      "effectSemVerAccepts": true
+    },
+    {
+      "version": "1.2.3-rc.1+build.5",
+      "currentRegexAccepts": true,
+      "effectSemVerAccepts": true
+    },
+    {
+      "version": "v1.2.3",
+      "currentRegexAccepts": false,
+      "effectSemVerAccepts": false
+    },
+    {
+      "version": "01.2.3",
+      "currentRegexAccepts": true,
+      "effectSemVerAccepts": false
+    },
+    {
+      "version": "1.2.3-01",
+      "currentRegexAccepts": true,
+      "effectSemVerAccepts": false
+    },
+    {
+      "version": "1.2.3-..",
+      "currentRegexAccepts": true,
+      "effectSemVerAccepts": false
+    },
+    {
+      "version": "1.2.3-.",
+      "currentRegexAccepts": true,
+      "effectSemVerAccepts": false
+    },
+    {
+      "version": "1.2.3+.",
+      "currentRegexAccepts": true,
+      "effectSemVerAccepts": false
+    },
+    {
+      "version": "1.2.3+..",
+      "currentRegexAccepts": true,
+      "effectSemVerAccepts": false
+    },
+    {
+      "version": "1.2.3-",
+      "currentRegexAccepts": false,
+      "effectSemVerAccepts": false
+    },
+    {
+      "version": "1.2.3+05",
+      "currentRegexAccepts": true,
+      "effectSemVerAccepts": true
+    },
+    {
+      "version": "1.2.3-a..b",
+      "currentRegexAccepts": true,
+      "effectSemVerAccepts": false
+    },
+    {
+      "version": "1.2.3+a_b",
+      "currentRegexAccepts": false,
+      "effectSemVerAccepts": false
+    },
+    {
+      "version": "1.0.0-0A.is.legal",
+      "currentRegexAccepts": true,
+      "effectSemVerAccepts": true
+    }
+  ],
+  "jsonSchemaProfile": {
+    "minProperties": {
+      "native": {
+        "accepted": true,
+        "decodeEmpty": false,
+        "decodeA1": false
+      },
+      "portableProfile": {
+        "accepted": false,
+        "code": "INVALID_PROVIDER_INPUT_SCHEMA"
+      }
+    },
+    "unknownKeyword": {
+      "native": {
+        "accepted": true,
+        "decodeEmpty": true,
+        "decodeA1": false
+      },
+      "portableProfile": {
+        "accepted": false,
+        "code": "INVALID_PROVIDER_INPUT_SCHEMA"
+      }
+    },
+    "formatEmailIgnored": {
+      "native": {
+        "accepted": true,
+        "decodeEmpty": false,
+        "decodeA1": false
+      },
+      "portableProfile": {
+        "accepted": false,
+        "code": "INVALID_PROVIDER_INPUT_SCHEMA"
+      }
+    },
+    "invalidTypeCompilesToAny": {
+      "native": {
+        "accepted": true,
+        "decodeEmpty": true,
+        "decodeA1": true
+      },
+      "portableProfile": {
+        "accepted": false,
+        "code": "INVALID_PROVIDER_INPUT_SCHEMA"
+      }
+    },
+    "invalidPattern": {
+      "native": {
+        "accepted": false,
+        "error": "Cannot import pattern using ECMAScript Unicode mode.\n  at [\"schema\"][\"properties\"][\"a\"][\"pattern\"]"
+      },
+      "portableProfile": {
+        "accepted": false,
+        "code": "INVALID_PROVIDER_INPUT_SCHEMA"
+      }
+    },
+    "requiredWithoutProperties": {
+      "native": {
+        "accepted": true,
+        "decodeEmpty": false,
+        "decodeA1": false
+      },
+      "portableProfile": {
+        "accepted": true,
+        "empty": false,
+        "one": false
+      }
+    },
+    "invalidAdditionalProperties": {
+      "native": {
+        "accepted": true,
+        "decodeEmpty": true,
+        "decodeA1": true
+      },
+      "portableProfile": {
+        "accepted": false,
+        "code": "INVALID_PROVIDER_INPUT_SCHEMA"
+      }
+    },
+    "typeArrayNotNull": {
+      "native": {
+        "accepted": true,
+        "decodeEmpty": true,
+        "decodeA1": true
+      },
+      "portableProfile": {
+        "accepted": false,
+        "code": "INVALID_PROVIDER_INPUT_SCHEMA"
+      }
+    },
+    "booleanSchema": {
+      "native": {
+        "accepted": true,
+        "decodeEmpty": true,
+        "decodeA1": true
+      },
+      "portableProfile": {
+        "accepted": false,
+        "code": "INVALID_PROVIDER_INPUT_SCHEMA"
+      }
+    }
+  },
+  "path": {
+    "relativeWithin": true,
+    "parentRejected": true,
+    "absoluteRejected": true,
+    "symlinkLexicallyWithin": true,
+    "symlinkRealpathInsideRoot": false
+  },
+  "cacheFailureCaching": {
+    "firstFailed": true,
+    "secondFailed": true,
+    "lookups": 1
+  },
+  "reviewInput": {
+    "cases": [
+      {
+        "name": "confirm-valid",
+        "currentAccepted": true,
+        "currentCode": null,
+        "schemaAccepted": true
+      },
+      {
+        "name": "confirm-missing-verification",
+        "currentAccepted": false,
+        "currentCode": "MISSING_REVIEW_VERIFICATION",
+        "schemaAccepted": false
+      },
+      {
+        "name": "confirm-extra-question",
+        "currentAccepted": false,
+        "currentCode": "UNEXPECTED_REVIEW_FIELD",
+        "schemaAccepted": false
+      },
+      {
+        "name": "revoke-valid",
+        "currentAccepted": true,
+        "currentCode": null,
+        "schemaAccepted": true
+      },
+      {
+        "name": "revoke-extra-verification",
+        "currentAccepted": false,
+        "currentCode": "UNEXPECTED_REVIEW_FIELD",
+        "schemaAccepted": false
+      },
+      {
+        "name": "open-valid",
+        "currentAccepted": true,
+        "currentCode": null,
+        "schemaAccepted": true
+      },
+      {
+        "name": "open-missing-continuation",
+        "currentAccepted": false,
+        "currentCode": "MISSING_REVIEW_GAP",
+        "schemaAccepted": false
+      },
+      {
+        "name": "authority-valid",
+        "currentAccepted": true,
+        "currentCode": null,
+        "schemaAccepted": true
+      },
+      {
+        "name": "authority-missing-question",
+        "currentAccepted": false,
+        "currentCode": "MISSING_REVIEW_QUESTION",
+        "schemaAccepted": false
+      },
+      {
+        "name": "unknown-field",
+        "currentAccepted": false,
+        "currentCode": "UNKNOWN_REVIEW_FIELD",
+        "schemaAccepted": false
+      },
+      {
+        "name": "unknown-base-field",
+        "currentAccepted": false,
+        "currentCode": "UNKNOWN_REVIEW_BASE_FIELD",
+        "schemaAccepted": false
+      },
+      {
+        "name": "invalid-base-sha",
+        "currentAccepted": false,
+        "currentCode": "INVALID_REVIEW_BASE_SHA256",
+        "schemaAccepted": false
+      },
+      {
+        "name": "invalid-isc",
+        "currentAccepted": false,
+        "currentCode": "INVALID_REVIEW_VISION_CRITERION",
+        "schemaAccepted": false
+      },
+      {
+        "name": "invalid-schema-version",
+        "currentAccepted": false,
+        "currentCode": "INVALID_REVIEW_SCHEMA",
+        "schemaAccepted": false
+      },
+      {
+        "name": "invalid-outcome",
+        "currentAccepted": false,
+        "currentCode": "INVALID_REVIEW_OUTCOME",
+        "schemaAccepted": false
+      },
+      {
+        "name": "non-object",
+        "currentAccepted": false,
+        "currentCode": "INVALID_REVIEW_INPUT",
+        "schemaAccepted": false
+      },
+      {
+        "name": "blank-reason",
+        "currentAccepted": false,
+        "currentCode": "INVALID_REVIEW_REASON",
+        "schemaAccepted": false
+      },
+      {
+        "name": "schema-version-valid",
+        "currentAccepted": true,
+        "currentCode": null,
+        "schemaAccepted": true
+      },
+      {
+        "name": "decision-id-valid",
+        "currentAccepted": true,
+        "currentCode": null,
+        "schemaAccepted": true
+      },
+      {
+        "name": "invalid-decision-id",
+        "currentAccepted": false,
+        "currentCode": "INVALID_REVIEW_DECISION",
+        "schemaAccepted": false
+      }
+    ],
+    "acceptanceMatchesOnAllCases": true,
+    "jsonSchemaRootKeys": [
+      "anyOf"
+    ],
+    "derivedTransportCases": 20
+  }
+}
