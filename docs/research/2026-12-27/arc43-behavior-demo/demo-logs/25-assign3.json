@@ -1,0 +1,31 @@
+{
+  "address": "arc-000002/loop-000001/turn-000001/run-000001",
+  "assignment": {
+    "schemaVersion": 2,
+    "arcId": "arc-000002",
+    "loopId": "loop-000001",
+    "turnId": "turn-000001",
+    "runId": "run-000001",
+    "target": "SMS gateway delivery report",
+    "revision": "sms-1",
+    "planSha256": "85873be5a1c03731c7058a3b3fe523338a02fb33918bee7dd361cc0470fce367",
+    "checks": [
+      {
+        "id": "check-0001",
+        "criterion": "Second recipient reads the SMS summary."
+      }
+    ],
+    "instrument": {
+      "sourceSha256": "5155a1fc1c621f94a8fb43d62b607a9c1fe78b97c681fd1fa70fb00833d1f05f"
+    }
+  },
+  "cta": {
+    "description": "When the external fact arrives, deliver it to this address. Waiting or stopping is valid.",
+    "commands": [
+      {
+        "command": "arc-loop arc observe arc-000002 --address arc-000002/loop-000001/turn-000001/run-000001 --facts <facts>",
+        "description": "Return observed facts and their sources; no measurement is invoked."
+      }
+    ]
+  }
+}

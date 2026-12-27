@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000002",
+  "arcSha256": "dc6042524b1fc7289b0c724a3f1e449947a37a546564ee064bbe049cb2d8ef57",
+  "loopId": "loop-000001",
+  "question": "Did the second recipient read the SMS summary?",
+  "schemaVersion": 2
+}

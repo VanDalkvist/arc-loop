@@ -1,0 +1,72 @@
+{
+  "assignment": {
+    "schemaVersion": 2,
+    "arcId": "arc-000002",
+    "loopId": "loop-000001",
+    "turnId": "turn-000001",
+    "runId": "run-000001",
+    "target": "SMS gateway delivery report",
+    "revision": "sms-1",
+    "planSha256": "85873be5a1c03731c7058a3b3fe523338a02fb33918bee7dd361cc0470fce367",
+    "checks": [
+      {
+        "id": "check-0001",
+        "criterion": "Second recipient reads the SMS summary."
+      }
+    ],
+    "instrument": {
+      "sourceSha256": "5155a1fc1c621f94a8fb43d62b607a9c1fe78b97c681fd1fa70fb00833d1f05f"
+    }
+  },
+  "result": {
+    "schemaVersion": 2,
+    "arcId": "arc-000002",
+    "loopId": "loop-000001",
+    "turnId": "turn-000001",
+    "runId": "run-000001",
+    "assignmentSha256": "aa6591bc416e7cce99af6bd80ab9a5d84b6199d5aed6899f6b231817dfd802af",
+    "observationsSha256": "ee57768a46eb90c560e802c00f93ac14aebb8f3ef427ab8bac8c8844b8560a87",
+    "status": "FAILED",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "INCONCLUSIVE": 0,
+      "BLOCKED": 0,
+      "NOT_RUN": 0
+    },
+    "failedIds": [
+      "check-0001"
+    ],
+    "unresolvedIds": []
+  },
+  "observations": {
+    "schemaVersion": 2,
+    "arcId": "arc-000002",
+    "loopId": "loop-000001",
+    "turnId": "turn-000001",
+    "runId": "run-000001",
+    "assignmentSha256": "aa6591bc416e7cce99af6bd80ab9a5d84b6199d5aed6899f6b231817dfd802af",
+    "checks": [
+      {
+        "id": "check-0001",
+        "outcome": "FAIL",
+        "evidence": "fixture:sms/gateway-1",
+        "observed": "SMS gateway shows queued only; recipient did not confirm reading."
+      }
+    ]
+  },
+  "state": "VERIFIED",
+  "cta": {
+    "description": "Inspect the returned evidence; stop, revise, or evaluate only as warranted.",
+    "commands": [
+      {
+        "command": "arc-loop arc show arc-000002",
+        "description": "Read this promise, the actual facts and remaining gaps before judging sufficiency."
+      },
+      {
+        "command": "arc-loop prepare --moment deviation",
+        "description": "Before deciding what to change after this deviation, read applicable experience. Read headings and conditions marked \"deviation\" plus older lessons without moments, and active project tools declared for this moment; no lesson is applied and no work starts."
+      }
+    ]
+  }
+}

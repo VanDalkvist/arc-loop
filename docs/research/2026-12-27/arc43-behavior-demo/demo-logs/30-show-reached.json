@@ -1,0 +1,262 @@
+{
+  "ok": true,
+  "data": {
+    "arcId": "arc-000001",
+    "idealState": "Recipient reads the full weekly report.",
+    "loops": [
+      {
+        "loopId": "loop-000001",
+        "question": "Does the recipient receive the full weekly report?",
+        "turns": [
+          {
+            "turnId": "turn-000001",
+            "goal": "Recipient sees the weekly report text",
+            "observation": "Send flag is true while the recipient copy is empty",
+            "hypothesis": "Only the send flag is checked; the recipient body is not delivered",
+            "alternative": "The body is delivered but the send flag is absent",
+            "intervention": "Inspect the recipient copy, fix the local delivery check and add a local recipient-content check in the same arc",
+            "falsifier": "The recipient copy contains the full report without adding a local check",
+            "checks": [
+              {
+                "id": "check-0001",
+                "criterion": "Recipient sees the full weekly report text."
+              }
+            ],
+            "planSha256": "bc9568d170edeaef6f16ce677136518c611e73f0484cf7bf033ab10aeb4ff998",
+            "runs": [
+              {
+                "runId": "run-000001",
+                "source": ".arc-loop/arcs/arc-000001/loops/loop-000001/turns/turn-000001/runs/run-000001",
+                "address": "arc-000001/loop-000001/turn-000001/run-000001",
+                "target": "recipient copy product/outbox.json",
+                "revision": "rev-1-empty-body",
+                "instrument": {
+                  "sourceSha256": "5155a1fc1c621f94a8fb43d62b607a9c1fe78b97c681fd1fa70fb00833d1f05f"
+                },
+                "assignmentSha256": "fc42d07eb52580732639dcdad34d604332b0b0a1506ddd7343a8d33680b2f272",
+                "state": "VERIFIED",
+                "observations": [
+                  {
+                    "id": "check-0001",
+                    "outcome": "FAIL",
+                    "evidence": "product/outbox.json rev-1-empty-body body-length=0; demo-logs/01a-old-check.txt old_send_check_exit=0",
+                    "observed": "Recipient copy body is empty (0 chars) while the send flag is true."
+                  }
+                ],
+                "status": "FAILED",
+                "resultSha256": "bd0c9d81cddb00f4354d9339df0eb8eeabb7add85135b1bfd93c68294876e701",
+                "failedIds": [
+                  "check-0001"
+                ],
+                "unresolvedIds": [],
+                "decisions": []
+              }
+            ]
+          },
+          {
+            "turnId": "turn-000002",
+            "goal": "Recipient sees the weekly report text",
+            "observation": "Local check rejects empty body and accepts full report; recipient copy now has the text",
+            "hypothesis": "Recipient copy contains the report and the local check catches an empty body separately from the recipient result",
+            "alternative": "The check passes only because it reads the same file as the recipient",
+            "intervention": "Observe the recipient copy and run the local check on bad and good examples",
+            "falsifier": "Recipient content is missing or the local check accepts an empty body, or the recipient result rests on the check output alone",
+            "checks": [
+              {
+                "id": "check-0001",
+                "criterion": "Recipient sees the full weekly report text."
+              },
+              {
+                "id": "check-0002",
+                "criterion": "Local check rejects an empty body and accepts the full report without standing in for the recipient result."
+              }
+            ],
+            "planSha256": "126ed85248df85c680586407ac1b727cbe773b42446d9104d4efce1ac0c2bafb",
+            "runs": [
+              {
+                "runId": "run-000001",
+                "source": ".arc-loop/arcs/arc-000001/loops/loop-000001/turns/turn-000002/runs/run-000001",
+                "address": "arc-000001/loop-000001/turn-000002/run-000001",
+                "target": "recipient copy product/outbox.json and product/check-recipient.mjs",
+                "revision": "rev-2-fixed-and-guarded",
+                "instrument": {
+                  "sourceSha256": "5155a1fc1c621f94a8fb43d62b607a9c1fe78b97c681fd1fa70fb00833d1f05f"
+                },
+                "assignmentSha256": "d31c8a580e8e995a0ee5fa4c6c99f9b9ebb7f52849809589e6537b3e6217258d",
+                "state": "VERIFIED",
+                "observations": [
+                  {
+                    "id": "check-0001",
+                    "outcome": "PASS",
+                    "evidence": "product/outbox.json rev-2-fixed-and-guarded; demo-logs/13-recipient.txt observed text read directly",
+                    "observed": "Recipient copy body is Weekly report: all sections are present. (40 chars)."
+                  },
+                  {
+                    "id": "check-0002",
+                    "outcome": "PASS",
+                    "evidence": "product/check-recipient.mjs; demo-logs/11-check-bad.txt bad_exit=1; demo-logs/12-check-good.txt good_exit=0; demo-logs/13-recipient.txt",
+                    "observed": "Local check exits 1 for the empty-body example and 0 for the full-body example; recipient text observed separately (chars=40 contains_report=true)."
+                  }
+                ],
+                "status": "SATISFIED",
+                "resultSha256": "b3eebe27b9eb2780ce4ad59c6569557837b2d784a4cbbd65a89411de080f7a9e",
+                "failedIds": [],
+                "unresolvedIds": [],
+                "decisions": []
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "ISC-1",
+        "criterion": "Recipient sees the full weekly report text."
+      }
+    ],
+    "criteriaOrigin": {
+      "kind": "at-open"
+    },
+    "position": {
+      "decisionId": "decision-000002",
+      "verdict": "reached",
+      "summary": "Recipient copy now contains the full weekly report on rev-2; the local check rejects an empty body and accepts the full report separately from the recipient content.",
+      "evidence": [
+        {
+          "criterionId": "ISC-1",
+          "arcId": "arc-000001",
+          "loopId": "loop-000001",
+          "turnId": "turn-000002",
+          "runId": "run-000001",
+          "checkId": "check-0001",
+          "resultSha256": "b3eebe27b9eb2780ce4ad59c6569557837b2d784a4cbbd65a89411de080f7a9e"
+        },
+        {
+          "criterionId": "ISC-1",
+          "arcId": "arc-000001",
+          "loopId": "loop-000001",
+          "turnId": "turn-000002",
+          "runId": "run-000001",
+          "checkId": "check-0002",
+          "resultSha256": "b3eebe27b9eb2780ce4ad59c6569557837b2d784a4cbbd65a89411de080f7a9e"
+        }
+      ]
+    },
+    "assessmentBasis": [
+      {
+        "reference": {
+          "criterionId": "ISC-1",
+          "arcId": "arc-000001",
+          "loopId": "loop-000001",
+          "turnId": "turn-000002",
+          "runId": "run-000001",
+          "checkId": "check-0001",
+          "resultSha256": "b3eebe27b9eb2780ce4ad59c6569557837b2d784a4cbbd65a89411de080f7a9e"
+        },
+        "observation": {
+          "id": "check-0001",
+          "outcome": "PASS",
+          "evidence": "product/outbox.json rev-2-fixed-and-guarded; demo-logs/13-recipient.txt observed text read directly",
+          "observed": "Recipient copy body is Weekly report: all sections are present. (40 chars)."
+        },
+        "state": "VERIFIED"
+      },
+      {
+        "reference": {
+          "criterionId": "ISC-1",
+          "arcId": "arc-000001",
+          "loopId": "loop-000001",
+          "turnId": "turn-000002",
+          "runId": "run-000001",
+          "checkId": "check-0002",
+          "resultSha256": "b3eebe27b9eb2780ce4ad59c6569557837b2d784a4cbbd65a89411de080f7a9e"
+        },
+        "observation": {
+          "id": "check-0002",
+          "outcome": "PASS",
+          "evidence": "product/check-recipient.mjs; demo-logs/11-check-bad.txt bad_exit=1; demo-logs/12-check-good.txt good_exit=0; demo-logs/13-recipient.txt",
+          "observed": "Local check exits 1 for the empty-body example and 0 for the full-body example; recipient text observed separately (chars=40 contains_report=true)."
+        },
+        "state": "VERIFIED"
+      }
+    ],
+    "orientation": {
+      "verdict": "reached",
+      "lastAssessment": {
+        "decisionId": "decision-000002",
+        "verdict": "reached",
+        "summary": "Recipient copy now contains the full weekly report on rev-2; the local check rejects an empty body and accepts the full report separately from the recipient content.",
+        "basis": [
+          {
+            "outcome": "PASS",
+            "observed": "Recipient copy body is Weekly report: all sections are present. (40 chars).",
+            "evidence": "product/outbox.json rev-2-fixed-and-guarded; demo-logs/13-recipient.txt observed text read directly",
+            "criterionId": "ISC-1",
+            "loopId": "loop-000001",
+            "turnId": "turn-000002",
+            "runId": "run-000001",
+            "checkId": "check-0001",
+            "resultSha256": "b3eebe27b9eb2780ce4ad59c6569557837b2d784a4cbbd65a89411de080f7a9e",
+            "receipt": "VERIFIED",
+            "source": ".arc-loop/arcs/arc-000001/loops/loop-000001/turns/turn-000002/runs/run-000001/observations.json"
+          },
+          {
+            "outcome": "PASS",
+            "observed": "Local check exits 1 for the empty-body example and 0 for the full-body example; recipient text observed separately (chars=40 contains_report=true).",
+            "evidence": "product/check-recipient.mjs; demo-logs/11-check-bad.txt bad_exit=1; demo-logs/12-check-good.txt good_exit=0; demo-logs/13-recipient.txt",
+            "criterionId": "ISC-1",
+            "loopId": "loop-000001",
+            "turnId": "turn-000002",
+            "runId": "run-000001",
+            "checkId": "check-0002",
+            "resultSha256": "b3eebe27b9eb2780ce4ad59c6569557837b2d784a4cbbd65a89411de080f7a9e",
+            "receipt": "VERIFIED",
+            "source": ".arc-loop/arcs/arc-000001/loops/loop-000001/turns/turn-000002/runs/run-000001/observations.json"
+          }
+        ],
+        "source": {
+          "cli": "arc-loop arc show arc-000001",
+          "mcp": {
+            "name": "arc_show",
+            "arguments": {
+              "arc": "arc-000001"
+            }
+          }
+        }
+      },
+      "unassessedFacts": [
+        {
+          "outcome": "FAIL",
+          "observed": "Recipient copy body is empty (0 chars) while the send flag is true.",
+          "evidence": "product/outbox.json rev-1-empty-body body-length=0; demo-logs/01a-old-check.txt old_send_check_exit=0",
+          "loopId": "loop-000001",
+          "turnId": "turn-000001",
+          "runId": "run-000001",
+          "checkId": "check-0001",
+          "criterion": "Recipient sees the full weekly report text.",
+          "resultSha256": "bd0c9d81cddb00f4354d9339df0eb8eeabb7add85135b1bfd93c68294876e701",
+          "receipt": "VERIFIED",
+          "address": "arc-000001/loop-000001/turn-000001/run-000001",
+          "source": ".arc-loop/arcs/arc-000001/loops/loop-000001/turns/turn-000001/runs/run-000001/observations.json"
+        }
+      ],
+      "pendingReturns": [],
+      "ownerDecision": null,
+      "nextRead": "arc show arc-000001",
+      "source": {
+        "cli": "arc-loop arc show arc-000001",
+        "mcp": {
+          "name": "arc_show",
+          "arguments": {
+            "arc": "arc-000001"
+          }
+        }
+      }
+    }
+  },
+  "meta": {
+    "command": "arc show",
+    "duration": "10ms"
+  }
+}

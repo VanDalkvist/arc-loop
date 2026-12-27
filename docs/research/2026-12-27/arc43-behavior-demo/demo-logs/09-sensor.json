@@ -1,0 +1,161 @@
+{
+  "tool": {
+    "id": "harness-repetition-sensor",
+    "package": "@arc-loop/harness-improvement",
+    "version": "0.1.0",
+    "revision": "42b01b43da42216466c630fe3b1cbde11f541c6427989a4a44b34abf7be0e9e9",
+    "role": "sensor",
+    "execution": "inferential"
+  },
+  "result": {
+    "scope": "comparison-input-not-judgement",
+    "case": {
+      "symptom": "Recipient copy body is empty (0 chars) while the send flag is true.",
+      "subject": "recipient copy product/outbox.json",
+      "revision": "rev-1-empty-body",
+      "evidence": "product/outbox.json rev-1-empty-body body-length=0; demo-logs/01a-old-check.txt old_send_check_exit=0",
+      "signal": {
+        "timing": "unknown",
+        "clarity": "unknown",
+        "accuracy": "unknown"
+      }
+    },
+    "compared": {
+      "suppliedPast": 2,
+      "arcRuns": 1,
+      "total": 3
+    },
+    "comparisons": [
+      {
+        "id": "prior-invoice-empty",
+        "origin": "input",
+        "relation": "similar_symptom",
+        "reasons": [
+          "symptom wording overlaps but subject differs: a merely similar symptom does not establish the same mechanism."
+        ],
+        "facts": {
+          "sameEvidence": false,
+          "sameAddress": null,
+          "sameIdentity": null,
+          "sameSubject": false,
+          "sameRevision": false,
+          "sameSymptom": true,
+          "sharedSymptomTerms": [
+            "recipient",
+            "copy",
+            "body",
+            "empty",
+            "chars",
+            "while",
+            "the",
+            "send"
+          ],
+          "signalDifferences": []
+        },
+        "unknown": [
+          "current signal.timing unknown",
+          "past signal.timing unknown",
+          "current signal.clarity unknown",
+          "past signal.clarity unknown",
+          "current signal.accuracy unknown",
+          "past signal.accuracy unknown"
+        ],
+        "outcome": "FAIL"
+      },
+      {
+        "id": "prior-report-good",
+        "origin": "input",
+        "relation": "new_independent_case",
+        "reasons": [
+          "same subject on a different revision with distinct evidence: a new independent case, not a repeat of the old return."
+        ],
+        "facts": {
+          "sameEvidence": false,
+          "sameAddress": null,
+          "sameIdentity": null,
+          "sameSubject": true,
+          "sameRevision": false,
+          "sameSymptom": false,
+          "sharedSymptomTerms": [
+            "recipient",
+            "the"
+          ],
+          "signalDifferences": []
+        },
+        "unknown": [
+          "current signal.timing unknown",
+          "past signal.timing unknown",
+          "current signal.clarity unknown",
+          "past signal.clarity unknown",
+          "current signal.accuracy unknown",
+          "past signal.accuracy unknown"
+        ],
+        "outcome": "PASS"
+      },
+      {
+        "id": "arc-000001/loop-000001/turn-000001/run-000001",
+        "origin": "arc",
+        "source": "arc:arc-000001",
+        "relation": "repeat_delivery",
+        "reasons": [
+          "same evidence locator, identity or address: this is the same recorded return delivered again, not a new independent case."
+        ],
+        "facts": {
+          "sameEvidence": true,
+          "sameAddress": null,
+          "sameIdentity": null,
+          "sameSubject": true,
+          "sameRevision": true,
+          "sameSymptom": false,
+          "sharedSymptomTerms": [
+            "recipient",
+            "copy",
+            "body",
+            "empty",
+            "chars",
+            "while",
+            "the",
+            "send"
+          ],
+          "signalDifferences": []
+        },
+        "unknown": [
+          "current signal.timing unknown",
+          "past signal.timing unknown",
+          "current signal.clarity unknown",
+          "past signal.clarity unknown",
+          "current signal.accuracy unknown",
+          "past signal.accuracy unknown"
+        ],
+        "outcome": "FAILED"
+      }
+    ],
+    "summary": {
+      "repeatDeliveries": [
+        "arc-000001/loop-000001/turn-000001/run-000001"
+      ],
+      "newIndependentCases": [
+        "prior-report-good"
+      ],
+      "similarSymptoms": [
+        "prior-invoice-empty"
+      ],
+      "undetermined": []
+    },
+    "unknowns": [
+      "Current signal.timing is unknown.",
+      "Current signal.clarity is unknown.",
+      "Current signal.accuracy is unknown.",
+      "A new independent case is a separate occurrence, not proof of frequency or of the same cause.",
+      "The cause of the loss is not established by this comparison.",
+      "Frequency and whether the loss is a system-wide constraint are not established by a local case, a repeat delivery or a similar symptom."
+    ],
+    "questions": [
+      "Is the current case the same recorded return (same evidence, address or identity), or a distinct occurrence?",
+      "If only symptom wording matches, which fact about subject, revision or signal timing would establish the same mechanism?",
+      "What remains unknown about the cause, frequency and whether this is a project-wide constraint?",
+      "Which bad and good examples will you check separately from the recipient result before changing the harness?"
+    ],
+    "boundary": "Returns literal comparisons only; it does not decide cause, frequency, a system-wide constraint, a transfer or a verdict, runs no model, writes nothing and grants no authority. A repeat delivery is the same recorded return, not a new case; a similar symptom with a different subject, revision or signal timing is not the same mechanism. Unknown facts stay unknown."
+  }
+}

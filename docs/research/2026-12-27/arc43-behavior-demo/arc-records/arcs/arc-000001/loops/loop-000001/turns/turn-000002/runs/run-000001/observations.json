@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000001",
+  "assignmentSha256": "d31c8a580e8e995a0ee5fa4c6c99f9b9ebb7f52849809589e6537b3e6217258d",
+  "checks": [
+    {
+      "evidence": "product/outbox.json rev-2-fixed-and-guarded; demo-logs/13-recipient.txt observed text read directly",
+      "id": "check-0001",
+      "observed": "Recipient copy body is Weekly report: all sections are present. (40 chars).",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "product/check-recipient.mjs; demo-logs/11-check-bad.txt bad_exit=1; demo-logs/12-check-good.txt good_exit=0; demo-logs/13-recipient.txt",
+      "id": "check-0002",
+      "observed": "Local check exits 1 for the empty-body example and 0 for the full-body example; recipient text observed separately (chars=40 contains_report=true).",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}

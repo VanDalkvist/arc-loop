@@ -1,0 +1,280 @@
+{
+  "project": "/private/tmp/arc43-demo2",
+  "mode": "orientation",
+  "query": null,
+  "isc": null,
+  "scope": "Read-only index. Arcs list the promise, last assessment with verified basis, facts not cited by it, pending returns and explicit owner question; momentTools lists active project tools that declared the requested moment; no inferred task, semantic ranking, handler execution, acceptance or authorization.",
+  "selection": "Agent chooses or rejects a candidate by its purpose and current work. Request the kind of help or purpose terms only when needed; the full catalog is separate. Refresh discovery before explicit invocation. MCP registration is the current command tree snapshot; reconnect for a changed binding.",
+  "page": {
+    "limit": 12,
+    "offset": 0,
+    "continuation": "Repeat prepare with same filters, limit and the section nextOffset; all sections use this offset."
+  },
+  "vision": {
+    "status": "absent",
+    "code": "NO_VISION",
+    "source": {
+      "cli": "arc-loop vision show",
+      "mcp": {
+        "name": "vision_show",
+        "arguments": {}
+      }
+    }
+  },
+  "arcs": {
+    "status": "empty",
+    "total": 0,
+    "matched": 0,
+    "shown": 0,
+    "offset": 0,
+    "remaining": 0,
+    "nextOffset": null,
+    "items": [],
+    "fullIndex": {
+      "cli": "arc-loop arc list",
+      "mcp": {
+        "name": "arc_list",
+        "arguments": {}
+      }
+    }
+  },
+  "lessons": {
+    "status": "empty",
+    "total": 0,
+    "matched": 0,
+    "shown": 0,
+    "offset": 0,
+    "remaining": 0,
+    "nextOffset": null,
+    "items": [],
+    "scope": {
+      "archived": false,
+      "query": null,
+      "moment": "planning"
+    },
+    "omissions": {
+      "otherArchiveScope": 0,
+      "moment": 0,
+      "query": 0
+    },
+    "reading": "Complete compact index: heading and conditions for every matched lesson, with no page cutoff. Open one with memory show for its original statement, source and reconsideration condition.",
+    "detail": {
+      "cli": "arc-loop memory show <lesson-id>",
+      "mcp": {
+        "name": "memory_show",
+        "arguments": {
+          "lesson": "<lesson-id>"
+        }
+      }
+    },
+    "fullList": {
+      "cli": "arc-loop memory list --full",
+      "mcp": {
+        "name": "memory_list",
+        "arguments": {
+          "full": true
+        }
+      }
+    },
+    "source": {
+      "cli": "arc-loop memory list",
+      "mcp": {
+        "name": "memory_list",
+        "arguments": {}
+      }
+    }
+  },
+  "tools": {
+    "status": "not_requested",
+    "total": 7,
+    "matched": null,
+    "shown": 0,
+    "offset": 0,
+    "remaining": 0,
+    "nextOffset": null,
+    "items": [],
+    "fullIndex": {
+      "cli": "arc-loop prepare --all-tools",
+      "mcp": {
+        "name": "prepare",
+        "arguments": {
+          "allTools": true
+        }
+      }
+    },
+    "roles": {
+      "guide": 3,
+      "sensor": 3,
+      "gate": 1
+    },
+    "issues": [],
+    "disabled": 0,
+    "source": {
+      "cli": "arc-loop --llms",
+      "mcp": {
+        "method": "tools/list"
+      }
+    },
+    "discover": [
+      {
+        "description": "Before an action, find guidance by purpose.",
+        "cli": "arc-loop prepare --tool-role guide --query <keyword>",
+        "mcp": {
+          "name": "prepare",
+          "arguments": {
+            "toolRole": "guide"
+          }
+        }
+      },
+      {
+        "description": "After an action, find observations by purpose.",
+        "cli": "arc-loop prepare --tool-role sensor --query <keyword>",
+        "mcp": {
+          "name": "prepare",
+          "arguments": {
+            "toolRole": "sensor"
+          }
+        }
+      },
+      {
+        "description": "For a decision, find applicable gates.",
+        "cli": "arc-loop prepare --tool-role gate --query <keyword>",
+        "mcp": {
+          "name": "prepare",
+          "arguments": {
+            "toolRole": "gate"
+          }
+        }
+      },
+      {
+        "description": "Reveal the complete catalog if the scope is uncertain.",
+        "cli": "arc-loop prepare --all-tools",
+        "mcp": {
+          "name": "prepare",
+          "arguments": {
+            "allTools": true
+          }
+        }
+      }
+    ]
+  },
+  "momentTools": {
+    "status": "ready",
+    "total": 7,
+    "matched": 2,
+    "shown": 2,
+    "offset": 0,
+    "remaining": 0,
+    "nextOffset": null,
+    "items": [
+      {
+        "id": "harness-change-guide",
+        "package": "@arc-loop/harness-improvement",
+        "version": "0.1.0",
+        "revision": "42b01b43da42216466c630fe3b1cbde11f541c6427989a4a44b34abf7be0e9e9",
+        "role": "guide",
+        "execution": "inferential",
+        "purpose": "Before changing a project's checks, guides or tools after a deviation or repeated work, distinguish absence, late delivery, unclear result or false warning, and weigh creating, changing, moving the moment, disabling or leaving the harness alone. Returns questions and required justification fields; never decides, edits, connects or disables anything.",
+        "moments": [
+          "planning",
+          "deviation",
+          "assessment"
+        ],
+        "reason": {
+          "kind": "declared_moment",
+          "moment": "planning"
+        },
+        "judgement": "Agent interprets the returned help; not acceptance or authorization.",
+        "input": {
+          "cli": "arc-loop tools call harness-change-guide --schema",
+          "mcp": {
+            "status": "registered",
+            "method": "tools/list",
+            "toolName": "tools_call_harness-change-guide"
+          }
+        },
+        "availableOnlyAtRead": true
+      },
+      {
+        "id": "harness-repetition-sensor",
+        "package": "@arc-loop/harness-improvement",
+        "version": "0.1.0",
+        "revision": "42b01b43da42216466c630fe3b1cbde11f541c6427989a4a44b34abf7be0e9e9",
+        "role": "sensor",
+        "execution": "inferential",
+        "purpose": "After a deviation or when returning to a past result, compare the case, subject, signal availability moment and past experience. Separates a new independent case, a repeat delivery and a merely similar symptom, and keeps unknown causes and system-wide constraints unproven. Returns comparison input only; no verdict, model or authority.",
+        "moments": [
+          "planning",
+          "deviation",
+          "assessment"
+        ],
+        "reason": {
+          "kind": "declared_moment",
+          "moment": "planning"
+        },
+        "judgement": "Agent interprets the returned help; not acceptance or authorization.",
+        "input": {
+          "cli": "arc-loop tools call harness-repetition-sensor --schema",
+          "mcp": {
+            "status": "registered",
+            "method": "tools/list",
+            "toolName": "tools_call_harness-repetition-sensor"
+          }
+        },
+        "availableOnlyAtRead": true
+      }
+    ],
+    "fullIndex": {
+      "cli": "arc-loop prepare",
+      "mcp": {
+        "name": "prepare",
+        "arguments": {}
+      }
+    },
+    "source": {
+      "cli": "arc-loop prepare --moment planning",
+      "mcp": {
+        "name": "prepare",
+        "arguments": {
+          "moment": "planning"
+        }
+      }
+    },
+    "reading": "Active project tools that declared this decision moment. Call one with tools call <id> --payload <JSON> (MCP tools_call_<id>); inspect its input with the listed schema command. Declaring a moment runs nothing and grants no authority."
+  },
+  "contributions": {
+    "status": "not_requested"
+  },
+  "actions": [
+    {
+      "cli": "arc-loop prepare",
+      "mcp": {
+        "name": "prepare",
+        "arguments": {}
+      }
+    },
+    {
+      "cli": "arc-loop arc list --json",
+      "mcp": {
+        "name": "arc_list",
+        "arguments": {}
+      }
+    },
+    {
+      "cli": "arc-loop memory list",
+      "mcp": {
+        "name": "memory_list",
+        "arguments": {}
+      }
+    },
+    {
+      "cli": "arc-loop memory show <lesson-id>",
+      "mcp": {
+        "name": "memory_show",
+        "arguments": {
+          "lesson": "<lesson-id>"
+        }
+      }
+    }
+  ]
+}

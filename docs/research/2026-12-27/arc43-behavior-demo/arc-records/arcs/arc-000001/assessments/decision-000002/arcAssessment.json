@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000001",
+  "decisionId": "decision-000002",
+  "evidence": [
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "b3eebe27b9eb2780ce4ad59c6569557837b2d784a4cbbd65a89411de080f7a9e",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0002",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "b3eebe27b9eb2780ce4ad59c6569557837b2d784a4cbbd65a89411de080f7a9e",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Recipient copy now contains the full weekly report on rev-2; the local check rejects an empty body and accepts the full report separately from the recipient content.",
+  "verdict": "reached"
+}

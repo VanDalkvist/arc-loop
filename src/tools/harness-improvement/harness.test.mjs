@@ -130,3 +130,47 @@ test("sensor compares recorded arc runs through readArc and refuses a missing re
   assert.ok(repeat.comparisons.some(item => item.origin === "arc" && item.relation === "new_independent_case"));
   assert.throws(() => repetitionSensor({ arc: "arc-000002", case: base }, {}), /SENSOR_REQUIRES_ARC_READER/);
 });
+
+test("false-warning contradicts late-delivery and move-moment; blank inputs are rejected", () => {
+  const lateFalse = changeGuide({ ...base, protection: { present: "yes", timing: "after-decision", clarity: "clear", accuracy: "false-warning" } });
+  assert.equal(lateFalse.mechanisms.find(item => item.id === "late-delivery").fit, "contradicted");
+  assert.equal(lateFalse.mechanisms.find(item => item.id === "false-warning").fit, "consistent");
+  assert.equal(lateFalse.options.find(item => item.action === "move-moment").fit, "not-indicated");
+  const proposed = changeGuide({ ...base, protection: { present: "yes", timing: "after-decision", clarity: "clear", accuracy: "false-warning" },
+    proposed: { action: "move-moment", owner: "maintainer", place: "check.sh", authority: "arc", reconsiderWhen: "warning becomes true" } });
+  assert.match(proposed.requiredJustification.review.join(" "), /false warning: moving its moment does not fix its inaccuracy/);
+  assert.throws(() => changeGuide({ symptom: " ", subject: "subject", evidence: "e" }), /INVALID_TOOL_INPUT/);
+  assert.throws(() => changeGuide({ symptom: "s", subject: "subject", evidence: " " }), /INVALID_TOOL_INPUT/);
+  assert.throws(() => repetitionSensor({ case: { symptom: "s", subject: "subject", evidence: " " } }), /INVALID_TOOL_INPUT/);
+  assert.throws(() => repetitionSensor({ case: { symptom: "s", subject: "subject", evidence: "e" },
+    past: [{ id: " ", symptom: "s", subject: "subject", evidence: "e" }] }), /INVALID_TOOL_INPUT/);
+});
+
+test("sensor matches observation evidence of recorded arc runs without requiring address", () => {
+  const ledger = {
+    loops: [{ loopId: "loop-000001", question: "Was the report readable?", turns: [{ turnId: "turn-000001",
+      hypothesis: "Body reaches recipient", checks: [{ id: "check-0001", criterion: "Recipient reads the weekly report." }],
+      runs: [
+        { runId: "run-000001", address: "arc-000002/loop-000001/turn-000001/run-000001", target: "weekly-report.md", revision: "rev-1",
+          status: "FAILED", source: ".arc-loop/arcs/arc-000002/loop-000001/turn-000001/run-000001/assignment.json",
+          observations: [{ id: "check-0001", outcome: "FAIL", observed: "Recipient opened an empty body.", evidence: "fixture:report/rev-1" }] },
+        { runId: "run-000002", address: "arc-000002/loop-000001/turn-000001/run-000002", target: "weekly-report.md", revision: "rev-2",
+          status: "SATISFIED", source: ".arc-loop/arcs/arc-000002/loop-000001/turn-000001/run-000002/assignment.json",
+          observations: [{ id: "check-0001", outcome: "PASS", observed: "Recipient read the report.", evidence: "fixture:report/rev-2" }] }
+      ] }] }]
+  };
+  const same = repetitionSensor({
+    arc: "arc-000002",
+    case: { symptom: "Recipient opened an empty body.", subject: "weekly-report.md", revision: "rev-1", evidence: "fixture:report/rev-1" }
+  }, { readArc: () => ledger });
+  const first = same.comparisons.find(item => item.id === "arc-000002/loop-000001/turn-000001/run-000001");
+  assert.equal(first.relation, "repeat_delivery");
+  assert.equal(first.facts.sameEvidence, true);
+  const second = same.comparisons.find(item => item.id === "arc-000002/loop-000001/turn-000001/run-000002");
+  assert.equal(second.relation, "new_independent_case");
+  const fresh = repetitionSensor({
+    arc: "arc-000002",
+    case: { symptom: "Recipient opened a different empty attachment.", subject: "weekly-report.md", revision: "rev-3", evidence: "fixture:report/rev-3" }
+  }, { readArc: () => ledger });
+  assert.ok(fresh.comparisons.every(item => item.relation === "new_independent_case"));
+});

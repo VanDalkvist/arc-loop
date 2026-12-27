@@ -1,0 +1,16 @@
+{
+  "entries": [],
+  "total": 0,
+  "matched": 0,
+  "scope": {
+    "archived": false,
+    "query": null,
+    "moment": null
+  },
+  "omissions": {
+    "otherArchiveScope": 0,
+    "moment": 0,
+    "query": 0
+  },
+  "detail": "memory show <lesson-id> reveals the original statement, source and reconsideration condition; memory list --archived reads retired lessons; memory list --full returns full records with the same scope and omissions."
+}

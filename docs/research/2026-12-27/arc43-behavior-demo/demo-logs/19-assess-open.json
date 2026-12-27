@@ -1,0 +1,38 @@
+{
+  "ok": true,
+  "data": {
+    "schemaVersion": 3,
+    "arcId": "arc-000001",
+    "decisionId": "decision-000001",
+    "verdict": "open",
+    "summary": "Recipient copy is empty; the send-only check missed it. Continue the same promise: fix the copy and add a local recipient-content check.",
+    "evidence": [
+      {
+        "criterionId": "ISC-1",
+        "arcId": "arc-000001",
+        "loopId": "loop-000001",
+        "turnId": "turn-000001",
+        "runId": "run-000001",
+        "checkId": "check-0001",
+        "resultSha256": "bd0c9d81cddb00f4354d9339df0eb8eeabb7add85135b1bfd93c68294876e701"
+      }
+    ]
+  },
+  "meta": {
+    "command": "arc assess",
+    "duration": "16ms",
+    "cta": {
+      "description": "If the same result is unresolved, recover its current question and missing fact; continue only within authority. No separate work is required.",
+      "commands": [
+        {
+          "command": "arc-loop arc show arc-000001",
+          "description": "Read current facts and question in the same promise."
+        },
+        {
+          "command": "arc-loop prepare --moment assessment",
+          "description": "Before deciding whether to continue, stop or change a local protection after this assessment, read applicable experience and declared moment tools. Read headings and conditions marked \"assessment\" plus older lessons without moments, and active project tools declared for this moment; no lesson is applied and no work starts."
+        }
+      ]
+    }
+  }
+}

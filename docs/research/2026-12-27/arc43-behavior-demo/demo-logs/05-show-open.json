@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "data": {
+    "arcId": "arc-000001",
+    "idealState": "Recipient reads the full weekly report.",
+    "loops": [
+      {
+        "loopId": "loop-000001",
+        "question": "Does the recipient receive the full weekly report?",
+        "turns": [
+          {
+            "turnId": "turn-000001",
+            "goal": "Recipient sees the weekly report text",
+            "observation": "Send flag is true while the recipient copy is empty",
+            "hypothesis": "Only the send flag is checked; the recipient body is not delivered",
+            "alternative": "The body is delivered but the send flag is absent",
+            "intervention": "Inspect the recipient copy, fix the local delivery check and add a local recipient-content check in the same arc",
+            "falsifier": "The recipient copy contains the full report without adding a local check",
+            "checks": [
+              {
+                "id": "check-0001",
+                "criterion": "Recipient sees the full weekly report text."
+              }
+            ],
+            "planSha256": "bc9568d170edeaef6f16ce677136518c611e73f0484cf7bf033ab10aeb4ff998",
+            "runs": []
+          }
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "ISC-1",
+        "criterion": "Recipient sees the full weekly report text."
+      }
+    ],
+    "criteriaOrigin": {
+      "kind": "at-open"
+    },
+    "position": {
+      "verdict": "unknown",
+      "summary": "Фактический результат арки пока не установлен.",
+      "evidence": []
+    },
+    "assessmentBasis": [],
+    "orientation": {
+      "verdict": "unknown",
+      "lastAssessment": null,
+      "unassessedFacts": [],
+      "pendingReturns": [],
+      "ownerDecision": null,
+      "nextRead": "arc show arc-000001",
+      "source": {
+        "cli": "arc-loop arc show arc-000001",
+        "mcp": {
+          "name": "arc_show",
+          "arguments": {
+            "arc": "arc-000001"
+          }
+        }
+      }
+    }
+  },
+  "meta": {
+    "command": "arc show",
+    "duration": "3ms",
+    "cta": {
+      "description": "If you are about to ask a new question or replan in this open arc, read applicable planning experience; reading the arc does not require it and nothing starts.",
+      "commands": [
+        {
+          "command": "arc-loop prepare --moment planning",
+          "description": "If you are about to add a new question or replan in this open arc, read applicable experience. Read headings and conditions marked \"planning\" plus older lessons without moments, and active project tools declared for this moment; no lesson is applied and no work starts."
+        }
+      ]
+    }
+  }
+}

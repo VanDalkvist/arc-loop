@@ -1,0 +1,2 @@
+old_send_check_exit=0
+recipient_chars=0

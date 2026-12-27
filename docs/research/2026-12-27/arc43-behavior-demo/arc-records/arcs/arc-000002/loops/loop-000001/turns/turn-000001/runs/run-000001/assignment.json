@@ -1,0 +1,19 @@
+{
+  "arcId": "arc-000002",
+  "checks": [
+    {
+      "criterion": "Second recipient reads the SMS summary.",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "5155a1fc1c621f94a8fb43d62b607a9c1fe78b97c681fd1fa70fb00833d1f05f"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "85873be5a1c03731c7058a3b3fe523338a02fb33918bee7dd361cc0470fce367",
+  "revision": "sms-1",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "SMS gateway delivery report",
+  "turnId": "turn-000001"
+}

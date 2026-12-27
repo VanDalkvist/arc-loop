@@ -1,0 +1,11 @@
+{
+  "arcId": "arc-000001",
+  "criteria": [
+    {
+      "criterion": "Recipient sees the full weekly report text.",
+      "id": "ISC-1"
+    }
+  ],
+  "idealState": "Recipient reads the full weekly report.",
+  "schemaVersion": 4
+}

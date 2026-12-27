@@ -1,0 +1,23 @@
+{
+  "alternative": "The check passes only because it reads the same file as the recipient",
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Recipient sees the full weekly report text.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Local check rejects an empty body and accepts the full report without standing in for the recipient result.",
+      "id": "check-0002"
+    }
+  ],
+  "falsifier": "Recipient content is missing or the local check accepts an empty body, or the recipient result rests on the check output alone",
+  "goal": "Recipient sees the weekly report text",
+  "hypothesis": "Recipient copy contains the report and the local check catches an empty body separately from the recipient result",
+  "intervention": "Observe the recipient copy and run the local check on bad and good examples",
+  "loopId": "loop-000001",
+  "loopSha256": "2e4a5f8c5d9adfe6bb3ca3f9b4708cbfb7a108f3548bf9ede4f99c30994c35d2",
+  "observation": "Local check rejects empty body and accepts full report; recipient copy now has the text",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}

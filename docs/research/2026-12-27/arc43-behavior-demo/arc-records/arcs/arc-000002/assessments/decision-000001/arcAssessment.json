@@ -1,0 +1,18 @@
+{
+  "arcId": "arc-000002",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000002",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "05af112f2f64a32d00e9114aef7cb7df7e4a9bfbbd3bcf71f1d6792eedba0172",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Second recipient did not receive the SMS summary; stop with this negative result or continue the same promise only if SMS delivery is authorized and reachable.",
+  "verdict": "not_reached"
+}

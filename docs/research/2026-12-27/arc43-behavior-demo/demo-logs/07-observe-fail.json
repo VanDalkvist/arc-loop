@@ -1,0 +1,79 @@
+{
+  "ok": true,
+  "data": {
+    "assignment": {
+      "schemaVersion": 2,
+      "arcId": "arc-000001",
+      "loopId": "loop-000001",
+      "turnId": "turn-000001",
+      "runId": "run-000001",
+      "target": "recipient copy product/outbox.json",
+      "revision": "rev-1-empty-body",
+      "planSha256": "bc9568d170edeaef6f16ce677136518c611e73f0484cf7bf033ab10aeb4ff998",
+      "checks": [
+        {
+          "id": "check-0001",
+          "criterion": "Recipient sees the full weekly report text."
+        }
+      ],
+      "instrument": {
+        "sourceSha256": "5155a1fc1c621f94a8fb43d62b607a9c1fe78b97c681fd1fa70fb00833d1f05f"
+      }
+    },
+    "result": {
+      "schemaVersion": 2,
+      "arcId": "arc-000001",
+      "loopId": "loop-000001",
+      "turnId": "turn-000001",
+      "runId": "run-000001",
+      "assignmentSha256": "fc42d07eb52580732639dcdad34d604332b0b0a1506ddd7343a8d33680b2f272",
+      "observationsSha256": "dbaf68e38c34f3d9075f3a2f17f67ab0547851db0efe31e9cd349ed7144cca13",
+      "status": "FAILED",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INCONCLUSIVE": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "failedIds": [
+        "check-0001"
+      ],
+      "unresolvedIds": []
+    },
+    "observations": {
+      "schemaVersion": 2,
+      "arcId": "arc-000001",
+      "loopId": "loop-000001",
+      "turnId": "turn-000001",
+      "runId": "run-000001",
+      "assignmentSha256": "fc42d07eb52580732639dcdad34d604332b0b0a1506ddd7343a8d33680b2f272",
+      "checks": [
+        {
+          "id": "check-0001",
+          "outcome": "FAIL",
+          "evidence": "product/outbox.json rev-1-empty-body body-length=0; demo-logs/01a-old-check.txt old_send_check_exit=0",
+          "observed": "Recipient copy body is empty (0 chars) while the send flag is true."
+        }
+      ]
+    },
+    "state": "VERIFIED"
+  },
+  "meta": {
+    "command": "arc observe",
+    "duration": "18ms",
+    "cta": {
+      "description": "Inspect the returned evidence; stop, revise, or evaluate only as warranted.",
+      "commands": [
+        {
+          "command": "arc-loop arc show arc-000001",
+          "description": "Read this promise, the actual facts and remaining gaps before judging sufficiency."
+        },
+        {
+          "command": "arc-loop prepare --moment deviation",
+          "description": "Before deciding what to change after this deviation, read applicable experience. Read headings and conditions marked \"deviation\" plus older lessons without moments, and active project tools declared for this moment; no lesson is applied and no work starts."
+        }
+      ]
+    }
+  }
+}

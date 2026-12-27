@@ -1,0 +1,18 @@
+{
+  "arcId": "arc-000001",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "bd0c9d81cddb00f4354d9339df0eb8eeabb7add85135b1bfd93c68294876e701",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Recipient copy is empty; the send-only check missed it. Continue the same promise: fix the copy and add a local recipient-content check.",
+  "verdict": "open"
+}

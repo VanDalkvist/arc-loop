@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "arcId": "arc-000002",
+  "loopId": "loop-000001",
+  "turnId": "turn-000001",
+  "goal": "Second recipient reads SMS summary",
+  "observation": "SMS gateway returned queued only",
+  "hypothesis": "SMS delivery not confirmed",
+  "alternative": "SMS delivered but read receipt missing",
+  "intervention": "Check SMS gateway status",
+  "falsifier": "Recipient confirms reading the summary",
+  "checks": [
+    {
+      "id": "check-0001",
+      "criterion": "Second recipient reads the SMS summary."
+    }
+  ],
+  "loopSha256": "74282f75686d0e7b7c8466a887c1da23581231650cd003097cb31ff4908d3c63",
+  "cta": {
+    "description": "Choose a useful next action, or stop. No suggestion runs a tool or grants authority.",
+    "commands": [
+      {
+        "command": "arc-loop prepare --tool-role sensor",
+        "description": "Discover current candidates by purpose if another measurement is needed."
+      },
+      {
+        "command": "arc-loop arc assign arc-000002 --plan arc-000002/loop-000001/turn-000001 --target <target> --revision <revision>",
+        "description": "If the fact requires external work or another method, assign the subject to this exact plan before handing it off."
+      },
+      {
+        "command": "arc-loop prepare --moment handover",
+        "description": "Before handing work to another participant, read applicable experience. Read headings and conditions marked \"handover\" plus older lessons without moments, and active project tools declared for this moment; no lesson is applied and no work starts."
+      }
+    ]
+  }
+}

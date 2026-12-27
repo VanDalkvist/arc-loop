@@ -1,0 +1,19 @@
+{
+  "alternative": "SMS delivered but read receipt missing",
+  "arcId": "arc-000002",
+  "checks": [
+    {
+      "criterion": "Second recipient reads the SMS summary.",
+      "id": "check-0001"
+    }
+  ],
+  "falsifier": "Recipient confirms reading the summary",
+  "goal": "Second recipient reads SMS summary",
+  "hypothesis": "SMS delivery not confirmed",
+  "intervention": "Check SMS gateway status",
+  "loopId": "loop-000001",
+  "loopSha256": "74282f75686d0e7b7c8466a887c1da23581231650cd003097cb31ff4908d3c63",
+  "observation": "SMS gateway returned queued only",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -21,6 +21,7 @@ function fitAbsence(p) {
 function fitLate(p) {
   if (p.present === "no") return "contradicted";
   if (p.present !== "yes") return "undetermined";
+  if (p.accuracy === "false-warning") return "contradicted";
   if (p.timing === "after-decision" || p.timing === "never-delivered") return "consistent";
   if (p.timing === "before-decision") return "contradicted";
   return "undetermined";
@@ -49,6 +50,8 @@ const JUSTIFICATION_QUESTIONS = {
 
 export function changeGuide(input = {}) {
   const { symptom, subject, evidence, recurrence, recurrenceSource, proposed = {} } = input ?? {};
+  if (!present(symptom) || !present(subject) || !present(evidence))
+    throw Error("INVALID_TOOL_INPUT: symptom, subject and evidence must be non-blank");
   const protection = {
     present: input?.protection?.present ?? "unknown",
     kind: input?.protection?.kind ?? "unknown",
@@ -88,7 +91,9 @@ export function changeGuide(input = {}) {
           ? "An existing signal is a false warning: narrow or disable it instead of duplicating it."
           : "Facts do not show an absent protection; confirm why a new protection is needed without duplicating an existing one.");
   if (action === "move-moment" && fits["late-delivery"] !== "consistent")
-    review.push("Moving the moment fits when an accurate signal arrives late; facts do not show that yet.");
+    review.push(fits["false-warning"] === "consistent"
+      ? "The existing signal is a false warning: moving its moment does not fix its inaccuracy; narrow or disable it."
+      : "Moving the moment fits when an accurate signal arrives late; facts do not show that yet.");
   if (action === "change" && fits.unclear !== "consistent")
     review.push("Changing the explanation or scope fits an unclear signal; name what was unclear first.");
   if (action === "disable" && fits["false-warning"] !== "consistent")
@@ -109,7 +114,7 @@ export function changeGuide(input = {}) {
     { action: "change", fit: fits.unclear === "consistent" ? "consistent" : protection.present === "no" ? "not-indicated" : "undetermined",
       when: "The protection exists but its signal is unclear or its scope is wrong. Improve that protection instead of adding a parallel one.",
       caution: "Name what was unclear and how the changed wording or scope fixes it." },
-    { action: "move-moment", fit: fits["late-delivery"] === "consistent" ? "consistent" : protection.present === "no" ? "not-indicated" : "undetermined",
+    { action: "move-moment", fit: fits["late-delivery"] === "consistent" ? "consistent" : fits["false-warning"] === "consistent" ? "not-indicated" : protection.present === "no" ? "not-indicated" : "undetermined",
       when: "An accurate signal exists but reaches the acting agent after the decision or never arrives. Change when it is delivered or read, not what is checked.",
       caution: "Do not add another detector when the existing signal is merely late." },
     { action: "disable", fit: fits["false-warning"] === "consistent" ? "consistent" : protection.present === "no" ? "not-indicated" : "undetermined",
@@ -169,16 +174,19 @@ function arcEntries(arc, readArc) {
     for (const turn of loop?.turns ?? []) {
       const criteria = (turn?.checks ?? []).map(check => check?.criterion).filter(Boolean).join("; ");
       for (const run of turn?.runs ?? []) {
-        const observed = Array.isArray(run?.observations)
-          ? run.observations.map(item => item?.id + ":" + item?.outcome).join(",")
-          : "";
+        const observations = Array.isArray(run?.observations) ? run.observations : [];
+        const observedEvidence = observations.map(item => item?.evidence).filter(value => present(value));
+        const observedText = observations.map(item => item?.observed ?? item?.reason).filter(value => present(value)).join("; ");
+        const outcomeText = observations.map(item => item?.id + ":" + item?.outcome).filter(Boolean).join(",");
         const status = run?.status ?? run?.state ?? "recorded";
+        const source = clean(run?.source || run?.address || "");
         rows.push({
           id: run?.address ?? [arc, loop?.loopId, turn?.turnId, run?.runId].filter(Boolean).join("/"),
-          symptom: "recorded " + status + (criteria ? ": " + criteria : observed ? ": " + observed : ""),
+          symptom: "recorded " + status + (observedText ? ": " + observedText : criteria ? ": " + criteria : outcomeText ? ": " + outcomeText : ""),
           subject: clean(run?.target || criteria || turn?.hypothesis || loop?.question || "unknown subject"),
           ...(run?.revision ? { revision: run.revision } : {}),
-          evidence: clean(run?.source || run?.address || ""),
+          evidence: clean(observedEvidence[0] ?? source),
+          ...(observedEvidence.length || source ? { evidences: [...new Set([...observedEvidence, source].filter(Boolean))] } : {}),
           ...(run?.address ? { address: run.address } : {}),
           outcome: status,
           source: "arc:" + arc,
@@ -191,7 +199,8 @@ function arcEntries(arc, readArc) {
 }
 
 function compare(c, p, origin) {
-  const sameEvidence = norm(c.evidence) === norm(p.evidence);
+  const pastEvidences = Array.isArray(p.evidences) ? p.evidences : [p.evidence];
+  const sameEvidence = present(c.evidence) && pastEvidences.some(value => present(value) && norm(value) === norm(c.evidence));
   const sameAddress = c.address && p.address ? norm(c.address) === norm(p.address) : null;
   const sameIdentity = c.identity && p.identity ? norm(c.identity) === norm(p.identity) : null;
   const sameSubject = norm(c.subject) === norm(p.subject);
@@ -252,6 +261,13 @@ function compare(c, p, origin) {
 
 export function repetitionSensor(input = {}, context = {}) {
   const rawCase = input?.case ?? {};
+  if (!present(rawCase.symptom) || !present(rawCase.subject) || !present(rawCase.evidence))
+    throw Error("INVALID_TOOL_INPUT: case symptom, subject and evidence must be non-blank");
+  if (Array.isArray(input?.past)) {
+    for (const [index, entry] of input.past.entries())
+      if (!present(entry?.id) || !present(entry?.symptom) || !present(entry?.subject) || !present(entry?.evidence))
+        throw Error("INVALID_TOOL_INPUT: past[" + index + "] id, symptom, subject and evidence must be non-blank");
+  }
   const current = {
     symptom: clean(rawCase.symptom),
     subject: clean(rawCase.subject),

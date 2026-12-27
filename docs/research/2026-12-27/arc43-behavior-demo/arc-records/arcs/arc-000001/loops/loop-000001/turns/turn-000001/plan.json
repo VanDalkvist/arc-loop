@@ -1,0 +1,19 @@
+{
+  "alternative": "The body is delivered but the send flag is absent",
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Recipient sees the full weekly report text.",
+      "id": "check-0001"
+    }
+  ],
+  "falsifier": "The recipient copy contains the full report without adding a local check",
+  "goal": "Recipient sees the weekly report text",
+  "hypothesis": "Only the send flag is checked; the recipient body is not delivered",
+  "intervention": "Inspect the recipient copy, fix the local delivery check and add a local recipient-content check in the same arc",
+  "loopId": "loop-000001",
+  "loopSha256": "2e4a5f8c5d9adfe6bb3ca3f9b4708cbfb7a108f3548bf9ede4f99c30994c35d2",
+  "observation": "Send flag is true while the recipient copy is empty",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

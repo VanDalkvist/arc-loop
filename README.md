@@ -13,7 +13,7 @@
 В отдельном временном каталоге, в одной POSIX-оболочке:
 
 ```sh
-git clone --depth 1 --branch v0.36.0 https://github.com/VanDalkvist/arc-loop.git arc-loop-release
+git clone --depth 1 --branch v0.36.1 https://github.com/VanDalkvist/arc-loop.git arc-loop-release
 cd arc-loop-release
 git rev-parse HEAD
 ```
@@ -29,8 +29,8 @@ archive="$PWD/$(npm pack --silent)"
 
 ```sh
 mkdir -p vendor
-cp -n "$archive" vendor/arc-loop-0.36.0.tgz
-cmp "$archive" vendor/arc-loop-0.36.0.tgz && npm install --save-dev ./vendor/arc-loop-0.36.0.tgz
+cp -n "$archive" vendor/arc-loop-0.36.1.tgz
+cmp "$archive" vendor/arc-loop-0.36.1.tgz && npm install --save-dev ./vendor/arc-loop-0.36.1.tgz
 ```
 
 Только после успешной установки:
@@ -88,7 +88,7 @@ npm exec -- arc-loop arc plan arc-000001 --question 'Can the recipient read it?'
 
 Владелец меняет ISA одной операцией `arc-loop vision change --payload <JSON>` (в MCP — `vision_change`). Её схема доступна через `vision change --schema --json`: укажите точный `base` (version, sha256 из `vision show`), причину и действие `revise/add/confirm/archive/replace/revoke`. Замена сохраняет старый критерий в архиве и создаёт новый без зачёта; отзыв зачёта оставляет условие активным. Для критерия рубежа требуется одновременно уточнить рубеж. Точный повтор возвращает прежнюю редакцию; конфликт не перезаписывает её. `vision compare <arc>` показывает исходные и текущие условия по закреплённым связям, а для связанной арки — по каждому различному проектному ISC исходную и текущую редакции, пробу, порог, прежнее подтверждение, точные процитированные наблюдения или причину их отсутствия и наличие обоснованного вывода. После оценки арки `arc show <arc>` и `arc list` также показывают, по каким затронутым условиям вывода ещё нет. `vision review <arc> --payload <JSON>` (MCP — `vision_review`) фиксирует отдельный обоснованный вывод: `confirm` или `revoke` применяется к точной текущей редакции с сохранением источника в критерии, `retain` сохраняет прежнее подтверждение без новой версии, `open` сохраняет конкретный пробел и условие продолжения, `authority` — видимый вопрос владельцу; последние три ISA не меняют. Самостоятельная постановка арки и её исторический итог не меняются.
 
-### Моменты средств и улучшение харнесса · 0.36.0
+### Моменты средств и улучшение харнесса · 0.36.1
 
 У декларации инструмента проекта есть необязательное поле `moments` — список моментов решения (`planning`, `tool-choice`, `deviation`, `handover`, `assessment`). Владелец по-прежнему управляет составом: `arc-loop tools add|disable|enable|archive|remove`. Явный `prepare --moment <момент>` показывает уроки этого момента, а также активные инструменты, объявившие его, в разделе `momentTools` с назначением, ролью, адресом схемы входа и границей; полный каталог остаётся отдельным (`--all-tools`). Чтение ничего не запускает и не даёт полномочий. Контекстные подсказки `arc create`, `arc show` открытой арки, плана, квитанций (`FAILED`/ `INCOMPLETE` → `deviation`, `SATISFIED` → `assessment`, включая возврат после PASS) и `arc assess` (кроме явного `ownerDecision`) предлагают `prepare --moment`; второго статуса завершения и отдельного запуска обучения нет.
 

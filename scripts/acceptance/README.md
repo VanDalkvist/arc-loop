@@ -36,7 +36,7 @@ Use Node 26, npm 12 and a trusted POSIX checkout after `npm run build`. The prob
 ```sh
 pack=$(mktemp -d)
 npm pack --silent --pack-destination "$pack"
-node scripts/acceptance/harness-improvement.mjs "$pack/arc-loop-0.36.0.tgz"
+node scripts/acceptance/harness-improvement.mjs "$pack/arc-loop-0.36.1.tgz"
 ```
 
 `harness-improvement.mjs` checks the installed CLI and stdio MCP: the opt-in `@arc-loop/harness-improvement` is absent by default, `prepare --moment planning|deviation|assessment` lists its two declared tools, contextual actions at planning, deviation (including after an earlier PASS) and assessment (including after `arc assess`) reach them, the guide separates absence/late/unclear/false-warning fixtures and requires owner/place/authority/reconsideration, the sensor separates repeat delivery/new independent case/similar symptom and keeps cause/system-wide constraints unproven, disabling removes actions while history remains, re-enabling keeps one connection, and a second project receives nothing. It also demonstrates an allowed local check (bad and good examples separately from recipient content, no package/composition change) and a superfluous-tool refusal, then checks open/not_reached/reached assessment reasons and that a local fix creates no automatic lesson. It prints the evidence directory and `report.json` path; the independent non-author behaviour check is separate.

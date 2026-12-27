@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000002",
+  "assignmentSha256": "aa6591bc416e7cce99af6bd80ab9a5d84b6199d5aed6899f6b231817dfd802af",
+  "checks": [
+    {
+      "evidence": "fixture:sms/gateway-1",
+      "id": "check-0001",
+      "observed": "SMS gateway shows queued only; recipient did not confirm reading.",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

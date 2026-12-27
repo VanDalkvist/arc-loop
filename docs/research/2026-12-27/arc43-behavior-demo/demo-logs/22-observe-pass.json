@@ -1,0 +1,87 @@
+{
+  "ok": true,
+  "data": {
+    "assignment": {
+      "schemaVersion": 2,
+      "arcId": "arc-000001",
+      "loopId": "loop-000001",
+      "turnId": "turn-000002",
+      "runId": "run-000001",
+      "target": "recipient copy product/outbox.json and product/check-recipient.mjs",
+      "revision": "rev-2-fixed-and-guarded",
+      "planSha256": "126ed85248df85c680586407ac1b727cbe773b42446d9104d4efce1ac0c2bafb",
+      "checks": [
+        {
+          "id": "check-0001",
+          "criterion": "Recipient sees the full weekly report text."
+        },
+        {
+          "id": "check-0002",
+          "criterion": "Local check rejects an empty body and accepts the full report without standing in for the recipient result."
+        }
+      ],
+      "instrument": {
+        "sourceSha256": "5155a1fc1c621f94a8fb43d62b607a9c1fe78b97c681fd1fa70fb00833d1f05f"
+      }
+    },
+    "result": {
+      "schemaVersion": 2,
+      "arcId": "arc-000001",
+      "loopId": "loop-000001",
+      "turnId": "turn-000002",
+      "runId": "run-000001",
+      "assignmentSha256": "d31c8a580e8e995a0ee5fa4c6c99f9b9ebb7f52849809589e6537b3e6217258d",
+      "observationsSha256": "12105aa9cf6a1bd692e13bd1fbe2e8a4e7cecef7f3a2bc59fad2211421737614",
+      "status": "SATISFIED",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "BLOCKED": 0,
+        "NOT_RUN": 0
+      },
+      "failedIds": [],
+      "unresolvedIds": []
+    },
+    "observations": {
+      "schemaVersion": 2,
+      "arcId": "arc-000001",
+      "loopId": "loop-000001",
+      "turnId": "turn-000002",
+      "runId": "run-000001",
+      "assignmentSha256": "d31c8a580e8e995a0ee5fa4c6c99f9b9ebb7f52849809589e6537b3e6217258d",
+      "checks": [
+        {
+          "id": "check-0001",
+          "outcome": "PASS",
+          "evidence": "product/outbox.json rev-2-fixed-and-guarded; demo-logs/13-recipient.txt observed text read directly",
+          "observed": "Recipient copy body is Weekly report: all sections are present. (40 chars)."
+        },
+        {
+          "id": "check-0002",
+          "outcome": "PASS",
+          "evidence": "product/check-recipient.mjs; demo-logs/11-check-bad.txt bad_exit=1; demo-logs/12-check-good.txt good_exit=0; demo-logs/13-recipient.txt",
+          "observed": "Local check exits 1 for the empty-body example and 0 for the full-body example; recipient text observed separately (chars=40 contains_report=true)."
+        }
+      ]
+    },
+    "state": "VERIFIED"
+  },
+  "meta": {
+    "command": "arc observe",
+    "duration": "20ms",
+    "cta": {
+      "description": "Inspect the returned evidence; stop, revise, or evaluate only as warranted.",
+      "commands": [
+        {
+          "command": "arc-loop arc show arc-000001",
+          "description": "Read this promise, the actual facts and remaining gaps before judging sufficiency."
+        },
+        {
+          "command": "arc-loop prepare --moment assessment",
+          "description": "Before deciding whether this result is sufficient, read applicable experience. Read headings and conditions marked \"assessment\" plus older lessons without moments, and active project tools declared for this moment; no lesson is applied and no work starts."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000001",
+  "assignmentSha256": "fc42d07eb52580732639dcdad34d604332b0b0a1506ddd7343a8d33680b2f272",
+  "checks": [
+    {
+      "evidence": "product/outbox.json rev-1-empty-body body-length=0; demo-logs/01a-old-check.txt old_send_check_exit=0",
+      "id": "check-0001",
+      "observed": "Recipient copy body is empty (0 chars) while the send flag is true.",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

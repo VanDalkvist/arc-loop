@@ -1,0 +1,23 @@
+{
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Recipient sees the full weekly report text.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Local check rejects an empty body and accepts the full report without standing in for the recipient result.",
+      "id": "check-0002"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "5155a1fc1c621f94a8fb43d62b607a9c1fe78b97c681fd1fa70fb00833d1f05f"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "126ed85248df85c680586407ac1b727cbe773b42446d9104d4efce1ac0c2bafb",
+  "revision": "rev-2-fixed-and-guarded",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "recipient copy product/outbox.json and product/check-recipient.mjs",
+  "turnId": "turn-000002"
+}

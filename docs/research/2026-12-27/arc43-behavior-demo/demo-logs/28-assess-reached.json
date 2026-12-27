@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "data": {
+    "schemaVersion": 3,
+    "arcId": "arc-000001",
+    "decisionId": "decision-000002",
+    "verdict": "reached",
+    "summary": "Recipient copy now contains the full weekly report on rev-2; the local check rejects an empty body and accepts the full report separately from the recipient content.",
+    "evidence": [
+      {
+        "criterionId": "ISC-1",
+        "arcId": "arc-000001",
+        "loopId": "loop-000001",
+        "turnId": "turn-000002",
+        "runId": "run-000001",
+        "checkId": "check-0001",
+        "resultSha256": "b3eebe27b9eb2780ce4ad59c6569557837b2d784a4cbbd65a89411de080f7a9e"
+      },
+      {
+        "criterionId": "ISC-1",
+        "arcId": "arc-000001",
+        "loopId": "loop-000001",
+        "turnId": "turn-000002",
+        "runId": "run-000001",
+        "checkId": "check-0002",
+        "resultSha256": "b3eebe27b9eb2780ce4ad59c6569557837b2d784a4cbbd65a89411de080f7a9e"
+      }
+    ]
+  },
+  "meta": {
+    "command": "arc assess",
+    "duration": "16ms",
+    "cta": {
+      "description": "The recorded outcome is reached. Stop if no useful authorized work remains; otherwise compare existing promises before any separate action. A suggestion grants no authority.",
+      "commands": [
+        {
+          "command": "arc-loop arc list",
+          "description": "Compare existing promises before choosing any independent next outcome."
+        },
+        {
+          "command": "arc-loop prepare --moment assessment",
+          "description": "Before deciding whether to continue, stop or change a local protection after this assessment, read applicable experience and declared moment tools. Read headings and conditions marked \"assessment\" plus older lessons without moments, and active project tools declared for this moment; no lesson is applied and no work starts."
+        }
+      ]
+    }
+  }
+}

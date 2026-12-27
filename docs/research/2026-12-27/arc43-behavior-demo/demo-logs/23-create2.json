@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 4,
+  "arcId": "arc-000002",
+  "idealState": "Second recipient receives the SMS summary.",
+  "criteria": [
+    {
+      "id": "ISC-1",
+      "criterion": "Second recipient reads the SMS summary."
+    }
+  ],
+  "cta": {
+    "description": "Before fixing a question and prediction for this promise, read applicable lesson headings and conditions for planning. No lesson is applied and no work starts.",
+    "commands": [
+      {
+        "command": "arc-loop prepare --moment planning",
+        "description": "Before planning a question and prediction, read applicable experience. Read headings and conditions marked \"planning\" plus older lessons without moments, and active project tools declared for this moment; no lesson is applied and no work starts."
+      }
+    ]
+  }
+}

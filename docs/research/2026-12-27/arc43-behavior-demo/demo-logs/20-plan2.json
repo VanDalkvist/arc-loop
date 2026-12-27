@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 2,
+  "arcId": "arc-000001",
+  "loopId": "loop-000001",
+  "turnId": "turn-000002",
+  "goal": "Recipient sees the weekly report text",
+  "observation": "Local check rejects empty body and accepts full report; recipient copy now has the text",
+  "hypothesis": "Recipient copy contains the report and the local check catches an empty body separately from the recipient result",
+  "alternative": "The check passes only because it reads the same file as the recipient",
+  "intervention": "Observe the recipient copy and run the local check on bad and good examples",
+  "falsifier": "Recipient content is missing or the local check accepts an empty body, or the recipient result rests on the check output alone",
+  "checks": [
+    {
+      "id": "check-0001",
+      "criterion": "Recipient sees the full weekly report text."
+    },
+    {
+      "id": "check-0002",
+      "criterion": "Local check rejects an empty body and accepts the full report without standing in for the recipient result."
+    }
+  ],
+  "loopSha256": "2e4a5f8c5d9adfe6bb3ca3f9b4708cbfb7a108f3548bf9ede4f99c30994c35d2",
+  "cta": {
+    "description": "Choose a useful next action, or stop. No suggestion runs a tool or grants authority.",
+    "commands": [
+      {
+        "command": "arc-loop prepare --tool-role sensor",
+        "description": "Discover current candidates by purpose if another measurement is needed."
+      },
+      {
+        "command": "arc-loop arc assign arc-000001 --plan arc-000001/loop-000001/turn-000002 --target <target> --revision <revision>",
+        "description": "If the fact requires external work or another method, assign the subject to this exact plan before handing it off."
+      },
+      {
+        "command": "arc-loop prepare --moment handover",
+        "description": "Before handing work to another participant, read applicable experience. Read headings and conditions marked \"handover\" plus older lessons without moments, and active project tools declared for this moment; no lesson is applied and no work starts."
+      }
+    ]
+  }
+}

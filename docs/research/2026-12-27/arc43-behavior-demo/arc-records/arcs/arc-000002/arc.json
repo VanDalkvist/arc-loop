@@ -1,0 +1,11 @@
+{
+  "arcId": "arc-000002",
+  "criteria": [
+    {
+      "criterion": "Second recipient reads the SMS summary.",
+      "id": "ISC-1"
+    }
+  ],
+  "idealState": "Second recipient receives the SMS summary.",
+  "schemaVersion": 4
+}
