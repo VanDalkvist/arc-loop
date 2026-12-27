@@ -17,6 +17,8 @@ import { createInquiry } from "../modules/inquiry/index.ts";
 import { createArcOutcomes } from "../modules/arc-outcome/index.ts";
 import { createReviews } from "../modules/review/index.ts";
 import { createMemory, readProjectLesson } from "../modules/memory/index.ts";
+import { createProvenance } from "../modules/provenance/index.ts";
+import { createArcResearch } from "../modules/arc-research/index.ts";
 import { type Instrument, type LessonMoment } from "../modules/records/index.ts";
 import { identifyInstrument } from "../modules/instrument/index.ts";
 
@@ -59,6 +61,13 @@ const projectTools = createProjectTools(process.cwd(), {
   distribution: { root: fileURLToPath(new URL("../../", import.meta.url)), packages: ownerPackage.bundleDependencies, defaults: ownerPackage.arcLoop.defaultTools },
 });
 const reviews=createReviews(store,inquiry,vision,arcOutcomes);
+const provenance = createProvenance(vision,
+  () => inquiry.arcIds().map(arcId => inquiry.arc({arcId})),
+  arcId => {
+    const position = arcOutcomes.ledger(arcId).position;
+    return { verdict: position.verdict, ...(position.decisionId === undefined ? {} : {decisionId: position.decisionId}), summary: position.summary };
+  });
+const research = createArcResearch(process.cwd(), { decision: vision.decision, need: provenance.isc, lesson: memory.show });
 const readyDelivery = createEvidenceDelivery(process.cwd(),projectTools,inquiry.writableAssignment,inquiry.record);
 delivery = readyDelivery;
 const cli = createCli({
@@ -68,6 +77,7 @@ const cli = createCli({
   arcOutcomes,
   reviews,
   memory,
+  research,
   version: ownerPackage.version,
   availableTools: projectTools.available,
 });
@@ -77,7 +87,7 @@ if (!skillCommand) {
   const registered = new Map<string, ToolBinding>();
   cli.command(createToolsCommands(projectTools, { owner: ownerShell, onRegistered: binding => registered.set(binding.id, binding) }));
   cli.command(createPrepareCommand(createPrepare(process.cwd(),vision.show,memory.index,projectTools.catalog,()=>inquiry.arcIds().map(arcId=>inquiry.arc({arcId})),arcId=>arcOutcomes.card(arcId),registered)));
-  cli.command(createVisionCommands(vision, reviews));
+  cli.command(createVisionCommands(vision, reviews, provenance));
 }
 
 export default cli;

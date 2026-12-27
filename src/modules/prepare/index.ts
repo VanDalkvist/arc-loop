@@ -73,6 +73,7 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
           ...(c.verificationSource===undefined?{}:{verificationSource:c.verificationSource})}:{}),
         reason:isc?{kind:"exact_isc",id:isc}:reason}));
       return { status:"ready",version:current.version,sha256:v.value.sha256,name:current.name,
+        ...(isc ? { lineage: source("arc-loop vision show --isc " + isc, "vision_show", {isc}) } : {}),
         direction:current.idealState.l3, constraints:current.constraints,
         milestone:{...current.milestone,progress:v.value.milestoneProgress},progress:v.value.progress,
         source:source("arc-loop vision show "+current.version,"vision_show",{version:current.version}),

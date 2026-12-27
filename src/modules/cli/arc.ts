@@ -3,8 +3,10 @@ import type { createActions } from "../arc-actions/index.ts";
 import type { createPlanning } from "../arc-actions/planning.ts";
 import type { createArcOutcomes } from "../arc-outcome/index.ts";
 import type { createReviews } from "../review/index.ts";
+import type { createMemory } from "../memory/index.ts";
+import type { createArcResearch } from "../arc-research/index.ts";
 import { parse, recordSchema } from "../records/index.ts";
-import { fail } from "../failure/index.ts";
+import { fail, failureCode } from "../failure/index.ts";
 import { operation, failure } from "./operation.ts";
 import type { ToolBinding } from "../project-tools/index.ts";
 import { selectedMeasurement, nextAfterPlan, nextAfterReceipt, momentGuidance, type SuggestedAction } from "./guidance.ts";
@@ -104,7 +106,19 @@ export function arcCommands(
   reviews: ReturnType<typeof createReviews>,
   render: (value: unknown) => string,
   available: () => readonly ToolBinding[],
+  memory: ReturnType<typeof createMemory>,
+  research: ReturnType<typeof createArcResearch>,
 ) {
+  function resolveLesson(id: string) {
+    try { return memory.show(id); }
+    catch (error) { return { lessonId: id, status: "unavailable" as const, code: failureCode(error, "LESSON_UNAVAILABLE") }; }
+  }
+  function withAppliedLessons<T extends ReturnType<typeof outcomes.ledger>>(ledger: T) {
+    return { ...ledger, loops: ledger.loops.map(loop => ({
+      ...loop, turns: loop.turns.map(turn => turn.lessonRefs?.length
+        ? { ...turn, appliedLessons: turn.lessonRefs.map(resolveLesson) } : turn),
+    })) };
+  }
   return Cli.create("arc", {
     description: "Choose a promise, plan a question, measure and judge the outcome.",
   })
@@ -126,7 +140,7 @@ export function arcCommands(
       output: z.looseObject({}).meta({ type: "object" }),
       run: (c) => {
         const value = operation(() => {
-          const ledger = outcomes.ledger(c.args.arc);
+          const ledger = { ...withAppliedLessons(outcomes.ledger(c.args.arc)), research: research.forArc(c.args.arc) };
           const reassessment = reviews.reassessment(c.args.arc);
           return reassessment ? { ...ledger, reassessment } : ledger;
         });

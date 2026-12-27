@@ -5,11 +5,29 @@ import { bytes, checkId, digest, validate, type Arc, type Records } from "../rec
 import { applyChange, decodeChange } from "./change.ts";
 
 export type Vision = Records["vision"];
+export type VisionCriterion = Vision["criteria"][number];
 const parent = ["vision", "versions"];
 const location = (version: string) => [...parent, checkId("vision", version)];
 const next = (n: number) => "vision-" + String(n).padStart(6, "0");
 const assert = (ok: boolean, code: string, message = code) => { if (!ok) fail(code, message); };
 const same = (a: unknown, b: unknown) => bytes(a) === bytes(b);
+const decisionAddress = /^(vision-[0-9]{6})\/decisions\/(0|[1-9][0-9]*)$/u;
+const criterionKeys = ["criterion", "probe", "verification", "verificationSource", "archive"] as const;
+function changedFields(before: VisionCriterion, after: VisionCriterion) {
+  return criterionKeys.filter(key => !same((before as Record<string, unknown>)[key], (after as Record<string, unknown>)[key]));
+}
+function changeKind(before: VisionCriterion, after: VisionCriterion, fields: readonly string[]) {
+  const condition = fields.some(f => f === "criterion" || f === "probe");
+  const verification = fields.some(f => f === "verification" || f === "verificationSource");
+  const archive = fields.includes("archive");
+  if ([condition, verification, archive].filter(Boolean).length > 1) return "mixed" as const;
+  if (condition) return "condition-changed" as const;
+  if (archive) return "archived" as const;
+  if (verification) return before.verification !== undefined && after.verification === undefined
+    ? "verification-revoked" as const : before.verification === undefined
+      ? "verification-added" as const : "verification-changed" as const;
+  return "other-changed" as const;
+}
 
 function transition(value: Vision, previous?: Vision) {
   const criteria = new Map(value.criteria.map(c => [c.id, c]));
@@ -61,6 +79,107 @@ export function createVision(store: Store) {
       values.push(value);
     }
     return values;
+  }
+  function lineage(isc: string) {
+    if (!/^ISC-[1-9][0-9]*$/u.test(isc)) fail("INVALID_VISION_ISC");
+    const values = history();
+    const snapshots = values.flatMap(value => {
+      const criterion = value.criteria.find(c => c.id === isc);
+      return criterion ? [{ version: value.version, sha256: digest(value), criterion }] : [];
+    });
+    if (!snapshots.length) fail("UNKNOWN_VISION_ISC", "UNKNOWN_VISION_ISC:" + isc);
+    const first = snapshots[0]!;
+    const current = snapshots.at(-1)!;
+    const changes: {
+      version: string; sha256: string;
+      kind: "condition-changed" | "archived" | "verification-added" | "verification-changed" |
+        "verification-revoked" | "other-changed" | "mixed";
+      fields: string[]; before: VisionCriterion; after: VisionCriterion;
+    }[] = [];
+    let previous = first;
+    let unchanged = 0;
+    for (const snapshot of snapshots.slice(1)) {
+      const fields = changedFields(previous.criterion, snapshot.criterion);
+      if (!fields.length) { unchanged++; continue; }
+      changes.push({ version: snapshot.version, sha256: snapshot.sha256,
+        kind: changeKind(previous.criterion, snapshot.criterion, fields), fields,
+        before: previous.criterion, after: snapshot.criterion });
+      previous = snapshot;
+    }
+    const archive = current.criterion.archive ?? null;
+    const verification = current.criterion.verification ?? null;
+    return {
+      isc,
+      status: archive ? "archived" as const : "active" as const,
+      first,
+      current,
+      editions: { total: snapshots.length, unchanged, changed: changes.length },
+      changes,
+      confirmation: {
+        recorded: verification !== null,
+        verification,
+        source: current.criterion.verificationSource ?? null,
+      },
+      archive,
+      provenance: {
+        motive: null,
+        author: null,
+        globalConfirmation: verification,
+        note: "Vision records contain no structured motive or author for a criterion. Absence is reported as null; it is not inferred from decisions, comments, Git or local arc outcomes.",
+      },
+      source: {
+        cli: "arc-loop vision show --isc " + isc,
+        mcp: { name: "vision_show", arguments: { isc } },
+      },
+    };
+  }
+  function decisionsSince(version: string) {
+    const values = history();
+    const index = values.findIndex(v => v.version === version);
+    if (index < 0) fail("UNKNOWN_VISION_VERSION", "UNKNOWN_VISION_VERSION:" + version);
+    let previous = values[index]!.decisions;
+    const decisions: { address: string; version: string; versionSha256: string; index: number; text: string }[] = [];
+    for (const value of values.slice(index + 1)) {
+      if (value.decisions.length < previous.length ||
+          value.decisions.slice(0, previous.length).some((text, i) => text !== previous[i]))
+        fail("VISION_DECISION_HISTORY_MISMATCH", "VISION_DECISION_HISTORY_MISMATCH:" + value.version);
+      for (let i = previous.length; i < value.decisions.length; i++)
+        decisions.push({ address: `${value.version}/decisions/${i}`, version: value.version,
+          versionSha256: digest(value), index: i, text: value.decisions[i]! });
+      previous = value.decisions;
+    }
+    return { pinned: { version, sha256: digest(values[index]!) }, decisions };
+  }
+  function decision(address: string) {
+    const match = decisionAddress.exec(address);
+    if (!match) fail("INVALID_VISION_DECISION_ADDRESS", "INVALID_VISION_DECISION_ADDRESS:" + address);
+    const version = match[1]!, index = Number(match[2]);
+    const values = history();
+    const at = values.findIndex(v => v.version === version);
+    if (at < 0) fail("UNKNOWN_VISION_VERSION", "UNKNOWN_VISION_VERSION:" + version);
+    const value = values[at]!, text = value.decisions[index];
+    if (text === undefined) fail("UNKNOWN_VISION_DECISION", "UNKNOWN_VISION_DECISION:" + address);
+    const earliest = values.find(v => v.decisions.length > index && v.decisions[index] === text) ?? value;
+    const firstIndex = values.indexOf(earliest);
+    return {
+      address,
+      version: value.version,
+      versionSha256: digest(value),
+      index,
+      text,
+      canonical: `${earliest.version}/decisions/${index}`,
+      firstVersion: earliest.version,
+      firstVersionSha256: digest(earliest),
+      introducedAfter: firstIndex > 0 ? {
+        version: values[firstIndex - 1]!.version,
+        sha256: digest(values[firstIndex - 1]!),
+        decisionsCount: values[firstIndex - 1]!.decisions.length,
+      } : null,
+      source: {
+        cli: "arc-loop vision show --decision " + address,
+        mcp: { name: "vision_show", arguments: { decision: address } },
+      },
+    };
   }
   function record(input:unknown) {
     const value=validate("vision",input);
@@ -115,6 +234,9 @@ export function createVision(store: Store) {
       if (!value) fail(version ? "UNKNOWN_VISION_VERSION" : "NO_VISION");
       return projection(value);
     },
+    lineage,
+    decisionsSince,
+    decision,
     record,
   };
 }

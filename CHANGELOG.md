@@ -6,6 +6,10 @@
 
 Пока без изменений продукта.
 
+## [0.38.0](https://github.com/VanDalkvist/arc-loop/tree/v0.38.0)
+
+- `vision show --isc` восстанавливает первую редакцию, изменения, вклады и исходные версии арок с явными неизвестными; `vision show --decision` и `decisionsSincePin` дают адреса решений. `arc show` раскрывает применённые `lessonRefs` как `appliedLessons` и читает проектный указатель исследований `arc-loop.research.json` (файлы, решения с подтверждением или явным пробелом, уроки) без записи в `arc.json`. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.37.4...v0.38.0).
+
 ## [0.37.4](https://github.com/VanDalkvist/arc-loop/tree/v0.37.4)
 
 - Проверки установки теперь выполняют действующий version-independent latest-stable resolver на локальном Git-репозитории, проверяют движение тега, отсутствие стабильного релиза, динамический архив и текущие команды onboarding; исправлены проверки прежнего README после переноса инструкции. Продуктовая логика 0.37.3 не менялась. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.37.3...v0.37.4).

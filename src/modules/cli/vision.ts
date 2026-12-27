@@ -6,6 +6,8 @@ import { parse } from "../records/index.ts";
 import { changeSchema } from "../vision/change.ts";
 import type { createVision } from "../vision/index.ts";
 import type { createReviews } from "../review/index.ts";
+import type { createProvenance } from "../provenance/index.ts";
+import { fail } from "../failure/index.ts";
 
 const doc=Schema.toJsonSchemaDocument(changeSchema,{onExcessProperty:"error"});
 const shape=z.fromJSONSchema({...doc.schema,$defs:doc.definitions});
@@ -38,12 +40,24 @@ const reviewCodec=z.codec(z.union([reviewShape,z.string()]),reviewShape,{
   },
   encode:value=>value,
 });
-export function createVisionCommands(vision: ReturnType<typeof createVision>, reviews: ReturnType<typeof createReviews>) {
+export function createVisionCommands(vision: ReturnType<typeof createVision>, reviews: ReturnType<typeof createReviews>, provenance: ReturnType<typeof createProvenance>) {
   return Cli.create("vision", { description: "Versioned project ISA; exact historical versions remain available." })
     .command("show", {
-      description: "Read the current ISA or a pinned version, its digest, and derived progress.",
+      description: "Read the current ISA or a pinned version, its digest, and derived progress. With --isc reconstruct one criterion's first edition, changes, declared contributions and explicit unknowns. With --decision resolve an addressed vision decision.",
       args: z.object({ version: z.string().optional().describe("Version ID; omit to read the latest.") }),
-      run: ({ args }) => operation(() => vision.show(args.version)),
+      options: z.object({
+        isc: z.string().optional().describe("Exact VISION ISC for a provenance lineage across versions, declared arc contributions and explicit unknowns."),
+        decision: z.string().optional().describe("Addressed decision version/decisions/index, e.g. vision-000009/decisions/20."),
+      }),
+      run: ({ args, options }) => operation(() => {
+        if (args.version !== undefined && (options.isc !== undefined || options.decision !== undefined))
+          fail("AMBIGUOUS_VISION_SHOW", "AMBIGUOUS_VISION_SHOW: select one of version, --isc or --decision");
+        if (options.isc !== undefined && options.decision !== undefined)
+          fail("AMBIGUOUS_VISION_SHOW", "AMBIGUOUS_VISION_SHOW: select one of version, --isc or --decision");
+        if (options.isc !== undefined) return provenance.isc(options.isc);
+        if (options.decision !== undefined) return vision.decision(options.decision);
+        return vision.show(args.version);
+      }),
     })
     .command("record", {
       description: "Authorized owner or delegate: record the first or next complete ISA version. Existing criteria and probes are immutable; archive with a reason and add a new ID.",

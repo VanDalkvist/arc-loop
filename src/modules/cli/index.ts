@@ -8,6 +8,7 @@ import type { createReviews } from "../review/index.ts";
 import type { createMemory } from "../memory/index.ts";
 import { lessonMoments, parse, recordSchema, type Records } from "../records/index.ts";
 import type { ToolBinding } from "../project-tools/index.ts";
+import type { createArcResearch } from "../arc-research/index.ts";
 
 type CliPorts = {
   planning:ReturnType<typeof createPlanning>;
@@ -18,6 +19,7 @@ type CliPorts = {
   actions:ReturnType<typeof createActions>;
   reviews:ReturnType<typeof createReviews>;
   availableTools:()=>readonly ToolBinding[];
+  research: ReturnType<typeof createArcResearch>;
 };
 // Incur transports argv as strings and MCP tool parameters as objects.
 // Both enter the same codec, derived from the canonical wire schema.
@@ -107,6 +109,7 @@ export function createCli({
   actions,
   reviews,
   availableTools,
+  research,
 }: CliPorts) {
   const overview = (arcId?: string, query?: string) => operation(() => {
     const value = arcOutcomes.overview(arcId, query);
@@ -162,5 +165,5 @@ export function createCli({
       options: z.object({ reason: z.string().regex(/\S/).describe("Why the lesson no longer applies") }),
       run: ({ args, options }) => operation(() => memory.archive(args.lesson, options.reason)),
     });
-  return cmd.command(arcCommands(planning,actions,arcOutcomes,reviews,renderOverview,availableTools)).command(lessons);
+  return cmd.command(arcCommands(planning,actions,arcOutcomes,reviews,renderOverview,availableTools,memory,research)).command(lessons);
 }

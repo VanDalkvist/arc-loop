@@ -355,6 +355,10 @@ export function createReviews(
       unresolved,
       conclusion,
       conclusionAbsentReason,
+      lineage: {
+        cli: "arc-loop vision show --isc " + visionCriterionId,
+        mcp: { name: "vision_show", arguments: { isc: visionCriterionId } },
+      },
       ...(previous ? { previousReview: summaryOf(previous) } : {}),
     };
   }
@@ -386,6 +390,7 @@ export function createReviews(
       staleCriterionIds: idsWith(i => i.status === "stale"),
       archivedCriterionIds: idsWith(i => i.status === "archived"),
       allConcluded: items.every(i => i.hasConclusion || i.status === "archived"),
+      decisionsSincePin: vision.decisionsSince(arc.vision.version).decisions,
       items,
     };
   }
@@ -419,6 +424,7 @@ export function createReviews(
         };
       }),
       distinct: state.items,
+      decisionsSincePin: state.decisionsSincePin,
       reassessment: {
         assessment: state.assessment,
         linkCount: state.linkCount,

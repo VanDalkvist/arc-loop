@@ -40,6 +40,9 @@ test("checked-in example recomputes the original two-turn ledger", () => {
   // a separate optional field, not part of the historical ledger.
   assert.ok(actual.cta?.commands?.some((c: { command: string }) => /--moment planning/.test(c.command)));
   delete actual.cta;
+  // A project without a research index reports that explicitly; it adds no history.
+  assert.deepEqual(actual.research, { arcId: "arc-000001", status: "absent", source: "arc-loop.research.json", items: [] });
+  delete actual.research;
   // New ledger projections explicitly expose an unknown assessment, not a synthetic conclusion.
   assert.equal(actual.position.verdict,"unknown");
   assert.equal(actual.orientation.verdict,"unknown");
