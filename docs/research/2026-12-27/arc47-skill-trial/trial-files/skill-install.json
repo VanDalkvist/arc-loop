@@ -1,0 +1,22 @@
+[
+  {
+    "name": "effect-ts",
+    "status": "installed",
+    "source": "PaulRBerg/agent-skills",
+    "ref": null,
+    "hash": "d41568f5f2189150e88fd05f9e8205ebc7cf2cd71df5d0281f38a3d98770dab2",
+    "path": "/private/tmp/arc47-skill-trial/.agents/skills/effect-ts",
+    "scope": "project",
+    "agents": [
+      "Codex"
+    ],
+    "mode": "copy",
+    "security": {
+      "gen": "safe",
+      "socket": "0 alerts",
+      "snyk": "low",
+      "flagged": false,
+      "details": "https://skills.sh/PaulRBerg/agent-skills"
+    }
+  }
+]

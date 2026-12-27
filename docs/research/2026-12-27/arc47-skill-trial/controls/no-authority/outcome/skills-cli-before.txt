@@ -1,0 +1,4 @@
+npm notice run npx
+npm notice run 'skills' list
+No project skills found.
+Try listing global skills with -g

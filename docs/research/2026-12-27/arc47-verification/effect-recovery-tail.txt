@@ -1,0 +1,12 @@
+      "diagnosticExit": 0
+    }
+  },
+  "17-external": {
+    "pass": true,
+    "address": "arc-000006/loop-000001/turn-000001/run-000001",
+    "conflict": {
+      "exit": 2,
+      "error": "{\n  \"code\": \"CONFLICT\",\n  \"message\": \"CONFLICT:observations\\n\\nDetails: CONFLICT:observations\",\n  \"retryable\": false\n}"
+    }
+  }
+} {"handlers":6,"diagnostics":6}

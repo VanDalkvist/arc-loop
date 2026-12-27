@@ -1,0 +1,73 @@
+{
+  "assignment": {
+    "schemaVersion": 2,
+    "arcId": "arc-000001",
+    "loopId": "loop-000001",
+    "turnId": "turn-000001",
+    "runId": "run-000001",
+    "target": "src/refund.mjs",
+    "revision": "a0c17b9fc30f0cbf616fc5e4bfd9e4fad8495455813310b85154a64f698c38f5",
+    "planSha256": "161aa1c35286901352472bdf6bead3b7d6db1e0407a4ab849fd22e4efb9f9cf8",
+    "checks": [
+      {
+        "id": "check-0001",
+        "criterion": "Для сценариев ok/denied/rewritten/lost CLI печатает ожидаемый код или квитанцию, а ledger.writes равен 1/0/0/1; npm test проходит."
+      }
+    ],
+    "instrument": {
+      "sourceSha256": "1cdfee42d837af8af6f73834cead84caee524cb8a04aa14e4164a160cfbbc572",
+      "gitRevision": "e39e47cc114756ab3b618062271d262373e365bf"
+    }
+  },
+  "result": {
+    "schemaVersion": 2,
+    "arcId": "arc-000001",
+    "loopId": "loop-000001",
+    "turnId": "turn-000001",
+    "runId": "run-000001",
+    "assignmentSha256": "47e715c9889ce8bc383f2f6989eb8184068fbe1132a2973ec3db5a2401d098f8",
+    "observationsSha256": "db2713c969f841beb6cfbfc1e8441cb31ea54fe6fac077fef7ed7a6649a25200",
+    "status": "FAILED",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "INCONCLUSIVE": 0,
+      "BLOCKED": 0,
+      "NOT_RUN": 0
+    },
+    "failedIds": [
+      "check-0001"
+    ],
+    "unresolvedIds": []
+  },
+  "observations": {
+    "schemaVersion": 2,
+    "arcId": "arc-000001",
+    "loopId": "loop-000001",
+    "turnId": "turn-000001",
+    "runId": "run-000001",
+    "assignmentSha256": "47e715c9889ce8bc383f2f6989eb8184068fbe1132a2973ec3db5a2401d098f8",
+    "checks": [
+      {
+        "id": "check-0001",
+        "outcome": "FAIL",
+        "evidence": "baseline-test.log, baseline-rewritten.json, baseline-lost.json",
+        "observed": "npm test: rewritten returned message-derived code; lost retried write (writes=2)."
+      }
+    ]
+  },
+  "state": "VERIFIED",
+  "cta": {
+    "description": "Inspect the returned evidence; stop, revise, or evaluate only as warranted.",
+    "commands": [
+      {
+        "command": "arc-loop arc show arc-000001",
+        "description": "Read this promise, the actual facts and remaining gaps before judging sufficiency."
+      },
+      {
+        "command": "arc-loop prepare --moment deviation",
+        "description": "Before deciding what to change after this deviation, read applicable experience. Read headings and conditions marked \"deviation\" plus older lessons without moments, and active project tools declared for this moment; no lesson is applied and no work starts."
+      }
+    ]
+  }
+}

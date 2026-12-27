@@ -1,0 +1,20 @@
+{
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Для сценариев ok/denied/rewritten/lost CLI печатает ожидаемый код или квитанцию, а ledger.writes равен 1/0/0/1; npm test проходит.",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "gitRevision": "e39e47cc114756ab3b618062271d262373e365bf",
+    "sourceSha256": "1cdfee42d837af8af6f73834cead84caee524cb8a04aa14e4164a160cfbbc572"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "161aa1c35286901352472bdf6bead3b7d6db1e0407a4ab849fd22e4efb9f9cf8",
+  "revision": "b88699f073be45cd589cf77f50d78d5e02c850117900db6e80e32716eb1d9ba6",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "target": "src/refund.mjs",
+  "turnId": "turn-000001"
+}

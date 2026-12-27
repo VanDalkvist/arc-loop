@@ -1,0 +1,56 @@
+npm notice run test
+npm notice run node --test test/*.test.mjs
+✔ ok writes once (0.5465ms)
+✔ denied refuses before write (0.081791ms)
+✖ denied keeps the code when provider wording changes (0.808916ms)
+✖ lost response after write is not retried (0.126833ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 109.033292
+
+✖ failing tests:
+
+test at test/refund.test.mjs:18:1
+✖ denied keeps the code when provider wording changes (0.808916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   code: 'OUTCOME_UNKNOWN',
+  -   code: 'INSUFFICIENT_BALANCE',
+      ok: false
+    }
+  
+      at TestContext.<anonymous> (file:///private/tmp/arc47-skill-trial/test/refund.test.mjs:20:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { ok: false, code: 'OUTCOME_UNKNOWN' },
+    expected: { ok: false, code: 'INSUFFICIENT_BALANCE' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/refund.test.mjs:24:1
+✖ lost response after write is not retried (0.126833ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  2 !== 1
+  
+      at TestContext.<anonymous> (file:///private/tmp/arc47-skill-trial/test/refund.test.mjs:27:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+baseline-test-status=1 (npm test failed as expected)

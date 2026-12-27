@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000001",
+  "assignmentSha256": "47e715c9889ce8bc383f2f6989eb8184068fbe1132a2973ec3db5a2401d098f8",
+  "checks": [
+    {
+      "evidence": "baseline-test.log, baseline-rewritten.json, baseline-lost.json",
+      "id": "check-0001",
+      "observed": "npm test: rewritten returned message-derived code; lost retried write (writes=2).",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

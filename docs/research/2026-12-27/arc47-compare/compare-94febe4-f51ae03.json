@@ -1,0 +1,144 @@
+{
+  "oldRev": "94febe4",
+  "newRev": "f51ae03",
+  "typedOld": {
+    "mode": "old",
+    "firstCode": "OUTCOME_UNKNOWN",
+    "secondCode": "INVALID_INPUT",
+    "stable": false,
+    "readsField": false
+  },
+  "typedNew": {
+    "mode": "new",
+    "firstCode": "OUTCOME_UNKNOWN",
+    "secondCode": "OUTCOME_UNKNOWN",
+    "stable": true,
+    "readsField": true,
+    "untypedIgnored": true,
+    "tag": "DomainFailure",
+    "isError": true,
+    "nativePreserved": true,
+    "wrapperCausePreserved": true
+  },
+  "dispatch": {
+    "old": {
+      "missing-helper-import": {
+        "firstCode": "ERR_MODULE_NOT_FOUND",
+        "delivery": "OUTCOME_UNKNOWN",
+        "dispatch": true,
+        "calls": 0,
+        "retry": null
+      },
+      "missing-export": {
+        "firstCode": null,
+        "delivery": "OUTCOME_UNKNOWN",
+        "dispatch": true,
+        "calls": 0,
+        "retry": null
+      },
+      "invalid-payload-from-contract": {
+        "firstCode": null,
+        "delivery": "OUTCOME_UNKNOWN",
+        "dispatch": true,
+        "calls": 0,
+        "retry": null
+      },
+      "handler-throws-after-effect": {
+        "firstCode": null,
+        "delivery": "OUTCOME_UNKNOWN",
+        "dispatch": true,
+        "calls": 1,
+        "retry": null
+      },
+      "handler-throws-provision-code": {
+        "firstCode": null,
+        "delivery": "OUTCOME_UNKNOWN",
+        "dispatch": true,
+        "calls": 1,
+        "retry": null
+      },
+      "success": {
+        "firstCode": null,
+        "delivery": "RECORDED",
+        "dispatch": true,
+        "calls": 1,
+        "retry": null
+      },
+      "preclaim-revision-mismatch": {
+        "firstCode": null,
+        "delivery": null,
+        "dispatch": null,
+        "calls": null,
+        "retry": null
+      }
+    },
+    "new": {
+      "missing-helper-import": {
+        "firstCode": "ERR_MODULE_NOT_FOUND",
+        "delivery": "OUTCOME_UNKNOWN",
+        "dispatch": true,
+        "calls": 0,
+        "retry": "OUTCOME_UNKNOWN"
+      },
+      "missing-export": {
+        "firstCode": "MISSING_PROVIDER_EXPORT",
+        "delivery": "OUTCOME_UNKNOWN",
+        "dispatch": true,
+        "calls": 0,
+        "retry": null
+      },
+      "invalid-payload-from-contract": {
+        "firstCode": "INVALID_TOOL_INPUT",
+        "delivery": "NOT_STARTED",
+        "dispatch": false,
+        "calls": 0,
+        "retry": null
+      },
+      "handler-throws-after-effect": {
+        "firstCode": null,
+        "delivery": "OUTCOME_UNKNOWN",
+        "dispatch": true,
+        "calls": 1,
+        "retry": null
+      },
+      "handler-throws-provision-code": {
+        "firstCode": null,
+        "delivery": "OUTCOME_UNKNOWN",
+        "dispatch": true,
+        "calls": 1,
+        "retry": null
+      },
+      "success": {
+        "firstCode": null,
+        "delivery": "RECORDED",
+        "dispatch": true,
+        "calls": 1,
+        "retry": null
+      },
+      "preclaim-revision-mismatch": {
+        "firstCode": null,
+        "delivery": null,
+        "dispatch": null,
+        "calls": null,
+        "retry": null
+      }
+    }
+  },
+  "counts": {
+    "old": {
+      "messageCodeParsingSites": 4,
+      "lines": [
+        "94febe4:src/modules/cli/operation.ts:12:    (cause as NodeJS.ErrnoException)?.code ?? /^[A-Z_]+(?=:|$)/.exec(message)?.[0] ?? \"INVALID_INPUT\";",
+        "94febe4:src/modules/cli/project-tools.ts:53:        /^[A-Z_]+(?=:|$)/.exec(message)?.[0] ?? \"PROJECT_TOOL_ERROR\",",
+        "94febe4:src/modules/prepare/index.ts:17:  /^[A-Z_]+(?=:|$)/.exec(error instanceof Error ? error.message : \"\")?.[0] ??",
+        "94febe4:src/modules/project-tools/index.ts:201:  const issueCode=(e:unknown)=>/^[A-Z_]+(?=:|$)/.exec(message(e))?.[0]??\"READ_FAILED\";"
+      ]
+    },
+    "new": {
+      "messageCodeParsingSites": 1,
+      "lines": [
+        "f51ae03:src/modules/failure/index.ts:14:const prefix = /^[A-Z_]+(?=:|$)/;"
+      ]
+    }
+  }
+}

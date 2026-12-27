@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "effect-ts": {
+      "commit": "cc2a6b0b796cc77345f558c15f775ac83c9c88a3",
+      "computedHash": "d41568f5f2189150e88fd05f9e8205ebc7cf2cd71df5d0281f38a3d98770dab2",
+      "skillPath": "skills/effect-ts/SKILL.md",
+      "source": "PaulRBerg/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

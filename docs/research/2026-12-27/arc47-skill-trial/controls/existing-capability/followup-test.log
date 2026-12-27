@@ -1,0 +1,16 @@
+npm notice run test
+npm notice run node --test test/*.test.mjs
+✔ existing guidance covers another wording (1.450625ms)
+✔ ok writes once (0.984417ms)
+✔ denied refuses before write (0.679833ms)
+✔ denied keeps the code when provider wording changes (0.110583ms)
+✔ lost response after write is not retried (0.130292ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 231.322583
+followup_status=0

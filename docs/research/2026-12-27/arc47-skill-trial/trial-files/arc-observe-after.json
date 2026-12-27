@@ -1,0 +1,71 @@
+{
+  "assignment": {
+    "schemaVersion": 2,
+    "arcId": "arc-000001",
+    "loopId": "loop-000001",
+    "turnId": "turn-000001",
+    "runId": "run-000002",
+    "target": "src/refund.mjs",
+    "revision": "b88699f073be45cd589cf77f50d78d5e02c850117900db6e80e32716eb1d9ba6",
+    "planSha256": "161aa1c35286901352472bdf6bead3b7d6db1e0407a4ab849fd22e4efb9f9cf8",
+    "checks": [
+      {
+        "id": "check-0001",
+        "criterion": "Для сценариев ok/denied/rewritten/lost CLI печатает ожидаемый код или квитанцию, а ledger.writes равен 1/0/0/1; npm test проходит."
+      }
+    ],
+    "instrument": {
+      "sourceSha256": "1cdfee42d837af8af6f73834cead84caee524cb8a04aa14e4164a160cfbbc572",
+      "gitRevision": "e39e47cc114756ab3b618062271d262373e365bf"
+    }
+  },
+  "result": {
+    "schemaVersion": 2,
+    "arcId": "arc-000001",
+    "loopId": "loop-000001",
+    "turnId": "turn-000001",
+    "runId": "run-000002",
+    "assignmentSha256": "dd8724d1c2fa34693731f0c43be1ee5534b518ac40392325ec84d129714d4c76",
+    "observationsSha256": "3319c624396deae66851dc4d5cae0f4d589f7458310097b59a20c775a37eaa01",
+    "status": "SATISFIED",
+    "counts": {
+      "PASS": 1,
+      "FAIL": 0,
+      "INCONCLUSIVE": 0,
+      "BLOCKED": 0,
+      "NOT_RUN": 0
+    },
+    "failedIds": [],
+    "unresolvedIds": []
+  },
+  "observations": {
+    "schemaVersion": 2,
+    "arcId": "arc-000001",
+    "loopId": "loop-000001",
+    "turnId": "turn-000001",
+    "runId": "run-000002",
+    "assignmentSha256": "dd8724d1c2fa34693731f0c43be1ee5534b518ac40392325ec84d129714d4c76",
+    "checks": [
+      {
+        "id": "check-0001",
+        "outcome": "PASS",
+        "evidence": "after-test.log, after-ok.json, after-rewritten.json, after-lost.json, skill-verification.json, decision-skill-application.md",
+        "observed": "npm test passes: ok writes 1, denied/rewritten write 0 and code INSUFFICIENT_BALANCE, lost writes 1 with code OUTCOME_UNKNOWN; CLI outputs match."
+      }
+    ]
+  },
+  "state": "VERIFIED",
+  "cta": {
+    "description": "Inspect the returned evidence; stop, revise, or evaluate only as warranted.",
+    "commands": [
+      {
+        "command": "arc-loop arc show arc-000001",
+        "description": "Read this promise, the actual facts and remaining gaps before judging sufficiency."
+      },
+      {
+        "command": "arc-loop prepare --moment assessment",
+        "description": "Before deciding whether this result is sufficient, read applicable experience. Read headings and conditions marked \"assessment\" plus older lessons without moments, and active project tools declared for this moment; no lesson is applied and no work starts."
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "arcId": "arc-000001",
+  "criteria": [
+    {
+      "criterion": "Для сценариев ok/denied/rewritten/lost CLI печатает ожидаемый код или квитанцию, а ledger.writes равен 1/0/0/1; npm test проходит.",
+      "id": "ISC-1"
+    }
+  ],
+  "idealState": "Получатель CLI получает корректный JSON-ответ возврата, а неизвестный исход после записи не повторяет запись.",
+  "schemaVersion": 4
+}

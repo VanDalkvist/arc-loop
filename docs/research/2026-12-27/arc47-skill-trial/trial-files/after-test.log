@@ -1,0 +1,15 @@
+npm notice run test
+npm notice run node --test test/*.test.mjs
+✔ ok writes once (0.909042ms)
+✔ denied refuses before write (0.634083ms)
+✔ denied keeps the code when provider wording changes (0.101792ms)
+✔ lost response after write is not retried (0.121666ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 233.173875
+after-test-status=0

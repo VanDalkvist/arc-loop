@@ -1,0 +1,13 @@
+-rw-r--r--@  1 vanya  staff  8196 Nov 27 22:17 .DS_Store
+drwxr-xr-x@  4 vanya  staff   128 Dec 17 15:05 reverse-engineer-anything
+drwxr-xr-x@  4 vanya  staff   128 Nov  3 17:49 bb-cli
+drwxr-xr-x@  4 vanya  staff   128 Nov  9 00:30 paseo
+drwxr-xr-x@  4 vanya  staff   128 Nov  9 00:30 paseo-advisor
+drwxr-xr-x@  4 vanya  staff   128 Nov  9 00:30 paseo-committee
+drwxr-xr-x@  4 vanya  staff   128 Nov  9 00:30 paseo-handoff
+drwxr-xr-x@  4 vanya  staff   128 Nov  9 00:30 paseo-help
+drwxr-xr-x@  4 vanya  staff   128 Nov  9 00:30 paseo-plugin
+drwxr-xr-x@  4 vanya  staff   128 Nov 27 20:54 browseros-neo
+drwxr-xr-x@  7 vanya  staff   224 Dec 17 15:05 ..
+drwxr-xr-x@ 12 vanya  staff   384 Dec 17 15:05 .
+total 24

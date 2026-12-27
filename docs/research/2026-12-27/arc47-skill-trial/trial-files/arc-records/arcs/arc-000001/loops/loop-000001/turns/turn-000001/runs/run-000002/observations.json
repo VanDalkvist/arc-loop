@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000001",
+  "assignmentSha256": "dd8724d1c2fa34693731f0c43be1ee5534b518ac40392325ec84d129714d4c76",
+  "checks": [
+    {
+      "evidence": "after-test.log, after-ok.json, after-rewritten.json, after-lost.json, skill-verification.json, decision-skill-application.md",
+      "id": "check-0001",
+      "observed": "npm test passes: ok writes 1, denied/rewritten write 0 and code INSUFFICIENT_BALANCE, lost writes 1 with code OUTCOME_UNKNOWN; CLI outputs match.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,18 @@
+{
+  "arcId": "arc-000001",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "22d89e8dc98a4b631e17cd928d70e497e42fe5cb112acda59a6f354569e9a4fc",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Получатель CLI получил корректный JSON-код возврата для всех сценариев, запись в ledger однократна при неизвестном исходе; npm test 4/4 проходит после применения установленного навыка effect-ts; перенос на другую работу не проверялся.",
+  "verdict": "reached"
+}

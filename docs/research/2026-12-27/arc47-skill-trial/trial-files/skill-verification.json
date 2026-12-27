@@ -1,0 +1,28 @@
+{
+  "source": "https://github.com/PaulRBerg/agent-skills",
+  "commit": "cc2a6b0b796cc77345f558c15f775ac83c9c88a3",
+  "skillPath": "skills/effect-ts/SKILL.md",
+  "license": "MIT",
+  "licenseUrl": "https://raw.githubusercontent.com/PaulRBerg/agent-skills/cc2a6b0b796cc77345f558c15f775ac83c9c88a3/LICENSE.md",
+  "installedScope": "project .agents/skills/effect-ts",
+  "skillSha256": "4a4f4eb4b5a352442f22a0ea657572124b19cba6dfcf2c0552c27f0eee7054b6",
+  "files": {
+    ".agents/skills/effect-ts/SKILL.md": "4a4f4eb4b5a352442f22a0ea657572124b19cba6dfcf2c0552c27f0eee7054b6",
+    ".agents/skills/effect-ts/references/option-null.md": "92bd0a20aedebab098afd84789bd8aa6d329198931fe5bc5a8928ed31b1abaa4",
+    ".agents/skills/effect-ts/references/schema-jsonschema.md": "5d84581d1fab3c561d920372603e3438b9b7c513816a2a57082575782202f9b4",
+    ".agents/skills/effect-ts/references/pattern-matching.md": "f2096d77374c098809df8a6fbce038bd580ab2c9fac3845b2e3331ff9dc96e88",
+    ".agents/skills/effect-ts/references/sql.md": "8f3ce9c1d54bda5d8ace3e5fe3d8ed97afba6e381e61379281b49819cb5b2229",
+    ".agents/skills/effect-ts/references/testing.md": "f7fb743911ef26d6a4fed4d1eacdffe7fd8015e7031967a18e5046cae31d00bb",
+    ".agents/skills/effect-ts/references/config.md": "7fa91f871b2ffc80169db16b2ae2762a667902ff987459270d1d9b85d14af68c",
+    ".agents/skills/effect-ts/references/streams.md": "23a2b02f9ef1f0c5f9331f746cea798ea0446b22c9219efbf4f69569db86d04e",
+    ".agents/skills/effect-ts/references/services-layers.md": "974a540ad9bff2d67834169903e160113a5d5fb1859fbc17853c82197d1e3301",
+    ".agents/skills/effect-ts/references/next-js.md": "b70b44cb7d80bc78d0f1e9a90fd3be6223d9631b5ce41238d3fd0feb357b48ec",
+    ".agents/skills/effect-ts/references/runtime.md": "27c88899b3b55570e2d60fc3ebb36bbb26f5add6d1be48d389fe24fe1d037c3f",
+    ".agents/skills/effect-ts/references/effect-atom.md": "b801200cfb815bfbbcaa15b228fad789ed80576a552ba70aa8cd4f5177abbc91",
+    ".agents/skills/effect-ts/references/critical-rules.md": "9bb7f5b670820c058fd4a74d001eaf345b4267acc8bb6d733211d1ff650dc1fa",
+    ".agents/skills/effect-ts/references/ai.md": "ec8620da5e4c3f5afb47b666982a35a29c68ce310f1e385a69b9f23cce141529",
+    ".agents/skills/effect-ts/agents/openai.yaml": "8619a54e8c098122a7f3881394f84ca89b684366e848233a29ad18b6ec363935",
+    ".agents/skills/effect-ts/scripts/effect-source.sh": "22eaa92b6c60ca51038ba0a410dfe36c295dc3b10b503400b1b5674a2cad237f"
+  },
+  "scriptNotExecuted": ".agents/skills/effect-ts/scripts/effect-source.sh"
+}

@@ -1,0 +1,12 @@
+{
+  "report": "/var/folders/jl/wlqvk7_17hv0_0mcd3pg0br00000gn/T/installed43-fd1puZ/report.json",
+  "version": "0.37.0",
+  "archiveSha256": "331a0c7af68033f0a0a8497da73af801ac1d9c79f88de236210f96fe9bf4a31b",
+  "checks": {
+    "ISC-1": "0.37.0 opt-in package declares planning/deviation/assessment; prepare --moment lists both tools in all three moments; create/show/plan/receipt CTAs reach them; FAILED after an earlier PASS still names deviation; SATISFIED names assessment; arc assess names assessment; reached show suggests no planning; disabling removes the tools and keeps history; no separate learning cycle or second status exists",
+    "ISC-2": "installed harness-repetition-sensor compares case, subject, signal timing and past experience: first run repeat_delivery by evidence/address, rev-2/rev-3 new independent cases, invoice symptom similar_symptom; no past keeps repetition unestablished; unknowns keep cause and system-wide constraint unproven; no writes",
+    "ISC-3": "installed harness-change-guide separates absence, late-delivery, unclear and false-warning fixtures; options cover create/change/move-moment/disable/leave-alone; complete justification requires owner, place, authority and reconsiderWhen; missing fields are named; local test need not become a package; no verdict or write",
+    "ISC-4": "allowed local gap: guide identifies absence and complete justification, local check rejects empty report and accepts full report, recipient content checked separately; composition unchanged and no package created; superfluous case: guide reports working signal and leave-alone consistent, warns against duplicate/repeat, tools config and history unchanged",
+    "ISC-5": "open, not_reached and reached assessments state why to recover/continue the same work, stop, or compare separate promises; each offers prepare --moment assessment (except explicit owner decision); local protection fix does not create a lesson or claim transfer"
+  }
+}

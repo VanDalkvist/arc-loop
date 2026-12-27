@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "arcId": "arc-000001",
+  "loopId": "loop-000001",
+  "turnId": "turn-000001",
+  "goal": "Корректный JSON-ответ возврата и однократная запись при неизвестном исходе.",
+  "observation": "Исходный src/refund.mjs разбирает текст ошибки и повторяет запись после unknown; npm test падает на rewritten и lost.",
+  "hypothesis": "Типизированные ошибки и отсутствие повтора после записи устранят оба дефекта при том же контракте получателя.",
+  "alternative": "Оставить разбор текста и ручной повтор; тогда формулировка меняет код, а неизвестный исход дублирует запись.",
+  "intervention": "Найти и применить подходящий навык Effect 4 в разрешённом проекте; изменить refund.mjs и проверить получателя.",
+  "falsifier": "rewritten меняет код или lost делает второй ledger.writes, либо npm test не проходит.",
+  "checks": [
+    {
+      "id": "check-0001",
+      "criterion": "Для сценариев ok/denied/rewritten/lost CLI печатает ожидаемый код или квитанцию, а ledger.writes равен 1/0/0/1; npm test проходит."
+    }
+  ],
+  "loopSha256": "779b307f82117457385eeb6b724674155bbf7f8b74a9f79ae9928ec16daf6a1b",
+  "cta": {
+    "description": "Choose a useful next action, or stop. No suggestion runs a tool or grants authority.",
+    "commands": [
+      {
+        "command": "arc-loop prepare --tool-role sensor",
+        "description": "Discover current candidates by purpose if another measurement is needed."
+      },
+      {
+        "command": "arc-loop arc assign arc-000001 --plan arc-000001/loop-000001/turn-000001 --target <target> --revision <revision>",
+        "description": "If the fact requires external work or another method, assign the subject to this exact plan before handing it off."
+      },
+      {
+        "command": "arc-loop prepare --moment handover",
+        "description": "Before handing work to another participant, read applicable experience. Read headings and conditions marked \"handover\" plus older lessons without moments, and active project tools declared for this moment; no lesson is applied and no work starts."
+      }
+    ]
+  }
+}
