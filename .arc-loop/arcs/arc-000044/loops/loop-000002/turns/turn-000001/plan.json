@@ -1,0 +1,31 @@
+{
+  "alternative": "Оставить как есть: vision show --decision выводит первые появления по совпадению текста даже на неконсистентной истории, а документ обещает appliedLessons в arc assess/vision compare. Или запретить переписывание decisions в vision record — шире, затрагивает возможный исторический импорт/снимки и не требуется для устранения расхождения в точках разрешения адресов.",
+  "arcId": "arc-000044",
+  "checks": [
+    {
+      "criterion": "D-1: На установленном кандидате vision show --decision на неконсистентной истории decisions (запись через vision record с переписанным прежним decisions) явно отказывает VISION_DECISION_HISTORY_MISMATCH, как и vision compare/arc show; на консистентной истории (реальный снимок 24/37/44 и валидный фикстур) ответы vision show --decision/--isc, compare, arc show и MCP не изменились.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "D-2: Описание в docs/research/2026-12-28/arc44-provenance-and-research.md и итоговый ответ точно указывают, что appliedLessons доступен в arc show, полный урок — в memory show, prepare --moment даёт компактный индекс, а arc assess record и vision compare appliedLessons не повторяют; обещание, критерии и исходные записи не изменены.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Поставка исправления: новый кандидат собран из точного тега; check/test/build, чистая установка архива, приёмочная проба и снимок реальной истории проходят; прежние observations run-000001/run-000002 сохранены; повторная независимая проверка independent-44-max подтверждает устранение D-1/D-2 и отсутствие регрессий.",
+      "id": "check-0003"
+    }
+  ],
+  "falsifier": "vision show --decision на неконсистентной истории всё ещё выводит canonical/firstVersion/introducedAfter без отказа; на валидной истории меняются адреса/lineage/compare/arc show или MCP расходится с CLI; документ всё ещё утверждает, что arc assess/vision compare содержат appliedLessons; переписываются старые records/arc.json/наблюдения; падают check/test/build/установка архива/приёмочная проба; повторная проверка independent-44-max не подтверждает устранение D-1/D-2 и отсутствие регрессий.",
+  "goal": "Устранить независимое замечание D-1 (явный отказ vision show --decision на неконсистентной истории решений) и неточность D-2 о доступности применённого ориентира, сохранив обещание, прежние наблюдения и записи.",
+  "hypothesis": "Если проверка append-only целостности истории решений выполняется до разрешения адреса в vision.decision() той же функцией, что и в decisionsSince(), то на неконсистентной истории vision show --decision явно отказывает VISION_DECISION_HISTORY_MISMATCH, а на консистентной (включая реальный снимок и валидный фикстур) адреса, canonical/introducedAfter, compare и arc show не меняются. Если описание в arc44-provenance-and-research.md и в ответе reviewers точно называет, где appliedLessons доступен (arc show, memory show, компактный prepare), то D-2 устранена без изменения продукта и обещания.",
+  "intervention": "1) Выделить в src/modules/vision/index.ts общую проверку append-only истории decisions по цепочке версий; вызывать её в decisionsSince() и decision() до вычисления canonical/firstVersion/introducedAfter. 2) Добавить тест через реальный CLI: vision record с переписанным decisions (фикстура C) → vision show --decision, vision compare и arc show дают VISION_DECISION_HISTORY_MISMATCH; валидная история (29/37/44 и фикстур) сохраняет прежние ответы; MCP паритет. 3) Исправить формулировку в docs/research/2026-12-28/arc44-provenance-and-research.md про доступность appliedLessons (arc show + memory show; prepare --moment planning даёт компактный индекс; arc assess и vision compare не повторяют). 4) Собрать новый кандидат-исправление на согласованной версии/теге, установить из точного архива, прогнать check/test/build/приёмочную пробу и снимок реальной истории. 5) Повторно привлечь independent-44-max для проверки D-1/D-2 и регрессий, затем оценить арку и связанные ISC по действующему мандату.",
+  "lessonRefs": [
+    "lesson-000004",
+    "lesson-000016"
+  ],
+  "loopId": "loop-000002",
+  "loopSha256": "2d4b0f28eef9789953b20e16d3e2767a391c704618f87676dac75f992ac98927",
+  "observation": "Независимая проверка 0.38.0 (independent-44-max, run-000002) дала PASS по 5 checks, но зафиксировала D-1: vision record принимает снимок с переписанными прежними decisions; vision compare и arc show падают VISION_DECISION_HISTORY_MISMATCH, а vision show --decision не отказывает и выводит canonical/firstVersion/introducedAfter по совпадению текста (фикстура C, probe-out.json). D-2: docs/research/2026-12-28/arc44-provenance-and-research.md говорит, что appliedLessons виден при приёмке через arc assess/vision compare, фактически он есть в arc show (и полный урок в memory show), prepare --moment даёт компактный индекс, а arc assess record и vision compare его не повторяют. D-3 (наблюдение): адрес decision 20 не виден напрямую в research арки 44 (доступен через файл/24/37/vision show --decision).",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
