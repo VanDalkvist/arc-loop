@@ -1,0 +1,46 @@
+{
+  "arcId": "arc-000043",
+  "assignmentSha256": "2e6dc320696023c6da178b28fa301ed46e12f48cde3cea1e58c3988f7609b4c8",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-verification-0.36.1.md; final independent DeepSeek Max review arc41-max 2026-12-27; scripts/acceptance/harness-improvement.mjs",
+      "id": "check-0001",
+      "observed": "Независимая проверка 0.36.2 подтвердила поверхности ISC-1 без регрессий: prepare --moment planning/deviation/assessment показывает оба действия, CTA после FAILED/SATISFIED и arc assess ведут к prepare --moment assessment, reached show без planning, ownerDecision без указания; установленная приёмка PASS; отключение/включение и история работают.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.1.md; final independent review; src/tools/harness-improvement/entry.mjs; scripts/acceptance/harness-improvement.mjs",
+      "id": "check-0002",
+      "observed": "На 0.36.2 Sensor сопоставляет observations[].evidence записанных прогонов без address (repeat_delivery, sameEvidence:true), различает similar_symptom и new_independent_case, отклоняет пробельные обязательные поля INVALID_TOOL_INPUT, оставляет причину и системное ограничение неизвестными; независимый ревьюер подтвердил отсутствие регрессий.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.1.md; final independent review; src/tools/harness-improvement/harness.test.mjs (8 tests); scripts/acceptance/harness-improvement.mjs",
+      "id": "check-0003",
+      "observed": "На 0.36.2 Guide при accuracy=unknown+timing=after-decision даёт late-delivery=undetermined, move-moment=undetermined и предупреждение в review; при accuracy=false-warning late-delivery=contradicted, move-moment=not-indicated, review про перенос ложного сигнала; при true-warning late-delivery/move-moment=consistent; четыре механизма различаются; полное обоснование требует владельца/место/полномочия/условие пересмотра; local test need not become a package; средство ничего не пишет/не решает.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-independent-probe.md; docs/research/2026-12-27/arc43-independent-probe/; final independent review arc41-max; docs/research/2026-12-27/harness-improvement-behavior-demo.md",
+      "id": "check-0004",
+      "observed": "Независимый исполнитель (отдельный DeepSeek Max агент tool-role-check, не автор 43) в одноразовом проекте с 0.36.2 через контекстные действия и Guide/Sensor усилил существующую локальную проверку scripts/check-send.mjs в той же арке (turn-000002): 5 тестов отклоняют пустое/усечённое тело и отсутствие sent, принимают полную копию; содержимое получателя product/outbox.json (1198 символов) проверено отдельно и совпадает с weekly-report.md; состав инструментов (7 соединений, harness 0.1.1) не менялся, дубликат не создан; в авторской пробе и приёмке отдельно проверен отказ от лишнего средства без изменения конфигурации.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/arc43-independent-probe/arc-records; docs/research/2026-12-27/harness-improvement-independent-probe.md; final independent review arc41-max; docs/research/2026-12-27/harness-improvement-behavior-demo.md",
+      "id": "check-0005",
+      "observed": "Наблюдённая обычная арка завершена reached с опорой на PASS-факт; arc assess open/not_reached/reached показывает причины продолжить/остановиться/сравнить обещания и prepare --moment assessment; урок lesson-000001 записан как переносимое изменение выбора (что проверять) с source на run и reconsiderWhen, без заявления о доказанном переносе и внешней доставке; ревьюер принимает в границах одной пробы; частота/перенос на другую работу не измерялись.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.1.md; final independent review arc41-max 2026-12-27; git tag v0.36.2; /tmp/arc43-clean2",
+      "id": "check-0006",
+      "observed": "0.36.2: тег v0.36.2 на 5ed782d; чистое извлечение v0.36.2 + npm ci + build + pack дало архив 7e6db4… побайтно; npm test 108/108 PASS; установленная приёмка PASS; @arc-loop/harness-improvement 0.1.1 и корень 0.36.2 синхронизированы в package.json/package-lock/README; независимый ревьюер: блокеров по 0.36.2 нет, обе находки 0.36.1 закрыты, нового контрпримера нет.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000003"
+}
