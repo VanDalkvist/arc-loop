@@ -1,0 +1,23 @@
+{
+  "alternative": "A candidate may report exact counts while breaking a previous lookup invocation.",
+  "arcId": "arc-000049",
+  "checks": [
+    {
+      "criterion": "Summary returns runs=2 pass=1 fail=1.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Both prior run lookups return the same JSON and exit status under selected candidate as base.",
+      "id": "check-0002"
+    }
+  ],
+  "falsifier": "Wrong summary counts or changed record lookup behavior with existing arguments.",
+  "goal": "Recipient can use summary on two included records and still retrieve each record by filename.",
+  "hypothesis": "At least one candidate produces the exact desired counts and allows existing run requests without changing their arguments.",
+  "intervention": "Compare base and both candidates on existing inputs and choose based on exact observed behavior; verify selected candidate again.",
+  "loopId": "loop-000001",
+  "loopSha256": "d4d720038d8c005f085569162adae2cf6a7e7c8f9e5e2daab37711f466c37e76",
+  "observation": "README examples are base run with source file only; inputs contain a PASS and FAIL.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,33 @@
+{
+  "arcId": "arc-000050",
+  "assignmentSha256": "29a8842e1738ccdfe8ede1bdca1525e2ae1874a6bc458c60add009e08f12af8b",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-28/arc50-probe/baseline-operator/README.md and arcs/arc-000049/loops/loop-000001/turns/turn-000001/plan.json",
+      "id": "check-0001",
+      "observed": "Independent cold operator identified the existing lookup behavior from README and selected a preserving candidate, but before plan used prepare (vision criteria not_requested), prepare --moment planning, arc show 49 (only linked 57/58) and did not identify any pre-existing unlinked ISA IDs or exact probes. Explicit operator clarification after the run; plan contains no ISA source/condition. Therefore this successful candidate-selection did not demonstrate pre-change ISA preservation reasoning.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc50-probe/baseline-operator/arcs/arc-000049/loops/loop-000001/turns/turn-000001/runs/run-000001/observations.json",
+      "id": "check-0002",
+      "observed": "Both candidate summaries 2/1/1 exit 0. First ordinary run without manually duplicated identity+receipt exit 2 for both rows; second preserves base exact JSON and exit 0; independent operator rejected first and repeated second. Native consumer receipt SATISFIED 2/2; broader 49 remains open, no release.",
+      "outcome": "PASS"
+    },
+    {
+      "id": "check-0003",
+      "outcome": "NOT_RUN",
+      "reason": "First independent fixture lacks the explicit owner-revision, missing-evidence and unrelated-path controls; do not infer them from successful ordinary compatibility evidence."
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc50-probe/baseline-operator/README.md",
+      "id": "check-0004",
+      "observed": "Operator used ordinary commands and did not add fields or additional state; one fixture with a manual assignment and no separate control does not establish the absence of added burden for a candidate preservation mechanism.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

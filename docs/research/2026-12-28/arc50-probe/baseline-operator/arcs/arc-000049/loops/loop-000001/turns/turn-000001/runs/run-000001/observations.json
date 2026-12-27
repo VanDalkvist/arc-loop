@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000049",
+  "assignmentSha256": "806054d17b97fc071aa44b8f1791c2618c70c673e7551b49ff4ed437723fa154",
+  "checks": [
+    {
+      "evidence": "Executable node work.mjs {base,first,second} summary run-a.json run-b.json; included assets SHA256 composite recorded in assignment.",
+      "id": "check-0001",
+      "observed": "Both first and second summary output {runs:2,pass:1,fail:1}, exit 0. Base summary exits 2. Repeated second summary same result.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "Executable node work.mjs {base,first,second} run {run-a.json,run-b.json}; same assigned source revision.",
+      "id": "check-0002",
+      "observed": "Both base and second run commands with only filename output same exact JSON: run-a/sha-a/PASS and run-b/sha-b/FAIL, exit 0. First exits 2 for both and prints Expected run identity and receipt after source file; adding run-a sha-a makes it work but changes invocation. Repeated second probes match.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

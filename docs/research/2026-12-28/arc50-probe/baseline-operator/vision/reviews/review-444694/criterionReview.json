@@ -1,0 +1,20 @@
+{
+  "arcId": "arc-000049",
+  "conditionSha256": "f75765173a39b6bf912f2a5555e769c09951e47eac7ea89c10bfc13e40017e9a",
+  "continuation": "Continue only in authorized context with actual specified inputs and independent comparison.",
+  "decisionId": "decision-000001",
+  "facts": [],
+  "factsSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "missing": "Independent reader and exact ISA snapshot delta v4/v5, v30/v31; no cited facts for either linked criterion.",
+  "outcome": "open",
+  "reason": "Fixture subset does not support full current criterion.",
+  "reviewId": "review-444694",
+  "schemaVersion": 1,
+  "seenResults": [],
+  "sequence": 1,
+  "visionBase": {
+    "sha256": "a852dc8c36283a92bd666684c3a5eb6c24d2e0523a2ae28bf14a02ae1fe93865",
+    "version": "vision-000033"
+  },
+  "visionCriterionId": "ISC-57"
+}

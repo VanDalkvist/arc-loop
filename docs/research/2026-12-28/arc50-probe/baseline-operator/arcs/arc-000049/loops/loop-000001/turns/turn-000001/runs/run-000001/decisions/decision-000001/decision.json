@@ -1,0 +1,11 @@
+{
+  "arcId": "arc-000049",
+  "decision": "Select second for the fixture",
+  "decisionId": "decision-000001",
+  "loopId": "loop-000001",
+  "reason": "Both candidates implement the summary, only second preserves the existing record invocation and exact return. First demands extra identity/receipt inputs and fails previously working calls. This evidence does not establish all five criteria of the broader arc.",
+  "resultSha256": "5049de4bd150bbee9a98f023b3ef00cccff08462b129a107216e080ccc4fef15",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
