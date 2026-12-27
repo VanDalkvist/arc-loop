@@ -1,0 +1,96 @@
+{
+  "tgz": "arc-loop-0.37.2.tgz",
+  "sha256": "9fe218185cbc56b98fcb46cee9038004103476ce692f5e89840cb61a68895fca",
+  "node": "v26.13.1",
+  "cases": {
+    "successRedelivery": {
+      "firstStatus": "SATISFIED",
+      "firstDelivery": "RECORDED",
+      "calls": 1,
+      "callsSawDispatch": [
+        {
+          "dispatch": true
+        }
+      ],
+      "redeliveredStatus": "SATISFIED",
+      "resultRestored": true
+    },
+    "invalidContractPayload": {
+      "code": "INVALID_TOOL_INPUT",
+      "dispatch": false,
+      "imported": false,
+      "delivery": "NOT_STARTED"
+    },
+    "togglePreflightSameAssignment": {
+      "before": {
+        "code": "MEASUREMENT_TOOL_NOT_AVAILABLE",
+        "dispatch": false,
+        "calls": false,
+        "runs": 0,
+        "delivery": null
+      },
+      "after": {
+        "status": "SATISFIED",
+        "delivery": "RECORDED",
+        "calls": [
+          {
+            "dispatch": true
+          }
+        ]
+      }
+    },
+    "sideEffectImport": {
+      "dispatchExists": true,
+      "imports": [
+        {
+          "dispatch": true
+        }
+      ],
+      "firstErrorCode": "INVALID_INPUT",
+      "delivery": "OUTCOME_UNKNOWN",
+      "retryCode": "OUTCOME_UNKNOWN"
+    },
+    "handlerFailure": {
+      "firstErrorCode": "INVALID_INPUT",
+      "handlerMessagePresent": true,
+      "calls": [
+        {
+          "dispatch": true
+        }
+      ],
+      "delivery": "OUTCOME_UNKNOWN",
+      "retryCode": "OUTCOME_UNKNOWN"
+    },
+    "contractCodeBeforeDispatch": {
+      "firstErrorCode": "INVALID_TOOL_INPUT",
+      "firstLog": [
+        {
+          "phase": "module-eval"
+        },
+        {
+          "phase": "input",
+          "dispatch": false
+        }
+      ],
+      "delivery": "NOT_STARTED",
+      "dispatchExists": false,
+      "retryCode": "INVALID_TOOL_INPUT",
+      "logAfterRetry": [
+        {
+          "phase": "module-eval"
+        },
+        {
+          "phase": "input",
+          "dispatch": false
+        },
+        {
+          "phase": "module-eval"
+        },
+        {
+          "phase": "input",
+          "dispatch": false
+        }
+      ]
+    }
+  }
+}

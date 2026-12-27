@@ -1,0 +1,248 @@
+evidence <review-temp>/effect
+attach {"cmd":["tools","add","@arc-loop/effect-quality","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+create {"cmd":["arc","create","--ideal","Check configured diagnostics for sample.ts","--criteria","[{\"id\":\"ISC-1\",\"criterion\":\"Effect diagnostics report no errors for the assigned file.\"}]","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+plan {"cmd":["arc","plan","arc-000001","--question","Does sample.ts pass local diagnostics?","--prediction","{\"goal\":\"Effect diagnostics report no errors for the assigned file.\",\"observation\":\"Effect.gen contains a log.\",\"hypothesis\":\"All effects are yielded.\",\"alternative\":\"A log is discarded.\",\"intervention\":\"Inspect the file with the configured language service.\",\"falsifier\":\"A floatingEffect error.\",\"checks\":[\"Effect diagnostics report no errors for the assigned file.\"]}","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+clean {"cmd":["arc","check","arc-000001","--target","sample.ts","--json"],"exit":0,"signal":null,"hits":1,"diagnostics":1,"status":"SATISFIED","state":"VERIFIED"}
+verify {"cmd":["arc","verify","arc-000001","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0,"status":"SATISFIED","state":"VERIFIED"}
+assess {"cmd":["arc","assess","arc-000001","--judgement","{\"summary\":\"One file checked with zero errors.\",\"verdict\":\"reached\",\"evidence\":[{\"criterionId\":\"ISC-1\"}]}","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+bad-selector {"cmd":["arc","check","arc-000001","--json"],"exit":2,"signal":null,"hits":0,"diagnostics":0,"error":"{\n  \"code\": \"SELECT_TARGET_OR_ADDRESS\",\n  \"message\": \"SELECT_TARGET_OR_ADDRESS\\n\\nDetails: SELECT_TARGET_OR_ADDRESS\",\n  \"retryable\": false\n}"}
+changed {"cmd":["arc","check","arc-000001","--target","sample.ts","--json"],"exit":0,"signal":null,"hits":1,"diagnostics":1,"status":"FAILED","state":"VERIFIED"}
+show-arc-000001 {"cmd":["arc","show","arc-000001","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+create {"cmd":["arc","create","--ideal","Check configured diagnostics for unchecked.ts","--criteria","[{\"id\":\"ISC-1\",\"criterion\":\"Effect diagnostics report no errors for the assigned file.\"}]","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+plan {"cmd":["arc","plan","arc-000002","--question","Does unchecked.ts pass local diagnostics?","--prediction","{\"goal\":\"Effect diagnostics report no errors for the assigned file.\",\"observation\":\"Effect.gen contains a log.\",\"hypothesis\":\"All effects are yielded.\",\"alternative\":\"A log is discarded.\",\"intervention\":\"Inspect the file with the configured language service.\",\"falsifier\":\"A floatingEffect error.\",\"checks\":[\"Effect diagnostics report no errors for the assigned file.\"]}","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+zero {"cmd":["arc","check","arc-000002","--target","unchecked.ts","--json"],"exit":0,"signal":null,"hits":1,"diagnostics":1,"status":"INCOMPLETE","state":"VERIFIED"}
+create {"cmd":["arc","create","--ideal","Check configured diagnostics for cut16.ts","--criteria","[{\"id\":\"ISC-1\",\"criterion\":\"Effect diagnostics report no errors for the assigned file.\"}]","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+plan {"cmd":["arc","plan","arc-000003","--question","Does cut16.ts pass local diagnostics?","--prediction","{\"goal\":\"Effect diagnostics report no errors for the assigned file.\",\"observation\":\"Effect.gen contains a log.\",\"hypothesis\":\"All effects are yielded.\",\"alternative\":\"A log is discarded.\",\"intervention\":\"Inspect the file with the configured language service.\",\"falsifier\":\"A floatingEffect error.\",\"checks\":[\"Effect diagnostics report no errors for the assigned file.\"]}","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+cut-16 {"cmd":["arc","check","arc-000003","--target","cut16.ts","--json"],"exit":null,"signal":"SIGKILL","hits":1,"diagnostics":1}
+show-arc-000003 {"cmd":["arc","show","arc-000003","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+resume-16 {"cmd":["arc","check","arc-000003","--address","arc-000003/loop-000001/turn-000001/run-000001","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0,"status":"SATISFIED","state":"VERIFIED"}
+same-target-16 {"cmd":["arc","check","arc-000003","--target","cut16.ts","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0,"status":"SATISFIED","state":"VERIFIED"}
+verify-16 {"cmd":["arc","verify","arc-000003","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0,"status":"SATISFIED","state":"VERIFIED"}
+create {"cmd":["arc","create","--ideal","Check configured diagnostics for cut17.ts","--criteria","[{\"id\":\"ISC-1\",\"criterion\":\"Effect diagnostics report no errors for the assigned file.\"}]","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+plan {"cmd":["arc","plan","arc-000004","--question","Does cut17.ts pass local diagnostics?","--prediction","{\"goal\":\"Effect diagnostics report no errors for the assigned file.\",\"observation\":\"Effect.gen contains a log.\",\"hypothesis\":\"All effects are yielded.\",\"alternative\":\"A log is discarded.\",\"intervention\":\"Inspect the file with the configured language service.\",\"falsifier\":\"A floatingEffect error.\",\"checks\":[\"Effect diagnostics report no errors for the assigned file.\"]}","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+cut-17 {"cmd":["arc","check","arc-000004","--target","cut17.ts","--json"],"exit":null,"signal":"SIGKILL","hits":1,"diagnostics":1}
+show-arc-000004 {"cmd":["arc","show","arc-000004","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+resume-17 {"cmd":["arc","check","arc-000004","--address","arc-000004/loop-000001/turn-000001/run-000001","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0,"status":"SATISFIED","state":"VERIFIED"}
+same-target-17 {"cmd":["arc","check","arc-000004","--target","cut17.ts","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0,"status":"SATISFIED","state":"VERIFIED"}
+verify-17 {"cmd":["arc","verify","arc-000004","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0,"status":"SATISFIED","state":"VERIFIED"}
+different-answer {"cmd":["arc","observe","arc-000004","--address","arc-000004/loop-000001/turn-000001/run-000001","--facts","[{\"outcome\":\"FAIL\",\"observed\":\"Conflicting answer\",\"evidence\":\"counterexample\"}]","--json"],"exit":2,"signal":null,"hits":0,"diagnostics":0,"error":"{\n  \"code\": \"NO_MATCHING_ASSIGNMENT\",\n  \"message\": \"NO_MATCHING_ASSIGNMENT: inspect arc show and narrow the selection\\n\\nDetails: NO_MATCHING_ASSIGNMENT: inspect arc show and narrow the selection\",\n  \"retryable\": false\n}"}
+create {"cmd":["arc","create","--ideal","Check configured diagnostics for cut18.ts","--criteria","[{\"id\":\"ISC-1\",\"criterion\":\"Effect diagnostics report no errors for the assigned file.\"}]","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+plan {"cmd":["arc","plan","arc-000005","--question","Does cut18.ts pass local diagnostics?","--prediction","{\"goal\":\"Effect diagnostics report no errors for the assigned file.\",\"observation\":\"Effect.gen contains a log.\",\"hypothesis\":\"All effects are yielded.\",\"alternative\":\"A log is discarded.\",\"intervention\":\"Inspect the file with the configured language service.\",\"falsifier\":\"A floatingEffect error.\",\"checks\":[\"Effect diagnostics report no errors for the assigned file.\"]}","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+cut-18 {"cmd":["arc","check","arc-000005","--target","cut18.ts","--json"],"exit":null,"signal":"SIGKILL","hits":1,"diagnostics":1}
+show-arc-000005 {"cmd":["arc","show","arc-000005","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+retry-unknown {"cmd":["arc","check","arc-000005","--target","cut18.ts","--json"],"exit":2,"signal":null,"hits":0,"diagnostics":0,"error":"{\n  \"code\": \"OUTCOME_UNKNOWN\",\n  \"message\": \"OUTCOME_UNKNOWN: no durable response; do not retry the effect\\n\\nDetails: OUTCOME_UNKNOWN: no durable response; do not retry the effect\",\n  \"retryable\": false\n}"}
+resume-unknown {"cmd":["arc","check","arc-000005","--address","arc-000005/loop-000001/turn-000001/run-000001","--json"],"exit":2,"signal":null,"hits":0,"diagnostics":0,"error":"{\n  \"code\": \"OUTCOME_UNKNOWN\",\n  \"message\": \"OUTCOME_UNKNOWN: no durable response; do not retry the effect\\n\\nDetails: OUTCOME_UNKNOWN: no durable response; do not retry the effect\",\n  \"retryable\": false\n}"}
+show-arc-000005 {"cmd":["arc","show","arc-000005","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+create {"cmd":["arc","create","--ideal","Check configured diagnostics for external.ts","--criteria","[{\"id\":\"ISC-1\",\"criterion\":\"Effect diagnostics report no errors for the assigned file.\"}]","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+plan {"cmd":["arc","plan","arc-000006","--question","Does external.ts pass local diagnostics?","--prediction","{\"goal\":\"Effect diagnostics report no errors for the assigned file.\",\"observation\":\"Effect.gen contains a log.\",\"hypothesis\":\"All effects are yielded.\",\"alternative\":\"A log is discarded.\",\"intervention\":\"Inspect the file with the configured language service.\",\"falsifier\":\"A floatingEffect error.\",\"checks\":[\"Effect diagnostics report no errors for the assigned file.\"]}","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+external {"cmd":["arc","assign","arc-000006","--target","external.ts","--revision","external-v1","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0}
+first-external {"cmd":["arc","observe","arc-000006","--address","arc-000006/loop-000001/turn-000001/run-000001","--facts","[{\"outcome\":\"PASS\",\"observed\":\"PASS\",\"evidence\":\"external test fixture\"}]","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0,"status":"SATISFIED","state":"VERIFIED"}
+retry-external {"cmd":["arc","observe","arc-000006","--address","arc-000006/loop-000001/turn-000001/run-000001","--facts","[{\"outcome\":\"PASS\",\"observed\":\"PASS\",\"evidence\":\"external test fixture\"}]","--json"],"exit":0,"signal":null,"hits":0,"diagnostics":0,"status":"SATISFIED","state":"VERIFIED"}
+conflict-external {"cmd":["arc","observe","arc-000006","--address","arc-000006/loop-000001/turn-000001/run-000001","--facts","[{\"outcome\":\"FAIL\",\"observed\":\"FAIL\",\"evidence\":\"external test fixture\"}]","--json"],"exit":2,"signal":null,"hits":0,"diagnostics":0,"error":"{\n  \"code\": \"CONFLICT\",\n  \"message\": \"CONFLICT:observations\\n\\nDetails: CONFLICT:observations\",\n  \"retryable\": false\n}"}
+{
+  "16": {
+    "pass": true,
+    "assignmentAtEntry": {
+      "id": "run-000001",
+      "target": "cut16.ts",
+      "revision": "014f88abcbcf48c93e24763fadf67546a4c544def62b2d83b8d887cf03fc10f0",
+      "assignmentSha": "c44d8c785894e5f04d690d4359963c40c6b9776735c0df5ddaed9dcf7b445e04",
+      "dispatched": true,
+      "responded": false,
+      "diagnosticExit": 0
+    },
+    "delivery": "RESPONSE_AVAILABLE",
+    "address": "arc-000003/loop-000001/turn-000001/run-000001",
+    "files": [
+      "assignment.json",
+      "dispatch.json",
+      "response.json"
+    ],
+    "responseSha": "4a26955de026795c11000484c15b247f828a1d039fa20de5ef84c6ac929c04dc",
+    "result": "SATISFIED"
+  },
+  "17": {
+    "pass": true,
+    "assignmentAtEntry": {
+      "id": "run-000001",
+      "target": "cut17.ts",
+      "revision": "014f88abcbcf48c93e24763fadf67546a4c544def62b2d83b8d887cf03fc10f0",
+      "assignmentSha": "e74a52072d63d9ef28ff3c25c847360e1ed170710fbfb47cc4b3b14129ba7191",
+      "dispatched": true,
+      "responded": false,
+      "diagnosticExit": 0
+    },
+    "delivery": "RECORDED",
+    "address": "arc-000004/loop-000001/turn-000001/run-000001",
+    "files": [
+      "assignment.json",
+      "dispatch.json",
+      "observations.json",
+      "response.json",
+      "result.json"
+    ],
+    "responseSha": "abbb2cfc8a6739575c620d88f4e03b850d7c2caac1ea118f886a437b20ab7f72",
+    "result": "SATISFIED",
+    "conflict": {
+      "exit": 2,
+      "error": "{\n  \"code\": \"NO_MATCHING_ASSIGNMENT\",\n  \"message\": \"NO_MATCHING_ASSIGNMENT: inspect arc show and narrow the selection\\n\\nDetails: NO_MATCHING_ASSIGNMENT: inspect arc show and narrow the selection\",\n  \"retryable\": false\n}"
+    }
+  },
+  "18": {
+    "pass": true,
+    "assignmentAtEntry": {
+      "id": "run-000001",
+      "target": "cut18.ts",
+      "revision": "014f88abcbcf48c93e24763fadf67546a4c544def62b2d83b8d887cf03fc10f0",
+      "assignmentSha": "a6e2f382e22645f8e27ff7ccb196722483ead0adfa77c145f90d6f765b7f2aa2",
+      "dispatched": true,
+      "responded": false,
+      "diagnosticExit": 0
+    },
+    "delivery": "OUTCOME_UNKNOWN",
+    "address": "arc-000005/loop-000001/turn-000001/run-000001",
+    "files": [
+      "assignment.json",
+      "dispatch.json"
+    ],
+    "noNewTemp": true,
+    "targetRetry": {
+      "exit": 2,
+      "error": "{\n  \"code\": \"OUTCOME_UNKNOWN\",\n  \"message\": \"OUTCOME_UNKNOWN: no durable response; do not retry the effect\\n\\nDetails: OUTCOME_UNKNOWN: no durable response; do not retry the effect\",\n  \"retryable\": false\n}"
+    },
+    "addressRetry": {
+      "exit": 2,
+      "error": "{\n  \"code\": \"OUTCOME_UNKNOWN\",\n  \"message\": \"OUTCOME_UNKNOWN: no durable response; do not retry the effect\\n\\nDetails: OUTCOME_UNKNOWN: no durable response; do not retry the effect\",\n  \"retryable\": false\n}"
+    }
+  },
+  "11-12-13-19": {
+    "pass": true,
+    "clean": {
+      "cliExit": 0,
+      "status": "SATISFIED",
+      "outcome": "PASS",
+      "reply": {
+        "diagnostics": [],
+        "exitCode": 0,
+        "file": "sample.ts",
+        "scope": "configured-effect-diagnostics-for-one-file",
+        "status": "observed",
+        "summary": {
+          "errors": 0,
+          "filesChecked": 1,
+          "messages": 0,
+          "totalFiles": 1,
+          "warnings": 0
+        },
+        "versions": {
+          "@effect/language-service": "0.87.5",
+          "effect": "4.2.1",
+          "typescript": "5.9.3"
+        }
+      },
+      "assignmentAtEntry": {
+        "id": "run-000001",
+        "target": "sample.ts",
+        "revision": "014f88abcbcf48c93e24763fadf67546a4c544def62b2d83b8d887cf03fc10f0",
+        "assignmentSha": "b037348838275ad31a207a3bbe44ea736ceded0c295e1797c3378ada805274be",
+        "dispatched": true,
+        "responded": false,
+        "diagnosticExit": 0
+      }
+    },
+    "broken": {
+      "cliExit": 0,
+      "status": "FAILED",
+      "outcome": "FAIL",
+      "reply": {
+        "diagnostics": [
+          {
+            "code": 3,
+            "column": 3,
+            "endColumn": 25,
+            "endLine": 5,
+            "file": "sample.ts",
+            "length": 22,
+            "line": 5,
+            "message": "This Effect value is neither yielded nor used in an assignment.",
+            "name": "floatingEffect",
+            "severity": "error",
+            "start": 123
+          }
+        ],
+        "exitCode": 1,
+        "file": "sample.ts",
+        "scope": "configured-effect-diagnostics-for-one-file",
+        "status": "observed",
+        "summary": {
+          "errors": 1,
+          "filesChecked": 1,
+          "messages": 0,
+          "totalFiles": 1,
+          "warnings": 0
+        },
+        "versions": {
+          "@effect/language-service": "0.87.5",
+          "effect": "4.2.1",
+          "typescript": "5.9.3"
+        }
+      },
+      "assignmentAtEntry": {
+        "id": "run-000002",
+        "target": "sample.ts",
+        "revision": "f61bb47c14ac4ff03022df5ef500fbc18f314cd3c2d803634198dee948cdb531",
+        "assignmentSha": "af1c6400a0f760ab7dcb521739bd472f43bacb5a99c769ad9c5522967f863b4c",
+        "dispatched": true,
+        "responded": false,
+        "diagnosticExit": 1
+      }
+    },
+    "verdict": "reached",
+    "denied": {
+      "exit": 2,
+      "error": "{\n  \"code\": \"SELECT_TARGET_OR_ADDRESS\",\n  \"message\": \"SELECT_TARGET_OR_ADDRESS\\n\\nDetails: SELECT_TARGET_OR_ADDRESS\",\n  \"retryable\": false\n}"
+    }
+  },
+  "13-zero": {
+    "pass": true,
+    "cliExit": 0,
+    "status": "INCOMPLETE",
+    "outcome": "INCONCLUSIVE",
+    "reply": {
+      "exitCode": 0,
+      "file": "unchecked.ts",
+      "reason": "file-not-checked",
+      "scope": "configured-effect-diagnostics-for-one-file",
+      "status": "unavailable",
+      "summary": {
+        "errors": 0,
+        "filesChecked": 0,
+        "messages": 0,
+        "totalFiles": 1,
+        "warnings": 0
+      },
+      "versions": {
+        "@effect/language-service": "0.87.5",
+        "effect": "4.2.1",
+        "typescript": "5.9.3"
+      }
+    },
+    "assignmentAtEntry": {
+      "id": "run-000001",
+      "target": "unchecked.ts",
+      "revision": "f61bb47c14ac4ff03022df5ef500fbc18f314cd3c2d803634198dee948cdb531",
+      "assignmentSha": "bbca53955dd48bb655817ee8aa854c70ca4717e49231256eae6ffb9bf4de0a1c",
+      "dispatched": true,
+      "responded": false,
+      "diagnosticExit": 0
+    }
+  },
+  "17-external": {
+    "pass": true,
+    "address": "arc-000006/loop-000001/turn-000001/run-000001",
+    "conflict": {
+      "exit": 2,
+      "error": "{\n  \"code\": \"CONFLICT\",\n  \"message\": \"CONFLICT:observations\\n\\nDetails: CONFLICT:observations\",\n  \"retryable\": false\n}"
+    }
+  }
+} {"handlers":6,"diagnostics":6}

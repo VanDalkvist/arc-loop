@@ -1,0 +1,27 @@
+import { pathToFileURL } from 'node:url';
+import { join } from 'node:path';
+const pkgRoot = process.argv[2];
+const f = await import(pathToFileURL(join(pkgRoot, 'dist/modules/failure/index.js')).href);
+const op = await import(pathToFileURL(join(pkgRoot, 'dist/modules/cli/operation.js')).href);
+const native = new TypeError('native provider detail');
+const a = f.refusal('OUTCOME_UNKNOWN', 'OUTCOME_UNKNOWN: lost', { cause: native });
+const b = f.refusal('OUTCOME_UNKNOWN', 'Completely different wording', { cause: native });
+const adapted = (e) => { try { op.failure(e); } catch (x) { return { code: x.code, message: x.message, causeKept: x.cause === e || x.cause === native || x.cause?.cause === native }; } };
+const out = {};
+out.tag = a._tag; out.instanceofError = a instanceof Error; out.instanceofDomainFailure = a instanceof f.DomainFailure;
+out.explicitStableAcrossWording = a.code === b.code && a.code === 'OUTCOME_UNKNOWN';
+out.adapterExplicit = [adapted(a), adapted(b)];
+out.causePreserved = a.cause === native && b.cause === native;
+out.fieldRead = f.failureCode(a, 'FALLBACK') === 'OUTCOME_UNKNOWN';
+out.untypedMessageNotParsed = f.failureCode(new Error('OUTCOME_UNKNOWN: old wording'), 'FALLBACK') === 'FALLBACK';
+out.errnoRead = f.failureCode(Object.assign(new Error('x'), { code: 'ENOENT' }), 'FALLBACK') === 'ENOENT';
+out.adapterUntypedMessageFallback = adapted(new Error('OUTCOME_UNKNOWN: old wording')).code;
+const tryCall = (fn) => { try { fn(); return 'ACCEPTED'; } catch (e) { return e.constructor.name + ': ' + e.message; } };
+out.implicitOldStyle = tryCall(() => f.refusal('OUTCOME_UNKNOWN: lost'));
+out.implicitOldStyleNoColon = tryCall(() => f.refusal('Completely different wording'));
+out.colonCode = tryCall(() => f.refusal('OUTCOME_UNKNOWN: lost', 'msg'));
+out.lowercaseCode = tryCall(() => f.refusal('outcome_unknown'));
+out.failImplicit = tryCall(() => f.fail('Wording changes only: loses prefix'));
+out.failExplicit = tryCall(() => f.fail('NO_MATCHING_PLAN', 'NO_MATCHING_PLAN: details'));
+try { f.fail('NO_MATCHING_PLAN', 'NO_MATCHING_PLAN: details'); } catch (e) { out.failExplicitCode = e.code; out.failExplicitMessage = e.message; }
+console.log(JSON.stringify(out, null, 2));

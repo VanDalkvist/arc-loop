@@ -1,0 +1,50 @@
+{
+  "oldRev": "f51ae03",
+  "newRev": "180919a",
+  "probe": {
+    "old": {
+      "mode": "old",
+      "explicitAdapterCodesStable": true,
+      "explicitAdapterCode": [
+        "OUTCOME_UNKNOWN",
+        "OUTCOME_UNKNOWN"
+      ],
+      "implicitMessageSuppliesCode": true,
+      "implicitCodes": [
+        "OUTCOME_UNKNOWN",
+        "INVALID_INPUT"
+      ],
+      "implicitAdapterCodes": [
+        "OUTCOME_UNKNOWN",
+        "INVALID_INPUT"
+      ],
+      "causePreserved": true,
+      "fieldRead": true,
+      "untypedIgnored": true
+    },
+    "new": {
+      "mode": "new",
+      "explicitAdapterCodesStable": true,
+      "explicitAdapterCode": [
+        "OUTCOME_UNKNOWN",
+        "OUTCOME_UNKNOWN"
+      ],
+      "implicitMessageSuppliesCode": false,
+      "implicitRejected": true,
+      "implicitError": "DomainFailure requires an explicit stable code",
+      "adapterImplicitRejected": true,
+      "colonCodeRejected": true,
+      "causePreserved": true,
+      "fieldRead": true,
+      "untypedIgnored": true,
+      "tag": "DomainFailure"
+    }
+  },
+  "staticMessagesParsedForCode": {
+    "old": [
+      "f51ae03:src/modules/failure/index.ts:14:const prefix = /^[A-Z_]+(?=:|$)/;",
+      "f51ae03:src/modules/failure/index.ts:20:  const code = options?.code ?? prefix.exec(message)?.[0] ?? \"INVALID_INPUT\";"
+    ],
+    "new": []
+  }
+}

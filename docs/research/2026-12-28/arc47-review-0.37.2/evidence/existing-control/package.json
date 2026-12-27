@@ -1,0 +1,7 @@
+{
+  "name": "arc47-skill-consumer",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test test/*.test.mjs", "refund": "node src/cli.mjs" },
+  "dependencies": { "effect": "4.2.1" }
+}

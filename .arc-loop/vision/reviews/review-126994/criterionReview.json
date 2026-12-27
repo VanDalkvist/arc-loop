@@ -1,0 +1,51 @@
+{
+  "arcId": "arc-000047",
+  "conditionSha256": "f5376d5e1a17d861547d380a1c310fec82ff909a9a39f3c7e39e0559830c6f29",
+  "continuation": "После возврата независимого поведенческого наблюдения и/или переоценки арки 47 сверить факты по текущей редакции ISC-54; подтверждать только положительный приобретённый и применённый навык, не отказ и не доступность.",
+  "decisionId": "decision-000002",
+  "facts": [
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc47-official-first-refusal.md; docs/research/2026-12-27/arc47-skill-trial/{README.md,trial-files/,controls/}; docs/research/2026-12-26/arc-47-effect-skills.md; .arc-loop/arcs/arc-000047/assessments/decision-000001/arcAssessment.json; node_modules/effect/AGENTS.md (457 строк), node_modules/effect/ai-docs; git 5946119, f37d537; raw.githubusercontent.com pinned SKILL.md Effect-TS/skills@155c50c и PaulRBerg/agent-skills@cc2a6b0b (SHA 4a4f4eb4…)",
+        "id": "check-0003",
+        "observed": "Инструкция кандидата и первичные данные подтверждены: установленный skill требует сначала проверить установленное/официальное и остановиться без установки при достаточности; сторонний навык — только при доказанной добавочной пользе, доверии и правах; официальный источник предпочитается без слепого обновления пина. Достаточность для исходного изменения подтверждена: установленный effect@4.2.1 AGENTS.md (457 строк) содержит Schema.TaggedError/Effect.catchTag, ai-docs — Effect.tryPromise/catchTag; ядро применило Data.TaggedError в 5946119 (2026-12-27 23:41:52 +0300) до установки PaulRBerg (trial timestamps 20:46:59Z–20:47:03Z = 23:46–23:47 +0300) и публикации f37d537 (00:03:19 +0300). Официальный Effect-TS/skills@155c50c проверен по raw-источнику: SKILL.md — указатель из двух шагов (pnpm add effect@latest + прописать чтение node_modules/effect/AGENTS.md), MIT; PaulRBerg SKILL.md на закреплённом коммите имеет SHA-256 4a4f4eb4…, совпадающий с trial-записью. Корректировка PaulRBerg явная (работоспособность показана, необходимость и влияние не доказаны), обоснованный отказ не выдан за положительное приобретение: assessment decision-000001 остаётся open и не подтверждает ISC-3/ISC-54. НО поведенческое плечо «агент при достаточности установленного/официального не устанавливает сторонний skill и доводит результат получателя» на кандидате 0.37.2 в свежем наблюдении отсутствует; имеющиеся controls — авторские снимки старой пробы 0.37.0, а отказ по политике не доказывает положительное приобретение. Сильнейший контрпример к PASS — именно отсутствие независимого поведенческого наблюдения нового пути: текст инструкции и историческая достаточность не равны наблюдаемому поведению.",
+        "outcome": "INCONCLUSIVE"
+      },
+      "resultSha256": "791c4a1da0a65aa14706392ad968d804ac861fef891665db3c327137d9c90906",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/arc47-skill-trial/controls/existing-capability/{skills-before.sha,skills-after.sha,env-before.sha,env-after.sha,followup.test.mjs,followup-test.log,existing-capability-control.md}; controls/no-authority/{AGENTS.md,outcome/env-before.json,outcome/env-after.json,outcome/limitation.md}; мой повтор followup в docs/research/2026-12-28/arc47-review-0.37.2/evidence/existing-control (5/5); src/skills/arc-loop/SKILL.md:22,24; README.md:58-60; docs/research/2026-12-28/arc47-official-first-refusal.md",
+        "id": "check-0004",
+        "observed": "Контроль уже имеющейся возможности: skills-before.sha ≡ skills-after.sha (16 файлов, SHA совпали), env-before.sha ≡ env-after.sha (skills-lock.json, package.json, package-lock.json совпали); followup.test.mjs независимо перезапущен в восстановленном temp-проекте — 5/5 PASS (без установки навыков), дубликат не создан. Контроль без полномочий/недопущенного источника: env-before.json ≡ env-after.json, unchanged=true, projectSkillsExists=false, projectAgentsTreeSha=null, globalSkillsTreeSha совпал; limitation.md называет ограничение (PDF не создан, состав и права не изменены); политика AGENTS.md запрещает установку. Текст кандидата требует предпочитать проверенный официальный источник, не заменять его случайной находкой, требовать от стороннего доказанной пользы/доверия/прав и не выдавать установку/доступность за применение или перенос; официальный Effect-TS/skills@155c50c существует и проверен. Ограничение: controls — авторские снимки старой пробы, независимой трассы решения под 0.37.2 нет.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "791c4a1da0a65aa14706392ad968d804ac861fef891665db3c327137d9c90906",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "4c8c01444bac3bcb7483ac6a45a727fe1a8198c9f6d09a3b6204d04f9bed8e0b",
+  "missing": "Независимое наблюдение в разрешённой обычной арке на 0.37.2: при реальном остаточном пробеле агент находит, проверяет, устанавливает в пределах прав и применяет подходящий официальный (или обоснованно сторонний) навык с наблюдаемым действием и результатом получателя; либо явное заключение, что положительный сценарий не существует, без выдачи отказа за приобретение.",
+  "outcome": "open",
+  "reason": "Оценка арки 47 — open (decision-000002). Независимый возврат loop-000002/run-000002 дал check-0003 INCONCLUSIVE: поведенческое плечо нового пути на 0.37.2 (при достаточности установленного/официального не устанавливать сторонний skill и доводить результат получателя) не наблюдалось; имеющиеся контроли — авторские снимки, положительный сценарий приобретения не показан. Отказ без установки не подтверждает ISC-54; необходимость и влияние PaulRBerg не доказаны.",
+  "reviewId": "review-126994",
+  "schemaVersion": 1,
+  "seenResults": [
+    "791c4a1da0a65aa14706392ad968d804ac861fef891665db3c327137d9c90906"
+  ],
+  "sequence": 59,
+  "visionBase": {
+    "sha256": "8251c164f3bc70c0cf14458ba6ad08280d3416dc5001dd076ca02d5e2e5bf5f6",
+    "version": "vision-000036"
+  },
+  "visionCriterionId": "ISC-54"
+}

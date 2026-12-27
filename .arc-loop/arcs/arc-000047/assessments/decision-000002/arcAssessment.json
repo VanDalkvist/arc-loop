@@ -1,0 +1,72 @@
+{
+  "arcId": "arc-000047",
+  "decisionId": "decision-000002",
+  "evidence": [
+    {
+      "arcId": "arc-000047",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "resultSha256": "791c4a1da0a65aa14706392ad968d804ac861fef891665db3c327137d9c90906",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000047",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "resultSha256": "791c4a1da0a65aa14706392ad968d804ac861fef891665db3c327137d9c90906",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000047",
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000003",
+      "resultSha256": "d4fa583e375258c01df9b45058cbbee4c2cb1c2e7297067f59136a3503f77ba5",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000047",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000003",
+      "resultSha256": "d4fa583e375258c01df9b45058cbbee4c2cb1c2e7297067f59136a3503f77ba5",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000047",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000002",
+      "resultSha256": "791c4a1da0a65aa14706392ad968d804ac861fef891665db3c327137d9c90906",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000047",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "resultSha256": "791c4a1da0a65aa14706392ad968d804ac861fef891665db3c327137d9c90906",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000047",
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000002",
+      "resultSha256": "791c4a1da0a65aa14706392ad968d804ac861fef891665db3c327137d9c90906",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Независимые возвраты review47-0372-max по кандидату 0.37.2 (180919a, архив 9fe21818…): loop-000003/run-000002 — SATISFIED 3/3, исходный FAIL по коду отказа устранён (явный code, неявный вызов отвергается, симметричный тест, 114/114); loop-000002/run-000002 — INCOMPLETE: 5 PASS, check-0003 INCONCLUSIVE из-за отсутствия самостоятельного поведенческого наблюдения нового пути на 0.37.2; контроли — авторские снимки, отказ по политике не подтверждает положительное приобретение. Прежний возврат 0.37.0 сохранён; обещание, ISA, пять связей и старые записи не менялись; установок не было. Итог open: ISC-1/2/4/5 имеют частичную независимую опору с оговорками, ISC-3 и ISC-54 положительно не подтверждены; reached не заявляется. Ограничения: доверенный contract.cjs исполняется до dispatch (чистота — предпосылка); проверка формата не доказывает смысл кода; текст инструкции и старые снимки не доказывают поведение. Недостающий факт: независимое наблюдение поведения на 0.37.2 в разрешённой обычной арке (включая положительный сценарий приобретения при доказанном реальном пробеле, если он существует).",
+  "verdict": "open"
+}

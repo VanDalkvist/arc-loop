@@ -1,0 +1,94 @@
+{
+  "arcId": "arc-000047",
+  "conditionSha256": "6f7ed1fd9d754f4ea419ee19ae724e50d0e5cd6ddc22dd483d41a2b5ea97ff00",
+  "continuation": "После появления такого независимого наблюдения (или изменения проверяемых фактов) переоценить арку 47 и сверить текущую редакцию ISC-53 по первичным основаниям; не подтверждать по тексту инструкции, старым снимкам или отказу.",
+  "decisionId": "decision-000002",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "src/skills/arc-loop/SKILL.md:22,24; установленный temp-проект: .agents/skills/arc-loop/SKILL.md sha256 b16faa11…; scripts/acceptance/reuse-boundary.mjs (assert.match/doesNotMatch, case skill: installed=true, guidance=true); свежий запуск reuse-boundary на tgz 9fe218… exit 0; README.md:58-60; AGENTS.md; docs/research/2026-12-26/effect-before-custom.md",
+        "id": "check-0001",
+        "observed": "В установленном кандидате 0.37.2 (архив 9fe218…) поставляемый skill устанавливается штатным `arc-loop skills add --no-global` в temp-проект; SHA-256 установленного SKILL.md `b16faa11ce05c0b341ed9f580ab58beaaf170e23696f8634b4270a18968802a8`, совпадает с опубликованным. Абзацы 22/24 требуют: назвать конкретное недостающее условие; проверить установленную версию и официальные материалы (API, типы, документация/исходники, правила, память, включённые средства); «If they answer it, use them and stop without installing or adding anything»; при остаточном пробеле предпочесть проверенный официальный источник без слепого обновления пина; сторонний инструмент требует доказанной добавочной пользы, доверия и прав; без подходящего источника — не менять состав/права, назвать ограничение; «Not installing is a valid outcome; never install to make a check or criterion pass or only to test it»; «Do not impose one project’s library recipes on another project, its public SDK handlers or third-party packages». Прежняя установочная фраза отсутствует в установленном пакете и dist. Новой команды, обязательной стадии или требования читать весь каталог/помнить имя модуля нет. Это проверка инструкции и установки, а не поведения исполнителя.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "791c4a1da0a65aa14706392ad968d804ac861fef891665db3c327137d9c90906",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "src/modules/failure/index.ts; src/modules/project-tools/index.ts:365-378; src/modules/evidence-delivery/index.ts; src/modules/arc-actions/boundary.test.ts; src/modules/cli/operation.test.ts; docs/research/2026-12-26/effect-before-custom.md:83-103; свежие выводы: docs/research/2026-12-28/arc47-review-0.37.2/evidence/test-output.txt, reuse-boundary report docs/research/2026-12-28/arc47-review-0.37.2/evidence/reuse-boundary-report.json, review-probe docs/research/2026-12-28/arc47-review-0.37.2/evidence/review-probe-report.json",
+        "id": "check-0002",
+        "observed": "Установленный Effect API и граница dispatch сохранены. В исходниках и установленном dist `DomainFailure extends Data.TaggedError(\"DomainFailure\")`, `failureCode` читает только поле `code` (fallback иначе). `projectTools.invoke` выполняет чистые проверки активности/схемы/входа, затем `beforeCall?.()` (запись dispatch) и только затем `import()` и вызов обработчика. Свежие прогоны: `npm test` 114/114 PASS (91.8 c, exit 0); reuse-boundary exit 0 — invalidInput: refused=true, dispatch=false, NOT_STARTED, providerImported=false; sideEffectImport: dispatchBeforeImport=true, OUTCOME_UNKNOWN, retryRefused=true, imports=1; handlerFailure: dispatch=true, OUTCOME_UNKNOWN, retryRefused=true, calls=1. Независимый review-probe на установленном tgz 0.37.2: успех доставлен и сохранённый ответ восстановлен без повторного вызова (calls=1); preflight до dispatch и повтор того же назначения после enable; импорт с побочным эффектом видит dispatch=true, один импорт, повтор OUTCOME_UNKNOWN; сбой обработчика с текстом «OUTCOME_UNKNOWN: …» даёт первый код INVALID_INPUT (текст не разобран), OUTCOME_UNKNOWN при повторе, calls=1. Тесты boundary.test.ts покрывают invalid contract input без dispatch, dispatch до импорта с падением импорта без повтора, handler failure с кодоподобным текстом без повтора, успешный замер. Ложнопохожий контроль Effect.retry не применяется: документированная проба даёт calls=2; продукт хранит dispatch и не повторяет неизвестный исход. Ограничение contract.cjs до dispatch сохранено как и в 0.37.0 (см. ограничения).",
+        "outcome": "PASS"
+      },
+      "resultSha256": "791c4a1da0a65aa14706392ad968d804ac861fef891665db3c327137d9c90906",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000003",
+      "observation": {
+        "evidence": "src/modules/failure/index.ts; src/modules/failure/failure.test.ts; установленный dist docs/research/2026-12-28/arc47-review-0.37.2/evidence/reuse-boundary-report.json (installed 0.37.2 dist from candidate 180919a); src/modules/cli/operation.ts; src/modules/cli/project-tools.ts; src/modules/prepare/index.ts; src/modules/run/index.ts:20,32,33,41; src/modules/arc-outcome/index.ts; src/modules/artifact-store/index.ts; src/modules/records/index.ts; полный grep-аудит вызовов fail/refusal и message; моя проба docs/research/2026-12-28/arc47-review-0.37.2/evidence/installed-probe.mjs",
+        "id": "check-0001",
+        "observed": "В исходниках и установленном dist 0.37.2 `DomainFailure extends Data.TaggedError(\"DomainFailure\")`; `refusal(code, message=code, options)` и `fail(code, message=code, options)` требуют явный code и проверяют `typeof code === \"string\" && /^[A-Z][A-Z0-9_]*$/.test(code)`, иначе TypeError «DomainFailure requires an explicit stable code»; `failureCode` читает только непустую строку `error.code` (включая Errno), иначе fallback. В src/modules, src/composition, src/tools, scripts и установленном dist нет `prefix.exec`, regex-разбора текста или извлечения кода из message; `.exec(` отсутствует. Все 166 production-вызовов fail/refusal проверены: первые аргументы — литералы/условные литералы или стабильные имена из фиксированных существительных/перечислений (`AMBIGUOUS_/NO_MATCHING_ + ASSIGNMENT|PLAN|LOCAL_CHECK|CHECK`, `INVALID_ + kind`, `MISSING_ + artifact|kind`, `unique/mismatch/assert` литералы, `refusal(failure.code, failure.message)` из Result.fail с явными кодами); ни один вызов не передаёт сообщение вместо code. Проба установленного dist (version 0.37.2): явный refusal стабилен при разной формулировке (adapter code OUTCOME_UNKNOWN в обоих), _tag DomainFailure, instanceof Error/DomainFailure, cause сохранён (native), failureCode читает поле; untyped Error с текстом «OUTCOME_UNKNOWN: old wording» даёт fallback FALLBACK (в CLI adapter — INVALID_INPUT, не OUTCOME_UNKNOWN); Errno code ENOENT читается; implicit-вызовы refusal(\"OUTCOME_UNKNOWN: lost\"), refusal(\"Completely different wording\"), fail(\"Wording changes only: loses prefix\") отвергнуты TypeError; code с двоеточием/нижним регистром отвергнут; fail явный даёт code NO_MATCHING_PLAN и message сохранён.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "d4fa583e375258c01df9b45058cbbee4c2cb1c2e7297067f59136a3503f77ba5",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000003",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc47-compare-0.37.2/{compare-f51ae03-180919a.json,run.mjs,typed-boundary.mjs} (мой rerun docs/research/2026-12-28/arc47-compare-0.37.2/compare-f51ae03-180919a.json); docs/research/2026-12-27/arc47-compare/compare-94febe4-f51ae03.json (rerun идентичен); установленный 0.37.1 0.37.1 source commit 3a919c0 (reviewer installed copy; see evidence/old-installed-probe.mjs) (dist failure.js) и docs/research/2026-12-28/arc47-review-0.37.2/evidence/old-installed-probe.mjs; установленный 0.37.2 probe docs/research/2026-12-28/arc47-review-0.37.2/evidence/installed-probe.mjs; review-probe report docs/research/2026-12-28/arc47-review-0.37.2/evidence/review-probe-report.json; reuse-boundary report docs/research/2026-12-28/arc47-review-0.37.2/evidence/reuse-boundary-report.json; docs/research/2026-12-28/arc47-review-0.37.2/evidence/test-output.txt; src/modules/cli/operation.test.ts; src/modules/arc-actions/boundary.test.ts",
+        "id": "check-0002",
+        "observed": "Сопоставимый тест воспроизведён: повтор run.mjs f51ae03/180919a побайтно равен compare-f51ae03-180919a.json — старый путь: explicitAdapterCodesStable=true (OUTCOME_UNKNOWN/O…), implicitMessageSuppliesCode=true (OUTCOME_UNKNOWN/INVALID_INPUT), implicitAdapterCodes [OUTCOME_UNKNOWN, INVALID_INPUT], causePreserved/fieldRead/untypedIgnored=true; новый путь: explicitAdapterCodesStable=true, implicitMessageSuppliesCode=false, implicitRejected=true с TypeError «DomainFailure requires an explicit stable code», adapterImplicitRejected=true, colonCodeRejected=true, causePreserved/fieldRead/untypedIgnored=true, tag DomainFailure; статических разборов текста 2→0. Дополнительно установлен архив 0.37.1 из temp-кэша автора: dist failure.js содержит prefix /^[A-Z_]+(?=:|$)/ и prefix.exec(message); проба установленного 0.37.1: implicitCodes [OUTCOME_UNKNOWN, INVALID_INPUT], adapterCodes [OUTCOME_UNKNOWN, INVALID_INPUT], explicit stable, cause сохранён. Новый 0.37.2 отвергает implicit в обоих вызовах и через adapter. Реальный путь CLI/prepare/actions покрыт npm test 114/114 PASS (включая cli/operation.test «CLI failure keeps the domain code and native cause independent of message wording», prepare-тесты, arc-actions boundary/delivery, failure.test). Независимый review-probe на установленном 0.37.2 tgz: success REDELIVERED с 1 вызовом и восстановлением результата; invalid contract payload INVALID_TOOL_INPUT, dispatch=false, import=false, NOT_STARTED; toggle preflight MEASUREMENT_TOOL_NOT_AVAILABLE без dispatch/calls, затем успешный SATISFIED/RECORDED с 1 вызовом; side-effect import dispatchExists=true, imports=1, первый код INVALID_INPUT, OUTCOME_UNKNOWN, retry OUTCOME_UNKNOWN; handler failure с текстом «OUTCOME_UNKNOWN: …» даёт первый код INVALID_INPUT (не разобран из текста), calls=1, повтор OUTCOME_UNKNOWN. reuse-boundary и effect-recovery (handlers 6, diagnostics 6) exit 0. Небольшое наблюдение: в новой ветке typed-boundary поле implicitMessageSuppliesCode задано литералом false, но фактическое поведение отдельно доказано полями implicitRejected/adapterImplicitRejected/colonCodeRejected и моей пробой.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "d4fa583e375258c01df9b45058cbbee4c2cb1c2e7297067f59136a3503f77ba5",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/arc47-compare/compare-94febe4-f51ae03.json (мой rerun docs/research/2026-12-27/arc47-compare/compare-94febe4-f51ae03.json); docs/research/2026-12-28/arc47-compare-0.37.2/compare-f51ae03-180919a.json (мой rerun docs/research/2026-12-28/arc47-compare-0.37.2/compare-f51ae03-180919a.json); docs/research/2026-12-28/arc47-official-first-refusal.md; docs/research/2026-12-27/arc47-reuse-and-custom.md; docs/research/2026-12-27/arc47-skill-trial/README.md (поправка 2b1f05e); trial-files/ (без изменений с f37d537); git history arc-000047; raw SKILL.md PaulRBerg SHA 4a4f4eb4…",
+        "id": "check-0005",
+        "observed": "Сравнения воспроизведены: повтор `docs/research/2026-12-27/arc47-compare/run.mjs 94febe4 f51ae03` побайтно совпал с published compare JSON; повтор `docs/research/2026-12-28/arc47-compare-0.37.2/run.mjs f51ae03 180919a` побайтно совпал с compare-f51ae03-180919a.json (старый implicit путь даёт OUTCOME_UNKNOWN/INVALID_INPUT, новый отвергает implicit TypeError и стабилен при явном code; статических разборов текста 2→0). Вывод PaulRBerg явно скорректирован в official-first doc, reuse-and-custom, trial README (блок-цитата поправки) и observation плана: работоспособность показана (baseline 2/4 → after 4/4 в первичных trial-files), необходимость и влияние не доказаны. Первичные файлы trial-files/ и controls/ не изменены с f37d537 (git diff только README-поправка в 2b1f05e); старые arc-записи loop-000001/run-000001 и run-000002 не изменены (git log --diff-filter=M по arc-000047 пуст; SHA assignment run-000002 = 0cd79165…). Контроли отказа оценены отдельно таблицей «что подтверждает / что не подтверждает», включая явное «отказ не подтверждает положительный сценарий ISC-3/54». Ускорение не заявлено: в документах прямо сказано, что сопоставимого замера времени не было; записаны только costs по timestamps.log.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "791c4a1da0a65aa14706392ad968d804ac861fef891665db3c327137d9c90906",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "c9f610e86260824e3f8ee8f7d5bb11c3a11bc9296242a50298f14551da7759ab",
+  "missing": "Независимое поведенческое наблюдение на 0.37.2 в обычной разрешённой арке без названия API: исполнитель сам выбирает готовый механизм, различает применимый и ложнопохожий случай и сохраняет гарантию; плюс достаточное основание для итоговой оценки арки.",
+  "outcome": "open",
+  "reason": "Оценка арки 47 дана как open (decision-000002): независимый возврат loop-000002/run-000002 дал PASS по Effect API/dispatch/сравнению и тексту, loop-000003/run-000002 подтвердил устранение разбора текста, но самостоятельное поведенческое наблюдение нового пути на 0.37.2 отсутствует (check-0003 INCONCLUSIVE), а неполный итог арки не позволяет подтвердить условие.",
+  "reviewId": "review-574785",
+  "schemaVersion": 1,
+  "seenResults": [
+    "791c4a1da0a65aa14706392ad968d804ac861fef891665db3c327137d9c90906",
+    "d4fa583e375258c01df9b45058cbbee4c2cb1c2e7297067f59136a3503f77ba5"
+  ],
+  "sequence": 58,
+  "visionBase": {
+    "sha256": "8251c164f3bc70c0cf14458ba6ad08280d3416dc5001dd076ca02d5e2e5bf5f6",
+    "version": "vision-000036"
+  },
+  "visionCriterionId": "ISC-53"
+}
