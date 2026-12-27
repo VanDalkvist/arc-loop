@@ -1,0 +1,63 @@
+{
+  "tgz": "/tmp/arc44-candidate-0.39.2/arc-loop-0.39.2.tgz",
+  "sha256": "e92e5039495ef2b89249919ce8d7ddba351cb31d5eb28429bb6ae35837b77f50",
+  "node": "v26.13.1",
+  "npm": "12.2.3",
+  "cases": {
+    "shipped": {
+      "version": "0.39.2",
+      "skillProvenanceGuidance": true
+    },
+    "arcShow": {
+      "researchReady": true,
+      "appliedLessonResolved": true,
+      "decisionsSincePin": 6,
+      "arcBytesUnchanged": true
+    },
+    "provenance": {
+      "lineage": true,
+      "archived": true,
+      "unconfirmedExplicit": true,
+      "decisionAddress": true,
+      "compareDecisions": true
+    },
+    "negative": {
+      "absent": "absent",
+      "malformed": "INVALID_PROJECT_RESEARCH_FILE"
+    },
+    "inconsistentDecisionHistory": {
+      "decisionReadRefused": true,
+      "compareRefused": true,
+      "rawSnapshotReadable": true
+    },
+    "mcp": {
+      "visionShow": true,
+      "decision": true,
+      "compare": true,
+      "arcShow": true,
+      "wroteNothing": true
+    },
+    "history": {
+      "arc24": {
+        "guide": "lesson-000016",
+        "decision": "vision-000009/decisions/20",
+        "need": "ISC-42 confirmed"
+      },
+      "arc37": {
+        "appliedLesson": "lesson-000016",
+        "decision": "vision-000009/decisions/20"
+      },
+      "arc44": {
+        "pinned": "vision-000009",
+        "decisionsSincePin": 30
+      },
+      "isc": {
+        "isc42": "confirmed",
+        "isc19": "archived vision-000005",
+        "isc28": "links 24/37"
+      },
+      "originalArcBytesUnchanged": true
+    }
+  },
+  "version": "0.39.2"
+}

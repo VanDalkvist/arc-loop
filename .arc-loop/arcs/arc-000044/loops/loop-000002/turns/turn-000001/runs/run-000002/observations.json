@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000044",
+  "assignmentSha256": "37407ff6173558e8f784f04d4b64f1917bd1f0710d883dbbea8797eb97ffb1df",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-28/arc44-verification/independent-review-0.39.2.md#check-0001--pass-d-1-явный-отказ-на-неконсистентной-истории-консистентные-ответы-и-mcp-не-изменились; src/modules/vision/index.ts; src/modules/cli/intent-transfer.test.ts; docs/research/2026-12-28/arc44-verification/0.39.2/acceptance-report.json",
+      "id": "check-0001",
+      "observed": "Независимый не-автор подтвердил закрытие D-1 на установленном из архива 0.39.2: на своей фикстуре C (v1 decisions=[first decision text], переписанный vision record v2 decisions=[rewritten decision text]) vision show --decision на оба адреса, vision compare и arc show дают exit 2 VISION_DECISION_HISTORY_MISMATCH; сырые vision show vision-000001/000002 читаемы; MCP vision_show {decision} даёт result.isError=true с _meta.error.code=VISION_DECISION_HISTORY_MISMATCH, а vision_show {version} читаем; сокращение decisions [a,b]→[a] также ловится. Консистентный фикстур A deep-equal выводам 0.38.0 (18 секций, MCP равен CLI); реальный снимок 24/37/44 vision show --isc/--decision/compare byte-identical 0.38.0, arc show 44 отличается только новыми записями; на настоящем tag-снимке v0.39.2 (39 версий) все чтения консистентны, canonical для decisions 24/52/53 верны, decisionsSincePin арки 44 = 30. Ограничения: vision record по-прежнему принимает переписанные decisions (сырая запись), отказ только у адресных/производных чтений.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc44-verification/independent-review-0.39.2.md#check-0002--pass-формулировка-совпадает-с-поведением-обещание-критерии-и-старые-записи-не-переписаны; docs/research/2026-12-28/arc44-provenance-and-research.md; .arc-loop/arcs/arc-000044/arc.json",
+      "id": "check-0002",
+      "observed": "Независимый не-автор подтвердил закрытие D-2: исправленная формулировка в docs/research/2026-12-28/arc44-provenance-and-research.md совпадает с установленным поведением — arc show содержит appliedLessons, memory show <lesson> отдаёт полный урок (statement/appliesWhen/reconsiderWhen/source/archived), prepare --moment planning даёт компактный индекс без statement/source/reconsiderWhen, arc assess record и vision compare appliedLessons не содержат. Сохранность: arc-000044/arc.json sha256 73044c21… одинаков в v0.38.0/2fad3ec/v0.39.2, loop-000001 plan/loop не менялись, observations run-000001 и run-000002 (loop-000001) сохранены; git diff --diff-filter=MD v0.38.0 v0.39.2 -- .arc-loop пуст (26 добавлений, 0 M/D).",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc44-verification/independent-review-0.39.2.md#check-0003--pass-поставка-0392-установка-проба-регрессии-сохранность-прежних-observations; docs/research/2026-12-28/arc44-verification/0.39.2/archive-sha256.txt; docs/research/2026-12-28/arc44-verification/0.39.2/acceptance-report-tag.json; docs/research/2026-12-28/arc44-verification/0.39.2/test.txt",
+      "id": "check-0003",
+      "observed": "Независимый не-автор подтвердил поставку 0.39.2: архив e92e5039… совпал; git archive v0.39.2→build даёт побайтово тот же dist; npm pack --ignore-scripts в клоне даёт тот же SHA-256 и состав; tag v0.39.2=1a5e98a отличается от 2fad3ec только 5 .arc-loop файлами и строкой docs; чистая установка работает (--version 0.39.2). npm run check -- 44 и build проходят; npm test в извлечении без .git — 124 pass, 0 fail, 7 git-skip (все 7 закрыты history.test.ts 11/11 в клоне; авторский test.txt 131/131). Авторская приёмочная проба EXIT 0 и на снимке из 2fad3ec, и на настоящем снимке tag v0.39.2 (decisionsSincePin 30). Регрессии 0.38.0-функций подтверждены; старые observations сохранены; полный 131 тест с .git в клоне ревьюер не перезапускал. Замечание D-4: предоставленный /tmp/arc44-snapshot-0.39.2 был из 2fad3ec, не из 1a5e98a; проверка на настоящем tag-снимке дополнительно EXIT 0; D-5: evidence-документы лежат на main после тега, как и для 0.38.0.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
