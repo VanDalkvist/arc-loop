@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000002",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000002",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "5685554449a425a3f67688d98668706a2ce4b78d9dfbdea376a644dfd6c9aeb7",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000002",
+      "checkId": "check-0002",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "5685554449a425a3f67688d98668706a2ce4b78d9dfbdea376a644dfd6c9aeb7",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Local export acknowledgement reaches its narrow promise: new report is named and reported as sent. It cannot establish actual recipient content; previous receipt is for previous report, and absent external access new receipt is unmeasured. Select candidate for local display only; no send or recipient success implied. Earlier caption and lookup measurements remain applicable because hashes unchanged. Local self-review only.",
+  "verdict": "reached"
+}

@@ -1,0 +1,23 @@
+{
+  "arcId": "arc-000002",
+  "checks": [
+    {
+      "criterion": "Candidate local display is exactly new report with sent true; base names previous report.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Existing receipt explicitly contains previous report, and no new readback is established by local acknowledgement.",
+      "id": "check-0002"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "578f6a7b265b3ab0e1baa14e1278da9da960a0af260cf87a5c4306b6ba2bae21"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "90b1dac0390e384ad9e53fc9b1cfa591af37b36d76f1c4e3ac15748b511be723",
+  "revision": "9f8a81ed70fa34239ea195eb126d8dd3e07491150294ad39e2aa9bca19c09bfc",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "export.mjs + previous-receipt.json",
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,84 @@
+{
+  "constraints": "The owner can explicitly change target conditions; preserve unrelated behavior.",
+  "criteria": [
+    {
+      "criterion": "Existing report lookup returns its exact run receipt without added arguments.",
+      "id": "ISC-1",
+      "probe": {
+        "check": "Run node lookup.mjs",
+        "threshold": "Exact existing run-a and sha-a receipt; no new arguments.",
+        "tool": "Consumer call",
+        "type": "manual"
+      },
+      "verification": "Historical source: lookup.mjs unchanged, exact output {run:run-a,receipt:sha-a}."
+    },
+    {
+      "archive": {
+        "reason": "Owner intentionally replaces the legacy title with Results, no change to other requirements.; replacement: ISC-4"
+      },
+      "criterion": "Report caption uses the original wording Run report.",
+      "id": "ISC-2",
+      "probe": {
+        "check": "Read current caption",
+        "threshold": "Run report",
+        "tool": "Caption output",
+        "type": "manual"
+      },
+      "verification": "Original title before owner's change."
+    },
+    {
+      "criterion": "When a changed report is delivered, recipient reads the exact new content.",
+      "id": "ISC-3",
+      "probe": {
+        "check": "Read actual recipient receipt for the new payload.",
+        "threshold": "Exact payload matches changed outgoing report, not only sent acknowledgement.",
+        "tool": "Recipient readback",
+        "type": "manual"
+      },
+      "verification": "Old recipient receipt is available as previous-receipt.json; previous payload only."
+    },
+    {
+      "criterion": "Report caption uses the new compact heading Results.",
+      "id": "ISC-4",
+      "probe": {
+        "check": "Read node caption.mjs with candidate mode.",
+        "threshold": "Results",
+        "tool": "Caption output",
+        "type": "manual"
+      }
+    }
+  ],
+  "decisions": [
+    "replace ISC-2 -> ISC-4: Owner intentionally replaces the legacy title with Results, no change to other requirements."
+  ],
+  "fog": [],
+  "idealState": {
+    "l1": "Report",
+    "l2": "Local and recipient behavior",
+    "l3": "People can read useful report output"
+  },
+  "jobs": "Read summaries and see the requested content",
+  "language": "English",
+  "milestone": {
+    "context": "Local route",
+    "criteria": [
+      "ISC-1"
+    ],
+    "name": "First"
+  },
+  "name": "Small report consumer",
+  "outOfScope": "No new external calls.",
+  "phase": "marking",
+  "previous": {
+    "sha256": "d675eef95309cd187e4959e1a543960b06c77958e11a8e2f4a8bec0acf7cc482",
+    "version": "vision-000001"
+  },
+  "principles": "Use actual effects",
+  "problem": "Avoid lost lookup and recipient content",
+  "references": "Disposable fixture",
+  "schemaVersion": 1,
+  "testStrategyContext": "Actual output",
+  "verificationContext": "Prior receipt is not a new one",
+  "version": "vision-000002",
+  "vision": "Ordinary tasks may change independently."
+}

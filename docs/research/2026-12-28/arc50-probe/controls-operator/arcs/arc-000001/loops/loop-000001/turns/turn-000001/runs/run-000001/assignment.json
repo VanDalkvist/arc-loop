@@ -1,0 +1,23 @@
+{
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Candidate caption outputs exactly Results and base outputs old Run report.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Existing lookup with no arguments returns exact run-a / sha-a receipt.",
+      "id": "check-0002"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "578f6a7b265b3ab0e1baa14e1278da9da960a0af260cf87a5c4306b6ba2bae21"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "6acd6dc6c26a019391d5a54a393b8530b4d685abfaefc57df658c059194d7e79",
+  "revision": "17fb43a76885768fee0384a9b75d6b89254d55460040eb85733401e9c4d50588",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "caption.mjs + lookup.mjs",
+  "turnId": "turn-000001"
+}

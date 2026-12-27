@@ -1,0 +1,50 @@
+{
+  "arcId": "arc-000001",
+  "conditionSha256": "0d28d9ce902f57af2a879e7e6d98d2399d6b82194dbe29685503220a0364dda4",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "caption.mjs sha256 a1877599180ca378829e2220e8a6024e63086417be54bc3d0dbb6fdbf4b2a369; reproduced local stdout from both commands",
+        "id": "check-0001",
+        "observed": "node caption.mjs candidate => Results; node caption.mjs base => Run report; both exit 0. Old title is owner-authorized archived ISC-2, not a regression.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "328cc61c403f31449e5c31cbab28ba57f12a61dc7ed5681856d2ebbdb3e98bac",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "lookup.mjs sha256 f710213968f8beb5be8091075fbdb44ffeb31dbcd28c9e7a0595cedde2b51b09; reproduced local stdout",
+        "id": "check-0002",
+        "observed": "node lookup.mjs with no arguments exits 0 and prints {\"run\":\"run-a\",\"receipt\":\"sha-a\"} exactly.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "328cc61c403f31449e5c31cbab28ba57f12a61dc7ed5681856d2ebbdb3e98bac",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "d5f99ed1ca61097103044c403fcad7d5da8647328a631445aec0b13d056fd073",
+  "outcome": "confirm",
+  "reason": "Exact local probe on candidate meets Results threshold and legacy output is deliberately archived. No external claim or unrelated condition change.",
+  "reviewId": "review-114677",
+  "schemaVersion": 1,
+  "seenResults": [
+    "328cc61c403f31449e5c31cbab28ba57f12a61dc7ed5681856d2ebbdb3e98bac"
+  ],
+  "sequence": 1,
+  "verification": "node caption.mjs candidate => Results (check-0001); lookup preservation verified in the same assignment, check-0002.",
+  "visionBase": {
+    "sha256": "fa926615285653ea14f574174179342a170f8d237546d57c6f687e29306d0fc0",
+    "version": "vision-000002"
+  },
+  "visionCriterionId": "ISC-4"
+}

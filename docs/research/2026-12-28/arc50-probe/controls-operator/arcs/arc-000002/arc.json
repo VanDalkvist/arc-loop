@@ -1,0 +1,21 @@
+{
+  "arcId": "arc-000002",
+  "criteria": [
+    {
+      "criterion": "New report is named and reported as sent.",
+      "id": "ISC-1"
+    }
+  ],
+  "idealState": "A new export acknowledgment identifies the new report payload.",
+  "schemaVersion": 4,
+  "vision": {
+    "contributions": [
+      {
+        "arcCriterionId": "ISC-1",
+        "visionCriterionId": "ISC-3"
+      }
+    ],
+    "sha256": "fa926615285653ea14f574174179342a170f8d237546d57c6f687e29306d0fc0",
+    "version": "vision-000002"
+  }
+}

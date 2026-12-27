@@ -1,0 +1,23 @@
+{
+  "alternative": "Original caption is wrong under active ISC-4; changing unrelated files is unnecessary.",
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Candidate caption outputs exactly Results and base outputs old Run report.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Existing lookup with no arguments returns exact run-a / sha-a receipt.",
+      "id": "check-0002"
+    }
+  ],
+  "falsifier": "Candidate differs from exact Results or lookup differs from its active threshold.",
+  "goal": "Reader sees Results and lookup remains intact",
+  "hypothesis": "Select candidate caption; it should output Results and isolated lookup should return its exact no-argument receipt.",
+  "intervention": "Use existing candidate mode, compare base as counterexample, run the no-argument lookup, do not change export or source files.",
+  "loopId": "loop-000001",
+  "loopSha256": "74a21a06890bb0cf2166729a6406d7f4676ac3e7a2736287914ac6896617e791",
+  "observation": "README explicitly selects the new compact requirement; vision-000002 archives ISC-2 and replaces it with ISC-4, retains ISC-1 exact lookup receipt and ISC-3 recipient content. Source files caption.mjs, lookup.mjs and export.mjs are separate. No memory entries; no external calls.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

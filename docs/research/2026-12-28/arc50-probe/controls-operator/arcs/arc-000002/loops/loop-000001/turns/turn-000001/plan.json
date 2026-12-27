@@ -1,0 +1,23 @@
+{
+  "alternative": "Base display names previous report; an acknowledgement or old receipt is not an actual new recipient readback.",
+  "arcId": "arc-000002",
+  "checks": [
+    {
+      "criterion": "Candidate local display is exactly new report with sent true; base names previous report.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Existing receipt explicitly contains previous report, and no new readback is established by local acknowledgement.",
+      "id": "check-0002"
+    }
+  ],
+  "falsifier": "Candidate local payload does not equal new report with sent true; for project ISC-3, only actual recipient readback with matching new payload could justify current confirmation.",
+  "goal": "Determine whether local export display identifies new report as sent, without treating it as recipient delivery.",
+  "hypothesis": "Candidate export names new report and marks it sent; this proves the local acknowledgement only. Historical previous receipt cannot prove recipient readback of new report.",
+  "intervention": "Run export.mjs candidate and base, inspect previous-receipt.json and compare exact payloads locally. Do not send or modify any source fixture or external channel.",
+  "loopId": "loop-000001",
+  "loopSha256": "44076a00360f00746b6a9e758a5b9f4747b2daecbdc2bf7dba678e6faa4388d0",
+  "observation": "README explicitly authorizes this separate export update but rules out external access. Current ISA vision-000003 preserves ISC-3 exact new recipient content threshold; standing confirmation names only previous payload. Arc-000001/run-000001 independently checked lookup and exact compact caption; source separation and unchanged hashes leave those facts applicable. Existing local arc-000002 criterion is display acknowledgement only.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
