@@ -1,0 +1,249 @@
+{
+  "arcId": "arc-000049",
+  "conditionSha256": "d041ac194eec99fd82c77017a49576e946d8da07d51f60f170c3b09b90cdca35",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "commit 7855881; docs/research/2026-12-28/arc49-history-projection.md; tests 11/11 incl fixture MISSING_OBSERVATIONS/RESULT_COUNTS_MISMATCH/ASSESSMENT_EVIDENCE_MISMATCH",
+        "id": "check-0002",
+        "observed": "history runs on e39e47c: 96 Run/353 checks, PASS 217/FAIL 68/INCONCLUSIVE 26/NOT_RUN 41/BLOCKED 1, SATISFIED 52/FAILED 35/INCOMPLETE 9; arcs 37-43,46: 26 Run/158 checks, 98/22/10/27/1, 14/9/3; linked plan/sha, assessments, sources; tampered/missing fixtures produce explicit issues; 219 citations→56 distinct runs; 26 local check IDs across 353 addresses; independentDeliveries 96.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "47e70b6abd91a72f8dea2e90be9ed4ad38b63bfcbc9747ecbb95732713aa2039",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "reader answer docs/research/2026-12-28/arc49-rat/reader-answer-7855881.md; tampered copy e39e47c",
+        "id": "check-0002",
+        "observed": "Independent reader restored 96/353 and 26/158, five outcomes, statuses, negative/incomplete runs, linked plan/assessment/source, dedupe (219→56; 26 local ids/353 addresses); tampered copy showed 3 inconsistent runs and 7 explicit integrity issues (verified 93/339).",
+        "outcome": "PASS"
+      },
+      "resultSha256": "6b00086085e8f8daf566ec313827cd127b03d72d093fcb16e9236a89fec695f3",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc49-rat/review-0.39.1.md (check-0002); tampered copy e39e47c",
+        "id": "check-0002",
+        "observed": "Independent reviewer verified installed 0.39.1 runs e39e47c 96 Run/353 checks (217/68/26/41/1; 52/35/9), arcs 37-43,46 26/158 (98/22/10/27/1; 14/9/3), negative example source/plan/citations, dedupe 219 links→56 runs and 26 local IDs/353 addresses; tampered copy gave warning/countsScope/verifiedScope, 7 explicit issues, 3 inconsistent runs and verified 93/339. Empty sample insufficient/delta null; stable errors. Verdict PASS.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "5194177678d35b8cd62aa8d8ccfacd2c2aa821271412948bbc7489213b8a0cc8",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "commit cfe3db9; module tests 11/11; docs/research/2026-12-28/arc49-history-projection.md",
+        "id": "check-0002",
+        "observed": "Post-assignment tests 11/11 and installed archive 0.39.1: runs e39e47c 96/353 (217/68/26/41/1; 52/35/9) integrity ok; arcs 37-43,46 26/158; tampered copy warns raw counts, 3 inconsistent, verified 93/339.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "a476df82efd193a8edd794c11002f4f742e7e98c3a9c238f35f6ca598a3bd7a7",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "commit 7855881; docs/research/2026-12-27/arc-43-session-comparative-audit.md; docs/research/2026-12-25/arc-39-run-comparison-and-assignment-fit.md; docs/research/2026-12-28/arc49-history-projection.md",
+        "id": "check-0003",
+        "observed": "history compare 41→43: published before observation 2/3→3/3 from Git; native handoff unknown with separate-source boundary; contract criteria 15 vs 18, environment targets/revisions/instruments differ, sample arcs/checks differ; empty sample → insufficient, delta null; withheld causality/timeBenefit/confirmedQuality; separate audit establishes handoff 0/3 vs 3/3; arc 39 4/4 green keeps negative facts and 0/2 publication order.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "47e70b6abd91a72f8dea2e90be9ed4ad38b63bfcbc9747ecbb95732713aa2039",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "reader answer docs/research/2026-12-28/arc49-rat/reader-answer-7855881.md; docs/research/2026-12-27/arc-43-session-comparative-audit.md",
+        "id": "check-0003",
+        "observed": "Independent reader confirmed 41→43 publication 2/3→3/3, handoff unknown in native records and 0/3 vs 3/3 only in the separate audit, contract/environment/sample changes, and that causality/time/quality cannot be claimed; arc 39 green 4/4 kept negative facts.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "6b00086085e8f8daf566ec313827cd127b03d72d093fcb16e9236a89fec695f3",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc49-rat/review-0.39.1.md (check-0003); docs/research/2026-12-27/arc-43-session-comparative-audit.md",
+        "id": "check-0003",
+        "observed": "Independent reviewer verified compare 41→43: publication before observation 2/3→3/3 via Git and independent merge-base, handoff unknown in native records with separate audit 0/3→3/3 only, contract criteria 15 vs 18, environment targets/revisions/instruments differ, sample arcs/checks differ, withheld causality/timeBenefit/confirmedQuality; arc 39 4/4 preserved negative facts and new case ordering 0/2. Verdict PASS.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "5194177678d35b8cd62aa8d8ccfacd2c2aa821271412948bbc7489213b8a0cc8",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "commit cfe3db9; installed archive ec7b476; docs/research/2026-12-28/arc49-history-projection.md",
+        "id": "check-0003",
+        "observed": "Post-assignment installed archive 0.39.1: compare 41→43 ordering 2/3 and 3/3, handoff unknown, withheld causality/time/quality; case 43 ordering 3/3; insufficient empty sample delta null tested; no claim of handoff from Git.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "a476df82efd193a8edd794c11002f4f742e7e98c3a9c238f35f6ca598a3bd7a7",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "commit 7855881; docs/research/2026-12-28/arc49-history-projection.md; docs/research/2026-12-28/arc49-rat/reader-answer-7855881.md",
+        "id": "check-0004",
+        "observed": "history case 43 on e39e47c: reached preserved; 5 links→4 ISC: 1 confirm ISC-39, 3 open ISC-48/49/40 with current probe/threshold/facts and missing/continuation; availability shows @arc-loop/harness-improvement 0.1.1 shipped opt-in not_connected; invocation/contract not_recorded; observed application unknown; recipient result recorded reached; transfer unknown. Case 46 preserves open→reached; case 40 reached; tool counts and green tests not counted as results.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "47e70b6abd91a72f8dea2e90be9ed4ad38b63bfcbc9747ecbb95732713aa2039",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "reader answer docs/research/2026-12-28/arc49-rat/reader-answer-7855881.md; history case outputs 40/43/46",
+        "id": "check-0004",
+        "observed": "Independent reader confirmed case 43 reached with 1 confirm ISC-39 and 3 open ISC-48/49/40 incl. ISC-48 probe/facts/missing/continuation; separated availability/invocation-or-contract/application unknown/recipient result/transfer unknown for 40/43/46; excluded tool counts and green tests as results.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "6b00086085e8f8daf566ec313827cd127b03d72d093fcb16e9236a89fec695f3",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc49-rat/review-0.39.1.md (check-0004); installed archive 0.39.1; snapshot e39e47c",
+        "id": "check-0004",
+        "observed": "Independent reviewer verified installed 0.39.1 case 43: reached preserved, 5 links→4 distinct ISC: 1 confirm ISC-39 and 3 open ISC-48/49/40 with probe/facts/missing/continuation; availability scope snapshot_distribution (harness-improvement 0.1.1 defaultTool false not_connected), invocation not_recorded, observedApplication unknown, recipientResult kind recorded_local_assessment independentlyVerified false, transfer unknown; 40/46 histories and linked conclusions preserved; tool counts/tests not results. Verdict PASS.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "5194177678d35b8cd62aa8d8ccfacd2c2aa821271412948bbc7489213b8a0cc8",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "commit cfe3db9; installed archive ec7b476; docs/research/2026-12-28/arc49-history-projection.md",
+        "id": "check-0004",
+        "observed": "Post-assignment installed archive 0.39.1: case 43 1 confirm ISC-39/3 open ISC-48/49/40, ordering 3/3, availability scope snapshot_distribution, recipient kind recorded_local_assessment; 46 open→reached preserved; invocation not_recorded, application/transfer unknown; warning semantics fixed per RAT.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "a476df82efd193a8edd794c11002f4f742e7e98c3a9c238f35f6ca598a3bd7a7",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "commit 7855881; docs/research/2026-12-28/arc49-rat/reader-answer-7855881.md; docs/research/2026-12-28/arc49-rat/key.md; questions.md",
+        "id": "check-0005",
+        "observed": "Blind RAT by fresh independent reader independent-49-max on exact snapshot e39e47c: route A used 18 manual connections/27 primary files; route B used 4 connections/0 primary .arc-loop files with equal accuracy against the pre-registered key; repeated reads byte-identical; records unchanged, no measurements invoked, unknown/unavailable not confirmation, no private paths/secrets. Findings fixed in 0.39.1.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "47e70b6abd91a72f8dea2e90be9ed4ad38b63bfcbc9747ecbb95732713aa2039",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "reader answer docs/research/2026-12-28/arc49-rat/reader-answer-7855881.md; RAT protocol docs/research/2026-12-28/arc49-rat/questions.md",
+        "id": "check-0005",
+        "observed": "Independent reader reported 18 manual connections and 27 primary files on the standard route vs 4 connections and 0 primary files on candidate with identical factual accuracy; repeated snapshot reads byte-identical; read-only, no measurements, no unknown turned into confirmation, no private paths/secrets.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "6b00086085e8f8daf566ec313827cd127b03d72d093fcb16e9236a89fec695f3",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc49-rat/review-0.39.1.md (check-0005); RAT reader-answer-7855881.md; questions.md/key.md",
+        "id": "check-0005",
+        "observed": "Independent reviewer verified blind RAT reduction 18 connections/27 files→4/0 with equal accuracy, byte-identical repeated reads, CLI↔MCP deepEqual for 9 calls, source production code read-only/no write/no measurements, hashes and mtime unchanged (686/613/612 files), module tests 11/11 and full 130/130, unknown/unavailable not confirmation, no /Users, /private or workspace temp paths/secrets beyond historical native evidence citations. Verdict PASS.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "5194177678d35b8cd62aa8d8ccfacd2c2aa821271412948bbc7489213b8a0cc8",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "commit cfe3db9 tag v0.39.1; archive ec7b476; docs/research/2026-12-28/arc49-rat/reader-answer-7855881.md; full npm test summary in research doc",
+        "id": "check-0005",
+        "observed": "RAT findings fixed in 0.39.1 (case ordering, raw-counts warning/scopes, assignment cause message, availability scope, recipientResult kind); full npm test 130/130; installed archive 0.39.1 reproduced key facts; independent reader evidence retained; independent review run-000003 requested for 0.39.1.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "a476df82efd193a8edd794c11002f4f742e7e98c3a9c238f35f6ca598a3bd7a7",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "e8fefc17ea92487e648130027a171319e80ac87dfe306a6871b5963f8b4211b8",
+  "outcome": "confirm",
+  "reason": "Blind independent reader on the same task used the standard route then candidate 0.39.0: manual joins fell from 18 connections/27 primary files to 4 connections/0 primary .arc-loop files with identical factual accuracy on the published 37–43,46 sample (26 Run/158 checks, five outcomes), 41→43 publication order 2/3→3/3, handoff unknown in native records and 0/3→3/3 only in the separate audit, negative facts behind arc 39's green 4/4, contract/environment/sample differences, no causal/time/quality claims, and exact next missing probe for ISC-48. Tampered/missing facts produced explicit integrity issues; tool presence, green tests and lesson references were not counted as application/transfer. Repeated snapshot reads were byte-identical and read-only; independent non-author review PASS check-0002..check-0005 on installed 0.39.1; residual limits explicit (integrity exit 0 requires warning/verified/integrity; historical temp paths in quotes; availability snapshot-scoped; application/transfer unknown).",
+  "reviewId": "review-737790",
+  "schemaVersion": 1,
+  "seenResults": [
+    "47e70b6abd91a72f8dea2e90be9ed4ad38b63bfcbc9747ecbb95732713aa2039",
+    "5194177678d35b8cd62aa8d8ccfacd2c2aa821271412948bbc7489213b8a0cc8",
+    "6b00086085e8f8daf566ec313827cd127b03d72d093fcb16e9236a89fec695f3",
+    "a476df82efd193a8edd794c11002f4f742e7e98c3a9c238f35f6ca598a3bd7a7"
+  ],
+  "sequence": 63,
+  "verification": "Arc 49 decision-000001 (reached), runs 000001-000004 check-0002..check-0005; docs/research/2026-12-28/arc49-rat/reader-answer-7855881.md Q3-Q10 and route comparison; docs/research/2026-12-28/arc49-rat/review-0.39.1.md; docs/research/2026-12-28/arc49-history-projection.md.",
+  "visionBase": {
+    "sha256": "c15becda6232ea95c299b0526ff2609d5d1eee1a7d3fbb0adde9d19a42b194eb",
+    "version": "vision-000038"
+  },
+  "visionCriterionId": "ISC-58"
+}

@@ -1,0 +1,189 @@
+{
+  "arcId": "arc-000049",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "47e70b6abd91a72f8dea2e90be9ed4ad38b63bfcbc9747ecbb95732713aa2039",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "47e70b6abd91a72f8dea2e90be9ed4ad38b63bfcbc9747ecbb95732713aa2039",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "47e70b6abd91a72f8dea2e90be9ed4ad38b63bfcbc9747ecbb95732713aa2039",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "47e70b6abd91a72f8dea2e90be9ed4ad38b63bfcbc9747ecbb95732713aa2039",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "47e70b6abd91a72f8dea2e90be9ed4ad38b63bfcbc9747ecbb95732713aa2039",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "6b00086085e8f8daf566ec313827cd127b03d72d093fcb16e9236a89fec695f3",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "6b00086085e8f8daf566ec313827cd127b03d72d093fcb16e9236a89fec695f3",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "6b00086085e8f8daf566ec313827cd127b03d72d093fcb16e9236a89fec695f3",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "6b00086085e8f8daf566ec313827cd127b03d72d093fcb16e9236a89fec695f3",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "6b00086085e8f8daf566ec313827cd127b03d72d093fcb16e9236a89fec695f3",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "5194177678d35b8cd62aa8d8ccfacd2c2aa821271412948bbc7489213b8a0cc8",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "5194177678d35b8cd62aa8d8ccfacd2c2aa821271412948bbc7489213b8a0cc8",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "5194177678d35b8cd62aa8d8ccfacd2c2aa821271412948bbc7489213b8a0cc8",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "5194177678d35b8cd62aa8d8ccfacd2c2aa821271412948bbc7489213b8a0cc8",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "5194177678d35b8cd62aa8d8ccfacd2c2aa821271412948bbc7489213b8a0cc8",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "a476df82efd193a8edd794c11002f4f742e7e98c3a9c238f35f6ca598a3bd7a7",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "a476df82efd193a8edd794c11002f4f742e7e98c3a9c238f35f6ca598a3bd7a7",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "a476df82efd193a8edd794c11002f4f742e7e98c3a9c238f35f6ca598a3bd7a7",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "a476df82efd193a8edd794c11002f4f742e7e98c3a9c238f35f6ca598a3bd7a7",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "a476df82efd193a8edd794c11002f4f742e7e98c3a9c238f35f6ca598a3bd7a7",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "0.39.1 read-only history projections verified by module tests 11/11, full suite 130/130, installed archive ec7b476… (0.39.1), blind RAT by fresh independent reader (route A 18 connections/27 primary files vs route B 4/0, equal accuracy against pre-registered key, byte-identical repeats, read-only, unknown kept unknown) and independent non-author review PASS on all five local criteria with no blockers. ISA delta v4→v5 and v30→v31 (ISC-39 proof review-697808→assessment→turn-000003/run-000001/check-0004), samples 96/353 and 26/158, comparison 41→43 2/3→3/3 with handoff only from separate audit, arc 43 reached with 1 confirm ISC-39 and 3 open ISC-48/49/40 and missing probe, layers for 40/43/46 separated. Residual limits: integrity issues keep exit 0 so use warning/verified/integrity; historical native evidence quotes contain old temp paths; availability is snapshot-scoped; observedApplication and transfer remain unknown without a separate source; actual handoff requires separate audit. No claims changed for other arcs.",
+  "verdict": "reached"
+}
