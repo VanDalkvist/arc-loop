@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000050",
+  "checks": [
+    {
+      "criterion": "Точное совместимое применение patch на актуальном принятом main с сохранением чужих изменений и native plan/ready/check/full suite.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Чистая установленная итоговая версия отражает тот же scoped prepare/skill, CLI/MCP и standing/archive/no-match семантика на тех же входах, нет нового обязательного вызова/поля и history writes; exact installed artifact/package/source proof.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Независимый final readback проверяет сохранение связанного наблюдаемого поведения и границы прежних пробы; публикация source/version/tag имеет точный проверяемый статус.",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "gitRevision": "fd444d529891c5c1a1e109f2b1b0291cfffeb41c",
+    "sourceSha256": "6a0c54eaddcdfb95a023d5f3722f3b666b505dd1615261b81b069e6f8dc5f2ea"
+  },
+  "loopId": "loop-000002",
+  "planSha256": "b3b3615e8489f4abea408212a8757ce981aca07b05297bca00ecf4ddafe1a258",
+  "revision": "fd444d529891c5c1a1e109f2b1b0291cfffeb41c",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "Arc Loop 0.37.3 exact source and installed archive; same affected ISA controls and read-only CLI/MCP",
+  "turnId": "turn-000001"
+}
