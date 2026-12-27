@@ -1,0 +1,46 @@
+{
+  "arcId": "arc-000047",
+  "assignmentSha256": "0cd791657a845bfbe81c94d972812006584481b1e874f37abc2ff0bf634f56ed",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-28/arc47-review-0.37.0/README.md; docs/research/2026-12-28/arc47-review-0.37.0/review-reuse.json",
+      "id": "check-0001",
+      "observed": "Независимый ревьюер: PASS только текста и установки SKILL.md f51ae03:22,24, SHA-256 df233374cf415f2fe3bc9aba72ada16e5a424f9e9f6064ed7ab7ae2eacefe631; не наблюдение поведения исполнителя.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc47-review-0.37.0/README.md; docs/research/2026-12-28/arc47-review-0.37.0/failure-probe.mjs; docs/research/2026-12-28/arc47-review-0.37.0/failure-probe-output.json; docs/research/2026-12-28/arc47-review-0.37.0/review-probe.mjs; docs/research/2026-12-28/arc47-review-0.37.0/review-probe.json; docs/research/2026-12-27/arc47-compare/typed-boundary.mjs",
+      "id": "check-0002",
+      "observed": "Узкий PASS ревьюера по адаптерам с существенной оговоркой; при буквальном falsifier это FAIL. Оценка принимающего по явному «ошибка всё ещё зависит от текста сообщения» — FAIL. Зафиксированы обе трактовки. Факт: src/modules/failure/index.ts:14 использует prefix.exec(message); production-путь без явного code вызывает refusal(\"OUTCOME_UNKNOWN: lost\") → OUTCOME_UNKNOWN, а без префикса → INVALID_INPUT; сравнение typed-boundary асимметрично. Пробы review-probe: invalid payload → NOT_STARTED без импорта; после dispatch сбой импорта/обработчика → OUTCOME_UNKNOWN без повтора; успешный ответ восстановлен без повторного вызова. Ограничение: доверенный contract.cjs исполняется до dispatch, его чистота — предпосылка; нельзя обещать отсутствие вообще любого кода. Требуется устранить зависимость кода от текста на реальном пути и сопоставимый тест в новом витке.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc47-review-0.37.0/README.md; docs/research/2026-12-27/arc47-skill-trial/README.md; docs/research/2026-12-26/arc-47-effect-skills.md",
+      "id": "check-0003",
+      "observed": "Блокер: независимо воспроизведено 2/4 → 4/4 и 16 совпавших хешей, но всё нужное уже было в effect@4.2.1 AGENTS.md и ai-docs; нет плеча только с официальными материалами, автор сам задал поиск навыка в плане. Не повторять установку и не закрывать ISC-54 отказом.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc47-review-0.37.0/README.md; docs/research/2026-12-27/arc47-skill-trial/controls/existing-capability/; docs/research/2026-12-27/arc47-skill-trial/controls/no-authority/",
+      "id": "check-0004",
+      "observed": "PASS только авторских снимков existing-capability и no-authority без изменений среды; followup.test.mjs независимо 5/5; это не независимая трасса решения.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc47-review-0.37.0/README.md; docs/research/2026-12-28/arc47-review-0.37.0/review-compare.json; docs/research/2026-12-27/arc47-compare/compare-94febe4-f51ae03.json",
+      "id": "check-0005",
+      "observed": "Повтор run.mjs на 94febe4/f51ae03 побайтно равен опубликованному JSON; дублирование разбора 4→1, не 0; invalid payload: ложный OUTCOME_UNKNOWN→NOT_STARTED; после эффекта один вызов. Сравнение typed асимметрично; ускорение не доказано.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc47-review-0.37.0/README.md; docs/research/2026-12-28/arc47-review-0.37.0/review-reuse.json; docs/research/2026-12-28/arc47-review-0.37.0/review-effect.txt; docs/research/2026-12-28/arc47-review-0.37.0/review-harness.json",
+      "id": "check-0006",
+      "observed": "Чистая сборка f51ae03 и тег a197016 дали SHA назначения 331a0c7a…; check, 114/114, build, install, CLI/MCP, reuse-boundary, effect-recovery 6/6, 43 с адаптацией версии, 46 в suite без отдельной installed-пробы.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
