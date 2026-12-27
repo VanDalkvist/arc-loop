@@ -1,0 +1,476 @@
+{
+  "snapshot": "3bb7af1f",
+  "scope": "Arc47 closed trace segment (assessment open), and partial 44/49 start only. UTC timestamps, raw evidence abstracted. Audit edges are not causal proof. Arc50 separate Git source.",
+  "nodes": {
+    "arc.json": {
+      "path": ".arc-loop/arcs/arc-000047/arc.json",
+      "sha256": "464b6865f6d6a7b3f22c41e959553b077b679e16db55c92f3aeb5ea640eab87b"
+    },
+    "assessments:decision-000001:arcAssessment.json": {
+      "path": ".arc-loop/arcs/arc-000047/assessments/decision-000001/arcAssessment.json",
+      "sha256": "5e1c4c4b4c992b7101b3da0398c4b8ac4046de0dc413fc8a770b4af65008381a"
+    },
+    "assessments:decision-000002:arcAssessment.json": {
+      "path": ".arc-loop/arcs/arc-000047/assessments/decision-000002/arcAssessment.json",
+      "sha256": "4b52522d68763ed3ed2ce821563b24b55513371d7a49d2352f26f0032c51e7b0"
+    },
+    "loops:loop-000001:turns:turn-000001:plan.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000001/turns/turn-000001/plan.json",
+      "sha256": "d7153fd29a6ef81437910aad28afb876074bf2252efe9d098a34d1be6a196f2c",
+      "firstCommit": "71771b94f78bfe354592193d6399172cc12b0d64",
+      "firstUTC": "2026-12-27T20:34:07Z"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000001:assignment.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000001/turns/turn-000001/runs/run-000001/assignment.json",
+      "sha256": "b759b138c02a5cc08e4e72dc6ee0f3bde92303eb5cbf14a13ad2d6a7d5a462ed",
+      "firstCommit": "2c211970e50f6b62d4a7c6df0283f82f121ed1c9",
+      "firstUTC": "2026-12-27T21:05:49Z"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000001:observations.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000001/turns/turn-000001/runs/run-000001/observations.json",
+      "sha256": "a496100d8708c656434dab8da08a1ba2f4c45a20be575859189972f946811d6e",
+      "firstCommit": "2c211970e50f6b62d4a7c6df0283f82f121ed1c9",
+      "firstUTC": "2026-12-27T21:05:49Z"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000001:result.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000001/turns/turn-000001/runs/run-000001/result.json",
+      "sha256": "236b16e2d02e3797ed148fb694e707b65b3616189bdd119d08bdca0867e24f3a"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000002:assignment.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000001/turns/turn-000001/runs/run-000002/assignment.json",
+      "sha256": "0cd791657a845bfbe81c94d972812006584481b1e874f37abc2ff0bf634f56ed",
+      "firstCommit": "2c211970e50f6b62d4a7c6df0283f82f121ed1c9",
+      "firstUTC": "2026-12-27T21:05:49Z"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000002:observations.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000001/turns/turn-000001/runs/run-000002/observations.json",
+      "sha256": "21cce4cdcf3b31250cad4605a0778a2145bd042c5e2aa71d7599bbf143d9a69e",
+      "firstCommit": "910f5e4eb26e927db456ab6fcfcf9ac23c9b932b",
+      "firstUTC": "2026-12-27T21:34:41Z"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000002:result.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000001/turns/turn-000001/runs/run-000002/result.json",
+      "sha256": "365cd79642cf1b8fe79b5c413bda11af92c3eac541e9c7a77dae5a545368eb4e"
+    },
+    "loops:loop-000002:turns:turn-000001:plan.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000002/turns/turn-000001/plan.json",
+      "sha256": "dd93b0da9ec5f911b6ebb94a31e71f16a7a73c33d30defa2cd3a8e8543f2674f",
+      "firstCommit": "a40a4180d0d71fa067ab90b40a93ec4e931878d9",
+      "firstUTC": "2026-12-27T21:25:45Z"
+    },
+    "loops:loop-000002:turns:turn-000001:runs:run-000001:assignment.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000002/turns/turn-000001/runs/run-000001/assignment.json",
+      "sha256": "eafd0b8b115f7d2f8964b2179f2248482980a7e90b1b356e88c8334b0117e50a",
+      "firstCommit": "9b58588d51dfd75d42dca76302d30182ca17a24e",
+      "firstUTC": "2026-12-27T21:45:14Z"
+    },
+    "loops:loop-000002:turns:turn-000001:runs:run-000001:observations.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000002/turns/turn-000001/runs/run-000001/observations.json",
+      "sha256": "593bf3531c407e17e19b86e64be9061318006f648ade39cbe0d5ae04709ce965",
+      "firstCommit": "9b58588d51dfd75d42dca76302d30182ca17a24e",
+      "firstUTC": "2026-12-27T21:45:14Z"
+    },
+    "loops:loop-000002:turns:turn-000001:runs:run-000001:result.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000002/turns/turn-000001/runs/run-000001/result.json",
+      "sha256": "61be1df525ea38de1a301718d3808530b188ee22bccdd5f311de380f24cae173"
+    },
+    "loops:loop-000002:turns:turn-000001:runs:run-000002:assignment.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000002/turns/turn-000001/runs/run-000002/assignment.json",
+      "sha256": "434af15d098cf2864d0fa8e6cbfb5cfe44f43c4a2155a8e5a13281dac40f5c36",
+      "firstCommit": "9b58588d51dfd75d42dca76302d30182ca17a24e",
+      "firstUTC": "2026-12-27T21:45:14Z"
+    },
+    "loops:loop-000002:turns:turn-000001:runs:run-000002:observations.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000002/turns/turn-000001/runs/run-000002/observations.json",
+      "sha256": "5052267142ff8b89b5c6dae025ff7169120fb0820859f8fae675833f6b98fe4e",
+      "firstCommit": "9dfc7c13c3ba833b2d0c3ee769b28b6a3bb458b3",
+      "firstUTC": "2026-12-27T22:03:06Z"
+    },
+    "loops:loop-000002:turns:turn-000001:runs:run-000002:result.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000002/turns/turn-000001/runs/run-000002/result.json",
+      "sha256": "791c4a1da0a65aa14706392ad968d804ac861fef891665db3c327137d9c90906"
+    },
+    "loops:loop-000003:turns:turn-000001:plan.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000003/turns/turn-000001/plan.json",
+      "sha256": "542586e4caa6e6515fb3ce094fa68c666d2d0e5f1a9a4f57ad725f1bf10340ab",
+      "firstCommit": "17a1a8ea5789baca9309d44b0ce480e6368ec9e8",
+      "firstUTC": "2026-12-27T21:35:27Z"
+    },
+    "loops:loop-000003:turns:turn-000001:runs:run-000001:assignment.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000003/turns/turn-000001/runs/run-000001/assignment.json",
+      "sha256": "e393fab901c2e2ff13805a5e9a83afdd20368e18921fc335d94307da3f3fdadf",
+      "firstCommit": "9b58588d51dfd75d42dca76302d30182ca17a24e",
+      "firstUTC": "2026-12-27T21:45:14Z"
+    },
+    "loops:loop-000003:turns:turn-000001:runs:run-000001:observations.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000003/turns/turn-000001/runs/run-000001/observations.json",
+      "sha256": "c464b8cdfa6a1b943b9e530d44fd2f64cdb04459be28db3080d0f13a4a7ea75d",
+      "firstCommit": "9b58588d51dfd75d42dca76302d30182ca17a24e",
+      "firstUTC": "2026-12-27T21:45:14Z"
+    },
+    "loops:loop-000003:turns:turn-000001:runs:run-000001:result.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000003/turns/turn-000001/runs/run-000001/result.json",
+      "sha256": "380c6da3c820c08d888f6b02599b75eae7e644da7bbf373e72a224c4ec02472a"
+    },
+    "loops:loop-000003:turns:turn-000001:runs:run-000002:assignment.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000003/turns/turn-000001/runs/run-000002/assignment.json",
+      "sha256": "1daee128d15863e1a25980ba1f7e000fce904ca13f09b0ac8cbed524c763aa36",
+      "firstCommit": "9b58588d51dfd75d42dca76302d30182ca17a24e",
+      "firstUTC": "2026-12-27T21:45:14Z"
+    },
+    "loops:loop-000003:turns:turn-000001:runs:run-000002:observations.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000003/turns/turn-000001/runs/run-000002/observations.json",
+      "sha256": "0294366224199ca88c6015fb51652ecd2c9af74125d927ca91347ce9b122401e",
+      "firstCommit": "9dfc7c13c3ba833b2d0c3ee769b28b6a3bb458b3",
+      "firstUTC": "2026-12-27T22:03:06Z"
+    },
+    "loops:loop-000003:turns:turn-000001:runs:run-000002:result.json": {
+      "path": ".arc-loop/arcs/arc-000047/loops/loop-000003/turns/turn-000001/runs/run-000002/result.json",
+      "sha256": "d4fa583e375258c01df9b45058cbbee4c2cb1c2e7297067f59136a3503f77ba5"
+    },
+    "review1": {
+      "kind": "session-evidence-summary",
+      "atUTC": "21:06:40",
+      "fullAddress": true,
+      "reviewer": "independent-1"
+    },
+    "review2": {
+      "kind": "session-evidence-summary",
+      "atUTC": "21:46:01",
+      "fullAddress": true,
+      "reviewer": "independent-2"
+    },
+    "review3": {
+      "kind": "session-evidence-summary",
+      "atUTC": "21:46:01",
+      "fullAddress": true,
+      "reviewer": "independent-2"
+    },
+    "context": {
+      "kind": "session-evidence-summary",
+      "atUTC": "20:32:15",
+      "lessonsShown": 15,
+      "lessonTotal": 15,
+      "prepareInvoked": true
+    },
+    "nativeEffect": {
+      "path": "docs/research/2026-12-27/arc47-reuse-and-custom.md"
+    },
+    "skillTrial": {
+      "path": "docs/research/2026-12-27/arc47-skill-trial/README.md"
+    },
+    "install": {
+      "kind": "session-evidence-summary",
+      "atUTC": "20:46:53",
+      "scope": "disposable project",
+      "result": "installed third-party skill",
+      "necessity": "not established"
+    },
+    "ownerCorrection": {
+      "kind": "session-evidence-summary",
+      "atUTC": "21:14:34",
+      "result": "official and installed first; no installation for PASS"
+    },
+    "isa36": {
+      "path": ".arc-loop/vision/versions/vision-000036/vision.json"
+    },
+    "readback": {
+      "kind": "session-evidence-summary",
+      "atUTC": "22:03:20",
+      "pending": [],
+      "open": [
+        "ISC-53",
+        "ISC-54"
+      ],
+      "allConcluded": true
+    },
+    "handoff49": {
+      "kind": "session-evidence-summary",
+      "atUTC": "22:17:20",
+      "state": "in progress; candidate not yet available"
+    },
+    "handoff44": {
+      "kind": "session-evidence-summary",
+      "atUTC": "22:17:20",
+      "state": "in progress; candidate not yet available"
+    },
+    "arc50": {
+      "path": ".arc-loop/arcs/arc-000050/assessments/decision-000002/arcAssessment.json"
+    },
+    "officialFirst": {
+      "path": "docs/research/2026-12-28/arc47-official-first-refusal.md"
+    }
+  },
+  "edges": [
+    {
+      "start": "arc.json",
+      "relation": "promise",
+      "end": "loops:loop-000001:turns:turn-000001:plan.json",
+      "basis": "field"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:plan.json",
+      "relation": "defines",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000001:assignment.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000001:assignment.json",
+      "relation": "binds",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000001:observations.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000001:observations.json",
+      "relation": "summarizedBy",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000001:result.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:plan.json",
+      "relation": "defines",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000002:assignment.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000002:assignment.json",
+      "relation": "binds",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000002:observations.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000002:observations.json",
+      "relation": "summarizedBy",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000002:result.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000002:assignment.json",
+      "relation": "publishedBefore",
+      "end": "review1",
+      "basis": "audit"
+    },
+    {
+      "start": "review1",
+      "relation": "returnedFacts",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000002:observations.json",
+      "basis": "audit"
+    },
+    {
+      "start": "arc.json",
+      "relation": "promise",
+      "end": "loops:loop-000002:turns:turn-000001:plan.json",
+      "basis": "field"
+    },
+    {
+      "start": "loops:loop-000002:turns:turn-000001:plan.json",
+      "relation": "defines",
+      "end": "loops:loop-000002:turns:turn-000001:runs:run-000001:assignment.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000002:turns:turn-000001:runs:run-000001:assignment.json",
+      "relation": "binds",
+      "end": "loops:loop-000002:turns:turn-000001:runs:run-000001:observations.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000002:turns:turn-000001:runs:run-000001:observations.json",
+      "relation": "summarizedBy",
+      "end": "loops:loop-000002:turns:turn-000001:runs:run-000001:result.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000002:turns:turn-000001:plan.json",
+      "relation": "defines",
+      "end": "loops:loop-000002:turns:turn-000001:runs:run-000002:assignment.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000002:turns:turn-000001:runs:run-000002:assignment.json",
+      "relation": "binds",
+      "end": "loops:loop-000002:turns:turn-000001:runs:run-000002:observations.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000002:turns:turn-000001:runs:run-000002:observations.json",
+      "relation": "summarizedBy",
+      "end": "loops:loop-000002:turns:turn-000001:runs:run-000002:result.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000002:turns:turn-000001:runs:run-000002:assignment.json",
+      "relation": "publishedBefore",
+      "end": "review2",
+      "basis": "audit"
+    },
+    {
+      "start": "review2",
+      "relation": "returnedFacts",
+      "end": "loops:loop-000002:turns:turn-000001:runs:run-000002:observations.json",
+      "basis": "audit"
+    },
+    {
+      "start": "arc.json",
+      "relation": "promise",
+      "end": "loops:loop-000003:turns:turn-000001:plan.json",
+      "basis": "field"
+    },
+    {
+      "start": "loops:loop-000003:turns:turn-000001:plan.json",
+      "relation": "defines",
+      "end": "loops:loop-000003:turns:turn-000001:runs:run-000001:assignment.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000003:turns:turn-000001:runs:run-000001:assignment.json",
+      "relation": "binds",
+      "end": "loops:loop-000003:turns:turn-000001:runs:run-000001:observations.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000003:turns:turn-000001:runs:run-000001:observations.json",
+      "relation": "summarizedBy",
+      "end": "loops:loop-000003:turns:turn-000001:runs:run-000001:result.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000003:turns:turn-000001:plan.json",
+      "relation": "defines",
+      "end": "loops:loop-000003:turns:turn-000001:runs:run-000002:assignment.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000003:turns:turn-000001:runs:run-000002:assignment.json",
+      "relation": "binds",
+      "end": "loops:loop-000003:turns:turn-000001:runs:run-000002:observations.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000003:turns:turn-000001:runs:run-000002:observations.json",
+      "relation": "summarizedBy",
+      "end": "loops:loop-000003:turns:turn-000001:runs:run-000002:result.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000003:turns:turn-000001:runs:run-000002:assignment.json",
+      "relation": "publishedBefore",
+      "end": "review3",
+      "basis": "audit"
+    },
+    {
+      "start": "review3",
+      "relation": "returnedFacts",
+      "end": "loops:loop-000003:turns:turn-000001:runs:run-000002:observations.json",
+      "basis": "audit"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000001:result.json",
+      "relation": "supports",
+      "end": "assessments:decision-000001:arcAssessment.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000002:result.json",
+      "relation": "informs",
+      "end": "assessments:decision-000002:arcAssessment.json",
+      "basis": "audit"
+    },
+    {
+      "start": "loops:loop-000002:turns:turn-000001:runs:run-000002:result.json",
+      "relation": "informs",
+      "end": "assessments:decision-000002:arcAssessment.json",
+      "basis": "audit"
+    },
+    {
+      "start": "loops:loop-000003:turns:turn-000001:runs:run-000002:result.json",
+      "relation": "informs",
+      "end": "assessments:decision-000002:arcAssessment.json",
+      "basis": "audit"
+    },
+    {
+      "start": "context",
+      "relation": "precedes",
+      "end": "loops:loop-000001:turns:turn-000001:plan.json",
+      "basis": "audit"
+    },
+    {
+      "start": "nativeEffect",
+      "relation": "precedes",
+      "end": "install",
+      "basis": "audit"
+    },
+    {
+      "start": "install",
+      "relation": "authorProbe",
+      "end": "skillTrial",
+      "basis": "audit"
+    },
+    {
+      "start": "skillTrial",
+      "relation": "supports",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000001:result.json",
+      "basis": "audit"
+    },
+    {
+      "start": "review1",
+      "relation": "reportsDefect",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000002:observations.json",
+      "basis": "audit"
+    },
+    {
+      "start": "ownerCorrection",
+      "relation": "changes",
+      "end": "isa36",
+      "basis": "audit"
+    },
+    {
+      "start": "ownerCorrection",
+      "relation": "motivates",
+      "end": "loops:loop-000002:turns:turn-000001:plan.json",
+      "basis": "audit"
+    },
+    {
+      "start": "review1",
+      "relation": "motivates",
+      "end": "loops:loop-000003:turns:turn-000001:plan.json",
+      "basis": "audit"
+    },
+    {
+      "start": "officialFirst",
+      "relation": "describes",
+      "end": "loops:loop-000002:turns:turn-000001:plan.json",
+      "basis": "audit"
+    },
+    {
+      "start": "assessments:decision-000002:arcAssessment.json",
+      "relation": "compareAndReview",
+      "end": "readback",
+      "basis": "audit"
+    },
+    {
+      "start": "readback",
+      "relation": "dispositions",
+      "end": "isa36",
+      "basis": "audit"
+    },
+    {
+      "start": "readback",
+      "relation": "precedes",
+      "end": "handoff44",
+      "basis": "audit"
+    },
+    {
+      "start": "readback",
+      "relation": "precedes",
+      "end": "handoff49",
+      "basis": "audit"
+    },
+    {
+      "start": "arc50",
+      "relation": "separateGitEvidence",
+      "end": "handoff49",
+      "basis": "audit"
+    }
+  ]
+}
