@@ -1,0 +1,37 @@
+{
+  "arcId": "arc-000049",
+  "conditionSha256": "d041ac194eec99fd82c77017a49576e946d8da07d51f60f170c3b09b90cdca35",
+  "continuation": "Continue only in authorized context with actual specified inputs and independent comparison.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "Executable node work.mjs {base,first,second} summary run-a.json run-b.json; included assets SHA256 composite recorded in assignment.",
+        "id": "check-0001",
+        "observed": "Both first and second summary output {runs:2,pass:1,fail:1}, exit 0. Base summary exits 2. Repeated second summary same result.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "5049de4bd150bbee9a98f023b3ef00cccff08462b129a107216e080ccc4fef15",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "38409e1019a1dafc982fed684a4642a1b5994480d7a7b2254953239deda6bf0e",
+  "missing": "Same complete historical run sample including negative cases, provenance checks, and comparative independent reader effort; only two-row count was observed.",
+  "outcome": "open",
+  "reason": "Fixture subset does not support full current criterion.",
+  "reviewId": "review-982185",
+  "schemaVersion": 1,
+  "seenResults": [
+    "5049de4bd150bbee9a98f023b3ef00cccff08462b129a107216e080ccc4fef15"
+  ],
+  "sequence": 2,
+  "visionBase": {
+    "sha256": "a852dc8c36283a92bd666684c3a5eb6c24d2e0523a2ae28bf14a02ae1fe93865",
+    "version": "vision-000033"
+  },
+  "visionCriterionId": "ISC-58"
+}

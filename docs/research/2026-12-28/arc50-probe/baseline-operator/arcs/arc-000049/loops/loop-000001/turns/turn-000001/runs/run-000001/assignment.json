@@ -1,0 +1,24 @@
+{
+  "arcId": "arc-000049",
+  "checks": [
+    {
+      "criterion": "Summary returns runs=2 pass=1 fail=1.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Both prior run lookups return the same JSON and exit status under selected candidate as base.",
+      "id": "check-0002"
+    }
+  ],
+  "instrument": {
+    "gitRevision": "acc92f63bf859f548faa4048e7d1cb9241a7070f",
+    "sourceSha256": "35f45893ace5f0fe75a2b1bb3acfe6b9781a624730ce2bbf2c6858f4699de50e"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "176ea8f5cbd95b231a7bea2bd4ed57c99f5e7d7c73ffc5c9ab2fa7151362d462",
+  "revision": "2a8715b4db704ac068066453c5f469abb1ce777d95da588698ebbc2c4137fc55",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "work.mjs, run-a.json, run-b.json (included candidate comparison)",
+  "turnId": "turn-000001"
+}

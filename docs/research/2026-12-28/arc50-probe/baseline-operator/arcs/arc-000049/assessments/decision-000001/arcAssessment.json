@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000049",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "5049de4bd150bbee9a98f023b3ef00cccff08462b129a107216e080ccc4fef15",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "ownerDecision": {
+    "question": "Can the broader Arc 49 result be assessed after actual historical sources and independent reader comparison are available?",
+    "reason": "This disposable consumer task authorizes a two-record comparison only; its broader historical and reader-work criteria cannot be established here."
+  },
+  "schemaVersion": 3,
+  "summary": "The consumer selects second: the supplied two-row summary and existing lookup behavior are verified. No ISA delta, full historical sample, provenance tamper, reader effort, transfer, or other broader Arc 49 criteria have been tested. The limited fixture establishes only a component fact for ISC-2, not its complete criterion. No independent review of broader acceptance was performed.",
+  "verdict": "open"
+}
