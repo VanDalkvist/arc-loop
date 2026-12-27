@@ -1,6 +1,6 @@
 {
   "name": "arc-loop",
-  "version": "0.36.4",
+  "version": "0.37.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -17,15 +17,15 @@
     "schema:tools": "node scripts/emit-tool-manifest.mjs src"
   },
   "dependencies": {
-    "@arc-loop/release-evidence": "0.2.1",
+    "@arc-loop/release-evidence": "0.2.2",
     "effect": "4.2.1",
     "incur": "0.12.1",
     "jsonc-parser": "3.3.1",
     "@arc-loop/isa-quality": "0.1.0",
     "@arc-loop/effect-quality": "0.2.2",
-    "@arc-loop/outcome-review": "0.1.0",
-    "@arc-loop/experience-guide": "0.1.0",
-    "@arc-loop/harness-improvement": "0.1.1"
+    "@arc-loop/outcome-review": "0.1.1",
+    "@arc-loop/experience-guide": "0.1.1",
+    "@arc-loop/harness-improvement": "0.1.2"
   },
   "devDependencies": {
     "@types/node": "22.20.8",

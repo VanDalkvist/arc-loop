@@ -1,3 +1,15 @@
+# Arc 47 · готовое средство и граница отказа
+
+Use Node 26, npm 12 and a trusted POSIX checkout after `npm run build`. The probe installs the packed archive into disposable projects:
+
+```sh
+pack=$(mktemp -d)
+npm pack --silent --pack-destination "$pack"
+node scripts/acceptance/reuse-boundary.mjs "$pack/arc-loop-0.37.0.tgz"
+```
+
+`reuse-boundary.mjs` checks the installed skill carries the ready-capability choice guidance, invalid contract input refuses before provider code with no dispatch and `NOT_STARTED`, a side-effectful provider import already finds dispatch recorded and a fresh-process retry returns `OUTCOME_UNKNOWN` without a second import, and a handler failure with code-like wording after dispatch also stays unknown and unrepeated. It prints the evidence directory and `report.json` path.
+
 # Arc 37 · installed actions
 
 Use Node 26, npm 12 and a trusted POSIX directory. These opt-in probes install dependencies from npm in temporary projects; paths printed at startup contain local logs. Run from a checkout with the historical commit available, after `npm ci`:
