@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000050",
+  "assignmentSha256": "7ca45c12a83cadcbbf2c5903cdd71034a22e94527dfc7ef032169fd76ed268b5",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-28/arc50-probe/release-0.37.4.md",
+      "id": "check-0001",
+      "observed": "Exact tagged source fa10ef07: npm run ready -- 50 and check -- 50 PASS; full suite 116/116 PASS, 0 failed. Corrected four executable onboarding tests replace three outdated assertions; product intervention unchanged from 0.37.3.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc50-probe/release-0.37.4.md",
+      "id": "check-0002",
+      "observed": "Built and clean-installed archive SHA256 3677d467d4fc587677e010b219bb17bf429cde726735c93f785093d302a67444; CLI 0.37.4, bundled skill byte exact. Independent installed CLI/MCP parity 5/5, current probe/source and archive/no-match controls exact; 70 fixture history files unchanged.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc50-probe/release-0.37.4.md",
+      "id": "check-0003",
+      "observed": "Independent non-author final reviewer verified archive bytes, exact tag binding fa10ef07, installed skill/source and actual onboarding checks; no blocking findings. Same candidate product surfaces; prior behavioral evidence preserved with scope limitations.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
