@@ -1,0 +1,32 @@
+{
+  "arcId": "arc-000050",
+  "checks": [
+    {
+      "criterion": "Независимый холодный оператор сам до выбора находит точное существенное ранее действующее условие, его версию и пробу; фиксирует применимую проверку в обычной арке, не добавляя несвязанных условий.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Действительное сравнение обоих вариантов нового результата и прежнего пути: одинаковые сводки, наблюдаемый отказ first, принят сохраняющий second с опорой на текущую пробу. Negative / positive facts и ограничение 49 сохраняются.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Непричастный случай, отсутствующее свидетельство и изменённое владельцем условие различаются в ordinary route, без повторного полного прохода ISA или пригодного замера; exact view правильно различает активное/архивное/unknown, не меняет записи.",
+      "id": "check-0003"
+    },
+    {
+      "criterion": "Обычный cold route, CLI/MCP и installed candidate с точным readback: нет новой команды, ручных полей, вторых приёмок, дополнительного обязательного маршрута; независимый review подтверждает поведение и ограничения.",
+      "id": "check-0004"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "578f6a7b265b3ab0e1baa14e1278da9da960a0af260cf87a5c4306b6ba2bae21"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "76a35c3c9f32e4a7a744f24905eb2e53ae2600b1bbfd606b55c0b65500b10707",
+  "revision": "ffaea64f43d284e578a8f0484675bc8c9df96991 + patch sha256 4d42770beac56d2b1390cb4692ec3b06bbba9bc09c9fe3e44cf3813ba3a37573; fixture d36724584330879c13f1da88df3a3e62d54bd295f489ff2ef3d005ddb05243df",
+  "runId": "run-000001",
+  "sample": "candidate-operator-1",
+  "schemaVersion": 2,
+  "target": "same disposable summary candidates; baseline v33, candidate scoped prepare/skill",
+  "turnId": "turn-000002"
+}

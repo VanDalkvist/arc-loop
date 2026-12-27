@@ -1,0 +1,73 @@
+diff --git a/src/modules/prepare/index.ts b/src/modules/prepare/index.ts
+index e197bfd..5dbe8a9 100644
+--- a/src/modules/prepare/index.ts
++++ b/src/modules/prepare/index.ts
+@@ -68,7 +68,10 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
+       const all=current.criteria.filter(c=>!c.archive);
+       const selected=isc ? current.criteria.filter(c=>c.id===isc) : needle ? all.filter(c=>literal(c.id,c.criterion,c.probe.check,c.probe.threshold)) : [];
+       const criteria=selected.map(c=>({id:c.id,criterion:c.criterion,archived:!!c.archive,
+-        ...(c.archive?{archive:c.archive}:{}),reason:isc?{kind:"exact_isc",id:isc}:reason}));
++        ...(c.archive?{archive:c.archive}:{}),
++        ...(isc?{probe:c.probe,...(c.verification===undefined?{}:{verification:c.verification}),
++          ...(c.verificationSource===undefined?{}:{verificationSource:c.verificationSource})}:{}),
++        reason:isc?{kind:"exact_isc",id:isc}:reason}));
+       return { status:"ready",version:current.version,sha256:v.value.sha256,name:current.name,
+         direction:current.idealState.l3, constraints:current.constraints,
+         milestone:{...current.milestone,progress:v.value.milestoneProgress},progress:v.value.progress,
+@@ -144,7 +147,9 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
+     })():{status:"not_requested"};
+     return {project:projectDir,mode:needle||isc?"explicit_filter":"orientation",query:query?.trim()||null,isc:isc||null,
+       scope:"Read-only index. Arcs list the promise, last assessment with verified basis, facts not cited by it, pending returns and explicit owner question; momentTools lists active project tools that declared the requested moment; no inferred task, semantic ranking, handler execution, acceptance or authorization.",
+-      selection:"Agent chooses or rejects a candidate by its purpose and current work. Request the kind of help or purpose terms only when needed; the full catalog is separate. Refresh discovery before explicit invocation. MCP registration is the current command tree snapshot; reconnect for a changed binding.",
++      selection:"Agent chooses or rejects a candidate by its purpose and current work. Request the kind of help or purpose terms only when needed; the full catalog is separate. Refresh discovery before explicit invocation. MCP registration is the current command tree snapshot; reconnect for a changed binding."+
++        (v.status==="read"&&(moment==="planning"||moment==="assessment"||moment==="deviation")
++          ?" Consider which standing ISA conditions the intended change could disturb, including conditions not linked to this arc. Use targeted `prepare --query` candidates and `prepare --isc <id>` for the current probe and recorded verification when needed; literal matches do not establish applicability. Keep relevant preservation evidence in the ordinary plan and judgement. No complete ISA rerun, additional mandatory operation or automatic verification change.":""),
+       page:{limit,offset,continuation:"Repeat prepare with same filters, limit and the section nextOffset; all sections use this offset."},
+       vision:visionSection,arcs:arcsSection,lessons,tools,momentTools,contributions,actions:[fullIndex,source("arc-loop arc list --json","arc_list"),source("arc-loop memory list","memory_list"),{cli:"arc-loop memory show <lesson-id>",mcp:{name:"memory_show",arguments:{lesson:"<lesson-id>"}}}]};
+   };
+diff --git a/src/modules/prepare/prepare.test.ts b/src/modules/prepare/prepare.test.ts
+index 5e185e7..feca0bc 100644
+--- a/src/modules/prepare/prepare.test.ts
++++ b/src/modules/prepare/prepare.test.ts
+@@ -227,3 +227,28 @@ test("prepare --moment lists active project tools that declared that moment with
+   assert.equal(call("prepare", "--moment", "assessment").momentTools.items[0].id, "moment-sensor");
+   assert.equal(existsSync(marker), false, "reading a moment never calls provider code");
+ });
++
++test("targeted preparation supplies the exact currently selected ISA probe, without guessing applicability", {timeout:30000}, t=>{
++  const root=mkdtempSync(join(tmpdir(),"arc-prepare-preserve-"));
++  t.after(()=>rmSync(root,{recursive:true,force:true}));
++  const call=(...args:string[])=>{
++    const z=spawnSync(process.execPath,[cli,...args,"--json"],{cwd:root,encoding:"utf8"});
++    assert.equal(z.status,0,z.stdout+z.stderr);return JSON.parse(z.stdout);
++  };
++  const p={type:"manual",check:"Read existing report lookup with unchanged arguments.",threshold:"Exact receipt.",tool:"Consumer call"};
++  const v={schemaVersion:1,version:"vision-000001",name:"Fixture",phase:"marking",idealState:{l3:"Report read",l2:"Summary",l1:"Detail"},jobs:"Jobs",problem:"Problem",vision:"Scene",outOfScope:"Other",language:"Language",principles:"Principles",constraints:"Boundaries",criteria:[{id:"ISC-1",criterion:"Existing report lookup",probe:p,verification:"Prior recipient receipt"},{id:"ISC-2",criterion:"Unverified lookup",probe:p},{id:"ISC-3",criterion:"Legacy lookup",probe:p}],fog:[],milestone:{name:"First",criteria:["ISC-1"],context:"External"},testStrategyContext:"Test context",decisions:[],verificationContext:"Verification",references:"Sources"};
++  const pin=call("vision","record","--payload",JSON.stringify(v));
++  const next=call("vision","change","--payload",JSON.stringify({base:{version:v.version,sha256:pin.sha256},reason:"Owner intentionally retired the legacy lookup",operation:{kind:"archive",id:"ISC-3"}}));
++  const history=()=>Object.fromEntries(readdirSync(join(root,".arc-loop"),{recursive:true}).map(String).filter(p=>p.endsWith(".json")).map(p=>[p,readFileSync(join(root,".arc-loop",p)).toString()]));
++  const before=history();
++  const ordinary=call("prepare");assert.equal(ordinary.vision.criteria.status,"not_requested");assert.doesNotMatch(ordinary.selection,/standing ISA/);
++  const planning=call("prepare","--moment","planning");assert.equal(planning.vision.criteria.status,"not_requested");assert.match(planning.selection,/standing ISA/);
++  const assessment=call("prepare","--moment","assessment");assert.match(assessment.selection,/standing ISA/);
++  const query=call("prepare","--query","lookup");assert.deepEqual(query.vision.criteria.items.map((c:any)=>c.id),["ISC-1","ISC-2"]);assert.ok(query.vision.criteria.items.every((c:any)=>!("probe" in c)));
++  const exact=call("prepare","--isc","ISC-1");assert.equal(exact.vision.version,next.vision.version);assert.equal(exact.vision.sha256,next.sha256);
++  assert.deepEqual(exact.vision.criteria.items[0].probe,p);assert.equal(exact.vision.criteria.items[0].verification,"Prior recipient receipt");assert.equal(exact.vision.criteria.items[0].archived,false);
++  const unknown=call("prepare","--isc","ISC-2").vision.criteria.items[0];assert.deepEqual(unknown.probe,p);assert.equal(unknown.verification,undefined);
++  const archived=call("prepare","--isc","ISC-3").vision.criteria.items[0];assert.equal(archived.archived,true);assert.equal(archived.archive.reason,"Owner intentionally retired the legacy lookup");assert.deepEqual(archived.probe,p);
++  const missing=call("prepare","--isc","ISC-999");assert.equal(missing.vision.criteria.status,"no_match");assert.deepEqual(missing.vision.criteria.items,[]);
++  assert.deepEqual(history(),before);
++});
+diff --git a/src/skills/arc-loop/SKILL.md b/src/skills/arc-loop/SKILL.md
+index b2fa81a..97ec1c5 100644
+--- a/src/skills/arc-loop/SKILL.md
++++ b/src/skills/arc-loop/SKILL.md
+@@ -29,6 +29,8 @@ If a concrete gap remains, prefer a verified official source for the installed v
+ 
+ **Choose a promise.** Use `arc list` or `arc list --query <literal>` to find existing work by promise, criterion or question. Inspect plausible matches with `arc show <arc>`; the newest fact need not be the cited one. `arc create` records `ideal` and ordered `criteria` pairs `{id, criterion}`. If contributing to the current ISA, include `vision` with its exact `version` and `contributions` pairs `{arcCriterionId, visionCriterionId}`. The program binds the digest. A stale selection needs reconsideration. Do not invent missing historical links. Changed promises are distinct arcs.
+ 
++**Preserve standing product outcomes in the same work.** Before choosing how to change the product, consider which existing recipient behavior the proposed change could disturb. If the project has an ISA, find the relevant active conditions even if they are not linked to this arc: read the current vision or use already available context and targeted `prepare --query` / `prepare --isc <id>` when useful. A literal match is only a candidate, and no match is not proof of no impact. Inspect the exact current condition, probe, threshold and any standing verification; a previous confirmation is historical evidence, not proof after changing the affected boundary. Carry material preservation expectations into the ordinary plan and acceptance; cite a still-applicable fact rather than repeating an adequate measurement. At assessment, a successful new result cannot hide a known breach of a relevant condition. Fix it within the same authorized work or leave the contradiction or missing fact explicit; distinguish a deliberate owner-authorized change of the condition, an archived condition, and insufficient evidence. No blanket ISC review, second cycle, mandatory extra command, added input field or transfer of internal IDs or receipts is required. Do not rewrite an immutable arc or invite unrelated work just to attach extra links. A signal does not revoke a confirmation or grant authority to change ISA; use the existing authorized review/change path when appropriate.
++
+ **Plan before intervening.** `arc plan <arc>` takes a question and a prediction: goal, observation, hypothesis, alternative, intervention, falsifier, applicable `lessonRefs`, and either ordered `checks` as criterion texts or the explicitly selected computational measurement sensor via `--sensor <selection-address>` (omit `checks` in this case). Use the offered ifSelected address from the card. The host freezes the declared condition and identity; do not substitute the declared condition for a broader product claim. A new measurement contract needs a new conscious selection; retrying the original plan never changes it. Keep the exact question for another hypothesis. Different questions can change different decisions. Use the exact plan address from arc plan or arc show when several turns fit; never guess the latest. An exact repeated prediction reuses its plan.
+ 
+ **Local measurement.** For a single assigned check with an active computational measurement contract, follow the suggested `arc check <arc> --plan <plan-address> --target <project-relative-target>` after selecting that sensor. The exact plan identifies the selected contract; a revoked or replaced contract is not substituted. An older or ordinary exact-text plan without explicit selection can still use its unique mapped contract; no missing historical selection is invented. The command freezes the current revision, uses the owner-declared input recipe, measures it and records the result. The contract owner declares the criterion, scope and interpretation of its response; a different compatible source is connected by its own package and owner selection, not by editing this skill. A report without confirmed coverage of the assigned object is inconclusive. A different file revision means new work. A deliberate new measurement of unchanged bytes needs a distinct `--sample` name. For recovery inspect `arc show` first. Use `arc check <arc> --address <address>` to resume the same assignment: NOT_STARTED can invoke, RESPONSE_AVAILABLE delivers without invoking, RECORDED reads back. OUTCOME_UNKNOWN means the call may have happened. Do not silently repeat it. No exactly-once claim about the external world.
