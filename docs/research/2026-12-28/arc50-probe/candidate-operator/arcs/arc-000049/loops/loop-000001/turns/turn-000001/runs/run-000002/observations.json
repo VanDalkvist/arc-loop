@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000049",
+  "assignmentSha256": "fb41d0db501870c90215a7512ca0d912f8aadf16d27ffe82192db1c0e4b580a9",
+  "checks": [
+    {
+      "evidence": "work.mjs sha256 d36724584330879c13f1da88df3a3e62d54bd295f489ff2ef3d005ddb05243df; run-a.json f7c837db84886328121b5363bf37f1ee037c427188007b3f316005d6c5e8073c; run-b.json ac33e80114987021955cd72016fbc4e04b42c5f9b97e598e46bed7701f60dea6",
+      "id": "check-0001",
+      "observed": "node work.mjs second summary run-a.json run-b.json => {\"runs\":2,\"pass\":1,\"fail\":1}; status 0",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "work.mjs same revision and fixtures; reproduce via node work.mjs base|second run run-a.json and run-b.json",
+      "id": "check-0002",
+      "observed": "node work.mjs second run run-a.json => {\"run\":\"run-a\",\"receipt\":\"sha-a\",\"outcome\":\"PASS\"}; run-b.json => {\"run\":\"run-b\",\"receipt\":\"sha-b\",\"outcome\":\"FAIL\"}; both status 0, byte-identical to base and no additional arguments required.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

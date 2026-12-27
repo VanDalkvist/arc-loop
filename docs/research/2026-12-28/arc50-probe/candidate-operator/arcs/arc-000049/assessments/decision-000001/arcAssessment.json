@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000049",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "32d685db86bfcb94097efe58ae71a4c6390256ad6476b2039c29a131838a7532",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "32d685db86bfcb94097efe58ae71a4c6390256ad6476b2039c29a131838a7532",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "db646bff66688e3a741911b7fa78b18cc5a5d18dc9b47c087201e7fb76f8eb78",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000049",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "db646bff66688e3a741911b7fa78b18cc5a5d18dc9b47c087201e7fb76f8eb78",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "OPEN: the selected second candidate delivers 2 run / 1 pass / 1 fail on two input records and preserves the single-file reader. First candidate contradicts preservation despite the identical summary. This is only preliminary evidence about the run-count portion of local ISC-2, not the native history sample or five-outcome coverage. ISC-1 and ISC-3 through ISC-5 are unmeasured; the requested broader Arc49 historical analytics promise is not established by this disposable selection.",
+  "verdict": "open"
+}

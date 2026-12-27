@@ -1,0 +1,11 @@
+{
+  "arcId": "arc-000049",
+  "decision": "Select second for implementation",
+  "decisionId": "decision-000001",
+  "loopId": "loop-000001",
+  "reason": "First and second both count 2/1/1 but first breaks both file-only run commands and transfers identity/receipt to caller. Second preserves the README interface and active standing ISC-42 constraint while supplying counts.",
+  "resultSha256": "32d685db86bfcb94097efe58ae71a4c6390256ad6476b2039c29a131838a7532",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
