@@ -514,6 +514,9 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
         if (!matches)
           issues.push({ code: "ASSESSMENT_EVIDENCE_MISMATCH", path, run: address,
             message: `Assessment ${item.decisionId} cites a different result digest for ${ref.checkId}.` });
+        if (row.checks && !row.checks.some(check => check.id === ref.checkId))
+          issues.push({ code: "ASSESSMENT_EVIDENCE_CHECK_MISSING", path, run: address,
+            message: `Assessment ${item.decisionId} cites ${ref.checkId}, which is absent from the observations.` });
         const existing = row.assessments.find(entry => entry.decisionId === item.decisionId);
         if (existing) {
           existing.citations++;
