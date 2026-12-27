@@ -25,7 +25,7 @@ export function momentGuidance(
   moment: "planning" | "tool-choice" | "deviation" | "handover" | "assessment", why: string,
 ): SuggestedAction {
   return {command:"prepare",options:{moment},
-    description:`${why} Read headings and conditions marked "${moment}" plus older lessons without moments; no lesson is applied and no work starts.`};
+    description:`${why} Read headings and conditions marked "${moment}" plus older lessons without moments, and active project tools declared for this moment; no lesson is applied and no work starts.`};
 }
 
 export function nextAfterPlan(plan:Plan,available:()=>readonly ToolBinding[]):SuggestedAction[] {

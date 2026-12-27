@@ -40,6 +40,22 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
       ? {status:"registered" as const,method:"tools/list",toolName:"tools_call_"+t.id}
       : {status:"reconnect_required" as const,reason:"Current project tool is active but this command tree has no matching registered binding. Reconnect MCP, then discover via tools/list."}};
   }
+  function toolCard(t:ToolBinding, reason:Record<string,unknown>) {
+    return {
+      id:t.id,package:t.package,version:t.version,revision:t.revision,role:t.role,execution:t.execution,purpose:t.purpose,
+      ...(t.moments ? {moments:t.moments} : {}),
+      reason,
+      ...(t.measurement ? { measurement: t.measurement,
+        ifSelected:{cli:"arc-loop arc plan <arc> --sensor "+measurementAddress(measurementIdentity(t)!)+" --question <question> --prediction <prediction-without-checks>",
+          mcp:{name:"arc_plan",arguments:{sensor:measurementAddress(measurementIdentity(t)!)}},
+          description:"If this measurement answers your question, select the sensor and provide your own prediction without checks. The host supplies its declared condition and freezes the exact selected contract."} } : {}),
+      judgement:t.execution==="inferential" ? "Agent interprets the returned help; not acceptance or authorization." :
+        t.role==="gate" ? "Only the provider's declared claim is checked; never authorizes other work." :
+          "Interpret the measured fact and its coverage; not acceptance or authorization.",
+      input:inputAddress(t),
+      availableOnlyAtRead:true
+    };
+  }
   return ({query,isc,limit=defaultLimit,offset=0,toolRole,allTools,moment}:Options={})=>{
     if(!Number.isSafeInteger(limit)||limit<1||limit>maxLimit||!Number.isSafeInteger(offset)||offset<0)
       throw Error("INVALID_PREPARE_PAGE");
@@ -98,19 +114,9 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
     const toolRequested=!!(needle||toolRole||allTools);
     const tools=c.status==="error"?c:(()=>{
       const selected=toolRequested?c.value.tools.filter(t=>(!toolRole||t.role===toolRole) && (allTools||literal(t.id,t.package,t.purpose,t.role,t.execution))):[];
-      const projected=page(c.value.tools,selected.map(t=>({
-      id:t.id,package:t.package,version:t.version,revision:t.revision,role:t.role,execution:t.execution,purpose:t.purpose,
-      reason:{kind:needle&&!allTools?"literal":toolRole?"role":"explicit_catalog",...(needle&&!allTools?{query:query!.trim()}:{}),...(toolRole?{role:toolRole}:{})},
-      ...(t.measurement ? { measurement: t.measurement,
-        ifSelected:{cli:"arc-loop arc plan <arc> --sensor "+measurementAddress(measurementIdentity(t)!)+" --question <question> --prediction <prediction-without-checks>",
-          mcp:{name:"arc_plan",arguments:{sensor:measurementAddress(measurementIdentity(t)!)}},
-          description:"If this measurement answers your question, select the sensor and provide your own prediction without checks. The host supplies its declared condition and freezes the exact selected contract."} } : {}),
-      judgement:t.execution==="inferential" ? "Agent interprets the returned help; not acceptance or authorization." :
-        t.role==="gate" ? "Only the provider's declared claim is checked; never authorizes other work." :
-          "Interpret the measured fact and its coverage; not acceptance or authorization.",
-      input:inputAddress(t),
-      availableOnlyAtRead:true
-    })),limit,offset,c.value.issues.length>0);
+      const projected=page(c.value.tools,selected.map(t=>toolCard(t,
+        {kind:needle&&!allTools?"literal":toolRole?"role":"explicit_catalog",...(needle&&!allTools?{query:query!.trim()}:{}),...(toolRole?{role:toolRole}:{})})
+      ),limit,offset,c.value.issues.length>0);
       return {...projected,...(!toolRequested && projected.status==="no_match"?{status:"not_requested",matched:null}:{}),
         fullIndex:toolIndex,roles:Object.fromEntries(["guide","sensor","gate"].map(role=>[role,c.value.tools.filter(t=>t.role===role).length])),
         issues:c.value.issues,disabled:c.value.disabled,
@@ -121,6 +127,12 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
           {description:"For a decision, find applicable gates.",...source("arc-loop prepare --tool-role gate --query <keyword>","prepare",{toolRole:"gate"})},
           {description:"Reveal the complete catalog if the scope is uncertain.",...toolIndex},
         ]};
+    })();
+    const momentTools=!moment?{status:"not_requested" as const}:c.status==="error"?{status:"error" as const,code:c.code,source:source("arc-loop prepare --moment "+moment,"prepare",{moment})}:(()=>{
+      const selected=c.value.tools.filter(t=>t.moments?.includes(moment));
+      const projected=page(c.value.tools,selected.map(t=>toolCard(t,{kind:"declared_moment",moment})),limit,offset,c.value.issues.length>0);
+      return {...projected,source:source("arc-loop prepare --moment "+moment,"prepare",{moment}),
+        reading:"Active project tools that declared this decision moment. Call one with tools call <id> --payload <JSON> (MCP tools_call_<id>); inspect its input with the listed schema command. Declaring a moment runs nothing and grants no authority."};
     })();
     const contributions=isc ? (() => {
       const a=read(()=>arcs());
@@ -134,9 +146,9 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
       return {...page(all,all.filter(x=>x.visionCriterionId===isc),limit,offset),unlinkedArcs:a.value.filter(arc=>arc.schemaVersion!==4||!arc.vision).length};
     })():{status:"not_requested"};
     return {project:projectDir,mode:needle||isc?"explicit_filter":"orientation",query:query?.trim()||null,isc:isc||null,
-      scope:"Read-only index. Arcs list the promise, last assessment with verified basis, facts not cited by it, pending returns and explicit owner question; no inferred task, semantic ranking, handler execution, acceptance or authorization.",
+      scope:"Read-only index. Arcs list the promise, last assessment with verified basis, facts not cited by it, pending returns and explicit owner question; momentTools lists active project tools that declared the requested moment; no inferred task, semantic ranking, handler execution, acceptance or authorization.",
       selection:"Agent chooses or rejects a candidate by its purpose and current work. Request the kind of help or purpose terms only when needed; the full catalog is separate. Refresh discovery before explicit invocation. MCP registration is the current command tree snapshot; reconnect for a changed binding.",
       page:{limit,offset,continuation:"Repeat prepare with same filters, limit and the section nextOffset; all sections use this offset."},
-      vision:visionSection,arcs:arcsSection,lessons,tools,contributions,actions:[fullIndex,source("arc-loop arc list --json","arc_list"),source("arc-loop memory list","memory_list"),{cli:"arc-loop memory show <lesson-id>",mcp:{name:"memory_show",arguments:{lesson:"<lesson-id>"}}}]};
+      vision:visionSection,arcs:arcsSection,lessons,tools,momentTools,contributions,actions:[fullIndex,source("arc-loop arc list --json","arc_list"),source("arc-loop memory list","memory_list"),{cli:"arc-loop memory show <lesson-id>",mcp:{name:"memory_show",arguments:{lesson:"<lesson-id>"}}}]};
   };
 }

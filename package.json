@@ -1,6 +1,6 @@
 {
   "name": "arc-loop",
-  "version": "0.35.2",
+  "version": "0.36.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -24,7 +24,8 @@
     "@arc-loop/isa-quality": "0.1.0",
     "@arc-loop/effect-quality": "0.2.2",
     "@arc-loop/outcome-review": "0.1.0",
-    "@arc-loop/experience-guide": "0.1.0"
+    "@arc-loop/experience-guide": "0.1.0",
+    "@arc-loop/harness-improvement": "0.1.0"
   },
   "devDependencies": {
     "@types/node": "22.20.8",
@@ -54,7 +55,8 @@
     "@arc-loop/isa-quality",
     "@arc-loop/effect-quality",
     "@arc-loop/outcome-review",
-    "@arc-loop/experience-guide"
+    "@arc-loop/experience-guide",
+    "@arc-loop/harness-improvement"
   ],
   "arcLoop": {
     "defaultTools": [

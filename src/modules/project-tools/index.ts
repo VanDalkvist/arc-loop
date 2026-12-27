@@ -59,6 +59,7 @@ const selected = (row: Connection) => row.state !== "archived";
 const toolBinding = (row: ToolBinding): ToolBinding => ({
   id: row.id, package: row.package, version: row.version, revision: row.revision,
   role: row.role, execution: row.execution, purpose: row.purpose, inputSchema: row.inputSchema,
+  ...(row.moments ? { moments: row.moments } : {}),
   ...(row.measurement ? { measurement: row.measurement } : {}),
 });
 function validPackage(packageName: string) {
@@ -167,6 +168,7 @@ function describe(projectDir: string, checkTransport: CheckTransport, packageNam
     return { binding: {
       id: d.id, package: packageName, version: manifest.version, revision,
       role: d.role, execution: d.execution, purpose: d.purpose.trim(), inputSchema: d.inputSchema,
+      ...(d.moments ? { moments: d.moments } : {}),
       ...(measurement ? { measurement: measurement.binding } : {}),
     }, target, exportName: d.export,
     ...(measurement ? { contract: { target: measurement.target, inputName: measurement.inputName, interpretName: measurement.interpretName } } : {}) };

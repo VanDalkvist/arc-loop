@@ -5,6 +5,11 @@ import { PortableInput, compileToolInputSchema } from "./input-schema.ts";
 export const ToolRole = Schema.Literals(["guide", "sensor", "gate"]);
 export type ToolRole = typeof ToolRole.Type;
 
+/** Optional decision moments when a project tool may help. Same vocabulary as
+ * project lesson moments, not a workflow state; the owner still selects availability. */
+export const ToolMoments = Schema.Literals(["planning", "tool-choice", "deviation", "handover", "assessment"]);
+export type ToolMoment = typeof ToolMoments.Type;
+
 export const ToolExecution = Schema.Literals(["computational", "inferential"]);
 export type ToolExecution = typeof ToolExecution.Type;
 
@@ -40,6 +45,7 @@ export const ToolDescriptorFields = {
   inputSchema: ToolInputSchema,
   entry: MemberPath,
   export: Schema.String.check(Schema.isPattern(/^[A-Za-z_$][A-Za-z0-9_$]*$/u)),
+  moments: Schema.optionalKey(Schema.Array(ToolMoments).check(Schema.isNonEmpty(), Schema.isUnique())),
   measurement: Schema.optionalKey(ToolMeasurement),
 } as const;
 

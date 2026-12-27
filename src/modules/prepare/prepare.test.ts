@@ -180,3 +180,50 @@ test("prepare returns a complete compact lesson index without first-page cutoff 
   assert.equal(call("memory", "show", "lesson-000001").archivedReason, "Superseded by a readback.");
   assert.equal(call("prepare", "--moment", "assessment").lessons.matched, 14);
 });
+
+test("prepare --moment lists active project tools that declared that moment without running handlers", {timeout:30000}, t => {
+  const root = mkdtempSync(join(tmpdir(), "arc-prepare-moments-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const call = (...args: string[]) => {
+    const z = spawnSync(process.execPath, [cli, ...args, "--json"], { cwd: root, encoding: "utf8" });
+    assert.equal(z.status, 0, z.stdout + z.stderr);
+    return JSON.parse(z.stdout);
+  };
+  const pkg = join(root, "node_modules", "moment-fixture");
+  mkdirSync(pkg, { recursive: true });
+  writeFileSync(join(pkg, "package.json"), JSON.stringify({ name: "moment-fixture", version: "1.0.0", type: "module",
+    exports: { "./arc-loop-tools": "./tools.json", "./entry": "./entry.mjs" } }));
+  const base = { execution: "inferential", inputSchema: { type: "object", properties: {}, additionalProperties: false }, entry: "./entry", export: "probe" };
+  writeFileSync(join(pkg, "tools.json"), JSON.stringify({ tools: [
+    { ...base, id: "moment-guide", role: "guide", purpose: "Guide declared for planning and deviation.", moments: ["planning", "deviation"] },
+    { ...base, id: "moment-sensor", role: "sensor", purpose: "Sensor declared for assessment.", moments: ["assessment"] },
+    { ...base, id: "plain-sensor", role: "sensor", purpose: "Sensor without declared moments." }
+  ] }));
+  const marker = join(root, "provider-executed");
+  writeFileSync(join(pkg, "entry.mjs"), "import{appendFileSync}from'node:fs';export function probe(){appendFileSync(" + JSON.stringify(marker) + ",'call');return {ok:true};}");
+  call("tools", "add", "moment-fixture");
+  assert.equal(existsSync(marker), false);
+  assert.equal(call("prepare").momentTools.status, "not_requested");
+  const planning = call("prepare", "--moment", "planning");
+  assert.equal(planning.momentTools.status, "ready");
+  assert.ok(planning.momentTools.total >= 3);
+  assert.equal(planning.momentTools.matched, 1);
+  assert.deepEqual(planning.momentTools.items.map((x: { id: string }) => x.id), ["moment-guide"]);
+  assert.deepEqual(planning.momentTools.items[0].moments, ["planning", "deviation"]);
+  assert.deepEqual(planning.momentTools.items[0].reason, { kind: "declared_moment", moment: "planning" });
+  assert.match(planning.momentTools.items[0].input.cli, /tools call moment-guide --schema/);
+  assert.equal(planning.tools.status, "not_requested");
+  assert.equal(call("prepare", "--moment", "deviation").momentTools.items[0].id, "moment-guide");
+  assert.deepEqual(call("prepare", "--moment", "assessment").momentTools.items.map((x: { id: string }) => x.id), ["moment-sensor"]);
+  const handover = call("prepare", "--moment", "handover");
+  assert.equal(handover.momentTools.status, "no_match");
+  assert.equal(handover.momentTools.matched, 0);
+  assert.equal(call("prepare", "--moment", "planning", "--query", "no-such-anything").momentTools.matched, 1);
+  const catalog = call("prepare", "--query", "moment-guide");
+  assert.deepEqual(catalog.tools.items[0].moments, ["planning", "deviation"]);
+  assert.equal(catalog.momentTools.status, "not_requested");
+  call("tools", "disable", "moment-fixture", "--tool", "moment-guide");
+  assert.equal(call("prepare", "--moment", "planning").momentTools.status, "no_match");
+  assert.equal(call("prepare", "--moment", "assessment").momentTools.items[0].id, "moment-sensor");
+  assert.equal(existsSync(marker), false, "reading a moment never calls provider code");
+});

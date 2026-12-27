@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { JsonSchema, Schema, SchemaRepresentation } from "effect";
 import { z } from "incur";
 import {
-  ToolRole, ToolExecution, ToolDescriptor, ToolManifest, ToolAuthorManifest, ToolContext,
+  ToolRole, ToolExecution, ToolMoments, ToolDescriptor, ToolManifest, ToolAuthorManifest, ToolContext,
   type ToolHandler, type ToolInputSchema, decodeToolManifest, preflightToolManifest, toolManifestJsonSchema,
 } from "./index.ts";
 
@@ -39,6 +39,7 @@ test("SDK exposes inferred role and execution axes, decoder preserves provider J
   const execution: ToolExecution = Schema.decodeUnknownSync(ToolExecution)("inferential");
   assert.equal(role, "gate");
   assert.equal(execution, "inferential");
+  assert.deepEqual(Schema.decodeUnknownSync(ToolMoments)("deviation"), "deviation");
   assert.deepEqual(decodeToolManifest(manifest), manifest);
   assert.deepEqual(decodeToolManifest(manifest).tools[0].inputSchema, inputSchema);
   assert.deepEqual(Schema.decodeUnknownSync(ToolContext, { onExcessProperty: "error" })({
@@ -68,6 +69,10 @@ test("strict Effect manifest, published JSON and native Zod roundtrip agree on c
     ["null editor pointer", { ...manifest, $schema: null }, false],
     ["nested editor pointer is not a descriptor field", withField("$schema", "https://example.invalid/manifest.schema.json"), false],
     ["independent role/execution axes", { tools: [{ ...descriptor, role: "gate", execution: "inferential" }] }, true],
+    ["declared decision moments", withField("moments", ["planning", "deviation", "assessment"]), true],
+    ["duplicate decision moment", withField("moments", ["deviation", "deviation"]), false],
+    ["unknown decision moment", withField("moments", ["deviation", "after-lunch"]), false],
+    ["empty decision moments", withField("moments", []), false],
     ["provider measurement declaration", { tools: [{ ...descriptor, measurement: {
       contract: "fixture-clean", criterion: "The assigned file is clean.",
       entry: "./contract", input: "input", interpret: "interpret",

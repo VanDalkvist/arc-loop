@@ -1,0 +1,24 @@
+{
+  "name": "@arc-loop/harness-improvement",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Opt-in guide and sensor for diagnosing a loss mechanism and comparing a case with past experience.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "exports": {
+    "./arc-loop-tools": "./tools.json",
+    "./entry": "./entry.mjs"
+  },
+  "files": [
+    "tools.json",
+    "entry.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test *.test.mjs"
+  }
+}

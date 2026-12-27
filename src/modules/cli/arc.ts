@@ -265,7 +265,7 @@ export function arcCommands(
         const record = operation(() => actions.assess(c.args.arc, c.options.judgement));
         const reassessment = operation(() => reviews.reassessment(record.arcId));
         const projectNote = reassessmentText(reassessment);
-        type Command = { command: string; args?: Record<string, string>; description?: string };
+        type Command = { command: string; args?: Record<string, unknown>; options?: Record<string, unknown>; description?: string };
         const projectRead: Command[] = reassessment ? [{
           command: "vision compare",
           args: { arc: record.arcId },
@@ -294,24 +294,26 @@ export function arcCommands(
           command: "arc list",
           description: "Compare existing promises before choosing any independent next outcome.",
         };
+        const guidance = momentGuidance("assessment",
+          "Before deciding whether to continue, stop or change a local protection after this assessment, read applicable experience and declared moment tools.");
         // These are optional read operations only. The recorded verdict is not a mandate;
         // it may also be a replay of an older decision. The agent makes the semantic choice.
         if (record.verdict === "open")
           return withProject({
             description:
               "If the same result is unresolved, recover its current question and missing fact; continue only within authority. No separate work is required.",
-            commands: [recover],
+            commands: [recover, guidance],
           });
         if (record.verdict === "not_reached")
           return withProject({
             description:
               "Stop with the negative result, or continue the same promise if justified. A separate outcome needs independent value, authority and resources; check existing promises first.",
-            commands: [recover, compare],
+            commands: [recover, compare, guidance],
           });
         return withProject({
           description:
             "The recorded outcome is reached. Stop if no useful authorized work remains; otherwise compare existing promises before any separate action. A suggestion grants no authority.",
-          commands: [compare],
+          commands: [compare, guidance],
         });
       },
     });

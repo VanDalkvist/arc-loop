@@ -37,7 +37,8 @@ test("ordinary assessments expose optional native read-only CTA without executio
   cpSync(join(cwd,".arc-loop"),join(other,".arc-loop"),{recursive:true});
   const snapshot=()=>Object.fromEntries(readdirSync(join(cwd,".arc-loop"),{recursive:true}).map(String).sort().flatMap(name=>{const f=join(cwd,".arc-loop",name);return statSync(f).isFile()?[[name,readFileSync(f).toString("base64")]]:[]}));
   const records=["open","not_reached","reached"].map((verdict,i)=>({schemaVersion:3,arcId:a,decisionId:"decision-"+String(i+1).padStart(6,"0"),verdict,summary:"Ordinary "+verdict,evidence:[refs[i]]}));
-  const expected=[["arc-loop arc show "+a],["arc-loop arc show "+a,"arc-loop arc list"],["arc-loop arc list"]];
+  const moment="arc-loop prepare --moment assessment";
+  const expected=[["arc-loop arc show "+a,moment],["arc-loop arc show "+a,"arc-loop arc list",moment],["arc-loop arc list",moment]];
   const saved=[];
   for(const [i,r] of records.entries()){
     const before=snapshot(), response=submit(r,"--full-output");
