@@ -161,6 +161,11 @@ test("linked project criteria surface pending conclusions after assessment and r
   };
   const replay = cli(["arc", "assess", "arc-000001", "--judgement", JSON.stringify(judgement1), "--full-output"]);
   assert.equal(replay.meta.cta.description.includes("ISC-1, ISC-2, ISC-3"), true);
+  assert.match(replay.meta.cta.description, /retain.*open.*authority.*confirm\/revoke/);
+  assert.equal(replay.meta.cta.commands[0].command, "arc-loop vision compare arc-000001");
+  assert.match(ledger1.cta.description, /мандата менять ISA/);
+  assert.equal(ledger1.cta.commands[0].command, "arc-loop vision compare arc-000001");
+  assert.equal(controlLedger.cta, undefined);
   assert.equal(replay.meta.cta.commands.some((c: any) => String(c.command).includes("vision compare") && String(c.command).includes("arc-000001")), true);
   const beforeReviews = snapshotVision(cwd);
 
@@ -186,7 +191,13 @@ test("linked project criteria surface pending conclusions after assessment and r
     assert.equal(reply.result?.isError ?? false, false, JSON.stringify(reply));
     return JSON.parse(reply.result.content[0].text);
   };
-  assert.deepEqual(await call("arc_show", { arc: "arc-000001" }), ledger1);
+  const mcpShow = await rpc("tools/call", { name: "arc_show", arguments: { arc: "arc-000001" } });
+  assert.equal(mcpShow.result?.isError ?? false, false);
+  assert.deepEqual({ ...mcpShow.result.structuredContent, cta: mcpShow.result._meta?.cta }, ledger1);
+  assert.match(mcpShow.result.content[0].text, /мандата менять ISA/);
+  const reviewDescriptor = (await rpc("tools/list", {})).result.tools.find((x: any) => x.name === "vision_review");
+  assert.match(reviewDescriptor.description, /Without a mandate to change ISA.*retain, open.*authority/);
+  assert.match(reviewDescriptor.description, /Only confirm or revoke/);
   assert.deepEqual(await call("vision_compare", { arc: "arc-000001" }), compare1);
   const mcpAssess = await rpc("tools/call", { name: "arc_assess", arguments: { arc: "arc-000001", judgement: judgement1 } });
   assert.equal(mcpAssess.result?.isError ?? false, false, JSON.stringify(mcpAssess));

@@ -61,7 +61,7 @@ export function createVisionCommands(vision: ReturnType<typeof createVision>, re
       run:({args})=>operation(()=>reviews.compareArc(args.arc)),
     })
     .command("review", {
-      description: "Authorized owner or delegate: record one reasoned conclusion for a linked project ISC after arc assessment. confirm or revoke applies to the exact current ISA revision with a source; retain, open (with missing and continuation) or authority leaves the ISA unchanged.",
+      description: "The accepting agent records one reasoned conclusion for a linked project ISC after arc assessment. Without a mandate to change ISA, record retain, open (missing and continuation) or authority (question); these leave ISA unchanged. Only confirm or revoke changes the exact current ISA revision and requires owner or explicitly delegated authority. Lack of that mandate is not a reason to omit the review.",
       args: z.object({ arc: z.string().describe("Arc whose latest assessment facts are reviewed, e.g. arc-000001") }),
       options: z.object({ payload: reviewCodec }),
       run: ({ args, options }) => operation(() => reviews.review(args.arc, options.payload)),

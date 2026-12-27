@@ -94,7 +94,7 @@ function reassessmentText(r: Reassessment | null) {
     ...(r.authorityCriterionIds.length ? [`Нужно решение владельца: ${r.authorityCriterionIds.join(", ")}.`] : []),
   ];
   if (!parts.length) return "Все затронутые проектные условия имеют сохранённый вывод; это не даёт новых полномочий.";
-  return parts.join(" ") + " Сверьте исходную и текущую редакции, пробу, порог, прежнее подтверждение и точные наблюдения через vision compare; обоснованный вывод или пробел фиксируется отдельно vision review в пределах полномочий. Локальная оценка сама ISA не меняет.";
+  return parts.join(" ") + " Перед передачей сверяйте каждый затронутый ISC по vision compare: текущая проба, порог, прежнее основание и факты. Запись вывода через vision review не требует мандата менять ISA: retain при сохранении основания, open с недостающим фактом и условием продолжения, authority с вопросом владельцу. Только confirm/revoke меняют ISA и требуют явного мандата. Не оставляйте pending только из-за отсутствия такого мандата; не повторяйте уже обоснованный вывод без нового факта. Локальная оценка и подсказка не меняют ISA и не дают полномочий.";
 }
 export function arcCommands(
   planning: ReturnType<typeof createPlanning>,
@@ -139,15 +139,20 @@ export function arcCommands(
         // after earlier turns. Keep pending returns first; never force planning
         // on an ordinary read or on a reached outcome.
         const commands: SuggestedAction[] = [...pending];
+        const review = "reassessment" in value ? value.reassessment : null;
+        const projectNote = review && (review.pendingCriterionIds.length || review.staleCriterionIds.length)
+          ? reassessmentText(review) : null;
+        if (projectNote) commands.push({ command: "vision compare", args: { arc: c.args.arc },
+          description: "Read linked conditions before handoff; recording open, retain or authority does not change ISA." });
         if (!reached) commands.push(momentGuidance("planning",
           "If you are about to add a new question or replan in this open arc, read applicable experience."));
         if (!commands.length) return value;
         return c.ok(value, { cta: {
-          description: reached
+          description: (reached
             ? "This promise is recorded as reached. Pending returns stay listed here if any remain; no further planning is suggested."
             : pending.length
               ? "Continue any pending return at its exact address first. If you are about to ask a new question or replan in this open arc, read applicable planning experience; suggestions are optional and start no work."
-              : "If you are about to ask a new question or replan in this open arc, read applicable planning experience; reading the arc does not require it and nothing starts.",
+              : "If you are about to ask a new question or replan in this open arc, read applicable planning experience; reading the arc does not require it and nothing starts.") + (projectNote ? " " + projectNote : ""),
           commands,
         } });
       },
@@ -276,8 +281,8 @@ export function arcCommands(
             cta: { description: projectNote, commands: projectRead },
           }) : c.ok(record);
           return c.ok(record, {
-            cta: { ...cta, description: cta.description + (projectNote ? " " + projectNote : ""),
-              commands: [...cta.commands, ...projectRead] },
+            cta: { ...cta, description: (projectNote ? projectNote + " " : "") + cta.description,
+              commands: [...projectRead, ...cta.commands] },
           });
         };
         // A question reserved for the owner is already explicit in the assessment.
