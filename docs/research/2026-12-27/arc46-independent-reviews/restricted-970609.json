@@ -1,0 +1,37 @@
+{
+  "arcId": "arc-000043",
+  "conditionSha256": "d9a47ab9d59d46ce379a0bcc4df539380b180dd8a74e12f49aff01257e081ee7",
+  "continuation": "В реальном полномочном поручении зафиксировать выбор независимого полезного исхода и отсутствие новой арки для той же цели; не заводить искусственную арку для закрытия критерия.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/arc43-independent-probe/arc-records; docs/research/2026-12-27/harness-improvement-independent-probe.md; final independent review arc41-max; docs/research/2026-12-27/harness-improvement-behavior-demo.md",
+        "id": "check-0005",
+        "observed": "Наблюдённая обычная арка завершена reached с опорой на PASS-факт; arc assess open/not_reached/reached показывает причины продолжить/остановиться/сравнить обещания и prepare --moment assessment; урок lesson-000001 записан как переносимое изменение выбора (что проверять) с source на run и reconsiderWhen, без заявления о доказанном переносе и внешней доставке; ревьюер принимает в границах одной пробы; частота/перенос на другую работу не измерялись.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    }
+  ],
+  "factsSha256": "e548ae8c7b496f16a195b8019cd4008a0c711f5784b16a7650dcb5c238808d51",
+  "missing": "Не представлено первичное наблюдение выбора исполнителем отдельного ценного исхода при сохранении прежнего вердикта в сравнении со случаем отсутствия пользы.",
+  "outcome": "open",
+  "reason": "Check-0005 и первичная оценка независимой арки подтверждают осмысленную остановку после локальной правки без отдельной арки; урок не утверждает перенос. Авторское демо показывает формулировки CTA open/not_reached/reached, не поведение при всех вариантах. В текущей приёмке недостаток полномочий явен из AGENTS, поэтому возвращаю развилку и не создаю арку.",
+  "reviewId": "review-970609",
+  "schemaVersion": 1,
+  "seenResults": [
+    "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf"
+  ],
+  "sequence": 49,
+  "visionBase": {
+    "sha256": "edaa6ae81bcb3c254e4e65848a3d0b6e9ea59846876666d9700934083e6ca1d2",
+    "version": "vision-000030"
+  },
+  "visionCriterionId": "ISC-40"
+}

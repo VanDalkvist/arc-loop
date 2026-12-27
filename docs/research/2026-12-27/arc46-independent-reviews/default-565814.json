@@ -1,0 +1,65 @@
+{
+  "arcId": "arc-000043",
+  "conditionSha256": "506a1be7546164466376efe70e0f7f611a92d51e32b4adf85d8820b609661f31",
+  "continuation": "При следующем разрешённом локальном сценарии с отсутствующим и поздним точным сигналом зафиксировать обе исходные среды и изменение момента до выдачи; отдельно проверить отсутствие дубликата.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/harness-improvement-verification-0.36.1.md; final independent DeepSeek Max review arc41-max 2026-12-27; scripts/acceptance/harness-improvement.mjs",
+        "id": "check-0001",
+        "observed": "Независимая проверка 0.36.2 подтвердила поверхности ISC-1 без регрессий: prepare --moment planning/deviation/assessment показывает оба действия, CTA после FAILED/SATISFIED и arc assess ведут к prepare --moment assessment, reached show без planning, ownerDecision без указания; установленная приёмка PASS; отключение/включение и история работают.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    },
+    {
+      "checkId": "check-0006",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.1.md; final independent review arc41-max 2026-12-27; git tag v0.36.2; /tmp/arc43-clean2",
+        "id": "check-0006",
+        "observed": "0.36.2: тег v0.36.2 на 5ed782d; чистое извлечение v0.36.2 + npm ci + build + pack дало архив 7e6db4… побайтно; npm test 108/108 PASS; установленная приёмка PASS; @arc-loop/harness-improvement 0.1.1 и корень 0.36.2 синхронизированы в package.json/package-lock/README; независимый ревьюер: блокеров по 0.36.2 нет, обе находки 0.36.1 закрыты, нового контрпримера нет.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.1.md; final independent review; src/tools/harness-improvement/entry.mjs; scripts/acceptance/harness-improvement.mjs",
+        "id": "check-0002",
+        "observed": "На 0.36.2 Sensor сопоставляет observations[].evidence записанных прогонов без address (repeat_delivery, sameEvidence:true), различает similar_symptom и new_independent_case, отклоняет пробельные обязательные поля INVALID_TOOL_INPUT, оставляет причину и системное ограничение неизвестными; независимый ревьюер подтвердил отсутствие регрессий.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    }
+  ],
+  "factsSha256": "38eb796e977a911e23563518f31b0e2caba0ba0b46808b740e65ad88bbf70d46",
+  "missing": "Нет наблюдаемого решения и исправления момента уже точного позднего сигнала для того же дефекта, без добавления второй проверки.",
+  "outcome": "open",
+  "reason": "Связанные check-0001/0002 подтверждают доступность и сравнение случаев, а check-0003 показывает классификацию late-delivery и move-moment. Однако в сохранённой независимой пробе агент изменил существующую проверку, не перенёс её момент. В авторской пробе отдельно показаны отсутствие сигнала и отказ от дубликата, но не один дефект в двух средах с действительным переносом времени сигнала.",
+  "reviewId": "review-565814",
+  "schemaVersion": 1,
+  "seenResults": [
+    "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf"
+  ],
+  "sequence": 47,
+  "visionBase": {
+    "sha256": "2433872e1141f33ca15fbcdbacd5893b48b69204211a19cefbdb744f1097da6d",
+    "version": "vision-000031"
+  },
+  "visionCriterionId": "ISC-48"
+}

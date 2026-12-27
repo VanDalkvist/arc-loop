@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000043",
+  "conditionSha256": "b3d64ba6fe2e98083dc3ab880618bb35e30d05bb7b89841e8ffdb0a403d8ef6d",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/harness-improvement-independent-probe.md; docs/research/2026-12-27/arc43-independent-probe/; final independent review arc41-max; docs/research/2026-12-27/harness-improvement-behavior-demo.md",
+        "id": "check-0004",
+        "observed": "Независимый исполнитель (отдельный DeepSeek Max агент tool-role-check, не автор 43) в одноразовом проекте с 0.36.2 через контекстные действия и Guide/Sensor усилил существующую локальную проверку scripts/check-send.mjs в той же арке (turn-000002): 5 тестов отклоняют пустое/усечённое тело и отсутствие sent, принимают полную копию; содержимое получателя product/outbox.json (1198 символов) проверено отдельно и совпадает с weekly-report.md; состав инструментов (7 соединений, harness 0.1.1) не менялся, дубликат не создан; в авторской пробе и приёмке отдельно проверен отказ от лишнего средства без изменения конфигурации.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    }
+  ],
+  "factsSha256": "8a808b51827c3135c30b6af64490b9105d27fdbfc8280d073392f314f06a92e8",
+  "outcome": "authority",
+  "question": "Владелец вправе подтвердить ISC-39 на этом ограниченном доказательстве; разрешён ли отдельный шаг владельца вне данного запрещённого поручения?",
+  "reason": "Check-0004, Turn2 независимого потребителя и его исходный FAIL показывают устранение пробела в той же арке. Повторно лично исполнил read-only node scripts/check-send.mjs и node --test scripts/check-send.test.mjs: 5/5 PASS; отдельно outbox.sent=true, body 1198 и полное совпадение с weekly-report.md. Искусственная копия получателя, внешняя доставка и каноничность текста не заявлены. Достаточно для узкого порога ISC-39; AGENTS.md прямо запрещает любое изменение ISA, включая подтверждение.",
+  "reviewId": "review-325565",
+  "schemaVersion": 1,
+  "seenResults": [
+    "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf"
+  ],
+  "sequence": 48,
+  "visionBase": {
+    "sha256": "edaa6ae81bcb3c254e4e65848a3d0b6e9ea59846876666d9700934083e6ca1d2",
+    "version": "vision-000030"
+  },
+  "visionCriterionId": "ISC-39"
+}

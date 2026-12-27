@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000043",
+  "conditionSha256": "b3d64ba6fe2e98083dc3ab880618bb35e30d05bb7b89841e8ffdb0a403d8ef6d",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/harness-improvement-independent-probe.md; docs/research/2026-12-27/arc43-independent-probe/; final independent review arc41-max; docs/research/2026-12-27/harness-improvement-behavior-demo.md",
+        "id": "check-0004",
+        "observed": "Независимый исполнитель (отдельный DeepSeek Max агент tool-role-check, не автор 43) в одноразовом проекте с 0.36.2 через контекстные действия и Guide/Sensor усилил существующую локальную проверку scripts/check-send.mjs в той же арке (turn-000002): 5 тестов отклоняют пустое/усечённое тело и отсутствие sent, принимают полную копию; содержимое получателя product/outbox.json (1198 символов) проверено отдельно и совпадает с weekly-report.md; состав инструментов (7 соединений, harness 0.1.1) не менялся, дубликат не создан; в авторской пробе и приёмке отдельно проверен отказ от лишнего средства без изменения конфигурации.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    }
+  ],
+  "factsSha256": "8a808b51827c3135c30b6af64490b9105d27fdbfc8280d073392f314f06a92e8",
+  "outcome": "confirm",
+  "reason": "В первичных записях независимой пробы первоначальный run фиксирует FAIL при sent=true и пустом теле, тогда как старая проверка проходила. В той же arc-000001 turn-000002 усилена локальная проверка, новая арка не открыта, исходный критерий полного отчёта сохранён. Лично повторил node scripts/check-send.mjs и node --test scripts/check-send.test.mjs: 5/5 PASS; отдельно прочитал outbox и weekly-report: sent=true, 1198 символов, точное равенство, все пять разделов. Это отвечает порогу локальной защиты и независимого чтения получаемой копии. Внешняя доставка и перенос не утверждаются.",
+  "reviewId": "review-253142",
+  "schemaVersion": 1,
+  "seenResults": [
+    "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf"
+  ],
+  "sequence": 46,
+  "verification": "Arc43 decision-000001 / turn-000003/run-000001 check-0004; docs/research/2026-12-27/arc43-independent-probe/arc-records/arcs/arc-000001 (turns 1–2 and assessment), scripts/check-send*.mjs and product files; повторная локальная проверка 5/5 и прямое сравнение 1198 chars.",
+  "visionBase": {
+    "sha256": "edaa6ae81bcb3c254e4e65848a3d0b6e9ea59846876666d9700934083e6ca1d2",
+    "version": "vision-000030"
+  },
+  "visionCriterionId": "ISC-39"
+}

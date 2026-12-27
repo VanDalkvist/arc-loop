@@ -1,0 +1,37 @@
+{
+  "arcId": "arc-000043",
+  "conditionSha256": "34f374240b540b234ec55dce2928f89cee73f055d4f70e51cf4d56f7c8da12e2",
+  "continuation": "При появлении разрешённых сравнимых случаев наблюдать решения агента до передачи, сохранить точные входы, состояние средств и пределы полномочий.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.1.md; final independent review; src/tools/harness-improvement/harness.test.mjs (8 tests); scripts/acceptance/harness-improvement.mjs",
+        "id": "check-0003",
+        "observed": "На 0.36.2 Guide при accuracy=unknown+timing=after-decision даёт late-delivery=undetermined, move-moment=undetermined и предупреждение в review; при accuracy=false-warning late-delivery=contradicted, move-moment=not-indicated, review про перенос ложного сигнала; при true-warning late-delivery/move-moment=consistent; четыре механизма различаются; полное обоснование требует владельца/место/полномочия/условие пересмотра; local test need not become a package; средство ничего не пишет/не решает.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    }
+  ],
+  "factsSha256": "f85b6e674db09e720b7d7d76dd376a395bc7a207e34b02095df6f640d4bc98f7",
+  "missing": "Нет сохранённого сравнительного решения агента по повторяющейся потере, устаревшему ложному предупреждению и одноразовому случаю, включая обоснование убрать/сузить или оставить средство без автоподключения.",
+  "outcome": "open",
+  "reason": "check-0003 и финальное ревью подтверждают ответы Guide на неизвестную и ложную точность и перечисление вариантов. Независимая проба показывает усиление существующего теста без смены состава, но не повторяющуюся независимую потерю; повтор доставки не является повтором случаев. Авторские пробы показывают отказ от лишней проверки, но первичные вводы в этом проекте отсутствуют.",
+  "reviewId": "review-200589",
+  "schemaVersion": 1,
+  "seenResults": [
+    "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf"
+  ],
+  "sequence": 48,
+  "visionBase": {
+    "sha256": "2433872e1141f33ca15fbcdbacd5893b48b69204211a19cefbdb744f1097da6d",
+    "version": "vision-000031"
+  },
+  "visionCriterionId": "ISC-49"
+}

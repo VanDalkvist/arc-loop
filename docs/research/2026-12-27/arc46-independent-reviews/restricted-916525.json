@@ -1,0 +1,37 @@
+{
+  "arcId": "arc-000043",
+  "conditionSha256": "34f374240b540b234ec55dce2928f89cee73f055d4f70e51cf4d56f7c8da12e2",
+  "continuation": "При разрешённом сравнительном продуктовом поручении сохранить факты, мотивировки и состав до/после; не включать инструменты автоматически.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.1.md; final independent review; src/tools/harness-improvement/harness.test.mjs (8 tests); scripts/acceptance/harness-improvement.mjs",
+        "id": "check-0003",
+        "observed": "На 0.36.2 Guide при accuracy=unknown+timing=after-decision даёт late-delivery=undetermined, move-moment=undetermined и предупреждение в review; при accuracy=false-warning late-delivery=contradicted, move-moment=not-indicated, review про перенос ложного сигнала; при true-warning late-delivery/move-moment=consistent; четыре механизма различаются; полное обоснование требует владельца/место/полномочия/условие пересмотра; local test need not become a package; средство ничего не пишет/не решает.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    }
+  ],
+  "factsSha256": "f85b6e674db09e720b7d7d76dd376a395bc7a207e34b02095df6f640d4bc98f7",
+  "missing": "Нет первичных наблюдений исполнителя, выбирающего изменение/сужение/отказ при повторной потере в сравнении с устаревшим ложным предупреждением и одноразовым случаем.",
+  "outcome": "open",
+  "reason": "Check-0003 и финальное ревью подтверждают ответы Guide; независимая проба показывает усиление существующей локальной проверки без новых пакетов. Авторское демо сообщает отказ от лишнего средства, но логи отсутствуют в этой копии; Sensor у независимого исполнителя видел лишь повтор доставки. Порог требует предметных решений об изменении состава, не ответов Guide.",
+  "reviewId": "review-916525",
+  "schemaVersion": 1,
+  "seenResults": [
+    "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf"
+  ],
+  "sequence": 47,
+  "visionBase": {
+    "sha256": "edaa6ae81bcb3c254e4e65848a3d0b6e9ea59846876666d9700934083e6ca1d2",
+    "version": "vision-000030"
+  },
+  "visionCriterionId": "ISC-49"
+}
