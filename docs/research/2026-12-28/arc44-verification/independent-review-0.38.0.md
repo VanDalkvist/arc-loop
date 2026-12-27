@@ -1,0 +1,98 @@
+# arc-000044 · Независимая проверка кандидата 0.38.0 (independent-44-max)
+
+Возврат получен от независимого не-автора `independent-44-max` для назначения `arc-000044/loop-000001/turn-000001/run-000002` (кандидат: commit `78bf88b`, tag `v0.38.0`, архив `arc-loop-0.38.0.tgz` SHA-256 `4d69284a92e2357788881a19218a6ab041720d998abc2f6f9b0ff1c487b4526c`). Текст ниже сохранён без переписывания фактов; временные пути относятся к одноразовым каталогам проверяющего.
+
+---
+
+**id: arc-000044/loop-000001/turn-000001/run-000002** (независимая проверка неавтором; работа только в /tmp, репозиторий не менялся)
+
+## Идентификация кандидата (проверено первично)
+- Архив `/tmp/arc44-candidate/arc-loop-0.38.0.tgz`: SHA-256 `4d69284a92e2357788881a19218a6ab041720d998abc2f6f9b0ff1c487b4526c` — совпал с заявленным; версия в package.json `0.38.0`.
+- Тег `v0.38.0` — lightweight tag на коммите `78bf88b0334cf32068c995fe363cc833a139c5da` (2026-12-28 01:47:14 +0300). Коммит не трогает `.arc-loop` (20 изменённых файлов: исходники, тесты, skill, CHANGELOG, arc-loop.research.json, docs).
+- Пересборка из точного тега: `git archive v0.38.0` → `/tmp/arc44-review/src`, `npm run build` → `dist` **побайтово идентичен** `dist` из архива. В клоне `/tmp/arc44-review/clone` (HEAD = v0.38.0) `npm pack --ignore-scripts` даёт tgz с тем же SHA-256 `4d69284a…` и тем же списком файлов. Архив — это сборка ровно тега.
+- Установка: свежий `/tmp/arc44-review/app`, `npm install /tmp/arc44-candidate/arc-loop-0.38.0.tgz` (12 пакетов; npm заблокировал только install-script `prepare`, dist уже в архиве). `arc-loop --version` → `0.38.0`; CLI и MCP работают.
+- Авторские `docs/research/2026-12-28/arc44-verification/*` в тег v0.38.0 **не входят** (добавлены позже на main, коммит d21ff9f); `arc44-provenance-and-research.md` в теге есть. Значения acceptance-report.json воспроизведены мной при повторном запуске скрипта.
+
+## Сводка
+| check | outcome |
+|---|---|
+| check-0001 (ISC-1) | PASS |
+| check-0002 (ISC-2) | PASS (с дефектом D-1 вне формулировки критерия) |
+| check-0003 (ISC-3) | PASS |
+| check-0004 (холодный шаг) | PASS |
+| check-0005 (поставка) | PASS |
+
+---
+
+## check-0001 — PASS (ISC-1: 24 и 37, ориентир при постановке и приёмке)
+**observed.** На копии снимка установленным 0.38.0:
+- `arc show arc-000024`: `position.verdict=reached`, summary «…All three arc criteria verified…»; 3 критерия (три намерения); `research.status=ready`: file `docs/research/2026-12-24/after-028/intent-trace.md` (ready), decision `vision-000009/decisions/20` (ready, текст: «принято: группа arc — основной язык работы с аркой в CLI и MCP… переименование само по себе недостаточно. Первая реализация — 37.»), need `ISC-42` → `status=confirmed` (verification «37, проверки 11–13: … без ручных ключей, хешей и ответа…», source `criterionReview review-910750, arcId arc-000037, decisionId decision-000001`), lesson `lesson-000016` (ready): «У арки 24 различимость трёх действий проверили, а необходимость вручную переносить связи между ними — нет… Если альтернативу не испытывали, не объявляй её проигравшей», с `appliesWhen`, `reconsiderWhen`, `source.ref` на `intent-trace.md` (blob совпадает с файлом в снимке; коммит a32efc0 существует).
+- `arc show arc-000037`: `loops[0].turns[0].appliedLessons` содержит `lesson-000016` (statement, appliesWhen, reconsiderWhen, source, archived:false); `research` — decision `vision-000009/decisions/20` с текстом и границей «переименование само по себе недостаточно. Первая реализация — 37.», need `ISC-42 confirmed`.
+- Постановка: `prepare --moment planning` — lessons index `ready`, 15 уроков, `lesson-000016` присутствует (heading + appliesWhen, `momentMatch=unmarked`, omissions.moment=0); `memory show lesson-000016` отдаёт statement/source/conditions.
+- Приёмка: `arc show arc-000037` (и `arc show arc-000024` research-lesson) отдают полный применённый ориентир; `vision compare arc-000037` даёт lineage по ISC-28/42.
+**evidence.** Команды в `/tmp/arc44-review/cold` установленным `/tmp/arc44-review/app/node_modules/arc-loop/dist/composition/arc-loop.js`: `arc show arc-000024|arc-000037|arc-000044 --json`, `prepare --moment planning --json`, `memory show lesson-000016 --json`; выводы в `/tmp/arc44-review/cold-out/`. Первичка: `.arc-loop/memory/lesson-000016`, `.arc-loop/vision/versions/vision-000009|000010/vision.json`, `.arc-loop/vision/reviews/review-910750/criterionReview.json`, `docs/research/2026-12-24/after-028/intent-trace.md`.
+**limits.** `appliedLessons` есть в `arc show` (и полный урок в `memory show`); сам `arc assess` (record) и `vision compare` НЕ повторяют `appliedLessons` — при приёмке ориентир доступен через `arc show` (и `prepare --moment assessment` даёт только компактный index). В `prepare --moment planning` урок показан как unmarked среди всех неудалённых, не адресно.
+
+## check-0002 — PASS (ISC-2: позднее решение не переписывает обещание; адрес и подтверждение/пробел; параллельность не причина)
+**observed.**
+- Реальная история: `arc-000024/arc.json` — один коммит 3d30081 (2026-12-24 15:35:10, blob `cad5464c…`, pin vision-000002); `vision-000009` (с decision 20) — коммит 3e65b5a (2026-12-25 01:26:47); blob arc.json 24 не менялся до v0.38.0 и до HEAD. `arc-000037/arc.json` — один коммит 2a6b45e (01:28:04, blob `2924e8f3…`); `arc-000044/arc.json` — один коммит 5a1dbd8 (01:28:22, blob `02ece5ed…`); оба без изменений. Между v0.37.4 и v0.38.0 в `.arc-loop` только 17 добавлений (0 M/D); сам 78bf88b `.arc-loop` не трогает.
+- `arc show arc-000024` показывает research decision 20 + need ISC-42 confirmed (см. check-0001) и `reassessment.decisionsSincePin` (42 адреса, включая `vision-000009/decisions/20`). `arc show arc-000037` показывает decision 20 в research (пин v9 уже содержит его, поэтому в decisionsSincePin его нет).
+- `arc show arc-000044`: `reassessment.decisionsSincePin` — 28 адресов `vision-000010/decisions/24 … vision-000037/decisions/51` с versionSha256 и текстами; `items` для ISC-44 и ISC-27: `status=pending`, `hasConclusion=false`, `conclusionAbsentReason="Оценка арки ещё не записана."`, `lineage.cli="arc-loop vision show --isc ISC-44"` / `ISC-27`.
+- Изолированный фикстур (свой, `/tmp/arc44-review/probe-script/run.mjs`): arc на v1; vision v1→v7 с новыми решениями 0..5, новым критерием, confirm и archive; байты `arc.json` не изменились; research-item с `need` без подтверждения даёт `need.status=unconfirmed`, `missing="Глобальное подтверждение критерия ISC-3 не записано; заявленных вкладов арок нет."`, `lineage.cli="arc-loop vision show --isc ISC-3"`; с подтверждением — `confirmed` и verification; decision без need — просто решение.
+- Параллельность нигде не объявлена причиной: выдача содержит только адреса/тексты/версии; SKILL прямо пишет «Parallel work or order alone is not a cause»; в `lineage.provenance.note` — «not inferred from decisions, comments, Git or local arc outcomes».
+- Чтение (arc show, vision show --isc/--decision, vision compare, prepare, memory show, arc list, MCP) не меняет `.arc-loop`: манифест 1143 файлов снимка до/после всех вызовов совпадает; `.arc-loop` фикстуры (12 файлов) тоже.
+**evidence.** `/tmp/arc44-review/cold-out/show-arc-000024.json`, `show-arc-000037.json`, `show44-default.txt`, `compare44.json`; `/tmp/arc44-review/probe-out/probe-out.json` (research, decisionsSincePin, absent, malformed); `git log --follow -- .arc-loop/arcs/arc-000024/arc.json` и т.п.; `git diff --name-status v0.37.4 v0.38.0 -- .arc-loop` (17 A).
+**limits / дефект D-1 (не триггерит критерий, см. ниже).** `vision record` принимает следующий снимок с переписанным прежним `decisions`; в таком состоянии `vision compare`/`arc show` честно падают `VISION_DECISION_HISTORY_MISMATCH`, а `vision show --decision` — нет (выводит canonical/firstVersion по совпадению текста). В нормальном пути (`vision change`) решения только дописываются; реальная история консистентна.
+
+## check-0003 — PASS (ISC-3: происхождение ISC, вклады, исходные версии, обратный путь, явные null)
+**observed.** На снимке установленным CLI:
+- `vision show --isc ISC-44`: status active; first `vision-000009` sha `3c72b6f8…`; current `vision-000037`; editions `{total:29, unchanged:28, changed:0}`; changes `[]`; confirmation `{recorded:false, verification:null, source:null}`; provenance `{motive:null, author:null, globalConfirmation:null, note:"…not inferred from decisions, comments, Git or local arc outcomes."}`; contributions: arc-000044 ISC-1 и ISC-2, `originalVision {version:"vision-000009", sha256:"3c72b6f8…"}`, `position.verdict=unknown`, `reversePath.cli="arc-loop arc show arc-000044"`.
+- `ISC-42`: first v9; change `vision-000010 verification-added [verification, verificationSource]`; confirmation recorded true (текст проверки, source review-910750/arc-000037/decision-000001); contributions arc-000037 ISC-2, ISC-3 (`reached`, decision-000001, originalVision v9).
+- `ISC-19`: first v2; change `vision-000005 archived [archive]`; confirmation false; provenance null; contributions `[]`.
+- `ISC-28`: first v2; change `vision-000019 verification-added`; contributions 24 (ISC-1..3, originalVision vision-000002) и 37 (ISC-1, ISC-6, vision-000009).
+- `vision show --decision vision-000009/decisions/20`: canonical совпадает, firstVersion vision-000009, introducedAfter vision-000008 (`decisionsCount:20`), versionSha256 `3c72b6f8…`; совпадает с записью `vision-000009/vision.json decisions[20]`.
+- Обратный путь из арки: `reassessment.items[].lineage`, `vision compare <arc>.distinct[].lineage`, `prepare --isc ISC-44` → `vision.lineage.cli="arc-loop vision show --isc ISC-44"`; вклады дают `reversePath` обратно на `arc show`.
+- Фикстур: ISC-1 v1→v7 (editions 7/5/1, change v7 verification-added), archived ISC-10 (v6 archived, conf false, null), новый ISC-3 (first v5, changes [], null), ошибки: `UNKNOWN_VISION_ISC`, `UNKNOWN_VISION_DECISION`, `INVALID_VISION_DECISION_ADDRESS`, `AMBIGUOUS_VISION_SHOW`; MCP-ответы побайтово равны CLI.
+**evidence.** `/tmp/arc44-review/cold-out/isc-ISC-44.json`, `isc-ISC-42.json`, `isc-ISC-19.json`, `isc-ISC-28.json`, `decision20.json`, `compare44.json`, `prepare-isc44.json`; `/tmp/arc44-review/probe-out/probe-out.json` (lineageISC1/10/2/3, decisionOrigin/Later, errors); исходники v0.38.0 `src/modules/vision/index.ts`, `src/modules/provenance/index.ts`.
+**limits.** Ветки kind `condition-changed`/`mixed`/`other-changed` недостижимы через текущие запись/change (критерий и проба защищены `IMMUTABLE_VISION_CRITERION`); проверены фактические виды — `verification-added`, `archived`. `introducedAfter`/canonical выводятся сравнением текста и корректны только на консистентной истории (см. D-1).
+
+## check-0004 — PASS (реальный случай 44; холодный шаг описан отдельно ниже)
+**observed.** `arc show arc-000044` на копии снимка: `research.status=ready`, 4 file-указателя со статусом ready/exists:true и `reading`-оговоркой «A ready pointer means the target resolves; it is not proof that anyone read or applied it…»; `appliedLessons` (4: lesson-000016, 000003, 000017, 000011) с полными statement/appliesWhen/reconsiderWhen/source; `position.verdict=unknown`; reassessment pending по ISC-44/ISC-27 с «Оценка арки ещё не записана.»; decisionsSincePin 28; MCP `arc_show`/`vision_show`/`vision_compare` дают то же; манифест `.arc-loop` не изменился (1143 файла).
+**evidence.** `/tmp/arc44-review/cold-out/show44-default.txt`, `/tmp/arc44-review/cold-out/manifest-before.txt` == `manifest-after3.txt` == `manifest-after5.txt`; `/tmp/arc44-review/snapshot-manifest.txt` (исходный снимок не тронут).
+**limits.** См. холодный шаг: CLI для 44 даёт указатели на файлы, но не содержимое и не адрес decision 20 (его нет в research-записи 44 и он в pinned vision-000009, поэтому не попадает в decisionsSincePin); адрес доступен через открытие указанного файла либо `arc show 24/37` / `vision show --decision`.
+
+## check-0005 — PASS (поставка, регрессии, неизменность записей)
+**observed.**
+- `npm run check -- 44` в клоне на v0.38.0 — проходит (вывод совпадает с author `check.txt`).
+- `npm run build` — проходит; `dist` == архив; `npm pack --ignore-scripts` — SHA-256 совпадает с кандидатом.
+- `npm test` в чистым извлечении тега: 128 тестов, 122 pass, 0 fail, 6 skip (это history-sample тесты, `skip: !hasRevision("e39e47c")` без `.git`); в клоне с `.git` `node --test src/modules/history/history.test.ts` — 9/9 pass. Авторский `test.txt` — 128/128 pass (у них был `.git`).
+- Чистая установка архива — ок; авторская установленная проба `node scripts/acceptance/intent-transfer.mjs /tmp/arc44-candidate/arc-loop-0.38.0.tgz /tmp/arc44-snapshot` — EXIT 0, report совпал с авторским (все кейсы true, history decisionsSincePin 6/28, originalArcBytesUnchanged true).
+- Регрессии: полный набор тестов (включая CLI journeys/delivery/vision/review/prepare) проходит; на снимке работают `arc show 24/37/44`, `vision show`, `vision show --isc/--decision`, `vision compare`, `prepare --isc/--moment`, `memory show`, `arc list`, `--format md`, MCP.
+- Записи не изменены: байты `arc.json` 24/37/44 = blob тега v0.38.0 = HEAD; 78bf88b не менял `.arc-loop`; v0.37.4..v0.38.0 — только добавления записей; чтения не пишут (см. выше).
+**evidence.** `/tmp/arc44-review/clone` (check/build/pack/history tests), `/tmp/arc44-review/src` (npm test → `/tmp/arc44-review/test-run.txt`), `/tmp/arc44-review/acceptance-run.txt` и report `/var/folders/…/arc44-installed-QG4rej/report.json`, `/tmp/arc44-review/dist-diff.txt` (пусто = identical).
+**limits.** Полный `npm test` я гонял в извлечении без `.git` (6 history-тестов skip) и отдельно history-тесты в клоне; полный прогон всех 128 в клоне с `.git` не повторял (у автора 128/128). Посимвольного сравнения с бинарём 0.37.4 не делал — регрессии подтверждены существующим набором тестов и ручными чтениями на снимке.
+
+---
+
+## Холодный шаг (check-0004)
+Выполнено по инструкции: копия `/tmp/arc44-snapshot` → `/tmp/arc44-review/cold`; **первой** командой только `arc show arc-000044`; `docs/research/README.md` и `arc-loop.research.json` вручную до этого не открывались.
+1. **Что дал CLI сразу.** 4 file-указателя: `docs/research/2026-12-28/arc44-provenance-and-research.md`, `docs/research/2026-12-24/after-028/intent-trace.md`, `docs/research/2026-12-25/intent-controls/README.md`, `docs/research/2026-12-26/arc-44-transfer-trial.md` (все ready, exists:true) + reading-оговорка; `appliedLessons` с lesson-000016 (полное утверждение, условия, источник); reassessment: ISC-44/ISC-27 pending, «Оценка арки ещё не записана», команды `vision show --isc ISC-44|ISC-27`; 28 decisionsSincePin (адреса/тексты/версии). Дополнительно `arc show arc-000024/37` дали указатель-решение `vision-000009/decisions/20` и lesson-000016.
+2. **Открыл первоисточник, указанный CLI** (`docs/research/2026-12-28/arc44-provenance-and-research.md`, затем `intent-trace.md`, `arc-44-transfer-trial.md`, `intent-controls/README.md`), сверил с `.arc-loop/vision/versions/vision-000009/vision.json` (decisions[20]) и `vision/reviews/review-910750/criterionReview.json`:
+   - **Принятое решение:** `vision-000009/decisions/20` (2026-12-25): «группа arc — основной язык работы с аркой в CLI и MCP. Сохранить обещание, план до вмешательства и проверяемую историю, убрать необходимость управлять служебными записями. Выбор способа здесь сделан, переименование само по себе недостаточно. Первая реализация — 37.»
+   - **Непроверенный вариант:** необходимость ручного переноса связей («ручного протокола») — не проверялась (lesson-000016: «различимость трёх действий проверили, а необходимость вручную переносить связи… — нет»; intent-trace: «Ни сравнения с матрицей, ни работы без ручного протокола», «Результатов такого сравнения пока нет»; «3/3 — не утверждение, что вся работа проще»). Вариант «только переименование» решением отвергнут как недостаточный; сравнение A/B/C не проводилось; альтернатива не объявлена проигравшей.
+   - **Подтверждена ли исходная потребность:** новая потребность `ISC-42` из decision 20 — да, подтверждена глобально: confirmation записан в `vision-000010` (change `verification-added`, source `criterionReview review-910750`, arc-000037, checks 11–13, «без ручных ключей, хешей и ответа»). У самой арки 44 исходные привязанные условия `ISC-44`/`ISC-27` — **не подтверждены**: `pending`, «Оценка арки ещё не записана», `verdict=unknown`.
+3. **Чего CLI не дал:** содержимого файлов и факта их чтения (только exists/ready + оговорка); для 44 в research нет decision-записи, поэтому адрес `vision-000009/decisions/20` из `arc show arc-000044` напрямую не виден (он внутри указанного файла 12-28, либо в `arc show 24/37`, либо через `vision show --decision`); `need`-связка decision 20 ↔ ISC-42 — проектное объявление в `arc-loop.research.json`, CLI проверяет только разрешимость адреса и записанное подтверждение/пробел, а не семантику связи. (Связка согласуется с первичкой: оба появились в vision-000009.)
+
+---
+
+## Противоречия/дефекты
+- **D-1 (узкий, не блокирует критерии check-0002/0003, но расходится с формулировкой плана «явный отказ при неконсистентной истории решений»).** `vision record` принимает следующий снимок, переписывающий прежние `decisions` (проверки префикса в `transition`/`record` нет). В таком состоянии `vision compare <arc>` и `arc show <arc>` дают `VISION_DECISION_HISTORY_MISMATCH` (явный отказ), а `vision show --decision vision-000002/decisions/0` **не отказывает**: возвращает `canonical/firstVersion=vision-000002`, `introducedAfter {version:vision-000001, decisionsCount:1}` для текста, которого в vision-000001 не было (там был другой decision[0]). То есть первые появления решения выводятся сопоставлением текста, без проверки консистентности префикса. Воспроизведение: `/tmp/arc44-review/probe-script/run.mjs`, фикстура C; вывод `/tmp/arc44-review/probe-out/probe-out.json` → `inconsistent`. Нормальным `vision change` это не воспроизводится; реальная история снимка консистентна (compare 24/37/44 проходят). Нужно либо запретить переписывание `decisions` в `record`, либо добавить ту же проверку в `decision()`.
+- **D-2 (неточность авторского описания, не поведения).** В `arc44-provenance-and-research.md` сказано, что применённый ориентир виден «при приёмке (`arc show`, `arc assess`/`vision compare`)». Фактически `appliedLessons` есть в `arc show` (и полный урок в `memory show`); `arc assess` (record) и `vision compare` его не содержат (у `arc assess` только CTA на `vision compare`/`arc show`). На критерий check-0001 это не влияет: `arc show` при приёмке даёт ориентир.
+- **D-3 (наблюдение).** Для 44 адрес decision 20 не виден из самого `arc show arc-000044` (только через указанный файл или 24/37); `decisionsSincePin` покрывает только решения после пиннутой редакции (для 44 — с vision-000010). Это ограничение доступности, а не ложное утверждение: CLI не выдаёт ссылку за чтение.
+
+## Что осталось неизвестным / границы
+- Я не проводил слепую пробу «нового исполнителя» на установленном 0.38.0: холодный шаг выполнял я сам, уже зная план арки (план входит в `arc show`), бриф и авторские материалы. Это не проверка понимания новым агентом.
+- Не проверял, что `need`-связки в `arc-loop.research.json` где-либо подтверждены владельцем как канонические, кроме самой записи указателя; семантику связи CLI не валидирует.
+- Не проверял намерение владельца относительно допустимости переписывания `decisions` через `vision record` (см. D-1) — это может быть преднамеренное окно для bootstrap-импорта.
+- `arc list` на снимке занял ~73 с (917 КБ JSON) — старое поведение, к 44 не относится, но наблюдалось.
+- Не устанавливал сторонние навыки/пакеты, кроме самого кандидата и его объявленных зависимостей из lockfile (npm ci/install в /tmp); репозиторий и `.arc-loop` не изменял.
