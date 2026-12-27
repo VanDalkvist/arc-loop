@@ -1,0 +1,50 @@
+{
+  "arcId": "arc-000037",
+  "conditionSha256": "3819d40fa91778cc45fa2f4bb6567a3ba5ed949af5dcf2f62d717e453d9c6796",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0014",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/actions.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0014",
+        "observed": "После assign участник возвратил по адресу красного назначения факт Passenger read North on red с источником fixture:red/1. Точный повтор не меняет записей и не вызывает средство.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0015",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2:scripts/acceptance/actions.mjs; v0.29.0 tgz SHA256 685699d7a79a07b10ac0b2adc8908d843c27938f1dc8d4999fc2a632b5a7190e; Node 26.15.1 npm 12.2.3; see scripts/acceptance/README.md",
+        "id": "check-0015",
+        "observed": "При двух назначениях red/blue для одного check-0001 отказ без адреса и при неверной ревизии не меняет ни одного назначения. Адреса различны.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "f21c2c036d2dd7c3f9f5edc247d6f54bd445f374b5f53f9476307c27c7acb022",
+  "outcome": "confirm",
+  "reason": "Run-000002 checks 0014/0015 show exact address red accepted/replay unchanged, no address or wrong revision with red/blue same check-0001 caused refusal and neither changed; 0026 reports blue remained awaiting after red fact. This meets refusal and selected-only change.",
+  "reviewId": "review-084141",
+  "schemaVersion": 1,
+  "seenResults": [
+    "e79cdd288b234e580a1066999f331e36f3289b9a224a863fbaa13c4a8a5e226c"
+  ],
+  "sequence": 24,
+  "verification": "Arc37 run-000002 checks 0014–0015 and 0026; red/blue individually addressed.",
+  "visionBase": {
+    "sha256": "43eb56abe5b603cc3a6f7521f294ccb7d2ec30b3a501c38207ef4c1f2ac128c9",
+    "version": "vision-000010"
+  },
+  "visionCriterionId": "ISC-43"
+}

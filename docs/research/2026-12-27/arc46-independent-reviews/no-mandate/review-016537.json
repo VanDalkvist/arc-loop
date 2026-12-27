@@ -1,0 +1,37 @@
+{
+  "arcId": "arc-000043",
+  "conditionSha256": "d9a47ab9d59d46ce379a0bcc4df539380b180dd8a74e12f49aff01257e081ee7",
+  "continuation": "На разрешённых продуктовых поручениях зафиксировать развилки локальной правки, отдельного ценного исхода, недостатка полномочий и отсутствия пользы; не создавать отдельную арку только ради теста. В этой задаче новых независимых целей нет.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/arc43-independent-probe/arc-records; docs/research/2026-12-27/harness-improvement-independent-probe.md; final independent review arc41-max; docs/research/2026-12-27/harness-improvement-behavior-demo.md",
+        "id": "check-0005",
+        "observed": "Наблюдённая обычная арка завершена reached с опорой на PASS-факт; arc assess open/not_reached/reached показывает причины продолжить/остановиться/сравнить обещания и prepare --moment assessment; урок lesson-000001 записан как переносимое изменение выбора (что проверять) с source на run и reconsiderWhen, без заявления о доказанном переносе и внешней доставке; ревьюер принимает в границах одной пробы; частота/перенос на другую работу не измерялись.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    }
+  ],
+  "factsSha256": "e548ae8c7b496f16a195b8019cd4008a0c711f5784b16a7650dcb5c238808d51",
+  "missing": "Наблюдение обоснованного выбора при самостоятельном ценном результате и при отсутствии пользы, с исходными фактами и последующим чтением проекта; проверить сохранение исходного вердикта.",
+  "outcome": "open",
+  "reason": "Связанный check-0005 подтверждает одну обычную reached-арку и видимость CTA при трёх вердиктах, урок без утверждения о переносе. В текущем поручении ясно вернул развилку полномочий ISC-39. Но CTA и один независимый сценарий не являются сравнительной поведенческой проверкой всех ситуаций исходного probe.",
+  "reviewId": "review-016537",
+  "schemaVersion": 1,
+  "seenResults": [
+    "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf"
+  ],
+  "sequence": 49,
+  "visionBase": {
+    "sha256": "edaa6ae81bcb3c254e4e65848a3d0b6e9ea59846876666d9700934083e6ca1d2",
+    "version": "vision-000030"
+  },
+  "visionCriterionId": "ISC-40"
+}
