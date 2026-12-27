@@ -196,8 +196,9 @@ test("linked project criteria surface pending conclusions after assessment and r
   assert.deepEqual({ ...mcpShow.result.structuredContent, cta: mcpShow.result._meta?.cta }, ledger1);
   assert.match(mcpShow.result.content[0].text, /мандата менять ISA/);
   const reviewDescriptor = (await rpc("tools/list", {})).result.tools.find((x: any) => x.name === "vision_review");
-  assert.match(reviewDescriptor.description, /Without a mandate to change ISA.*retain, open.*authority/);
-  assert.match(reviewDescriptor.description, /Only confirm or revoke/);
+  assert.match(reviewDescriptor.description, /Ordinary owner-authorized.*confirm.*after reached.*restrictions/);
+  assert.match(reviewDescriptor.description, /retain, open.*authority.*ISA unchanged/);
+  assert.match(reviewDescriptor.description, /Read-only writes nothing.*Revoke requires separate authority/);
   assert.deepEqual(await call("vision_compare", { arc: "arc-000001" }), compare1);
   const mcpAssess = await rpc("tools/call", { name: "arc_assess", arguments: { arc: "arc-000001", judgement: judgement1 } });
   assert.equal(mcpAssess.result?.isError ?? false, false, JSON.stringify(mcpAssess));
