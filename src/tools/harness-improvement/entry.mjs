@@ -22,7 +22,8 @@ function fitLate(p) {
   if (p.present === "no") return "contradicted";
   if (p.present !== "yes") return "undetermined";
   if (p.accuracy === "false-warning") return "contradicted";
-  if (p.timing === "after-decision" || p.timing === "never-delivered") return "consistent";
+  if (p.timing === "after-decision" || p.timing === "never-delivered")
+    return p.accuracy === "true-warning" ? "consistent" : "undetermined";
   if (p.timing === "before-decision") return "contradicted";
   return "undetermined";
 }

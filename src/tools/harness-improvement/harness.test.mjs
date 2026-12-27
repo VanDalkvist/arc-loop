@@ -174,3 +174,14 @@ test("sensor matches observation evidence of recorded arc runs without requiring
   }, { readArc: () => ledger });
   assert.ok(fresh.comparisons.every(item => item.relation === "new_independent_case"));
 });
+
+test("unknown signal accuracy leaves late-delivery and move-moment undetermined, with an explicit review", () => {
+  const unknownAccuracy = changeGuide({ ...base, protection: { present: "yes", timing: "after-decision" },
+    proposed: { action: "move-moment", owner: "maintainer", place: "check.sh", authority: "arc", reconsiderWhen: "accuracy is observed" } });
+  assert.equal(unknownAccuracy.mechanisms.find(item => item.id === "late-delivery").fit, "undetermined");
+  assert.equal(unknownAccuracy.options.find(item => item.action === "move-moment").fit, "undetermined");
+  assert.match(unknownAccuracy.requiredJustification.review.join(" "), /accurate signal arrives late/);
+  const trueAccuracy = changeGuide({ ...base, protection: { present: "yes", timing: "after-decision", clarity: "clear", accuracy: "true-warning" } });
+  assert.equal(trueAccuracy.mechanisms.find(item => item.id === "late-delivery").fit, "consistent");
+  assert.equal(trueAccuracy.options.find(item => item.action === "move-moment").fit, "consistent");
+});

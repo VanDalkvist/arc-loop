@@ -1,5 +1,5 @@
 // Node 26, npm 12. Installed acceptance for Arc 43.
-// Usage: node scripts/acceptance/harness-improvement.mjs /absolute/path/arc-loop-0.36.1.tgz
+// Usage: node scripts/acceptance/harness-improvement.mjs /absolute/path/arc-loop-0.36.2.tgz
 import assert from "node:assert/strict";
 import { spawn, spawnSync } from "node:child_process";
 import { createInterface } from "node:readline";
@@ -55,7 +55,7 @@ const installed = JSON.parse(readFileSync(join(project, "node_modules/arc-loop/p
 const version = spawnSync(exe, ["--version"], { cwd: project, env, encoding: "utf8" });
 assert.equal(version.status, 0, version.stderr);
 assert.equal(version.stdout.trim(), installed.version);
-assert.equal(installed.version, "0.36.1");
+assert.equal(installed.version, "0.36.2");
 assert.ok(existsSync(join(project, "node_modules/arc-loop/node_modules/@arc-loop/harness-improvement/tools.json")));
 
 // ISC-1: opt-in moments, contextual actions at planning/deviation/assessment
@@ -127,7 +127,7 @@ assert.ok(assessed.meta.cta.commands.some(c => c.command === "arc-loop prepare -
 const reached = call(project, ["arc", "show", arc], 0, true);
 assert.equal(reached.data.position.verdict, "reached");
 assert.deepEqual(momentsOf(reached.meta.cta), []);
-checks["ISC-1"] = "0.36.1 opt-in package declares planning/deviation/assessment; prepare --moment lists both tools in all three moments; create/show/plan/receipt CTAs reach them; FAILED after an earlier PASS still names deviation; SATISFIED names assessment; arc assess names assessment; reached show suggests no planning; disabling removes the tools and keeps history; no separate learning cycle or second status exists";
+checks["ISC-1"] = "0.36.2 opt-in package declares planning/deviation/assessment; prepare --moment lists both tools in all three moments; create/show/plan/receipt CTAs reach them; FAILED after an earlier PASS still names deviation; SATISFIED names assessment; arc assess names assessment; reached show suggests no planning; disabling removes the tools and keeps history; no separate learning cycle or second status exists";
 
 // ISC-2: repetition sensor installed, separating repeat delivery, new independent case and similar symptom.
 const beforeTools = stateSnapshot(project);
@@ -199,6 +199,15 @@ assert.equal(lateFalse.mechanisms.find(item => item.id === "late-delivery").fit,
 assert.equal(lateFalse.mechanisms.find(item => item.id === "false-warning").fit, "consistent");
 assert.equal(lateFalse.options.find(item => item.action === "move-moment").fit, "not-indicated");
 assert.match(lateFalse.requiredJustification.review.join(" "), /false warning: moving its moment does not fix its inaccuracy/);
+const unknownAccuracy = call(project, ["tools", "call", "harness-change-guide", "--payload", JSON.stringify({
+  symptom: "Recipient opened an empty body.", subject: "weekly-report.md", evidence: "fixture:report/rev-1",
+  protection: { present: "yes", timing: "after-decision" },
+  proposed: { action: "move-moment", owner: "project maintainer", place: "product/check-report.mjs",
+    authority: "arc 43 local mandate", reconsiderWhen: "signal accuracy is observed" }
+})]).result;
+assert.equal(unknownAccuracy.mechanisms.find(item => item.id === "late-delivery").fit, "undetermined");
+assert.equal(unknownAccuracy.options.find(item => item.action === "move-moment").fit, "undetermined");
+assert.match(unknownAccuracy.requiredJustification.review.join(" "), /accurate signal arrives late/);
 const justified = call(project, ["tools", "call", "harness-change-guide", "--payload", JSON.stringify({
   symptom: "Recipient opened an empty body.", subject: "weekly-report.md", evidence: "fixture:report/rev-1",
   protection: { present: "no" },

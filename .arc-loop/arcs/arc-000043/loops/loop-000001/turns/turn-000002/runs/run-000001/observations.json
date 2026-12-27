@@ -1,0 +1,46 @@
+{
+  "arcId": "arc-000043",
+  "assignmentSha256": "ec45f5f912457dfaec2ef404927fc45aa66cf2926f2a74a446070cbbb2b96507",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.1.md; independent DeepSeek Max review arc41-max",
+      "id": "check-0001",
+      "observed": "Повторная независимая проверка 0.36.1 подтвердила поверхности ISC-1 без регрессий: prepare --moment показывает оба средства, CTA после FAILED/SATISFIED и arc assess ведут к prepare --moment assessment, reached show без planning, ownerDecision без указания, moments additive и валидны для старых манифестов.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.1.md; src/tools/harness-improvement/entry.mjs",
+      "id": "check-0002",
+      "observed": "Находка 0.36.0 исправлена: Sensor без address узнаёт записанный возврат по observations[].evidence (repeat_delivery, sameEvidence:true); пробельные значения дают INVALID_TOOL_INPUT; регрессии 107/107 и acceptance PASS.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.1.md; independent DeepSeek Max review",
+      "id": "check-0003",
+      "observed": "False-warning исправлен (late-delivery=contradicted, move-moment=not-indicated, review называет конфликт), но при accuracy=unknown и timing=after-decision с proposed move-moment Guide всё ещё вернул late-delivery=consistent, move-moment=consistent, review:[], complete:true. Нужно требовать accuracy=true-warning.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.1.md; docs/research/2026-12-27/arc43-behavior-demo",
+      "id": "check-0004",
+      "observed": "Артефакты поведенческой демо проверены и валидны (arc show/verify VERIFIED, хеши сходятся, exit 1/0, получатель 40 символов, конфиг/состав не изменились), но ревьюер не засчитал авторскую сценарную пробу за независимого исполнителя обычной арки.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.1.md",
+      "id": "check-0005",
+      "observed": "Причины open/not_reached/reached и prepare --moment assessment в артефактах подтверждены, память пуста; но независимый исполнитель в обычной арке не наблюдался, поэтому ISC-5 поведенчески не засчитан.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/harness-improvement-review-0.36.1.md; src/tools/harness-improvement/package.json",
+      "id": "check-0006",
+      "observed": "Чистое извлечение v0.36.1 дало архив 46bb99…, npm test 107/107, acceptance PASS, тег v0.36.1 на 289ed12; но версия @arc-loop/harness-improvement осталась 0.1.0 при изменении поставляемого кода entry.mjs — нарушение SemVer; исправляется в 0.36.2 (пакет 0.1.1).",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}
