@@ -2,29 +2,43 @@
 
 Нужны Node ≥22.18, совместимый npm и локальная POSIX-файловая система. Для разработки и проверки поставки используйте последние **стабильные** Node и npm, не alpha. В npm registry пакет не опубликован. npm 12 по умолчанию запрещает Git-зависимости. Вместо ослабления политики соберите один архив из проверенного тега. Проверьте происхождение тега и код сборки до `npm ci`: в исходниках выполняется `prepare`.
 
-Пример ниже использует существующий Git-тег [v0.37.2](https://github.com/VanDalkvist/arc-loop/tree/v0.37.2). Список версий — в [CHANGELOG](../CHANGELOG.md). Если main содержит незавершённый срез без соответствующего тега, используйте проверенный выпущенный тег; не считайте текущее значение package.json релизом.
+При установке выбирается самый новый стабильный Git-тег вида `vMAJOR.MINOR.PATCH`, без prerelease и build metadata. Значение package.json в main не считается релизом. Список выпущенных версий — в [CHANGELOG](../CHANGELOG.md).
 
 В отдельном временном каталоге, в одной POSIX-оболочке:
 
 ```sh
-git clone --depth 1 --branch v0.37.2 https://github.com/VanDalkvist/arc-loop.git arc-loop-release
+set -e
+remote=https://github.com/VanDalkvist/arc-loop.git
+refs=$(git ls-remote --tags --refs --sort=-version:refname "$remote")
+selected=$(printf '%s\n' "$refs" | awk '$2 ~ /^refs\/tags\/v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/ { print $1, $2; exit }')
+test -n "$selected" || { echo "No stable Arc Loop tag found" >&2; exit 1; }
+object=${selected%% *}
+tag=${selected#*refs/tags/}
+
+git clone --depth 1 --branch "$tag" "$remote" arc-loop-release
 cd arc-loop-release
+test "$(git rev-parse "refs/tags/$tag")" = "$object"
+test "$(git rev-parse HEAD)" = "$(git rev-parse "refs/tags/$tag^{commit}")"
+printf 'Tag: %s\n' "$tag"
 git rev-parse HEAD
 ```
 
-После проверки ревизии:
+Тег выбран один раз; после клонирования проверяются тот же объект тега и соответствующий ему HEAD. После проверки происхождения и кода сборки:
 
 ```sh
 npm ci
-archive="$PWD/$(npm pack --silent)"
+filename=$(npm pack --silent)
+archive="$PWD/$filename"
+test -f "$archive"
 ```
 
 **Локально:** перейдите в корень своего npm-проекта в этой же оболочке. Сохраните архив по устойчивому адресу для последующих `npm ci` (для общей установки передавайте архив вместе с проектом):
 
 ```sh
 mkdir -p vendor
-cp -n "$archive" vendor/arc-loop-0.37.2.tgz
-cmp "$archive" vendor/arc-loop-0.37.2.tgz && npm install --save-dev ./vendor/arc-loop-0.37.2.tgz
+cp -n "$archive" "vendor/$filename"
+cmp "$archive" "vendor/$filename"
+npm install --save-dev "./vendor/$filename"
 ```
 
 Только после успешной установки:

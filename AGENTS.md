@@ -20,7 +20,7 @@ This is the source map for developing Arc Loop. For using the installed product 
 
 ## Acceptance policy for this project
 
-README is the product entry point. Record release changes in [CHANGELOG.md](CHANGELOG.md), keep installation examples current in [docs/installation.md](docs/installation.md), and put contract details in their owning skill or SDK documentation.
+README is the product entry point. Record release changes in [CHANGELOG.md](CHANGELOG.md), keep [installation instructions](docs/installation.md) version-independent by resolving the latest stable Git tag at install time, and put contract details in their owning skill or SDK documentation.
 
 Push each authorized main checkpoint immediately, including a failed probe or an open arc. Correct by adding evidence and subsequent decisions, not by hiding the original. Integration is not acceptance. Use the [product skill](src/skills/arc-loop/SKILL.md#work-with-arc-loop) for the ordinary assessment-to-ISA review path. The ordinary owner-authorized development and acceptance of this project follow that path; changes to goals, scope, criteria or withdrawal of existing confirmation require separate authorization. Core development does not exempt an agent from the evidence check or authorize an unrelated ISA change.
 
