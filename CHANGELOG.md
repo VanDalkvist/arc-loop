@@ -6,6 +6,10 @@
 
 Пока без изменений продукта.
 
+## [0.39.2](https://github.com/VanDalkvist/arc-loop/tree/v0.39.2)
+
+- Исправление по независимому возврату 0.38.0: `vision show --decision` теперь проверяет append-only целостность истории решений и на неконсистентной истории (переписанные через `vision record` `decisions`) явно отказывает `VISION_DECISION_HISTORY_MISMATCH`, как `vision compare` и `arc show`; на консистентной истории адреса, `canonical`/`introducedAfter` и MCP-ответы не изменились. Уточнено описание доступности `appliedLessons` (`arc show`/`memory show`; `arc assess` и `vision compare` его не повторяют). [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.39.1...v0.39.2).
+
 ## [0.39.1](https://github.com/VanDalkvist/arc-loop/tree/v0.39.1)
 
 - Уточнения read-only `history` после слепого RAT: `history case` теперь показывает порядок публикации назначений и наблюдений (без вывода о handoff); при найденных integrity issues `history runs` явно предупреждает, что `counts` сырые и включают несогласованные Run, а `verified` — только структурно целые; сообщение о расхождении assignment указывает, что изменён именно assignment.json; availability помечена как свойство снимка, recipientResult — как записанная локальная оценка. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.39.0...v0.39.1).

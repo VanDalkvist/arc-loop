@@ -266,3 +266,64 @@ test("arc and vision expose provenance, addressed late decisions and project res
   assert.deepEqual(await exited, [0, null]);
   assert.deepEqual(snapshot(), beforeResearch, "CLI and MCP reads leave all project records unchanged");
 });
+
+test("an inconsistent decision history is refused by addressed decision reads and arc views without hiding valid snapshots", { timeout: 60000 }, async t => {
+  const root = mkdtempSync(join(tmpdir(), "arc-decision-history-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const call = (args: string[], status = 0) => {
+    const result = spawnSync(process.execPath, [entry, ...args, "--json"], { cwd: root, encoding: "utf8", timeout: 60000, maxBuffer: 8 << 20 });
+    assert.equal(result.status, status, `${args.join(" ")}\n${result.stdout}\n${result.stderr}`);
+    return JSON.parse(result.stdout);
+  };
+  const probe = { type: "manual", check: "Read", threshold: "Seen", tool: "Record" };
+  const base = {
+    schemaVersion: 1, version: "vision-000001", name: "Fixture", phase: "fixture",
+    idealState: { l1: "Detail", l2: "Summary", l3: "Direction" },
+    jobs: "Jobs", problem: "Problem", vision: "Vision", outOfScope: "Other", language: "Language",
+    principles: "Principles", constraints: "Constraints",
+    criteria: [{ id: "ISC-1", criterion: "Recipient reads report", probe }],
+    fog: [], milestone: { name: "Fixture", criteria: ["ISC-1"], context: "Fixture" },
+    testStrategyContext: "Test", decisions: ["original decision A"], verificationContext: "Verification", references: "Refs",
+  };
+  const v1 = call(["vision", "record", "--payload", jsonText(base)]);
+  call(["arc", "create", "--ideal", "Recipient reads report", "--criteria",
+    jsonText([{ id: "ISC-1", criterion: "Recipient reads report" }]), "--vision",
+    jsonText({ version: "vision-000001", contributions: [{ arcCriterionId: "ISC-1", visionCriterionId: "ISC-1" }] })]);
+  const rewritten = call(["vision", "record", "--payload", jsonText({
+    ...base, version: "vision-000002",
+    previous: { version: "vision-000001", sha256: v1.sha256 },
+    decisions: ["rewritten decision B"],
+  })]);
+  assert.equal(rewritten.vision.version, "vision-000002");
+
+  const invalid = call(["vision", "show", "--decision", "vision-000002/decisions/0"], 2);
+  assert.equal(invalid.code, "VISION_DECISION_HISTORY_MISMATCH");
+  assert.equal(call(["vision", "show", "--decision", "vision-000001/decisions/0"], 2).code, "VISION_DECISION_HISTORY_MISMATCH");
+  assert.equal(call(["vision", "compare", "arc-000001"], 2).code, "VISION_DECISION_HISTORY_MISMATCH");
+  assert.equal(call(["arc", "show", "arc-000001"], 2).code, "VISION_DECISION_HISTORY_MISMATCH");
+  // A raw pinned snapshot remains a historical read; only derived decision addresses refuse.
+  assert.equal(call(["vision", "show", "vision-000001"]).vision.decisions[0], "original decision A");
+  assert.equal(call(["vision", "show", "vision-000002"]).vision.decisions[0], "rewritten decision B");
+
+  const child = spawn(process.execPath, [entry, "--mcp"], { cwd: root, stdio: ["pipe", "pipe", "pipe"] });
+  const exited = once(child, "exit"), lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();
+  t.after(() => { child.stdin.destroy(); if (child.exitCode === null) child.kill(); });
+  let id = 0;
+  async function rpc(method: string, params: unknown) {
+    const requestId = ++id;
+    child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: requestId, method, params }) + "\n");
+    for (;;) {
+      const line = await lines.next();
+      assert.equal(line.done, false);
+      const reply = JSON.parse(line.value!);
+      if (reply.id === requestId) return reply;
+    }
+  }
+  await rpc("initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "decision-history-control", version: "1" } });
+  child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
+  const reply = await rpc("tools/call", { name: "vision_show", arguments: { decision: "vision-000002/decisions/0" } });
+  assert.ok(reply.error || reply.result?.isError, JSON.stringify(reply));
+  assert.match(JSON.stringify(reply), /VISION_DECISION_HISTORY_MISMATCH/);
+  child.stdin.end();
+  assert.deepEqual(await exited, [0, null]);
+});

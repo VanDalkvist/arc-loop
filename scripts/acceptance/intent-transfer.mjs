@@ -202,6 +202,33 @@ if (import.meta.main) {
   report.cases.negative = { absent: "absent", malformed: "INVALID_PROJECT_RESEARCH_FILE" };
   save();
 
+  // D-1 fix: rewriting previous decisions through vision record is accepted raw,
+  // but derived decision addresses fail explicitly instead of guessing origin.
+  {
+    const historyRoot = join(out, "inconsistent-decisions");
+    const historyCli = install(historyRoot, tgz);
+    const inconsistentBase = { ...baseVision, decisions: ["original decision"] };
+    const raw = cliCall(historyCli, historyRoot, ["vision", "record", "--payload", json(inconsistentBase)]);
+    cliCall(historyCli, historyRoot, ["arc", "create", "--ideal", "Recipient reads report", "--criteria",
+      json([{ id: "ISC-1", criterion: "Recipient reads report" }]), "--vision",
+      json({ version: "vision-000001", contributions: [{ arcCriterionId: "ISC-1", visionCriterionId: "ISC-1" }] })]);
+    const rewritten = cliCall(historyCli, historyRoot, ["vision", "record", "--payload", json({
+      ...inconsistentBase, version: "vision-000002",
+      previous: { version: "vision-000001", sha256: raw.sha256 },
+      decisions: ["rewritten decision after raw import"],
+    })]);
+    assert.equal(rewritten.vision.version, "vision-000002");
+    assert.equal(cliCall(historyCli, historyRoot, ["vision", "show", "--decision", "vision-000002/decisions/0"], 2).code,
+      "VISION_DECISION_HISTORY_MISMATCH");
+    assert.equal(cliCall(historyCli, historyRoot, ["vision", "compare", "arc-000001"], 2).code,
+      "VISION_DECISION_HISTORY_MISMATCH");
+    assert.equal(cliCall(historyCli, historyRoot, ["arc", "show", "arc-000001"], 2).code,
+      "VISION_DECISION_HISTORY_MISMATCH");
+    assert.equal(cliCall(historyCli, historyRoot, ["vision", "show", "vision-000001"]).vision.version, "vision-000001");
+    report.cases.inconsistentDecisionHistory = { decisionReadRefused: true, compareRefused: true, rawSnapshotReadable: true };
+    save();
+  }
+
   // MCP returns the same values for the changed reads.
   const child = spawn(process.execPath, [cli, "--mcp"], { cwd: root, stdio: ["pipe", "pipe", "pipe"] });
   const exited = once(child, "exit"), lines = createInterface({ input: child.stdout })[Symbol.asyncIterator]();

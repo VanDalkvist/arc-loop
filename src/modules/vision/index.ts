@@ -16,6 +16,15 @@ const criterionKeys = ["criterion", "probe", "verification", "verificationSource
 function changedFields(before: VisionCriterion, after: VisionCriterion) {
   return criterionKeys.filter(key => !same((before as Record<string, unknown>)[key], (after as Record<string, unknown>)[key]));
 }
+function assertDecisionHistory(values: readonly Vision[]) {
+  let previous: readonly string[] = [];
+  for (const value of values) {
+    if (value.decisions.length < previous.length ||
+        value.decisions.slice(0, previous.length).some((text, index) => text !== previous[index]))
+      fail("VISION_DECISION_HISTORY_MISMATCH", "VISION_DECISION_HISTORY_MISMATCH:" + value.version);
+    previous = value.decisions;
+  }
+}
 function changeKind(before: VisionCriterion, after: VisionCriterion, fields: readonly string[]) {
   const condition = fields.some(f => f === "criterion" || f === "probe");
   const verification = fields.some(f => f === "verification" || f === "verificationSource");
@@ -137,12 +146,10 @@ export function createVision(store: Store) {
     const values = history();
     const index = values.findIndex(v => v.version === version);
     if (index < 0) fail("UNKNOWN_VISION_VERSION", "UNKNOWN_VISION_VERSION:" + version);
+    assertDecisionHistory(values);
     let previous = values[index]!.decisions;
     const decisions: { address: string; version: string; versionSha256: string; index: number; text: string }[] = [];
     for (const value of values.slice(index + 1)) {
-      if (value.decisions.length < previous.length ||
-          value.decisions.slice(0, previous.length).some((text, i) => text !== previous[i]))
-        fail("VISION_DECISION_HISTORY_MISMATCH", "VISION_DECISION_HISTORY_MISMATCH:" + value.version);
       for (let i = previous.length; i < value.decisions.length; i++)
         decisions.push({ address: `${value.version}/decisions/${i}`, version: value.version,
           versionSha256: digest(value), index: i, text: value.decisions[i]! });
@@ -155,6 +162,7 @@ export function createVision(store: Store) {
     if (!match) fail("INVALID_VISION_DECISION_ADDRESS", "INVALID_VISION_DECISION_ADDRESS:" + address);
     const version = match[1]!, index = Number(match[2]);
     const values = history();
+    assertDecisionHistory(values);
     const at = values.findIndex(v => v.version === version);
     if (at < 0) fail("UNKNOWN_VISION_VERSION", "UNKNOWN_VISION_VERSION:" + version);
     const value = values[at]!, text = value.decisions[index];
