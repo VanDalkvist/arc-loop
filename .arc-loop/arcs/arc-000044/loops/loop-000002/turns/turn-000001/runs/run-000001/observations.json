@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000044",
+  "assignmentSha256": "18dfa57f5af75f52cdd31a1826d50ff008d323bede744849910a4aade053a7c1",
+  "checks": [
+    {
+      "evidence": "src/modules/vision/index.ts; src/modules/cli/intent-transfer.test.ts; docs/research/2026-12-28/arc44-verification/0.39.2/acceptance-report.json; docs/research/2026-12-28/arc44-verification/0.39.2/test.txt",
+      "id": "check-0001",
+      "observed": "В 0.39.2 проверка append-only истории решений вызывается в decisionsSince() и decision() до разрешения адреса. CLI/MCP-тест intent-transfer.test.ts (второй тест) и установленная приёмочная проба: v1 с decisions [original decision A], арка привязана к v1, затем vision record v2 с decisions [rewritten decision B] принимается как сырой снимок, но vision show --decision vision-000002/decisions/0 и vision-000001/decisions/0, vision compare arc-000001 и arc show arc-000001 завершаются exit 2 с VISION_DECISION_HISTORY_MISMATCH; сырые vision show vision-000001/000002 по-прежнему читаются; MCP возвращает ошибку с тем же кодом. Консистентная история (реальный снимок 24/37/44 и валидный фикстур) сохраняет прежние ответы. Evidence: src/modules/vision/index.ts; src/modules/cli/intent-transfer.test.ts; docs/research/2026-12-28/arc44-verification/0.39.2/acceptance-report.json#cases.inconsistentDecisionHistory.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc44-provenance-and-research.md; docs/research/2026-12-28/arc44-verification/independent-review-0.38.0.md",
+      "id": "check-0002",
+      "observed": "docs/research/2026-12-28/arc44-provenance-and-research.md исправлен: appliedLessons доступен в arc show и полностью в memory show <lesson>; prepare --moment planning даёт компактный индекс (heading/appliesWhen); запись arc assess и vision compare appliedLessons не повторяют. Обещание, критерии и исходные записи не изменены (arc.json 24/37/44 байты те же).",
+      "outcome": "PASS"
+    },
+    {
+      "id": "check-0003",
+      "outcome": "NOT_RUN",
+      "reason": "Повторная независимая проверка independent-44-max ещё не выполнена; назначение будет создано после публикации кандидата. Авторские check/build/test (131/131 PASS), установка архива и приёмочная проба 0.39.2 прошли; tag v0.39.2 пересобран в тот же архив e92e5039…; run-000001/run-000002 loop-000001 сохранены."
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

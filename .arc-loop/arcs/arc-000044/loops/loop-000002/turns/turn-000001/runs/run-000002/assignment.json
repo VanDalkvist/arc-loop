@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000044",
+  "checks": [
+    {
+      "criterion": "D-1: На установленном кандидате vision show --decision на неконсистентной истории decisions (запись через vision record с переписанным прежним decisions) явно отказывает VISION_DECISION_HISTORY_MISMATCH, как и vision compare/arc show; на консистентной истории (реальный снимок 24/37/44 и валидный фикстур) ответы vision show --decision/--isc, compare, arc show и MCP не изменились.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "D-2: Описание в docs/research/2026-12-28/arc44-provenance-and-research.md и итоговый ответ точно указывают, что appliedLessons доступен в arc show, полный урок — в memory show, prepare --moment даёт компактный индекс, а arc assess record и vision compare appliedLessons не повторяют; обещание, критерии и исходные записи не изменены.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Поставка исправления: новый кандидат собран из точного тега; check/test/build, чистая установка архива, приёмочная проба и снимок реальной истории проходят; прежние observations run-000001/run-000002 сохранены; повторная независимая проверка independent-44-max подтверждает устранение D-1/D-2 и отсутствие регрессий.",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "025185704e8b76048c67b746f9a20bbb2aa85f9b4b03a3d9dbb9aebb9e7963f8"
+  },
+  "loopId": "loop-000002",
+  "planSha256": "f6a5e008544fe02e2c6c0f3d1e3cc777e1072ac82197b36b90cbf71415658dbd",
+  "revision": "2fad3ec",
+  "runId": "run-000002",
+  "sample": "independent-review-fix",
+  "schemaVersion": 2,
+  "target": "independent non-author re-review of 0.39.2 remediation candidate 2fad3ec (tag v0.39.2 = 1a5e98a with records-only additions), archive arc-loop-0.39.2.tgz sha256 e92e5039495ef2b89249919ce8d7ddba351cb31d5eb28429bb6ae35837b77f50, fixes D-1/D-2 from review run-000002",
+  "turnId": "turn-000001"
+}

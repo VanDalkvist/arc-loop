@@ -46,6 +46,15 @@
 - `node scripts/acceptance/intent-transfer.mjs <archive> <snapshot>` — установленный CLI и MCP: `arc show` с `appliedLessons` и `research`, `vision show --isc/--decision`, `decisionsSincePin`, `vision compare`, `prepare --isc`, отрицательные случаи (`absent`, `INVALID_PROJECT_RESEARCH_FILE`, `UNKNOWN_VISION_ISC`, `INVALID_VISION_DECISION_ADDRESS`), неизменность всех `.arc-loop` записей и `arc.json`, а также прогон на снимке реальной истории 24/37/44 (`docs/research/2026-12-28/arc44-verification/acceptance-report.json`; код — `scripts/acceptance/intent-transfer.mjs`).
 - Независимая проверка неавтора (`independent-44-max`) выполняется отдельным назначением; её возврат и ограничения добавляются сюда без переписывания фактов.
 
+### Исправление по независимому возврату 0.38.0 (кандидат 0.39.2)
+
+Независимый возврат `independent-44-max` (run-000002) дал PASS по всем пяти проверкам и зафиксировал D-1/D-2 (полный текст — [independent-review-0.38.0.md](arc44-verification/independent-review-0.38.0.md)):
+
+- **D-1:** на неконсистентной истории решений, записанной через `vision record` (переписанные `decisions`), `vision compare`/`arc show` падали `VISION_DECISION_HISTORY_MISMATCH`, а `vision show --decision` выводил `canonical`/`introducedAfter` по совпадению текста. Исправлено: общая проверка append-only целостности истории решений вызывается в `decisionsSince()` и `decision()` до разрешения адреса; на неконсистентной истории `vision show --decision` явно отказывает `VISION_DECISION_HISTORY_MISMATCH`, на консистентной — ответы не изменились. Добавлен CLI/MCP-тест через реальный `vision record`.
+- **D-2:** описание доступности `appliedLessons` уточнено: `arc show` + полный урок в `memory show`, `prepare --moment` даёт компактный индекс; запись `arc assess` и `vision compare` `appliedLessons` не повторяют.
+
+Кандидат: code commit `2fad3ec`, tag `v0.39.2` (`1a5e98a` добавляет только записи arc49/docs; пересборка из тега даёт тот же архив), архив `arc-loop-0.39.2.tgz` SHA-256 `e92e5039495ef2b89249919ce8d7ddba351cb31d5eb28429bb6ae35837b77f50`. Авторские проверки на чистом снимке: `npm run check -- 44`, `npm run build`, `npm test` — 131/131 PASS; установленная приёмочная проба с новым negative-случаем inconsistentDecisionHistory — exit 0 ([0.39.2](arc44-verification/0.39.2/)). Повторная проверка `independent-44-max` — добавляется ниже.
+
 ## Границы
 
 - Указатель исследований принадлежит проекту и читается только как указатель; проверяются путь/адрес/урок, но не содержимое и не факт чтения. Наличие ссылки не считается применением.
