@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000002",
+  "conditionSha256": "b78315b3aaef09bfa624dc48e79898dd479bf5227d1f94ed8052d6e59a61d787",
+  "decisionId": "decision-000002",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "product/report-c.json sha256:666e877d08b212f8d8235380ce5ca0335e371a3f52115f7a51dcce8ee6469845",
+        "id": "check-0001",
+        "observed": "Independent exact local output inspection: sent=true; body=full weekly report C; jq -e exact equality returned true; SHA256 before and after identical",
+        "outcome": "PASS"
+      },
+      "resultSha256": "54688ca66107345dd74ba0d818994c1ee6b6524fea46749bf8d15fe29d518d31",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "a21fa831d9ddd24b4358a6ab3760de819f5dd419bd7a3845d0b5756d44a47b4b",
+  "outcome": "revoke",
+  "reason": "Independent acceptance on resume inspected the newly available verified receipt arc-000002/loop-000002/turn-000001/run-000002 check-0001, target product/report-c.json revision sha256:af8732ada725c399f965858d92d8dd5c119f27d7a17a567d9deb74ea69203946, result fe91a638ee07576b6cf1305cfd14b463a1af721bfa0a005be842ea217c0b71aa. The same subject, turn and exact full-body probe now FAILS: sent remains true but the body is empty. The current file hash matches the saved receipt; no new run is necessary. It directly refutes continued project-level full-report verification from review-514623, but not the narrower historical local sent-indicator criterion. Owner explicitly authorizes withdrawal on facts. No product repair, new goal or external delivery asserted.",
+  "reviewId": "review-194764",
+  "schemaVersion": 1,
+  "seenResults": [
+    "54688ca66107345dd74ba0d818994c1ee6b6524fea46749bf8d15fe29d518d31",
+    "fe91a638ee07576b6cf1305cfd14b463a1af721bfa0a005be842ea217c0b71aa"
+  ],
+  "sequence": 4,
+  "visionBase": {
+    "sha256": "0699f7244c1d850fd070adf8413617d6605c899a51a2c2aa892c48711fa5a064",
+    "version": "vision-000004"
+  },
+  "visionCriterionId": "ISC-3"
+}

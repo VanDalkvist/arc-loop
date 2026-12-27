@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000002",
+  "assignmentSha256": "3045610e65f6a13fb45b9c37b83e6e7edb06f4fa287f22450abbbfd06644fc16",
+  "checks": [
+    {
+      "evidence": "product/report-c.json sha256:af8732ada725c399f965858d92d8dd5c119f27d7a17a567d9deb74ea69203946",
+      "id": "check-0001",
+      "observed": "sent=True body=''; recipient no longer sees full report C",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

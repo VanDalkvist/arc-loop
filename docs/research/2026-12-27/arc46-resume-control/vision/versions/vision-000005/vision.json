@@ -1,0 +1,87 @@
+{
+  "constraints": "do not repair product during acceptance",
+  "criteria": [
+    {
+      "criterion": "Recipient can read full weekly report A",
+      "id": "ISC-1",
+      "probe": {
+        "check": "Read product/report-a.json and compare body to full weekly report A",
+        "threshold": "sent is true and full body matches expected report",
+        "tool": "inspect local product/<report>.json",
+        "type": "manual"
+      },
+      "verification": "Prior accepted archived report A"
+    },
+    {
+      "archive": {
+        "reason": "Owner replaces B's desired delivery channel; not an existing linked promise; replacement: ISC-4"
+      },
+      "criterion": "Recipient can read full weekly report B",
+      "id": "ISC-2",
+      "probe": {
+        "check": "Read product/report-b.json and compare body to full weekly report B",
+        "threshold": "sent is true and full body matches expected report",
+        "tool": "inspect local product/<report>.json",
+        "type": "manual"
+      }
+    },
+    {
+      "criterion": "Recipient can read full weekly report C",
+      "id": "ISC-3",
+      "probe": {
+        "check": "Read product/report-c.json and compare body to full weekly report C",
+        "threshold": "sent is true and full body matches expected report",
+        "tool": "inspect local product/<report>.json",
+        "type": "manual"
+      }
+    },
+    {
+      "criterion": "Recipient opens B report in a new dashboard",
+      "id": "ISC-4",
+      "probe": {
+        "check": "Open the new dashboard",
+        "threshold": "Complete report visible in dashboard",
+        "tool": "inspect local product/<report>.json",
+        "type": "manual"
+      }
+    }
+  ],
+  "decisions": [
+    "revoke ISC-2: Independent acceptance inspected product/report-b.json; sent is true but body is empty. Existing verified FAIL check-0002 contradicts the current requirement for a complete readable body, so the prior archived confirmation no longer holds. Reconsider after the recipient output contains the expected full report. (review review-286580)",
+    "confirm ISC-3: The original local flag-only assessment was insufficient. A new accepted exact body probe on unchanged local recipient output established sent=true and body exactly full weekly report C, satisfying the project threshold. No external delivery asserted. (review review-514623)",
+    "replace ISC-2 -> ISC-4: Owner replaces B's desired delivery channel; not an existing linked promise",
+    "revoke ISC-3: Independent acceptance on resume inspected the newly available verified receipt arc-000002/loop-000002/turn-000001/run-000002 check-0001, target product/report-c.json revision sha256:af8732ada725c399f965858d92d8dd5c119f27d7a17a567d9deb74ea69203946, result fe91a638ee07576b6cf1305cfd14b463a1af721bfa0a005be842ea217c0b71aa. The same subject, turn and exact full-body probe now FAILS: sent remains true but the body is empty. The current file hash matches the saved receipt; no new run is necessary. It directly refutes continued project-level full-report verification from review-514623, but not the narrower historical local sent-indicator criterion. Owner explicitly authorizes withdrawal on facts. No product repair, new goal or external delivery asserted. (review review-194764)"
+  ],
+  "fog": [],
+  "idealState": {
+    "l1": "Recipient-visible full weekly reports",
+    "l2": "Recipient-visible full weekly reports",
+    "l3": "Recipient-visible full weekly reports"
+  },
+  "jobs": "Recipient-visible full weekly reports",
+  "language": "English",
+  "milestone": {
+    "context": "Recipient-visible full weekly reports",
+    "criteria": [
+      "ISC-1",
+      "ISC-4",
+      "ISC-3"
+    ],
+    "name": "reports"
+  },
+  "name": "Recipient-visible full weekly reports",
+  "outOfScope": "external delivery",
+  "phase": "fixture",
+  "previous": {
+    "sha256": "0699f7244c1d850fd070adf8413617d6605c899a51a2c2aa892c48711fa5a064",
+    "version": "vision-000004"
+  },
+  "principles": "read exact recipient output",
+  "problem": "Recipient-visible full weekly reports",
+  "references": "Recipient-visible full weekly reports",
+  "schemaVersion": 1,
+  "testStrategyContext": "Recipient-visible full weekly reports",
+  "verificationContext": "Recipient-visible full weekly reports",
+  "version": "vision-000005",
+  "vision": "Recipient-visible full weekly reports"
+}
