@@ -1,0 +1,347 @@
+{
+  "snapshot": "d1361115b583c6bda58cba122f1106aa8f7e4af2",
+  "scope": "Arc43, three native turns and sanitized session-derived summaries; all times UTC 2026-12-27; audit edges are not machine-observed causal links; no raw trace, no later Vision verdict.",
+  "nodes": {
+    "plan1": {
+      "path": ".arc-loop/arcs/arc-000043/loops/loop-000001/turns/turn-000001/plan.json",
+      "sha256": "ed18776d6aa2f27a538e97aceaa5a1c77465d44c57b9d9b2fb8e6fa3e1cd2fad"
+    },
+    "assignment1": {
+      "path": ".arc-loop/arcs/arc-000043/loops/loop-000001/turns/turn-000001/runs/run-000001/assignment.json",
+      "sha256": "6227f5f17b2cc82137d9aa7307cee424387f7e6e6e5948224dd57a021d9a7af1"
+    },
+    "observations1": {
+      "path": ".arc-loop/arcs/arc-000043/loops/loop-000001/turns/turn-000001/runs/run-000001/observations.json",
+      "sha256": "0e25499c0cb7feeaa34945036cbd37c98f0c34e28bba44390954900117b721b7"
+    },
+    "result1": {
+      "path": ".arc-loop/arcs/arc-000043/loops/loop-000001/turns/turn-000001/runs/run-000001/result.json",
+      "sha256": "39f7e433df46016e06b13c5f1bfc265006cdef24156ded2d27f4630cd76fea2f"
+    },
+    "review1": {
+      "kind": "session-evidence-summary",
+      "candidate": "0.36.0",
+      "handoverUTC": "19:10:06",
+      "address": "arc-000043/loop-000001/turn-000001/run-000001",
+      "source": "arc43-session-comparative-audit.md"
+    },
+    "plan2": {
+      "path": ".arc-loop/arcs/arc-000043/loops/loop-000001/turns/turn-000002/plan.json",
+      "sha256": "a9829e560b59fe5598a1422367c0d6ccbb2fe88d5e605c6d496d77defff5b077"
+    },
+    "assignment2": {
+      "path": ".arc-loop/arcs/arc-000043/loops/loop-000001/turns/turn-000002/runs/run-000001/assignment.json",
+      "sha256": "ec45f5f912457dfaec2ef404927fc45aa66cf2926f2a74a446070cbbb2b96507"
+    },
+    "observations2": {
+      "path": ".arc-loop/arcs/arc-000043/loops/loop-000001/turns/turn-000002/runs/run-000001/observations.json",
+      "sha256": "8a2e093cb3a94b32777b517e5204325c2c5565b27f3017266a0232b278c6a471"
+    },
+    "result2": {
+      "path": ".arc-loop/arcs/arc-000043/loops/loop-000001/turns/turn-000002/runs/run-000001/result.json",
+      "sha256": "d265b64c08ae273ce89444759efd58a367d46b4ab05718fdfb544cf3594eb6cc"
+    },
+    "review2": {
+      "kind": "session-evidence-summary",
+      "candidate": "0.36.1",
+      "handoverUTC": "19:26:17",
+      "address": "arc-000043/loop-000001/turn-000002/run-000001",
+      "source": "arc43-session-comparative-audit.md"
+    },
+    "plan3": {
+      "path": ".arc-loop/arcs/arc-000043/loops/loop-000001/turns/turn-000003/plan.json",
+      "sha256": "61555bb06e77ee0a492df45c0ef346aa4205e8bda9694aee7bac42aedb15c39c"
+    },
+    "assignment3": {
+      "path": ".arc-loop/arcs/arc-000043/loops/loop-000001/turns/turn-000003/runs/run-000001/assignment.json",
+      "sha256": "2e6dc320696023c6da178b28fa301ed46e12f48cde3cea1e58c3988f7609b4c8"
+    },
+    "observations3": {
+      "path": ".arc-loop/arcs/arc-000043/loops/loop-000001/turns/turn-000003/runs/run-000001/observations.json",
+      "sha256": "352111f090c55e214583deb8ca61158c7666c13313bafd9449495616bbfdb397"
+    },
+    "result3": {
+      "path": ".arc-loop/arcs/arc-000043/loops/loop-000001/turns/turn-000003/runs/run-000001/result.json",
+      "sha256": "69ecd1427999d37d3875550bdd080719f4bce130239a16d233fea4bd57e21ccf"
+    },
+    "review3": {
+      "kind": "session-evidence-summary",
+      "candidate": "0.36.2",
+      "handoverUTC": "19:41:30",
+      "address": "arc-000043/loop-000001/turn-000003/run-000001",
+      "source": "arc43-session-comparative-audit.md"
+    },
+    "arc43": {
+      "path": ".arc-loop/arcs/arc-000043/arc.json"
+    },
+    "reached": {
+      "path": ".arc-loop/arcs/arc-000043/assessments/decision-000001/arcAssessment.json"
+    },
+    "mismatch": {
+      "kind": "session-evidence-summary",
+      "at": "19:17:00",
+      "code": "INSTRUMENT_MISMATCH"
+    },
+    "recovered": {
+      "kind": "session-evidence-summary",
+      "at": "19:17:49",
+      "sameAddress": true
+    },
+    "ownerIntervention": {
+      "kind": "session-evidence-summary",
+      "at": "19:08:23",
+      "decision": "Use independent reviewer after blocked coordinator wait"
+    },
+    "consumer": {
+      "path": "docs/research/2026-12-27/harness-improvement-independent-probe.md"
+    },
+    "sensorCall": {
+      "kind": "session-evidence-summary",
+      "at": "19:38:00",
+      "outcome": "repeat_delivery",
+      "sameAddress": true,
+      "independentCases": 0
+    },
+    "guideCall": {
+      "kind": "session-evidence-summary",
+      "at": "19:38:21",
+      "action": "change",
+      "fit": "consistent",
+      "complete": true
+    },
+    "consumerPlan": {
+      "kind": "session-evidence-summary",
+      "at": "19:38:29",
+      "subject": "full recipient body"
+    },
+    "consumerResult": {
+      "kind": "session-evidence-summary",
+      "at": "19:39:31",
+      "outcome": "reached",
+      "bodyChars": 1198,
+      "tests": "5/5"
+    },
+    "isa": {
+      "path": ".arc-loop/vision/versions/vision-000030/vision.json"
+    },
+    "compare": {
+      "kind": "session-evidence-summary",
+      "at": "19:46:27",
+      "pending": [
+        "ISC-48",
+        "ISC-49",
+        "ISC-39",
+        "ISC-40"
+      ]
+    },
+    "lesson12": {
+      "path": ".arc-loop/memory/lesson-000012/lesson.json"
+    }
+  },
+  "edges": [
+    {
+      "start": "plan1",
+      "relation": "defines",
+      "end": "assignment1",
+      "basis": "digest"
+    },
+    {
+      "start": "assignment1",
+      "relation": "binds",
+      "end": "observations1",
+      "basis": "digest"
+    },
+    {
+      "start": "observations1",
+      "relation": "summarizedBy",
+      "end": "result1",
+      "basis": "digest"
+    },
+    {
+      "start": "assignment1",
+      "relation": "publishedBefore",
+      "end": "review1",
+      "basis": "audit"
+    },
+    {
+      "start": "review1",
+      "relation": "returnedFacts",
+      "end": "observations1",
+      "basis": "audit"
+    },
+    {
+      "start": "result1",
+      "relation": "motivates",
+      "end": "plan2",
+      "basis": "audit"
+    },
+    {
+      "start": "plan2",
+      "relation": "defines",
+      "end": "assignment2",
+      "basis": "digest"
+    },
+    {
+      "start": "assignment2",
+      "relation": "binds",
+      "end": "observations2",
+      "basis": "digest"
+    },
+    {
+      "start": "observations2",
+      "relation": "summarizedBy",
+      "end": "result2",
+      "basis": "digest"
+    },
+    {
+      "start": "assignment2",
+      "relation": "publishedBefore",
+      "end": "review2",
+      "basis": "audit"
+    },
+    {
+      "start": "review2",
+      "relation": "returnedFacts",
+      "end": "observations2",
+      "basis": "audit"
+    },
+    {
+      "start": "result2",
+      "relation": "motivates",
+      "end": "plan3",
+      "basis": "audit"
+    },
+    {
+      "start": "plan3",
+      "relation": "defines",
+      "end": "assignment3",
+      "basis": "digest"
+    },
+    {
+      "start": "assignment3",
+      "relation": "binds",
+      "end": "observations3",
+      "basis": "digest"
+    },
+    {
+      "start": "observations3",
+      "relation": "summarizedBy",
+      "end": "result3",
+      "basis": "digest"
+    },
+    {
+      "start": "assignment3",
+      "relation": "publishedBefore",
+      "end": "review3",
+      "basis": "audit"
+    },
+    {
+      "start": "review3",
+      "relation": "returnedFacts",
+      "end": "observations3",
+      "basis": "audit"
+    },
+    {
+      "start": "arc43",
+      "relation": "promise",
+      "end": "plan1",
+      "basis": "audit"
+    },
+    {
+      "start": "arc43",
+      "relation": "promise",
+      "end": "plan2",
+      "basis": "audit"
+    },
+    {
+      "start": "arc43",
+      "relation": "promise",
+      "end": "plan3",
+      "basis": "audit"
+    },
+    {
+      "start": "assignment1",
+      "relation": "rejectedDelivery",
+      "end": "mismatch",
+      "basis": "audit"
+    },
+    {
+      "start": "mismatch",
+      "relation": "restoredOriginalInstrument",
+      "end": "recovered",
+      "basis": "audit"
+    },
+    {
+      "start": "recovered",
+      "relation": "delivered",
+      "end": "observations1",
+      "basis": "audit"
+    },
+    {
+      "start": "lesson12",
+      "relation": "consistentWith",
+      "end": "recovered",
+      "basis": "audit"
+    },
+    {
+      "start": "ownerIntervention",
+      "relation": "unblocks",
+      "end": "review1",
+      "basis": "audit"
+    },
+    {
+      "start": "consumer",
+      "relation": "actualCall",
+      "end": "sensorCall",
+      "basis": "audit"
+    },
+    {
+      "start": "sensorCall",
+      "relation": "informs",
+      "end": "guideCall",
+      "basis": "audit"
+    },
+    {
+      "start": "guideCall",
+      "relation": "precedes",
+      "end": "consumerPlan",
+      "basis": "audit"
+    },
+    {
+      "start": "consumerPlan",
+      "relation": "testedBy",
+      "end": "consumerResult",
+      "basis": "audit"
+    },
+    {
+      "start": "consumerResult",
+      "relation": "supports",
+      "end": "observations3",
+      "basis": "audit"
+    },
+    {
+      "start": "result3",
+      "relation": "supports",
+      "end": "reached",
+      "basis": "digest"
+    },
+    {
+      "start": "arc43",
+      "relation": "contributesTo",
+      "end": "isa",
+      "basis": "field"
+    },
+    {
+      "start": "reached",
+      "relation": "compare",
+      "end": "compare",
+      "basis": "audit"
+    },
+    {
+      "start": "compare",
+      "relation": "pendingAtCompletion",
+      "end": "isa",
+      "basis": "audit"
+    }
+  ]
+}
