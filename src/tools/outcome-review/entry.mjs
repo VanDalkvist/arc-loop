@@ -1,6 +1,6 @@
 // A second reader should see the assignment and all returns before the author's verdict.
 export function review({ arc }, { readArc, settings }) {
-  if (!readArc) throw Error("REVIEW_REQUIRES_ARC_READER");
+  if (!readArc) { const error = new Error("REVIEW_REQUIRES_ARC_READER"); error.code = "REVIEW_REQUIRES_ARC_READER"; throw error; }
   const { idealState, criteria, loops } = readArc(arc);
   const attempts = loops.flatMap(({question, turns}) => turns.flatMap(({checks, falsifier, runs}) =>
     runs.map(({address, source, target, revision, sample, status, state, observations, resultSha256}) => {

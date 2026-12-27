@@ -4,10 +4,11 @@ const words = value => new Set(String(value ?? "").toLowerCase().split(/[^\p{L}\
 
 // Deterministic candidate selection over the core-owned compact index. The
 // agent judges applicability; this guide never applies, edits or certifies a lesson.
+const fail = (code, message = code) => { const error = new Error(message); error.code = code; throw error; };
 export function guide(input = {}, context = {}) {
-  if (!context || typeof context.readLessons !== "function") throw Error("LESSONS_PORT_UNAVAILABLE");
+  if (!context || typeof context.readLessons !== "function") fail("LESSONS_PORT_UNAVAILABLE");
   const { moment, situation } = input ?? {};
-  if (moment !== undefined && !moments.includes(moment)) throw Error("INVALID_LESSON_MOMENT");
+  if (moment !== undefined && !moments.includes(moment)) fail("INVALID_LESSON_MOMENT");
   const index = context.readLessons(moment ? { moment } : {});
   const query = words(situation);
   const entries = index?.entries ?? [];

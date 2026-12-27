@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Schema } from "effect";
+import { fail } from "../failure/index.ts";
 import { type ReadArc, type ReadLessons, ToolContractId, ToolDescriptorFields, ToolId, compileToolInputSchema, decodeToolManifest } from "../tool-sdk/index.ts";
 
 type JsonObject = Record<string, unknown>;
@@ -45,7 +46,6 @@ export type MeasurementContract = {
 type Config = { schemaVersion: (typeof ConfigSchema.Type)["schemaVersion"]; connections: Connection[] };
 const decodeConfig = Schema.decodeUnknownSync(ConfigSchema, { onExcessProperty: "error" });
 const decodeJsonObject = Schema.decodeUnknownSync(Schema.JsonObject, { onExcessProperty: "error" });
-const fail = (code: string): never => { throw Error(code); };
 const hash = (bytes: Uint8Array | string) => createHash("sha256").update(bytes).digest("hex");
 const message = (error: unknown) => error instanceof Error ? error.message : String(error);
 const errorCode = (error: unknown) => (error as NodeJS.ErrnoException)?.code;
@@ -71,7 +71,7 @@ function validSchema(inputSchema: JsonObject, checkTransport: CheckTransport) {
   // Admission also requires the declared schema to be presentable by Incur.
   // This is transport compatibility; runtime input authority belongs to Effect.
   try { checkTransport(inputSchema); }
-  catch (cause) { return fail("INVALID_PROVIDER_INPUT_SCHEMA: unsupported by the Incur transport: " + message(cause)); }
+  catch (cause) { return fail("INVALID_PROVIDER_INPUT_SCHEMA: unsupported by the Incur transport: " + message(cause), { cause }); }
   return validate;
 }
 
@@ -362,13 +362,16 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
     if (!row) return fail("TOOL_NOT_ACTIVE");
     return { row, provider: checked(row) };
   }
-  async function invoke(binding: ToolBinding, input: unknown) {
+  async function invoke(binding: ToolBinding, input: unknown, beforeCall?: () => void) {
     const { provider } = active(binding);
     const validate = validSchema(provider.binding.inputSchema, presentInputSchema);
     let payload;
     try { payload = decodeJsonObject(input); }
     catch { return fail("INVALID_TOOL_INPUT"); }
     if (!validate(payload)) return fail("INVALID_TOOL_INPUT");
+    // Pure preflight is complete. Record any dispatch intent now, immediately
+    // before provider code (module evaluation or handler) can have an effect.
+    beforeCall?.();
     // No code imported during add/discovery; executing reviewed provider code is trusted.
     const url = pathToFileURL(provider.target);
     url.searchParams.set("arcLoopRevision", provider.binding.revision);

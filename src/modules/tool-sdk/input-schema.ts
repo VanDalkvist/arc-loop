@@ -49,7 +49,9 @@ export function compileToolInputSchema(raw: unknown): (value: unknown) => boolea
     const decode = Schema.decodeUnknownResult(Schema.make<Schema.Codec<Schema.JsonObject>>(schema.ast), strict);
     return value => isJsonObject(value) && decode(value)._tag === "Success";
   } catch (cause) {
-    throw Error("INVALID_PROVIDER_INPUT_SCHEMA: " + (cause instanceof Error ? cause.message : String(cause)), { cause });
+    const error = new Error("INVALID_PROVIDER_INPUT_SCHEMA: " + (cause instanceof Error ? cause.message : String(cause)), { cause });
+    (error as NodeJS.ErrnoException).code = "INVALID_PROVIDER_INPUT_SCHEMA";
+    throw error;
   }
 }
 

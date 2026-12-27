@@ -1,4 +1,5 @@
 import { Schema as S } from "effect";
+import { fail } from "../failure/index.ts";
 import type { Vision } from "./index.ts";
 import { bytes } from "../records/index.ts";
 
@@ -23,7 +24,6 @@ export const changeSchema = S.Struct({
 });
 export const decodeChange = S.decodeUnknownSync(changeSchema,{onExcessProperty:"error"});
 type Change = typeof changeSchema.Type;
-const fail = (code:string):never => {throw Error(code)};
 const same = (a:unknown,b:unknown) => bytes(a)===bytes(b);
 export function applyChange(source:Vision, change:Change):Vision {
   const op=change.operation;

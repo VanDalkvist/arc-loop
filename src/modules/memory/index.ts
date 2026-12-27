@@ -1,4 +1,5 @@
 import type { Store } from "../artifact-store/index.ts";
+import { fail } from "../failure/index.ts";
 import {
   checkId, digest, lessonMoments, validate,
   type Lesson, type LessonMoment, type RunKey, type Result,
@@ -10,7 +11,7 @@ const files = ["lesson.json", "archive.json"];
 const isMoment = (value: unknown): value is LessonMoment =>
   typeof value === "string" && (lessonMoments as readonly string[]).includes(value);
 const assertMoment = (moment?: unknown) => {
-  if (moment !== undefined && !isMoment(moment)) throw Error("INVALID_LESSON_MOMENT");
+  if (moment !== undefined && !isMoment(moment)) fail("INVALID_LESSON_MOMENT");
 };
 const needleOf = (query?: string) => query?.trim().toLowerCase() ?? "";
 
@@ -38,14 +39,14 @@ export function readProjectLesson(store: Store, id: string) {
   const p = path(id);
   store.restrict(p, files);
   const lesson = store.read(p, "lesson");
-  if (lesson.lessonId !== id) throw Error("LESSON_MISMATCH");
+  if (lesson.lessonId !== id) fail("LESSON_MISMATCH");
   return lesson;
 }
 function archiveNote(store: Store, id: string, lesson: Lesson) {
   const p = path(id);
   const note = store.optional(p, "archive") ? store.read(p, "archive") : undefined;
   if (note && (note.lessonId !== id || note.lessonSha256 !== digest(lesson)))
-    throw Error("ARCHIVE_MISMATCH");
+    fail("ARCHIVE_MISMATCH");
   return note;
 }
 function readAll(store: Store) {
@@ -71,7 +72,7 @@ export function createMemory(store: Store, readReceipt: (k: RunKey) => { result:
     const lesson = validate("lesson", input);
     if (lesson.source.kind === "run") {
       const { result } = readReceipt(lesson.source);
-      if (digest(result) !== lesson.source.resultSha256) throw Error("LESSON_SOURCE_MISMATCH");
+      if (digest(result) !== lesson.source.resultSha256) fail("LESSON_SOURCE_MISMATCH");
     }
     // A reference is an attributed pointer. Reading or validating external content is not implied.
     const dest = path(lesson.lessonId);

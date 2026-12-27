@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { fail } from "../failure/index.ts";
 import type { Store } from "../artifact-store/index.ts";
 import { runPath, type Inquiry } from "../inquiry/index.ts";
 import { bytes, digest, type ArcAssessment } from "../records/index.ts";
@@ -17,7 +18,7 @@ type Judgement = {
 };
 function one<T>(items: T[], noun: string): T {
   if (items.length !== 1)
-    throw Error(
+    return fail(
       (items.length ? "AMBIGUOUS_" : "NO_MATCHING_") + noun + ": inspect arc show and narrow the selection",
     );
   return items[0];
@@ -65,7 +66,7 @@ export function createActions(
     const check = local ? one([...turn.checks], "LOCAL_CHECK") : undefined;
     const localCheck=check?.id;
     if(!local&&turn.checks.some(c=>c.measurementContract))
-      throw Error("SELECTED_MEASUREMENT_REQUIRES_LOCAL_CHECK: select an explicit external plan if a different method is needed");
+      fail("SELECTED_MEASUREMENT_REQUIRES_LOCAL_CHECK: select an explicit external plan if a different method is needed");
     const { target, revision, sample } = subject;
     const matches = turn.runs.filter(
       (r) =>
@@ -97,7 +98,7 @@ export function createActions(
     if (store.optional(path, "result")) return inquiry.readReceipt(assignment);
     if (!store.optional(path, "response")) {
       if (store.optional(path, "dispatch"))
-        throw Error("OUTCOME_UNKNOWN: no durable response; do not retry the effect");
+        fail("OUTCOME_UNKNOWN: no durable response; do not retry the effect");
       // A unique attempt makes even simultaneous writers contend on the no-replace link.
       const measurement = await delivery.capture(assignment, assignmentSha256, assignment.localCheck!, () => {
         store.put(path, "dispatch", { schemaVersion: 2, assignmentSha256, attempt: randomUUID() });
@@ -113,7 +114,7 @@ export function createActions(
   }
   function decide(arcId: string, selector: Selector, decision: string, reason: string) {
     const { key, row } = select(arcId, selector, "fact");
-    if (!("decisions" in row)) throw Error("MISSING_RESULT");
+    if (!("decisions" in row)) fail("MISSING_RESULT");
     const prior = row.decisions.find((d) => d.decision === decision && d.reason === reason);
     return inquiry.decide({
       schemaVersion: 2,
@@ -129,7 +130,7 @@ export function createActions(
     const { position } = history;
     const evidence = input.evidence.map((s) => {
       const { key, row, turn } = select(arcId, s, "fact", history);
-      if (!("resultSha256" in row)) throw Error("MISSING_RESULT");
+      if (!("resultSha256" in row)) fail("MISSING_RESULT");
       const checkId = s.checkId ?? one([...turn.checks], "CHECK").id;
       return { ...key, criterionId: s.criterionId, checkId, resultSha256: row.resultSha256 };
     });

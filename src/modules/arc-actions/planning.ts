@@ -1,4 +1,5 @@
 import { bytes, validate, measurementAddress, type MeasurementSelection, type Proposal, type ArcCriterion } from "../records/index.ts";
+import { fail } from "../failure/index.ts";
 import type { Inquiry } from "../inquiry/index.ts";
 import type { createVision } from "../vision/index.ts";
 
@@ -18,7 +19,7 @@ export function createPlanning(inquiry: Inquiry, current: ReturnType<typeof crea
   function create(idealState: string, criteria: readonly ArcCriterion[], contribution?: Contribution) {
     const source = contribution && current();
     if (source && source.vision.version !== contribution?.version)
-      throw Error("STALE_VISION: read vision show");
+      fail("STALE_VISION: read vision show");
     const vision = source && { ...contribution, sha256: source.sha256 };
     const ids = inquiry.arcIds();
     const intent = { idealState, criteria, vision };
@@ -37,7 +38,7 @@ export function createPlanning(inquiry: Inquiry, current: ReturnType<typeof crea
   function plan(arcId: string, question: string, prediction: Prediction, selection?: MeasurementSelection) {
     const { loops } = inquiry.ledger({ arcId });
     const matches = loops.filter((l) => l.question === question);
-    if (matches.length > 1) throw Error("AMBIGUOUS_QUESTION");
+    if (matches.length > 1) fail("AMBIGUOUS_QUESTION");
     const loop = matches[0];
     const loopId = loop?.loopId ?? nextId("loop", loops.at(-1)?.loopId);
     const checks = prediction.checks.map((criterion, i) => ({
@@ -68,7 +69,7 @@ export function createPlanning(inquiry: Inquiry, current: ReturnType<typeof crea
     // A changed binding deliberately selected from a fresh card has a new address.
     const {loops}=inquiry.ledger({arcId});
     const matches=loops.filter(l=>l.question===question);
-    if(matches.length>1)throw Error("AMBIGUOUS_QUESTION");
+    if(matches.length>1)fail("AMBIGUOUS_QUESTION");
     for(const turn of matches[0]?.turns??[]) {
       const p=inquiry.plan({arcId,loopId:matches[0]!.loopId,turnId:turn.turnId});
       const ref=p.checks.length===1?p.checks[0]!.measurementContract:undefined;
@@ -77,7 +78,7 @@ export function createPlanning(inquiry: Inquiry, current: ReturnType<typeof crea
       if(bytes(draft)===bytes(prior))return p;
     }
     const chosen=resolve();
-    if(measurementAddress(chosen.selection)!==address)throw Error("MEASUREMENT_SELECTION_MISMATCH");
+    if(measurementAddress(chosen.selection)!==address)fail("MEASUREMENT_SELECTION_MISMATCH");
     return plan(arcId,question,{...draft,checks:[chosen.criterion]},chosen.selection);
   }
   return { create, plan, planSelected };

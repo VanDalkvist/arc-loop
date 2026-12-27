@@ -1,4 +1,5 @@
 import type { Store } from "../artifact-store/index.ts";
+import { fail } from "../failure/index.ts";
 import { bytes, checkId, digest, validate, type Arc, type Records } from "../records/index.ts";
 
 import { applyChange, decodeChange } from "./change.ts";
@@ -7,7 +8,7 @@ export type Vision = Records["vision"];
 const parent = ["vision", "versions"];
 const location = (version: string) => [...parent, checkId("vision", version)];
 const next = (n: number) => "vision-" + String(n).padStart(6, "0");
-const assert = (ok: boolean, reason: string) => { if (!ok) throw Error(reason); };
+const assert = (ok: boolean, reason: string) => { if (!ok) fail(reason); };
 const same = (a: unknown, b: unknown) => bytes(a) === bytes(b);
 
 function transition(value: Vision, previous?: Vision) {
@@ -88,7 +89,7 @@ export function createVision(store: Store) {
     change(input:unknown) {
       const change=decodeChange(input);
       const source=history().find(v=>v.version===change.base.version);
-      if(!source || digest(source)!==change.base.sha256)throw Error("INVALID_VISION_PARENT");
+      if(!source || digest(source)!==change.base.sha256)fail("INVALID_VISION_PARENT");
       return record(applyChange(source,change));
     },
     compareArc(arc:Arc) {
@@ -103,7 +104,7 @@ export function createVision(store: Store) {
         contributions:pin.contributions.map(link=>{
           const original=pinned.criteria.find(c=>c.id===link.visionCriterionId);
           const current=latest.criteria.find(c=>c.id===link.visionCriterionId);
-          if(!original||original.archive||!current)throw Error("VISION_CRITERION_MISMATCH");
+          if(!original||original.archive||!current)fail("VISION_CRITERION_MISMATCH");
           return {...link,original,current,change:same(original,current)?"unchanged":current.archive?"archived":"verification-changed"};
         })};
     },
@@ -111,7 +112,7 @@ export function createVision(store: Store) {
       if (version) checkId("vision", version);
       const values = history();
       const value = version ? values.find(v => v.version === version) : values.at(-1);
-      if (!value) throw Error(version ? "UNKNOWN_VISION_VERSION" : "NO_VISION");
+      if (!value) fail(version ? "UNKNOWN_VISION_VERSION" : "NO_VISION");
       return projection(value);
     },
     record,

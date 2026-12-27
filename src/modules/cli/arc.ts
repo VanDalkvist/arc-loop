@@ -4,6 +4,7 @@ import type { createPlanning } from "../arc-actions/planning.ts";
 import type { createArcOutcomes } from "../arc-outcome/index.ts";
 import type { createReviews } from "../review/index.ts";
 import { parse, recordSchema } from "../records/index.ts";
+import { fail } from "../failure/index.ts";
 import { operation, failure } from "./operation.ts";
 import type { ToolBinding } from "../project-tools/index.ts";
 import { selectedMeasurement, nextAfterPlan, nextAfterReceipt, momentGuidance, type SuggestedAction } from "./guidance.ts";
@@ -179,7 +180,7 @@ export function arcCommands(
       run: c => {
         const {question, prediction: {checks, ...prediction}, sensor} = c.options;
         const plan = operation(() => {
-          if (sensor && checks || !sensor && !checks) throw Error("CHOOSE_CHECKS_OR_SENSOR: specify checks or select a measurement sensor, not both");
+          if (sensor && checks || !sensor && !checks) fail("CHOOSE_CHECKS_OR_SENSOR: specify checks or select a measurement sensor, not both");
           return sensor ? planning.planSelected(c.args.arc,question,prediction,sensor,()=>selectedMeasurement(available,sensor)) :
             planning.plan(c.args.arc,question,{...prediction,checks:checks!});
         });
@@ -234,7 +235,7 @@ export function arcCommands(
             const receipt=await actions.check(c.args.arc,{target,sample,question,hypothesis,plan});
             return c.ok(receipt,{cta:{description:"Inspect the returned evidence; stop, revise, or evaluate only as warranted.",commands:nextAfterReceipt(c.args.arc,receipt.result.status)}});
           }
-          throw Error("SELECT_TARGET_OR_ADDRESS");
+          return fail("SELECT_TARGET_OR_ADDRESS");
         } catch (e) {
           return failure(e);
         }

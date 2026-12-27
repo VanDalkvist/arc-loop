@@ -1,5 +1,6 @@
 import { Cli, Errors, z } from "incur";
 import { parse } from "../records/index.ts";
+import { failureCode } from "../failure/index.ts";
 import type { ProjectTools, ToolBinding } from "../project-tools/index.ts";
 
 // A JSON Schema default is documentation. Zod's importer normally materializes
@@ -49,8 +50,7 @@ async function operation<T>(fn: () => T | Promise<T>): Promise<T> {
   } catch (cause) {
     const message = cause instanceof Error ? cause.message : String(cause);
     throw new Errors.IncurError({
-      code: (cause as NodeJS.ErrnoException)?.code ??
-        /^[A-Z_]+(?=:|$)/.exec(message)?.[0] ?? "PROJECT_TOOL_ERROR",
+      code: failureCode(cause, "PROJECT_TOOL_ERROR"),
       message,
       exitCode: 2,
       retryable: false,

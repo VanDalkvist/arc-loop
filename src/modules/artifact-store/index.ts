@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { fail } from "../failure/index.ts";
 import {
   closeSync,
   fsyncSync,
@@ -36,7 +37,7 @@ export function openStore(base: string) {
           if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
         }
       }
-      if (!lstatSync(dir).isDirectory()) throw Error("NOT_DIRECTORY:" + part);
+      if (!lstatSync(dir).isDirectory()) fail("NOT_DIRECTORY:" + part);
     }
     return dir;
   }
@@ -45,11 +46,11 @@ export function openStore(base: string) {
     name: K,
   ): Records[K] {
     const file = join(directory(parts), name + ".json");
-    if (!lstatSync(file).isFile()) throw Error("NOT_FILE:" + name);
+    if (!lstatSync(file).isFile()) fail("NOT_FILE:" + name);
     const raw = readFileSync(file);
     const record = validate(name, parse(raw));
     if (!raw.equals(Buffer.from(bytes(record))))
-      throw Error("NON_CANONICAL:" + name);
+      fail("NON_CANONICAL:" + name);
     return record;
   }
   function put<K extends Artifact>(
@@ -78,13 +79,13 @@ export function openStore(base: string) {
       unlinkSync(temp);
     }
     const saved = read(parts, name);
-    if (bytes(saved) !== encoded) throw Error("CONFLICT:" + name);
+    if (bytes(saved) !== encoded) fail("CONFLICT:" + name);
     return saved;
   }
   function optional(parts: readonly string[], kind: Artifact) {
     try {
       const stat = lstatSync(join(directory(parts), kind + ".json"));
-      if (!stat.isFile()) throw Error("NOT_FILE:" + kind);
+      if (!stat.isFile()) fail("NOT_FILE:" + kind);
       return true;
     } catch (e) {
       if ((e as NodeJS.ErrnoException).code === "ENOENT") return false;
@@ -101,7 +102,7 @@ export function openStore(base: string) {
     }
     return entries
       .map((x) => {
-        if (!x.isDirectory()) throw Error("UNEXPECTED_ENTRY:" + x.name);
+        if (!x.isDirectory()) fail("UNEXPECTED_ENTRY:" + x.name);
         return checkId(kind, x.name);
       })
       .sort();
@@ -114,7 +115,7 @@ export function openStore(base: string) {
         !allow.includes(entry.name) ||
         (entry.name.endsWith(".json") ? !entry.isFile() : !entry.isDirectory())
       )
-        throw Error("UNEXPECTED_ENTRY:" + entry.name);
+        fail("UNEXPECTED_ENTRY:" + entry.name);
     }
   }
   // Only an empty, immediately next trailing directory can be an
@@ -127,7 +128,7 @@ export function openStore(base: string) {
       if (optional(path, artifact)) return true;
       const previous = i ? Number(found[i - 1].slice(-6)) : 0;
       if (i !== found.length - 1 || Number(id.slice(-6)) !== previous + 1)
-        throw Error("MISSING_" + artifact.toUpperCase());
+        fail("MISSING_" + artifact.toUpperCase());
       try { restrict(path, []); }
       catch (error) { if (!optional(path, artifact)) throw error; }
       return optional(path, artifact);
@@ -145,7 +146,7 @@ export function openStore(base: string) {
       readdirSync(dir).length > 0 &&
       !optional(parts, kind)
     )
-      throw Error("MISSING_" + kind.toUpperCase());
+      fail("MISSING_" + kind.toUpperCase());
   }
   return { read, put, optional, ids, publishedIds, restrict, reserve };
 }

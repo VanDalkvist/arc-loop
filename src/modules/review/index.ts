@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { fail } from "../failure/index.ts";
 import type { Store } from "../artifact-store/index.ts";
 import type { Inquiry } from "../inquiry/index.ts";
 import {
@@ -51,7 +52,6 @@ type ReviewSummary = {
 };
 
 const parent = ["vision", "reviews"];
-function fail(code: string): never { throw Error(code); }
 function text(value: unknown, name: string): string {
   if (typeof value !== "string" || !/\S/u.test(value)) fail("INVALID_REVIEW_" + name.toUpperCase());
   return value;

@@ -16,10 +16,9 @@ const plain = v => typeof v === "string" && /^[0-9]/.test(v) && v.trim() === v &
 export function guide(input = {}, context = {}) {
   const { previousVersion, stage = "undecided", impact = "uncertain" } = input;
   if (!choices.has(stage) || !impacts.has(impact) ||
-      (previousVersion !== undefined && !plain(previousVersion))) throw Error("INVALID_RELEASE_GUIDE_INPUT");
+      (previousVersion !== undefined && !plain(previousVersion))) { const error = new Error("INVALID_RELEASE_GUIDE_INPUT"); error.code = "INVALID_RELEASE_GUIDE_INPUT"; throw error; }
   const policy = context.settings?.initialDevelopment;
-  if (policy !== undefined && policy !== initialConvention && policy !== "unspecified")
-    throw Error("INVALID_INITIAL_DEVELOPMENT_CONVENTION");
+  if (policy !== undefined && policy !== initialConvention && policy !== "unspecified") { const error = new Error("INVALID_INITIAL_DEVELOPMENT_CONVENTION"); error.code = "INVALID_INITIAL_DEVELOPMENT_CONVENTION"; throw error; }
   const common = {
     basis: {stage, impact, ...(previousVersion === undefined ? {} : {previousVersion})},
     questions, source: docs, scope: "advice-only",

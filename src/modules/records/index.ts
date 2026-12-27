@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { Schema } from "effect";
+import { fail } from "../failure/index.ts";
 import { visit } from "jsonc-parser";
 import { idSchemas, recordSchemas, type Records, type IdKind, type MeasurementSelection, portableRecordSchema } from "./schema.ts";
 
@@ -22,14 +23,14 @@ export function recordSchema(kind: keyof Records | "arcCriteriaItems" | "arcVisi
 
 export function checkId(kind: IdKind, value: string) {
   if (Schema.decodeUnknownResult(idSchemas[kind], strict)(value)._tag === "Failure")
-    throw Error("INVALID_ID:" + kind);
+    fail("INVALID_ID:" + kind);
   return value;
 }
 export function validate<K extends keyof Records>(kind: K, value: unknown): Records[K] {
   const definition: Schema.Decoder<Records[K]> = definitions[kind];
   const checked = Schema.decodeUnknownResult(definition, strict)(value);
   if (checked._tag === "Failure")
-    throw Error("INVALID_" + kind.toUpperCase() + ": " + checked.failure.message);
+    fail("INVALID_" + kind.toUpperCase() + ": " + checked.failure.message);
   return checked.success;
 }
 export function bytes(value: unknown): string {
@@ -76,14 +77,14 @@ export function parse(raw: Uint8Array): unknown {
       },
       onObjectProperty(name) {
         const current = keys[keys.length - 1];
-        if (current.has(name)) throw Error("DUPLICATE_KEY");
+        if (current.has(name)) fail("DUPLICATE_KEY");
         current.add(name);
       },
       onObjectEnd() {
         keys.pop();
       },
       onError() {
-        throw Error("INVALID_JSON");
+        fail("INVALID_JSON");
       },
     },
     { disallowComments: true },

@@ -4,6 +4,7 @@
 const clean = value => String(value ?? "").trim().replace(/\s+/g, " ");
 const norm = value => clean(value).toLowerCase();
 const present = value => clean(value).length > 0 && norm(value) !== "unknown";
+const fail = (code, message = code) => { const error = new Error(message); error.code = code; throw error; };
 const words = value => new Set(norm(value).split(/[^\p{L}\p{N}]+/u).filter(word => word.length >= 3));
 
 const MECHANISMS = [
@@ -52,7 +53,7 @@ const JUSTIFICATION_QUESTIONS = {
 export function changeGuide(input = {}) {
   const { symptom, subject, evidence, recurrence, recurrenceSource, proposed = {} } = input ?? {};
   if (!present(symptom) || !present(subject) || !present(evidence))
-    throw Error("INVALID_TOOL_INPUT: symptom, subject and evidence must be non-blank");
+    fail("INVALID_TOOL_INPUT", "INVALID_TOOL_INPUT: symptom, subject and evidence must be non-blank");
   const protection = {
     present: input?.protection?.present ?? "unknown",
     kind: input?.protection?.kind ?? "unknown",
@@ -168,7 +169,7 @@ function signalOf(signal) {
 }
 
 function arcEntries(arc, readArc) {
-  if (typeof readArc !== "function") throw Error("SENSOR_REQUIRES_ARC_READER");
+  if (typeof readArc !== "function") fail("SENSOR_REQUIRES_ARC_READER");
   const ledger = readArc(arc);
   const rows = [];
   for (const loop of ledger?.loops ?? []) {
@@ -263,11 +264,11 @@ function compare(c, p, origin) {
 export function repetitionSensor(input = {}, context = {}) {
   const rawCase = input?.case ?? {};
   if (!present(rawCase.symptom) || !present(rawCase.subject) || !present(rawCase.evidence))
-    throw Error("INVALID_TOOL_INPUT: case symptom, subject and evidence must be non-blank");
+    fail("INVALID_TOOL_INPUT", "INVALID_TOOL_INPUT: case symptom, subject and evidence must be non-blank");
   if (Array.isArray(input?.past)) {
     for (const [index, entry] of input.past.entries())
       if (!present(entry?.id) || !present(entry?.symptom) || !present(entry?.subject) || !present(entry?.evidence))
-        throw Error("INVALID_TOOL_INPUT: past[" + index + "] id, symptom, subject and evidence must be non-blank");
+        fail("INVALID_TOOL_INPUT", "INVALID_TOOL_INPUT: past[" + index + "] id, symptom, subject and evidence must be non-blank");
   }
   const current = {
     symptom: clean(rawCase.symptom),

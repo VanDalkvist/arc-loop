@@ -1,4 +1,5 @@
 import { Result as EffectResult } from "effect";
+import { fail, refusal } from "../failure/index.ts";
 import {
   bytes,
   checkId,
@@ -43,9 +44,7 @@ const key = (k: RunKey) => ({
   turnId: k.turnId,
   runId: k.runId,
 });
-const mismatch = (code: string): never => {
-  throw Error(code);
-};
+const mismatch = (code: string): never => fail(code);
 const requireDistinctCriteria = (items: readonly { readonly id: string }[]) => {
   if (new Set(items.map(item => item.id)).size !== items.length) mismatch("DUPLICATE_ARC_CRITERION");
 };
@@ -253,7 +252,7 @@ export function createInquiry(
       if (!fact || !("measurement" in fact) || bytes(fact.measurement)!==bytes(saved)) mismatch("RESPONSE_MISMATCH");
     }
     const assignmentSha256 = digest(a);
-    const value = EffectResult.getOrThrowWith(observeCoverage(a, assignmentSha256, observation), code => Error(code));
+    const value = EffectResult.getOrThrowWith(observeCoverage(a, assignmentSha256, observation), code => refusal(code));
     const result = validate("result", {
       ...key(a),
       assignmentSha256,

@@ -62,7 +62,8 @@ test("lost response vs stored response vs lost confirmation; independent work an
       {
         available: () => [binding],
         contract: () => contract,
-        invoke: async () => {
+        invoke: async (_binding, _input, beforeCall) => {
+          beforeCall?.();
           calls++;
           const runs = outcomes.ledger("arc-000001").loops[0].turns[0].runs;
           assert.equal(runs.at(-1)?.delivery, "OUTCOME_UNKNOWN");

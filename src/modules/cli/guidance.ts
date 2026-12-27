@@ -1,5 +1,6 @@
 import type {ToolBinding} from "../project-tools/index.ts";
 import {measurementIdentity,measurementAddress,type Plan} from "../records/index.ts";
+import { fail } from "../failure/index.ts";
 
 export type SuggestedAction = {
   command: string;
@@ -16,7 +17,7 @@ export function selectedMeasurement(available: () => readonly ToolBinding[], add
     if(selection&&measurementAddress(selection)===address)
       return {selection,criterion:binding.measurement!.criterion};
   }
-  throw Error("MEASUREMENT_TOOL_NOT_AVAILABLE: refresh discovery and select an active measurement card by its offered address");
+  fail("MEASUREMENT_TOOL_NOT_AVAILABLE: refresh discovery and select an active measurement card by its offered address");
 }
 
 // Experience help appears before the next choice without applying anything:

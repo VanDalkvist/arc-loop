@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import {createActions} from '../modules/arc-actions/index.ts';
+import { fail } from '../modules/failure/index.ts';
 import {createPlanning} from '../modules/arc-actions/planning.ts';
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -49,9 +50,9 @@ const projectTools = createProjectTools(process.cwd(), {
   readArc: arcOutcomes.ledger,
   readLessons: (options) => {
     if (options !== undefined && (typeof options !== "object" || options === null || Array.isArray(options)))
-      throw Error("INVALID_LESSON_OPTIONS");
+      fail("INVALID_LESSON_OPTIONS");
     const moment = options === undefined ? undefined : options.moment;
-    if (moment !== undefined && typeof moment !== "string") throw Error("INVALID_LESSON_MOMENT");
+    if (moment !== undefined && typeof moment !== "string") fail("INVALID_LESSON_MOMENT");
     return memory.index(moment === undefined ? {} : { moment: moment as LessonMoment });
   },
   presentInputSchema: presentToolInput,

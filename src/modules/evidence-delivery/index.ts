@@ -2,12 +2,12 @@ import { createHash } from "node:crypto";
 import { readFileSync, realpathSync, statSync } from "node:fs";
 import { isAbsolute, relative, resolve, sep } from "node:path";
 import { Schema as S } from "effect";
+import { fail } from "../failure/index.ts";
 import { digest, bytes, measurementIdentity, matchesMeasurementSelection, type Check, type Assignment, type Observation, type Observations, type RunKey } from "../records/index.ts";
 import type { MeasurementContract, ProjectTools, ToolBinding } from "../project-tools/index.ts";
 import { decodeMeasurement, type Measurement } from "./schema.ts";
 
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
-const fail = (why: string): never => { throw Error(why); };
 
 const Coverage = S.Struct({
   target: S.String.check(S.isPattern(/\S/u)),
@@ -36,10 +36,10 @@ function interpret(contract: MeasurementContract, response: unknown,
   }
   let raw: unknown;
   try { raw = contract.interpret(response, context); }
-  catch (cause) { throw Error("INVALID_MEASUREMENT_INTERPRETATION", { cause }); }
+  catch (cause) { return fail("INVALID_MEASUREMENT_INTERPRETATION", { cause }); }
   let result: InterpretationResult;
   try { result = decodeInterpretation(raw); }
-  catch (cause) { throw Error("INVALID_MEASUREMENT_INTERPRETATION", { cause }); }
+  catch (cause) { return fail("INVALID_MEASUREMENT_INTERPRETATION", { cause }); }
   // A conclusive provider claim must also name the assigned target and its
   // revision; otherwise the core itself refuses PASS/FAIL.
   if (result.outcome !== "INCONCLUSIVE") {
@@ -116,8 +116,7 @@ export function createEvidenceDelivery(projectDir: string, tools: ContractPort &
     if (before !== a.revision) return fail("MEASUREMENT_REVISION_MISMATCH");
     const binding = selectBinding(check), contract = tools.contract(binding);
     const payload = contract.input({ target: a.target, revision: a.revision, source: sourceBytes.toString("utf8") });
-    claim?.();
-    const response = await tools.invoke(binding, payload);
+    const response = await tools.invoke(binding, payload, claim);
     let after: string | null;
     try { after = fileRevision(projectDir, a.target); } catch { after = null; }
     const tool = response.tool;

@@ -4,6 +4,7 @@ import type {ProjectTools,ToolBinding} from "../project-tools/index.ts";
 import {measurementIdentity,measurementAddress} from "../records/index.ts";
 import type { Arc, LessonMoment } from "../records/index.ts";
 import type { ArcWorkCard } from "../arc-outcome/index.ts";
+import { fail, failureCode } from "../failure/index.ts";
 
 type VisionRead = ReturnType<typeof createVision>["show"];
 type MemoryRead = ReturnType<typeof createMemory>["index"];
@@ -12,15 +13,11 @@ type ArcIndex = () => readonly Arc[];
 type Options = { query?: string; isc?: string; limit?: number; offset?: number; toolRole?: ToolBinding["role"]; allTools?: boolean; moment?: LessonMoment };
 const defaultLimit = 12;
 const maxLimit = 100;
-const errorCode = (error: unknown) =>
-  (error as NodeJS.ErrnoException)?.code ??
-  /^[A-Z_]+(?=:|$)/.exec(error instanceof Error ? error.message : "")?.[0] ??
-  "READ_FAILED";
 const source = (cli: string, mcp: string, args: Record<string,unknown> = {})=>({cli,mcp:{name:mcp,arguments:args}});
 const fullIndex = source("arc-loop prepare", "prepare");
 function read<T>(fn:()=>T) {
   try { return {status:"read" as const, value:fn()}; }
-  catch(error) { return {status:"error" as const, code:errorCode(error)}; }
+  catch(error) { return {status:"error" as const, code:failureCode(error,"READ_FAILED")}; }
 }
 function page<T>(all:readonly unknown[], selected:readonly T[], limit:number, offset:number, incomplete = false) {
   const items = selected.slice(offset,offset+limit);
@@ -58,8 +55,8 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
   }
   return ({query,isc,limit=defaultLimit,offset=0,toolRole,allTools,moment}:Options={})=>{
     if(!Number.isSafeInteger(limit)||limit<1||limit>maxLimit||!Number.isSafeInteger(offset)||offset<0)
-      throw Error("INVALID_PREPARE_PAGE");
-    if(isc!==undefined&&!/^ISC-[1-9][0-9]*$/.test(isc))throw Error("INVALID_VISION_ISC");
+      fail("INVALID_PREPARE_PAGE");
+    if(isc!==undefined&&!/^ISC-[1-9][0-9]*$/.test(isc))fail("INVALID_VISION_ISC");
     const needle=query?.trim().toLowerCase() || "";
     const literal=(...values:string[])=>!needle || values.some(v=>v.toLowerCase().includes(needle));
     const reason=needle ? {kind:"literal" as const,query:query!.trim()} : {kind:"available_index" as const};

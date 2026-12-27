@@ -1,4 +1,5 @@
 import { Array as Arr, Record as Rec } from "effect";
+import { fail } from "../failure/index.ts";
 import type { Store } from "../artifact-store/index.ts";
 import type { Inquiry } from "../inquiry/index.ts";
 import {
@@ -9,7 +10,6 @@ import {
 const directory = (arcId: string) => ["arcs", checkId("arc", arcId)];
 const runIdentity = (key: RunKey) => [key.arcId, key.loopId, key.turnId, key.runId].join("/");
 const assessments = (arcId: string) => [...directory(arcId), "assessments"];
-const fail = (reason: string): never => { throw Error(reason); };
 export type ArcOrientationSource = {
   readonly cli: string;
   readonly mcp: { readonly name: string; readonly arguments: Record<string, unknown> };
