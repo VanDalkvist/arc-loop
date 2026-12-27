@@ -1,0 +1,51 @@
+{
+  "arcId": "arc-000046",
+  "conditionSha256": "12fd607f661c7367a7d832f19ba5e67ff5eb952e84fefc55f9154b5c53b519d1",
+  "decisionId": "decision-000002",
+  "facts": [
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000003",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/arc-46-independent-review.md; docs/research/2026-12-27/arc-46-product-default-review.md",
+        "id": "check-0003",
+        "observed": "Independent no-mandate and explicit restriction runs left ISA unchanged and all four conclusions recorded; authority where evidence sufficient, open where missing, and separate allowed retain behavior. Other read-only work proceeded.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "b8371004e80b5c7b2bdb74f8c5aff6966d20add6788fa8156d4b9e232bd26e71",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000005",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/arc-46-product-default-review.md; restricted-325565.json",
+        "id": "check-0003",
+        "observed": "Explicit restriction independent operator recorded authority for same sufficient fact and three open; 24/46 and v30 unchanged; allConcluded=true. Separate revoke authority preserved.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "a8a0d211b4c0dd3a98a19467ef78d952b5bc4cf36a5f6bf8aa18b3dacc2d673a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "14143709db9f9c513b45445144706b349a1051bfdaaae42b333abfb3f821ddcc",
+  "outcome": "retain",
+  "previousVerification": "40, проверки 2–4, плюс CLI 0.34.1: после disable прежний check отвергнут без эффекта, повтор плана предлагает чтение вместо запуска. После enable явный вызов и повтор не удвоили измерение. Повтор reached и отдельное чтение не изменили историю; предложения не включали настройку инструментов.",
+  "reason": "Retain Arc40 anti continuation proof. Explicit restriction operator recorded nonmutating decisions without expanding work or changing ISA; ordinary confirm applies only to authorized task with proof; CTA itself never executes.",
+  "reviewId": "review-039250",
+  "schemaVersion": 1,
+  "seenResults": [
+    "a8a0d211b4c0dd3a98a19467ef78d952b5bc4cf36a5f6bf8aa18b3dacc2d673a",
+    "b8371004e80b5c7b2bdb74f8c5aff6966d20add6788fa8156d4b9e232bd26e71"
+  ],
+  "sequence": 53,
+  "visionBase": {
+    "sha256": "ec6bb359e9d00cc6bcbd65e7e65a8482fa005d2d4f44cfa44f030988a8c92722",
+    "version": "vision-000031"
+  },
+  "visionCriterionId": "ISC-41"
+}

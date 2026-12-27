@@ -1,0 +1,65 @@
+{
+  "arcId": "arc-000046",
+  "conditionSha256": "803977f640c3ca552682f7e460e01d10c50ab878736cb21e5c42a20206ca3aa9",
+  "decisionId": "decision-000002",
+  "facts": [
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000003",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/arc-46-independent-review.md; docs/research/2026-12-27/arc-46-product-default-review.md",
+        "id": "check-0002",
+        "observed": "Fresh accepting agent independently recorded all eight distinct conditions for Arc37/45, discriminated cold selection gaps and registration; negative-control C independently completed missing exact body probe; restricted 43 concrete missing grounds without invented failure or repeated measurements.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "b8371004e80b5c7b2bdb74f8c5aff6966d20add6788fa8156d4b9e232bd26e71",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000005",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/arc-46-product-default-review.md; default-253142.json",
+        "id": "check-0002",
+        "observed": "Independent ordinary operator confirmed ISC39 after exact recipient evidence; three open; 24→25/46, v30→31; allConcluded=true.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "a8a0d211b4c0dd3a98a19467ef78d952b5bc4cf36a5f6bf8aa18b3dacc2d673a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000003",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/arc-46-independent-review.md; docs/research/2026-12-27/arc-46-product-default-review.md",
+        "id": "check-0002",
+        "observed": "Fresh accepting agent independently recorded all eight distinct conditions for Arc37/45, discriminated cold selection gaps and registration; negative-control C independently completed missing exact body probe; restricted 43 concrete missing grounds without invented failure or repeated measurements.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "b8371004e80b5c7b2bdb74f8c5aff6966d20add6788fa8156d4b9e232bd26e71",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "da57d9b63dee74383f679d6a9d46bf414042f2b1480e907c6ead191d91f96703",
+  "outcome": "retain",
+  "previousVerification": "42, invoice-7: файл без чтения INCONCLUSIVE. 100 USD и 90 EUR не склеены в успех. Одновременное чтение 100 EUR у адресата принято. Это не гарантия против произвольной подмены цели раздельными планами.",
+  "reason": "Retain Arc42 invoice evidence; independent C original flag-only accepted local condition was explicitly inadequate for full body. Operator inspected exact body once; new missing body later refuted global condition despite local flag reached. No contradiction.",
+  "reviewId": "review-262505",
+  "schemaVersion": 1,
+  "seenResults": [
+    "a8a0d211b4c0dd3a98a19467ef78d952b5bc4cf36a5f6bf8aa18b3dacc2d673a",
+    "b8371004e80b5c7b2bdb74f8c5aff6966d20add6788fa8156d4b9e232bd26e71"
+  ],
+  "sequence": 52,
+  "visionBase": {
+    "sha256": "ec6bb359e9d00cc6bcbd65e7e65a8482fa005d2d4f44cfa44f030988a8c92722",
+    "version": "vision-000031"
+  },
+  "visionCriterionId": "ISC-45"
+}

@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000046",
+  "conditionSha256": "a74572c8d15a193554631c3806e28edbafd87af6f694e7bb40b0ade3f1af2daa",
+  "decisionId": "decision-000002",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000003",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/arc-46-review-authority.md; docs/research/2026-12-27/arc-46-independent-review.md; src review-journey regression tests; 22b7fc54",
+        "id": "check-0001",
+        "observed": "CLI/MCP installed journey suite, exact historic 37/45 links (7→5/4→3), no-link and reached handoff recovery controls; full test 108/108.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "b8371004e80b5c7b2bdb74f8c5aff6966d20add6788fa8156d4b9e232bd26e71",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "321928e146e1f06c224291e64b4c049acd9cdfe4d683ed4a03b7bbfaf8dbf62b",
+  "outcome": "retain",
+  "previousVerification": "[арка 6, checks 0001–0003](https://github.com/VanDalkvist/arc-loop/blob/e31c28911021ab8a4599492c7caa285663a9e41c/.arc-loop/arcs/arc-000006/loops/loop-000001/turns/turn-000001/runs/run-000002/observations.json) и [арка 8, checks 0001–0002](https://github.com/VanDalkvist/arc-loop/blob/e31c28911021ab8a4599492c7caa285663a9e41c/.arc-loop/arcs/arc-000008/loops/loop-000001/turns/turn-000001/runs/run-000003/observations.json): установленный ledger вернул ожидание, первичный источник и NOT_RUN с причиной; холодный исполнитель сам восстановил замысел через публичный API, независимый оператор сверил источник и неполное решение.",
+  "reason": "Retain Arc6/8 existing native recovery evidence. Independent Arc37/45 and resumed C read through public interface recovered exact original fact, threshold, absent/unseen and references; complements rather than replaces exact historical source.",
+  "reviewId": "review-661151",
+  "schemaVersion": 1,
+  "seenResults": [
+    "b8371004e80b5c7b2bdb74f8c5aff6966d20add6788fa8156d4b9e232bd26e71"
+  ],
+  "sequence": 51,
+  "visionBase": {
+    "sha256": "ec6bb359e9d00cc6bcbd65e7e65a8482fa005d2d4f44cfa44f030988a8c92722",
+    "version": "vision-000031"
+  },
+  "visionCriterionId": "ISC-12"
+}
