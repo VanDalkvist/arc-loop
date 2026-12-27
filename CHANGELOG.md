@@ -6,6 +6,10 @@
 
 Пока без изменений продукта.
 
+## [0.39.1](https://github.com/VanDalkvist/arc-loop/tree/v0.39.1)
+
+- Уточнения read-only `history` после слепого RAT: `history case` теперь показывает порядок публикации назначений и наблюдений (без вывода о handoff); при найденных integrity issues `history runs` явно предупреждает, что `counts` сырые и включают несогласованные Run, а `verified` — только структурно целые; сообщение о расхождении assignment указывает, что изменён именно assignment.json; availability помечена как свойство снимка, recipientResult — как записанная локальная оценка. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.39.0...v0.39.1).
+
 ## [0.39.0](https://github.com/VanDalkvist/arc-loop/tree/v0.39.0)
 
 - Read-only группа `history`: `history vision` (дельта двух ISA с цепочкой review→assessment→Run→observation), `history runs` (выборка Run/проверок, пять исходов, отрицательные/неполные Run, планы, оценки, источники и явная целостность), `history compare` (Git-порядок публикации отдельно от неизвестного native handoff; различия контракта, среды и выборки без причинности/времени/качества) и `history case` (оценки, связанные ISC с недостающей пробой, отдельные слои доступности/договора/применения/результата/переноса). `--revision <commit>` читает неизменяемый Git-снимок без checkout; записи не меняются, измерения не вызываются. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.38.0...v0.39.0).

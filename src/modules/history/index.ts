@@ -238,9 +238,11 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
         factIssues.push({ code: "RESULT_DIGEST_MISMATCH", path: resultPath, run: address,
           message: "The stored result no longer matches the digest cited by the review." });
       if (assignment && observations && digest(assignment) !== observations.assignmentSha256)
-        factIssues.push({ code: "ASSIGNMENT_DIGEST_MISMATCH", path: observationsPath, run: address });
+        factIssues.push({ code: "ASSIGNMENT_DIGEST_MISMATCH", path: observationsPath, run: address,
+          message: "assignment.json digest differs from observations.assignmentSha256; the assignment record may have changed." });
       if (assignment && result && digest(assignment) !== result.assignmentSha256)
-        factIssues.push({ code: "ASSIGNMENT_DIGEST_MISMATCH", path: resultPath, run: address });
+        factIssues.push({ code: "ASSIGNMENT_DIGEST_MISMATCH", path: resultPath, run: address,
+          message: "assignment.json digest differs from result.assignmentSha256; the assignment record may have changed." });
       if (observations && result && digest(observations) !== result.observationsSha256)
         factIssues.push({ code: "OBSERVATIONS_DIGEST_MISMATCH", path: resultPath, run: address });
       const actual = observations?.checks.find(check => check.id === fact.checkId);
@@ -390,7 +392,7 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
       if (observations) {
         if (assignment && observations.assignmentSha256 !== digest(assignment))
           runIssues.push({ code: "ASSIGNMENT_DIGEST_MISMATCH", path: observationsPath, run: address,
-            message: "observations.assignmentSha256 does not match the assignment record." });
+            message: "assignment.json digest differs from observations.assignmentSha256; the assignment record may have changed." });
         if (observations.arcId !== key.arcId || observations.loopId !== key.loopId ||
             observations.turnId !== key.turnId || observations.runId !== key.runId)
           runIssues.push({ code: "OBSERVATIONS_KEY_MISMATCH", path: observationsPath, run: address });
@@ -420,7 +422,8 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
           runIssues.push({ code: "MISSING_OBSERVATIONS", path: resultPath, run: address,
             message: "A result exists without its observations record." });
         if (assignment && result.assignmentSha256 !== digest(assignment))
-          runIssues.push({ code: "ASSIGNMENT_DIGEST_MISMATCH", path: resultPath, run: address });
+          runIssues.push({ code: "ASSIGNMENT_DIGEST_MISMATCH", path: resultPath, run: address,
+            message: "assignment.json digest differs from result.assignmentSha256; the assignment record may have changed." });
         if (observations && result.observationsSha256 !== digest(observations))
           runIssues.push({ code: "OBSERVATIONS_DIGEST_MISMATCH", path: resultPath, run: address });
         if (result.arcId !== key.arcId || result.loopId !== key.loopId ||
@@ -591,6 +594,9 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
       },
       counts,
       verified,
+      countsScope: "raw_readable_records_including_inconsistent_runs",
+      verifiedScope: "runs_without_integrity_issues",
+      ...(bySeverity.length ? { warning: "Integrity issues found; counts are raw and include inconsistent Runs. Use verified for structurally valid Runs." } : {}),
       negativeRuns,
       incompleteRuns: rows.filter(row => row.status === "INCOMPLETE").map(row => row.address),
       identity: {
@@ -632,19 +638,19 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
       })),
     };
   }
-  function publicationOrdering(sample: ReturnType<typeof runSample>) {
-    const paths = sample.runs.flatMap(row => [
-      ...(row.source.assignment ? [row.source.assignment] : []),
-      ...(row.source.observations ? [row.source.observations] : []),
+  function publicationRows(input: readonly { address: string; assignment: string | null; observations: string | null }[]) {
+    const paths = input.flatMap(row => [
+      ...(row.assignment ? [row.assignment] : []),
+      ...(row.observations ? [row.observations] : []),
     ]);
-    if (!sample.runs.length)
+    if (!input.length)
       return { status: "unavailable" as const, reason: "No runs in the selected sample." };
     const publication = source.publication(paths);
     if (publication.status === "unavailable")
       return { status: "unavailable" as const, reason: publication.reason };
-    const rows = sample.runs.map(row => {
-      const relation: PublicationRelation = row.source.assignment && row.source.observations
-        ? publication.relation(row.source.assignment, row.source.observations)
+    const rows = input.map(row => {
+      const relation: PublicationRelation = row.assignment && row.observations
+        ? publication.relation(row.assignment, row.observations)
         : { relation: "unknown", assignmentCommit: null, observationCommit: null, reason: "missing_run_file" };
       return {
         address: row.address, relation: relation.relation,
@@ -660,6 +666,11 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
       counts: tally, rows,
       meaning: "Publication order of the assignment and observation files in Git history (strict ancestor versus same commit). This is not the time of actual delivery to a person/agent and does not establish that the recipient received the full address.",
     };
+  }
+  function publicationOrdering(sample: ReturnType<typeof runSample>) {
+    return publicationRows(sample.runs.map(row => ({
+      address: row.address, assignment: row.source.assignment, observations: row.source.observations,
+    })));
   }
   function plansForSample(sample: ReturnType<typeof runSample>) {
     const criteria = new Set<string>(), contracts = new Map<string, string>();
@@ -857,18 +868,19 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
     }
     return {
       status: packageInfo ? "recorded" as const : "unknown" as const,
+      scope: "snapshot_distribution" as const,
       snapshot: packageInfo ? { name: packageInfo.name, version: packageInfo.version,
         defaultTools: defaults, bundleDependencies: packageInfo.bundleDependencies } : null,
       projectConnections: { state: configState, entries: connections,
         note: configState === "absent_defaults_apply" ? "arc-loop.tools.json is absent in this snapshot; shipped defaults listed in package.json apply without a project write." : null },
       tools,
-      meaning: "Availability only: declaration in this snapshot (package, manifest, default or project selection). It does not establish invocation, application, recipient result or transfer, and the number of tools is not a capability score.",
+      meaning: "Availability in the selected snapshot's distribution and project configuration only, not a historical claim about a specific arc change. It does not establish invocation, application, recipient result or transfer, and the number of tools is not a capability score.",
     };
   }
 
-  function capabilityLayers(arcId: string, issues: Issue[]) {
+  function capabilityLayers(arcId: string, issues: Issue[], providedLedger?: ReturnType<typeof outcomes.ledger>) {
     let ledger: ReturnType<typeof outcomes.ledger>;
-    try { ledger = outcomes.ledger(arcId); }
+    try { ledger = providedLedger ?? outcomes.ledger(arcId); }
     catch (error) {
       issues.push(issueOf(error));
       return { error: { code: errorCode(error), message: errorMessage(error) },
@@ -944,6 +956,8 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
       },
       recipientResult: {
         status: ledger.position.verdict === "unknown" ? "unknown" as const : "recorded" as const,
+        kind: "recorded_local_assessment" as const,
+        independentlyVerified: false,
         verdict: ledger.position.verdict,
         ...(ledger.position.decisionId ? { decisionId: ledger.position.decisionId } : {}),
         summary: ledger.position.summary,
@@ -1028,7 +1042,10 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
       issues.push(issueOf(error));
       linkedCriteria = { status: "error", code: errorCode(error), message: errorMessage(error) };
     }
-    const layers = capabilityLayers(arcId, issues);
+    let ledgerValue: ReturnType<typeof outcomes.ledger> | undefined;
+    try { ledgerValue = outcomes.ledger(arcId); }
+    catch { /* capabilityLayers reports the same read failure once */ }
+    const layers = capabilityLayers(arcId, issues, ledgerValue);
     return {
       source: sourceInfo(),
       arc: {
@@ -1041,6 +1058,15 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
       assessments,
       latestAssessment: assessments.at(-1) ?? null,
       linkedCriteria,
+      ordering: ledgerValue ? publicationRows(ledgerValue.loops.flatMap(loop => loop.turns.flatMap(turn =>
+        turn.runs.map(run => {
+          const key = { arcId, loopId: loop.loopId, turnId: turn.turnId, runId: run.runId };
+          return {
+            address: run.address,
+            assignment: sourcePath(runDir(key), "assignment"),
+            observations: "observations" in run && run.observations !== null ? sourcePath(runDir(key), "observations") : null,
+          };
+        })))) : { status: "unavailable" as const, reason: "Run ledger could not be read." },
       capabilityLayers: layers,
       integrity: { status: issues.length ? "issues" as const : "ok" as const, issues },
       boundaries: [

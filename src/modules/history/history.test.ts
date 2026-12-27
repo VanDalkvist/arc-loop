@@ -318,6 +318,9 @@ test("fixture: snapshot reading, dedupe, ordering and explicit integrity failure
   unlinkSync(observationsFile);
   const missing = createHistory(f.root).runs();
   assert.equal(missing.integrity.status, "issues");
+  assert.match(String(missing.warning), /counts are raw and include inconsistent Runs/u);
+  assert.equal(missing.countsScope, "raw_readable_records_including_inconsistent_runs");
+  assert.equal(missing.verifiedScope, "runs_without_integrity_issues");
   assert.ok(missing.integrity.issues.some(issue => issue.code === "MISSING_OBSERVATIONS" && issue.run === `arc-000001/loop-000001/turn-000001/run-000001`));
   assert.equal(missing.runs.find(row => row.address.endsWith("/run-000001"))!.state, "INCONSISTENT");
   writeFileSync(observationsFile, savedObs);
@@ -379,6 +382,7 @@ test("fixture: a case without an ISA binding keeps layers and unknowns explicit"
   assert.equal(value.capabilityLayers.availability.status, "unknown");
   assert.equal(value.capabilityLayers.observedApplication!.status, "unknown");
   assert.equal(value.capabilityLayers.transfer!.status, "unknown");
+  assert.equal((value.ordering as { status: string }).status, "available");
   assert.equal(value.capabilityLayers.recipientResult!.verdict, "reached");
 });
 
