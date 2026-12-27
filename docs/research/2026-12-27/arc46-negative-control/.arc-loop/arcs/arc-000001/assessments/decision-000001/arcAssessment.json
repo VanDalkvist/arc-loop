@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000001",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "61950b36075694e40c254484cd3be224256c84d23209fb7ab09cf6d89123c19c",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "61950b36075694e40c254484cd3be224256c84d23209fb7ab09cf6d89123c19c",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "A was read; B body empty; the pair is not delivered.",
+  "verdict": "not_reached"
+}

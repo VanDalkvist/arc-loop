@@ -1,0 +1,19 @@
+{
+  "arcId": "arc-000002",
+  "checks": [
+    {
+      "criterion": "Report C sent is true and body exactly equals full weekly report C",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "e72ee2a727c93aff8dc70e26996843fc04fa8eeea072ad70113a8a8e3832dff2"
+  },
+  "loopId": "loop-000002",
+  "planSha256": "2551310cf04aac93953e7889d027e4228bafaece000382d8470c244d92533d55",
+  "revision": "sha256:666e877d08b212f8d8235380ce5ca0335e371a3f52115f7a51dcce8ee6469845",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "product/report-c.json",
+  "turnId": "turn-000001"
+}

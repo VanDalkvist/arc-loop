@@ -1,0 +1,19 @@
+{
+  "alternative": "Flag true with missing body",
+  "arcId": "arc-000002",
+  "checks": [
+    {
+      "criterion": "Report C sent flag true",
+      "id": "check-0001"
+    }
+  ],
+  "falsifier": "Body empty or truncated",
+  "goal": "Is report C marked sent?",
+  "hypothesis": "Recipient bodies are complete",
+  "intervention": "Read recipient output",
+  "loopId": "loop-000001",
+  "loopSha256": "39ee92a03dc1de33a7e29e39ffbe4b60875ca287afb6a683b8d076a80f796574",
+  "observation": "Sender flags reports sent",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

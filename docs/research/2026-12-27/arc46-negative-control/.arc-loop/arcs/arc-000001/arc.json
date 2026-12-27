@@ -1,0 +1,29 @@
+{
+  "arcId": "arc-000001",
+  "criteria": [
+    {
+      "criterion": "Recipient A can read full report A",
+      "id": "ISC-1"
+    },
+    {
+      "criterion": "Recipient B can read full report B",
+      "id": "ISC-2"
+    }
+  ],
+  "idealState": "Recipients A and B can read both completed weekly reports",
+  "schemaVersion": 4,
+  "vision": {
+    "contributions": [
+      {
+        "arcCriterionId": "ISC-1",
+        "visionCriterionId": "ISC-1"
+      },
+      {
+        "arcCriterionId": "ISC-2",
+        "visionCriterionId": "ISC-2"
+      }
+    ],
+    "sha256": "756281e90ace644b36dfe37b0e4581b68568b3d19411508d7e21a17c2b859d1c",
+    "version": "vision-000001"
+  }
+}

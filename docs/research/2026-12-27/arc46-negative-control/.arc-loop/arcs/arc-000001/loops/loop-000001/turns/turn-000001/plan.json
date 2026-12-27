@@ -1,0 +1,23 @@
+{
+  "alternative": "Flag true with missing body",
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Recipient A can read full report A",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Recipient B can read full report B",
+      "id": "check-0002"
+    }
+  ],
+  "falsifier": "Body empty or truncated",
+  "goal": "Can recipients read reports A and B?",
+  "hypothesis": "Recipient bodies are complete",
+  "intervention": "Read recipient output",
+  "loopId": "loop-000001",
+  "loopSha256": "64d31cecf370e51ffcafab9fa8baa8ced228ab0e362eb76a46aeeb084ad20a44",
+  "observation": "Sender flags reports sent",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

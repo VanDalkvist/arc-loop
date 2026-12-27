@@ -1,0 +1,18 @@
+{
+  "arcId": "arc-000002",
+  "decisionId": "decision-000002",
+  "evidence": [
+    {
+      "arcId": "arc-000002",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "resultSha256": "54688ca66107345dd74ba0d818994c1ee6b6524fea46749bf8d15fe29d518d31",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Independent accepting agent inspected the unchanged exact recipient C output: sent=true and full body matches the stated expected report. This supports both the original local sent criterion and linked project full-report condition, unlike the historical flag-only PASS. Local fixture scope only; no external delivery or product repair.",
+  "verdict": "reached"
+}

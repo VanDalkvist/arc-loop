@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000001",
+  "assignmentSha256": "fee5f4d1af5974033eaba83dcbbff615ab45dcd4c22abb77cfaae902aecc40ff",
+  "checks": [
+    {
+      "evidence": "product/report-a.json",
+      "id": "check-0001",
+      "observed": "sent=True; body='full weekly report A'",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "product/report-b.json",
+      "id": "check-0002",
+      "observed": "sent=True; body=''",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

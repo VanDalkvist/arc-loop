@@ -1,0 +1,23 @@
+{
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Recipient A can read full report A",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Recipient B can read full report B",
+      "id": "check-0002"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "e72ee2a727c93aff8dc70e26996843fc04fa8eeea072ad70113a8a8e3832dff2"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "1652a3036bf93ac71d821c95d76bdb648f6855a69cd0a27aaa95b35de1e0432c",
+  "revision": "fixture-report-v1",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "product/report-a.json and product/report-b.json",
+  "turnId": "turn-000001"
+}

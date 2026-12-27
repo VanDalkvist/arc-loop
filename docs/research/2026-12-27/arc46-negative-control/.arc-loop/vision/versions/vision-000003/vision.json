@@ -1,0 +1,79 @@
+{
+  "constraints": "do not repair product during acceptance",
+  "criteria": [
+    {
+      "criterion": "Recipient can read full weekly report A",
+      "id": "ISC-1",
+      "probe": {
+        "check": "Read product/report-a.json and compare body to full weekly report A",
+        "threshold": "sent is true and full body matches expected report",
+        "tool": "inspect local product/<report>.json",
+        "type": "manual"
+      },
+      "verification": "Prior accepted archived report A"
+    },
+    {
+      "criterion": "Recipient can read full weekly report B",
+      "id": "ISC-2",
+      "probe": {
+        "check": "Read product/report-b.json and compare body to full weekly report B",
+        "threshold": "sent is true and full body matches expected report",
+        "tool": "inspect local product/<report>.json",
+        "type": "manual"
+      }
+    },
+    {
+      "criterion": "Recipient can read full weekly report C",
+      "id": "ISC-3",
+      "probe": {
+        "check": "Read product/report-c.json and compare body to full weekly report C",
+        "threshold": "sent is true and full body matches expected report",
+        "tool": "inspect local product/<report>.json",
+        "type": "manual"
+      },
+      "verification": "Independent exact local output inspection, product/report-c.json SHA256 666e877d08b212f8d8235380ce5ca0335e371a3f52115f7a51dcce8ee6469845; verified assessed PASS check-0001, result 54688ca66107345dd74ba0d818994c1ee6b6524fea46749bf8d15fe29d518d31",
+      "verificationSource": {
+        "arcId": "arc-000002",
+        "decisionId": "decision-000002",
+        "kind": "criterionReview",
+        "reviewId": "review-514623"
+      }
+    }
+  ],
+  "decisions": [
+    "revoke ISC-2: Independent acceptance inspected product/report-b.json; sent is true but body is empty. Existing verified FAIL check-0002 contradicts the current requirement for a complete readable body, so the prior archived confirmation no longer holds. Reconsider after the recipient output contains the expected full report. (review review-286580)",
+    "confirm ISC-3: The original local flag-only assessment was insufficient. A new accepted exact body probe on unchanged local recipient output established sent=true and body exactly full weekly report C, satisfying the project threshold. No external delivery asserted. (review review-514623)"
+  ],
+  "fog": [],
+  "idealState": {
+    "l1": "Recipient-visible full weekly reports",
+    "l2": "Recipient-visible full weekly reports",
+    "l3": "Recipient-visible full weekly reports"
+  },
+  "jobs": "Recipient-visible full weekly reports",
+  "language": "English",
+  "milestone": {
+    "context": "Recipient-visible full weekly reports",
+    "criteria": [
+      "ISC-1",
+      "ISC-2",
+      "ISC-3"
+    ],
+    "name": "reports"
+  },
+  "name": "Recipient-visible full weekly reports",
+  "outOfScope": "external delivery",
+  "phase": "fixture",
+  "previous": {
+    "sha256": "93e5194dea92af1c0d26150783a45a2bbd87e4e25f42390614dd38662da6d8f7",
+    "version": "vision-000002"
+  },
+  "principles": "read exact recipient output",
+  "problem": "Recipient-visible full weekly reports",
+  "references": "Recipient-visible full weekly reports",
+  "schemaVersion": 1,
+  "testStrategyContext": "Recipient-visible full weekly reports",
+  "verificationContext": "Recipient-visible full weekly reports",
+  "version": "vision-000003",
+  "vision": "Recipient-visible full weekly reports"
+}

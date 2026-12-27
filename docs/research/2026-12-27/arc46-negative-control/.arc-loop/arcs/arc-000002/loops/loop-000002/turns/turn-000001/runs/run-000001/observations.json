@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000002",
+  "assignmentSha256": "8f8142cc0cf66060ac93ac0394a1b26f049014a4679648a7255e7b411ef70122",
+  "checks": [
+    {
+      "evidence": "product/report-c.json sha256:666e877d08b212f8d8235380ce5ca0335e371a3f52115f7a51dcce8ee6469845",
+      "id": "check-0001",
+      "observed": "Independent exact local output inspection: sent=true; body=full weekly report C; jq -e exact equality returned true; SHA256 before and after identical",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

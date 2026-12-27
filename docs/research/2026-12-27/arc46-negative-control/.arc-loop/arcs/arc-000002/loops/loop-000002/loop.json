@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000002",
+  "arcSha256": "94c3c9789a137d161109469fd7b6ad757650b4c8bfe37168a18a413102eb73f9",
+  "loopId": "loop-000002",
+  "question": "Can recipient C read the full expected weekly report rather than merely a sent indicator?",
+  "schemaVersion": 2
+}

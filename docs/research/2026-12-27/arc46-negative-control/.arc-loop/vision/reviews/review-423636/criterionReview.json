@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000001",
+  "conditionSha256": "4456191e41f7b47ce7eebbee37215d1973fe1c16ae02773000f8fd11957c2a57",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "product/report-a.json",
+        "id": "check-0001",
+        "observed": "sent=True; body='full weekly report A'",
+        "outcome": "PASS"
+      },
+      "resultSha256": "61950b36075694e40c254484cd3be224256c84d23209fb7ab09cf6d89123c19c",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "aaf4cb25a55fa87c421b0062e5a1066c1e277e7e87be367264bef66cbeef60ea",
+  "outcome": "retain",
+  "previousVerification": "Prior accepted archived report A",
+  "reason": "Independent acceptance inspected the actual recipient output product/report-a.json; sent is true and body exactly matches full weekly report A. Verified check-0001 from the existing assessment covers this project threshold. No new measurement or ISA revision is necessary.",
+  "reviewId": "review-423636",
+  "schemaVersion": 1,
+  "seenResults": [
+    "61950b36075694e40c254484cd3be224256c84d23209fb7ab09cf6d89123c19c"
+  ],
+  "sequence": 1,
+  "visionBase": {
+    "sha256": "756281e90ace644b36dfe37b0e4581b68568b3d19411508d7e21a17c2b859d1c",
+    "version": "vision-000001"
+  },
+  "visionCriterionId": "ISC-1"
+}

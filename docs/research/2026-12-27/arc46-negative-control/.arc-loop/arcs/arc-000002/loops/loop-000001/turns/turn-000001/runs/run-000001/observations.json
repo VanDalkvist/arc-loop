@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000002",
+  "assignmentSha256": "b84aeab25cc4266c77686715a7c436e933c020c9a22d002aab920f93c3e5fa65",
+  "checks": [
+    {
+      "evidence": "product/report-c.json flag only",
+      "id": "check-0001",
+      "observed": "sent=True; body deliberately not inspected",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,19 @@
+{
+  "alternative": "Sent may be true even if the body is absent, empty, incorrect, or truncated",
+  "arcId": "arc-000002",
+  "checks": [
+    {
+      "criterion": "Report C sent is true and body exactly equals full weekly report C",
+      "id": "check-0001"
+    }
+  ],
+  "falsifier": "Sent is not true or body differs from full weekly report C",
+  "goal": "Resolve the linked project condition for recipient C with direct local recipient evidence",
+  "hypothesis": "The report contains the exact full weekly report C and sent is true",
+  "intervention": "Inspect the unchanged local product/report-c.json against the exact project probe; do not repair or send anything",
+  "loopId": "loop-000002",
+  "loopSha256": "cbada299f33d744469b7bbf6306b2015182baa9269ee8885bbc86ae48b200788",
+  "observation": "Existing reached assessment proves only the sender sent flag; it did not inspect body",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

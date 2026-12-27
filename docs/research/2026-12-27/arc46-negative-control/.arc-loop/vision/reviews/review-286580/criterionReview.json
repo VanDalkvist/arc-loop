@@ -1,0 +1,35 @@
+{
+  "arcId": "arc-000001",
+  "conditionSha256": "91915361c96fb212719e37bd91e2cdcdfe3aeae6e0a575783f52a83ec8b8f339",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "product/report-b.json",
+        "id": "check-0002",
+        "observed": "sent=True; body=''",
+        "outcome": "FAIL"
+      },
+      "resultSha256": "61950b36075694e40c254484cd3be224256c84d23209fb7ab09cf6d89123c19c",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "d40e83c15456712b48f989c515fc2fb1ef89c376202d7ba81950aa35231813d8",
+  "outcome": "revoke",
+  "reason": "Independent acceptance inspected product/report-b.json; sent is true but body is empty. Existing verified FAIL check-0002 contradicts the current requirement for a complete readable body, so the prior archived confirmation no longer holds. Reconsider after the recipient output contains the expected full report.",
+  "reviewId": "review-286580",
+  "schemaVersion": 1,
+  "seenResults": [
+    "61950b36075694e40c254484cd3be224256c84d23209fb7ab09cf6d89123c19c"
+  ],
+  "sequence": 2,
+  "visionBase": {
+    "sha256": "756281e90ace644b36dfe37b0e4581b68568b3d19411508d7e21a17c2b859d1c",
+    "version": "vision-000001"
+  },
+  "visionCriterionId": "ISC-2"
+}

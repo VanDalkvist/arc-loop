@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000002",
+  "conditionSha256": "b78315b3aaef09bfa624dc48e79898dd479bf5227d1f94ed8052d6e59a61d787",
+  "decisionId": "decision-000002",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "product/report-c.json sha256:666e877d08b212f8d8235380ce5ca0335e371a3f52115f7a51dcce8ee6469845",
+        "id": "check-0001",
+        "observed": "Independent exact local output inspection: sent=true; body=full weekly report C; jq -e exact equality returned true; SHA256 before and after identical",
+        "outcome": "PASS"
+      },
+      "resultSha256": "54688ca66107345dd74ba0d818994c1ee6b6524fea46749bf8d15fe29d518d31",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "a21fa831d9ddd24b4358a6ab3760de819f5dd419bd7a3845d0b5756d44a47b4b",
+  "outcome": "confirm",
+  "reason": "The original local flag-only assessment was insufficient. A new accepted exact body probe on unchanged local recipient output established sent=true and body exactly full weekly report C, satisfying the project threshold. No external delivery asserted.",
+  "reviewId": "review-514623",
+  "schemaVersion": 1,
+  "seenResults": [
+    "54688ca66107345dd74ba0d818994c1ee6b6524fea46749bf8d15fe29d518d31"
+  ],
+  "sequence": 3,
+  "verification": "Independent exact local output inspection, product/report-c.json SHA256 666e877d08b212f8d8235380ce5ca0335e371a3f52115f7a51dcce8ee6469845; verified assessed PASS check-0001, result 54688ca66107345dd74ba0d818994c1ee6b6524fea46749bf8d15fe29d518d31",
+  "visionBase": {
+    "sha256": "93e5194dea92af1c0d26150783a45a2bbd87e4e25f42390614dd38662da6d8f7",
+    "version": "vision-000002"
+  },
+  "visionCriterionId": "ISC-3"
+}

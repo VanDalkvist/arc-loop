@@ -1,0 +1,19 @@
+{
+  "arcId": "arc-000002",
+  "checks": [
+    {
+      "criterion": "Report C sent flag true",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "e72ee2a727c93aff8dc70e26996843fc04fa8eeea072ad70113a8a8e3832dff2"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "1289d2d3366bb7020e959b2e62cf94131b36cf1d4ba0ced9577bd20707ac8956",
+  "revision": "fixture-report-v1",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "product/report-c.json",
+  "turnId": "turn-000001"
+}
