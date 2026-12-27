@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000050",
+  "assignmentSha256": "9181f272221a60941936cf282ada51e5b573284ce30ad71c791b89e81a38bcbb",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-28/arc50-probe/release-0.37.3.md; final-suite output; src/modules/project-tools/onboarding.test.ts (exact source tag)",
+      "id": "check-0001",
+      "observed": "Exact source fd444d52 preserves all six scoped changed files (three frozen candidate code/test/skill files byte-identical), native ready/check --50 PASS, but full exact suite 112/115. Three inherited onboarding.test.ts checks still parse the removed README headings and require fixed version installation; doc migration occurred separately after the earlier 115/115 on 0.37.2 combo. Not an Arc50 code failure, still a red release. Repair only owning onboarding tests against actual latest stable docs and first-run commands; do not move tag.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc50-probe/release-0.37.3.md; independent final review report",
+      "id": "check-0002",
+      "observed": "Exact source fd444d52 build+pack+clean installation succeeded; archive SHA256 783d922743cc06920b02d27471a13c1a68900ef5d0f3a0accbc9bd4c841d6ef0, installed 0.37.3, bundled skill matches candidate/final source. Independent final CLI/MCP 5/5 byte-identical JSON on actual ISA33 fixture, 70 history files unchanged; same active exact probe and recorded source, archive, missing and no-match. No new required input/command/record added.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc50-probe/release-0.37.3.md; tag Git ref and full-suite red output",
+      "id": "check-0003",
+      "observed": "Non-author independent reviewer verified frozen patch and final diff base b4541e61→fd444d52 only three candidate files plus package versions/changelog, no unrelated Arc47 changes; exact Git tag v0.37.3 resolves fd444d52. Reviewer found no product code blocker and explicitly waited for full suite; subsequently 3 docs-related failures observed and retained. Source, installed package, tag verified, release suite not green, local arc not reached.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

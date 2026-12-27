@@ -1,0 +1,10 @@
+# Exact integrated Arc Loop 0.37.3: negative release-suite return
+
+Source fd444d529891c5c1a1e109f2b1b0291cfffeb41c, main integration from b4541e61. Git tag v0.37.3 verified exact. Assignment arc-000050/loop-000002/turn-000001/run-000001 published before test. Arc47 0.37.2 separately open on missing skill-acquisition behavioral fact; its independent explicit-code result accepted and unchanged. No claim that 47 reached.
+
+- Full scoped 6-file readback exact: three previously reviewed candidate source/test/skill files byte-identical to frozen patch, package version/lock and Unreleased changelog only other changes. Source diff clean; native ready/check --50 PASS.
+- Built source and packed local archive SHA256 783d922743cc06920b02d27471a13c1a68900ef5d0f3a0accbc9bd4c841d6ef0, 150958 B, 124 packed files, clean local install 0.37.3. Binary version and skill byte exact.
+- Independent reviewer verified source, patch, installed archive SHA and skill, repeated CLI/MCP 5/5 exact JSON parity on original ISA33 consumer: planning hint/no enumeration, ISC42 active exact probe and review source, ISC11 archived, ISC999 and nonsense query no_match. All 70 history files unchanged; no product code blocker. GitHub and ls-remote observed tag v0.37.3→fd444d52.
+- **Full suite 112/115, FAIL**. All three red are `src/modules/project-tools/onboarding.test.ts`: README local/global onboarding expects pinned source tag and archive; stale example tests assume old version pin; first search/detail tests split removed headings. Separate prior doc migration removed those headings and pinned examples. Before that migration, same candidate + Arc47 0.37.2 combo passed 115/115. The final result stays red; no reached or ISC59 confirmation. [Actual test output](release-0.37.3-suite.txt) retained (scratch checkout prefix normalized).
+
+Action: preserve tag immutable; doc owner aligns old tests with actual latest-stable installation and current example. Follow-up patch release and exact full suite/installed review required. The review report was independently completed before final suite returned; its observed evidence stays valid for its scope, not a green release claim.
