@@ -1,0 +1,65 @@
+{
+  "arcId": "arc-000047",
+  "conditionSha256": "6f7ed1fd9d754f4ea419ee19ae724e50d0e5cd6ddc22dd483d41a2b5ea97ff00",
+  "continuation": "Когда независимый проверяющий вернёт наблюдения в run-000002, переоценить арку 47 (при достаточных PASS — reached) и вновь сверить текущую редакцию ISC-53 по первичным фактам.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/arc47-reuse-and-custom.md; docs/research/2026-12-27/arc47-verification/reuse-boundary.txt; src/skills/arc-loop/SKILL.md",
+        "id": "check-0001",
+        "observed": "Установленный 0.37.0 skill содержит общий раздел выбора готового средства и закрытия пробела знания; skills add --no-global кладёт его без новой команды, каталога или обязательной стадии; Effect-рецепты не навязаны чужому проекту. Авторская проверка текста и установки; независимый исполнитель не проверялся.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "236b16e2d02e3797ed148fb694e707b65b3616189bdd119d08bdca0867e24f3a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/arc47-compare/compare-94febe4-f51ae03.json; src/modules/failure/failure.test.ts; src/modules/arc-actions/boundary.test.ts",
+        "id": "check-0002",
+        "observed": "В ядре на реальном изменении установленный effect@4.2.1 Data.TaggedError (DomainFailure) и failureCode по полю code заменили разбор текста; при правке сообщения код стабилен, cause сохранён; ложнопохожие Effect.retry и перенос dispatch за импорт отклонены; SDK/сторонние не обязаны использовать Effect.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "236b16e2d02e3797ed148fb694e707b65b3616189bdd119d08bdca0867e24f3a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/arc47-compare/compare-94febe4-f51ae03.json; docs/research/2026-12-27/arc47-reuse-and-custom.md; docs/research/2026-12-27/arc47-skill-trial/trial-files/timestamps.log",
+        "id": "check-0005",
+        "observed": "На одинаковых пробах восстановлены старый 0.36.4 (94febe4) и новый 0.37.0 (f51ae03): invalid contract input старый dispatch=true/OUTCOME_UNKNOWN, новый dispatch=false/NOT_STARTED; правка текста меняла код старого и стабильна в новом; handler после dispatch остаётся OUTCOME_UNKNOWN с одним вызовом. Повторная реализация разбора текста в адаптерах отпала; стоимость поиска/установки/проверки записана, ускорение по несопоставимому времени не заявляется.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "236b16e2d02e3797ed148fb694e707b65b3616189bdd119d08bdca0867e24f3a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "b66be5f8ea15f5bd72313f5b8cc5152e4bba08c2603e4c1d5a5f1e2055576bea",
+  "missing": "Свежий не-авторский разбор кандидата 0.37.0 (f51ae03, архив 331a0c7a…) и его первичных оснований по назначению arc-000047/loop-000001/turn-000001/run-000002; check-0006 остаётся INCONCLUSIVE.",
+  "outcome": "open",
+  "reason": "Оценка арки 47 дана как open (decision-000001): локальные наблюдения run-000001 охватывают готовый механизм, Effect и сравнение путей, но изменение границы принятия свидетельств и исправление ложного OUTCOME_UNKNOWN требуют свежего не-авторского разбора; подтверждать условие до него нельзя.",
+  "reviewId": "review-589908",
+  "schemaVersion": 1,
+  "seenResults": [
+    "236b16e2d02e3797ed148fb694e707b65b3616189bdd119d08bdca0867e24f3a"
+  ],
+  "sequence": 56,
+  "visionBase": {
+    "sha256": "a852dc8c36283a92bd666684c3a5eb6c24d2e0523a2ae28bf14a02ae1fe93865",
+    "version": "vision-000033"
+  },
+  "visionCriterionId": "ISC-53"
+}

@@ -1,0 +1,46 @@
+{
+  "arcId": "arc-000047",
+  "assignmentSha256": "b759b138c02a5cc08e4e72dc6ee0f3bde92303eb5cbf14a13ad2d6a7d5a462ed",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-27/arc47-reuse-and-custom.md; docs/research/2026-12-27/arc47-verification/reuse-boundary.txt; src/skills/arc-loop/SKILL.md",
+      "id": "check-0001",
+      "observed": "Установленный 0.37.0 skill содержит общий раздел выбора готового средства и закрытия пробела знания; skills add --no-global кладёт его без новой команды, каталога или обязательной стадии; Effect-рецепты не навязаны чужому проекту. Авторская проверка текста и установки; независимый исполнитель не проверялся.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/arc47-compare/compare-94febe4-f51ae03.json; src/modules/failure/failure.test.ts; src/modules/arc-actions/boundary.test.ts",
+      "id": "check-0002",
+      "observed": "В ядре на реальном изменении установленный effect@4.2.1 Data.TaggedError (DomainFailure) и failureCode по полю code заменили разбор текста; при правке сообщения код стабилен, cause сохранён; ложнопохожие Effect.retry и перенос dispatch за импорт отклонены; SDK/сторонние не обязаны использовать Effect.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/arc47-skill-trial/README.md; docs/research/2026-12-27/arc47-skill-trial/trial-files/skill-verification.json; docs/research/2026-12-27/arc47-skill-trial/trial-files/decision-skill-application.md; trial-files/arc-assessment.json",
+      "id": "check-0003",
+      "observed": "В разрешённом одноразовом проекте с реальным недостатком знания найден и сверен навык effect-ts (PaulRBerg/agent-skills @ cc2a6b0b, MIT, SHA установленного файла совпал с исходником коммита), установлен project-scope штатным npx skills add и применён в той же арке потребителя arc-000001: baseline FAIL, после применения 4/4 теста и CLI-ответы получателя, арка reached. Исполнитель — автор; независимость не доказана.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/arc47-skill-trial/controls/existing-capability/; docs/research/2026-12-27/arc47-skill-trial/controls/no-authority/outcome/limitation.md; docs/research/2026-12-27/arc47-skill-trial/controls/no-authority/outcome/env-after.json",
+      "id": "check-0004",
+      "observed": "Контроль уже имеющейся возможности: повторный установщик не запускался, SHA навыков/lock/package не изменились, дополнительная проверка прошла. Контроль без полномочий/недопущенного источника: .agents отсутствует до/после, дерево глобальных навыков не изменилось (unchanged=true), PDF не создан, ограничение названо; доступность не выдана за применение или перенос.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/arc47-compare/compare-94febe4-f51ae03.json; docs/research/2026-12-27/arc47-reuse-and-custom.md; docs/research/2026-12-27/arc47-skill-trial/trial-files/timestamps.log",
+      "id": "check-0005",
+      "observed": "На одинаковых пробах восстановлены старый 0.36.4 (94febe4) и новый 0.37.0 (f51ae03): invalid contract input старый dispatch=true/OUTCOME_UNKNOWN, новый dispatch=false/NOT_STARTED; правка текста меняла код старого и стабильна в новом; handler после dispatch остаётся OUTCOME_UNKNOWN с одним вызовом. Повторная реализация разбора текста в адаптерах отпала; стоимость поиска/установки/проверки записана, ускорение по несопоставимому времени не заявляется.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/arc47-verification/; docs/research/2026-12-27/arc47-reuse-and-custom.md",
+      "id": "check-0006",
+      "observed": "Локальные проверки пройдены: npm run check -- 47 status 0, npm test 114/114, build status 0, pack sha256 331a0c7af68033f0a0a8497da73af801ac1d9c79f88de236210f96fe9bf4a31b, reuse-boundary и effect-recovery status 0, harness-improvement на 0.37.0 status 0; SemVer и README согласованы. Независимая не-авторская проверка изменения границы принятия свидетельств/исправления дефекта ещё не получена; назначение run-000002 ожидает возврата.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

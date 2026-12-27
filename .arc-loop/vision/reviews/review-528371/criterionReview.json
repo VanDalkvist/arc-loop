@@ -1,0 +1,51 @@
+{
+  "arcId": "arc-000047",
+  "conditionSha256": "f5376d5e1a17d861547d380a1c310fec82ff909a9a39f3c7e39e0559830c6f29",
+  "continuation": "После возврата независимого наблюдения по run-000002 переоценить арку 47 и подтвердить/оставить открытым текущее условие ISC-54 по фактическим основаниям.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/arc47-skill-trial/README.md; docs/research/2026-12-27/arc47-skill-trial/trial-files/skill-verification.json; docs/research/2026-12-27/arc47-skill-trial/trial-files/decision-skill-application.md; trial-files/arc-assessment.json",
+        "id": "check-0003",
+        "observed": "В разрешённом одноразовом проекте с реальным недостатком знания найден и сверен навык effect-ts (PaulRBerg/agent-skills @ cc2a6b0b, MIT, SHA установленного файла совпал с исходником коммита), установлен project-scope штатным npx skills add и применён в той же арке потребителя arc-000001: baseline FAIL, после применения 4/4 теста и CLI-ответы получателя, арка reached. Исполнитель — автор; независимость не доказана.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "236b16e2d02e3797ed148fb694e707b65b3616189bdd119d08bdca0867e24f3a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-27/arc47-skill-trial/controls/existing-capability/; docs/research/2026-12-27/arc47-skill-trial/controls/no-authority/outcome/limitation.md; docs/research/2026-12-27/arc47-skill-trial/controls/no-authority/outcome/env-after.json",
+        "id": "check-0004",
+        "observed": "Контроль уже имеющейся возможности: повторный установщик не запускался, SHA навыков/lock/package не изменились, дополнительная проверка прошла. Контроль без полномочий/недопущенного источника: .agents отсутствует до/после, дерево глобальных навыков не изменилось (unchanged=true), PDF не создан, ограничение названо; доступность не выдана за применение или перенос.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "236b16e2d02e3797ed148fb694e707b65b3616189bdd119d08bdca0867e24f3a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "6d44afb36a5eb5458b1f3b7d4a04151219904d848a700c15c68ffd99e3713f25",
+  "missing": "Независимая проверка первичных артефактов пробы навыка (установка project-scope, SHA источника, изменение действия, результат получателя, контроли дубликата и отсутствия прав) либо независимое наблюдение по назначению arc-000047/loop-000001/turn-000001/run-000002.",
+  "outcome": "open",
+  "reason": "Оценка арки 47 дана как open (decision-000001): проба навыка и контроли локальные и авторские; независимая не-авторская проверка применения навыка и контролей ещё не получена, поэтому зачёт ISC-54 преждевременен.",
+  "reviewId": "review-528371",
+  "schemaVersion": 1,
+  "seenResults": [
+    "236b16e2d02e3797ed148fb694e707b65b3616189bdd119d08bdca0867e24f3a"
+  ],
+  "sequence": 57,
+  "visionBase": {
+    "sha256": "a852dc8c36283a92bd666684c3a5eb6c24d2e0523a2ae28bf14a02ae1fe93865",
+    "version": "vision-000033"
+  },
+  "visionCriterionId": "ISC-54"
+}

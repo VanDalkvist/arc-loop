@@ -1,0 +1,54 @@
+{
+  "arcId": "arc-000047",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000047",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "236b16e2d02e3797ed148fb694e707b65b3616189bdd119d08bdca0867e24f3a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000047",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "236b16e2d02e3797ed148fb694e707b65b3616189bdd119d08bdca0867e24f3a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000047",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "236b16e2d02e3797ed148fb694e707b65b3616189bdd119d08bdca0867e24f3a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000047",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "236b16e2d02e3797ed148fb694e707b65b3616189bdd119d08bdca0867e24f3a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000047",
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "236b16e2d02e3797ed148fb694e707b65b3616189bdd119d08bdca0867e24f3a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Локальные наблюдения по кандидату 0.37.0 (f51ae03, архив 331a0c7a…) записаны в run-000001: skill-помощь и установленная приёмка; Effect Data.TaggedError и стабильный код при правке сообщения; проба навыка в разрешённом одноразовом проекте (FAIL до, 4/4 PASS и reached после); контроли без дубликата и без полномочий; сопоставимый старый/новый путь с исчезнувшей повторной реализацией и записанной стоимостью без заявления ускорения. check-0006 остаётся INCONCLUSIVE: изменение границы принятия свидетельств и исправление ложного OUTCOME_UNKNOWN требуют свежего не-авторского разбора. Независимая проверка ожидается по точному назначению arc-000047/loop-000001/turn-000001/run-000002; до возврата итог арки open, связанные ISC-53/54 не подтверждаются.",
+  "verdict": "open"
+}
