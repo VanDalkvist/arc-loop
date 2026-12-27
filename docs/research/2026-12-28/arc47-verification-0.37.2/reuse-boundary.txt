@@ -1,0 +1,33 @@
+evidence /private/var/folders/jl/wlqvk7_17hv0_0mcd3pg0br00000gn/T/arc47-installed-hhaGoe
+report /private/var/folders/jl/wlqvk7_17hv0_0mcd3pg0br00000gn/T/arc47-installed-hhaGoe/report.json
+{
+  "tgz": "/var/folders/jl/wlqvk7_17hv0_0mcd3pg0br00000gn/T/tmp.SkvegIssmq/arc-loop-0.37.2.tgz",
+  "sha256": "9fe218185cbc56b98fcb46cee9038004103476ce692f5e89840cb61a68895fca",
+  "node": "v26.13.1",
+  "npm": "12.2.3",
+  "cases": {
+    "skill": {
+      "installed": true,
+      "guidance": true,
+      "sha256": "b16faa11ce05c0b341ed9f580ab58beaaf170e23696f8634b4270a18968802a8"
+    },
+    "invalidInput": {
+      "refused": true,
+      "dispatch": false,
+      "delivery": "NOT_STARTED",
+      "providerImported": false
+    },
+    "sideEffectImport": {
+      "dispatchBeforeImport": true,
+      "delivery": "OUTCOME_UNKNOWN",
+      "retryRefused": true,
+      "imports": 1
+    },
+    "handlerFailure": {
+      "dispatch": true,
+      "delivery": "OUTCOME_UNKNOWN",
+      "retryRefused": true,
+      "calls": 1
+    }
+  }
+}
