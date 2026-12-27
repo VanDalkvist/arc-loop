@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000046",
+  "assignmentSha256": "534b409153d67fd3c91e37f7da983f435773cd912af3c002917e4b360f463d1d",
+  "checks": [
+    {
+      "evidence": "89903eea332d994d06c06c0383f1e6684c12d63b; 784741713a063f271d5f0509f455fee5d1bb9a3f",
+      "id": "check-0001",
+      "observed": "Historical bounded core policy explicitly excluded other project permissions and separate ISA mutations; later superseded by product-wide loop5, not a current default.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "f2ad44dfca2c4e60fc6ff5be88db0f06ffd9c20a",
+      "id": "check-0002",
+      "observed": "Actual Arc43 review: confirm39, open48/49/40 as then evidenced; core v30→31 24→25/46, local reached and milestone unchanged; pending empty.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/arc-46-independent-review.md",
+      "id": "check-0003",
+      "observed": "Independent explicit mandate and no-mandate paths differed correctly and insufficient proof remained open.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000004",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000046",
+  "checks": [
+    {
+      "criterion": "Единый источник продуктового стандартного пути в distributed skill и CTA/help/docs; core AGENTS только разработка/отсылка; нет новой настройки или автоматического действия.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Независимый обычный authorized оператор без специального confirm-мандата применяет grounded review к current linked sufficient ISC после reached; недостаточное остаётся открытым, неавтоматическое.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Независимый explicit restriction контроль не изменяет ISA; retain/open/authority видимы. Не выдавать помощь из чужой инструкции за права, сохранять отдельный мандат на отзыв/смену цели.",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "181f07fff70ceffead7bb233d992520a9ef04a63f02701be304825feb28dbeb9"
+  },
+  "loopId": "loop-000005",
+  "planSha256": "db5b9ca930ef0fd5fa02e8b3cf7b9d9d416a3c3140bedcf556e7452165bcd0eb",
+  "revision": "22b7fc54b3959eea59ffd0d690d41addf9937a23",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "Installed 0.36.3 paired acceptance and source suite",
+  "turnId": "turn-000001"
+}

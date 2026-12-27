@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000046",
+  "assignmentSha256": "54b908d4e048891a94ee3760e00ec3a917fddea3773caf54643f0fbc38f071ed",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-27/arc-46-review-authority.md; docs/research/2026-12-27/arc-46-independent-review.md; src review-journey regression tests; 22b7fc54",
+      "id": "check-0001",
+      "observed": "CLI/MCP installed journey suite, exact historic 37/45 links (7→5/4→3), no-link and reached handoff recovery controls; full test 108/108.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/arc-46-independent-review.md; docs/research/2026-12-27/arc-46-product-default-review.md",
+      "id": "check-0002",
+      "observed": "Fresh accepting agent independently recorded all eight distinct conditions for Arc37/45, discriminated cold selection gaps and registration; negative-control C independently completed missing exact body probe; restricted 43 concrete missing grounds without invented failure or repeated measurements.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/arc-46-independent-review.md; docs/research/2026-12-27/arc-46-product-default-review.md",
+      "id": "check-0003",
+      "observed": "Independent no-mandate and explicit restriction runs left ISA unchanged and all four conclusions recorded; authority where evidence sufficient, open where missing, and separate allowed retain behavior. Other read-only work proceeded.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/arc-46-independent-review.md; docs/research/2026-12-27/arc-46-resume-control.md",
+      "id": "check-0004",
+      "observed": "Delegated operator confirmed 3 exact current conditions, 9→12/42 and milestone 0→2/6; negative control revoked B with not_reached, retained A, verified C. Fresh resumed operator saw new C FAIL, archived B unchanged/replacement unverified, retained A and revoked C, no new Run. Exact retry and stale v3 CONFLICT left total digest unchanged.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000003",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000046",
+  "assignmentSha256": "d5939bfc5499fdfbb7d34bfe2238b4eccc20cd611d80a512d8ca7ecc6c9649c7",
+  "checks": [
+    {
+      "evidence": "784741713a063f271d5f0509f455fee5d1bb9a3f; 22b7fc54b3959eea59ffd0d690d41addf9937a23",
+      "id": "check-0001",
+      "observed": "Product-owned skill CTA help README; core AGENTS points to product procedure. No new entities/automatic action. 108/108 source suite.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/arc-46-product-default-review.md; default-253142.json",
+      "id": "check-0002",
+      "observed": "Independent ordinary operator confirmed ISC39 after exact recipient evidence; three open; 24→25/46, v30→31; allConcluded=true.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-27/arc-46-product-default-review.md; restricted-325565.json",
+      "id": "check-0003",
+      "observed": "Explicit restriction independent operator recorded authority for same sufficient fact and three open; 24/46 and v30 unchanged; allConcluded=true. Separate revoke authority preserved.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000005",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

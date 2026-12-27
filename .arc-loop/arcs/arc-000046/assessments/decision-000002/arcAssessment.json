@@ -1,0 +1,117 @@
+{
+  "arcId": "arc-000046",
+  "decisionId": "decision-000002",
+  "evidence": [
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000003",
+      "resultSha256": "b8371004e80b5c7b2bdb74f8c5aff6966d20add6788fa8156d4b9e232bd26e71",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000003",
+      "resultSha256": "b8371004e80b5c7b2bdb74f8c5aff6966d20add6788fa8156d4b9e232bd26e71",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0002",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000003",
+      "resultSha256": "b8371004e80b5c7b2bdb74f8c5aff6966d20add6788fa8156d4b9e232bd26e71",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0002",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000003",
+      "resultSha256": "b8371004e80b5c7b2bdb74f8c5aff6966d20add6788fa8156d4b9e232bd26e71",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0003",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000003",
+      "resultSha256": "b8371004e80b5c7b2bdb74f8c5aff6966d20add6788fa8156d4b9e232bd26e71",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0004",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000003",
+      "resultSha256": "b8371004e80b5c7b2bdb74f8c5aff6966d20add6788fa8156d4b9e232bd26e71",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0004",
+      "criterionId": "ISC-7",
+      "loopId": "loop-000003",
+      "resultSha256": "b8371004e80b5c7b2bdb74f8c5aff6966d20add6788fa8156d4b9e232bd26e71",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0004",
+      "criterionId": "ISC-8",
+      "loopId": "loop-000003",
+      "resultSha256": "b8371004e80b5c7b2bdb74f8c5aff6966d20add6788fa8156d4b9e232bd26e71",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000005",
+      "resultSha256": "a8a0d211b4c0dd3a98a19467ef78d952b5bc4cf36a5f6bf8aa18b3dacc2d673a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0002",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000005",
+      "resultSha256": "a8a0d211b4c0dd3a98a19467ef78d952b5bc4cf36a5f6bf8aa18b3dacc2d673a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0003",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000005",
+      "resultSha256": "a8a0d211b4c0dd3a98a19467ef78d952b5bc4cf36a5f6bf8aa18b3dacc2d673a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000046",
+      "checkId": "check-0002",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000005",
+      "resultSha256": "a8a0d211b4c0dd3a98a19467ef78d952b5bc4cf36a5f6bf8aa18b3dacc2d673a",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "All eight local criteria supported by independent historic replay, ordinary and restricted actual acceptance, negative and interrupted controls, exact retry and stale refusal, and installed CLI/MCP suite. Product default is the final owner clarification, replacing the historical core-only policy. No automatic ISA confirmation and no claim that all future external operators comply. New observation replay does not repeat completed measurement. Batch writes remain unsupported by necessity evidence.",
+  "verdict": "reached"
+}
