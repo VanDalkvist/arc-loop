@@ -1,0 +1,39 @@
+{
+  "arcId": "arc-000044",
+  "assignmentSha256": "f57559bb6c9f336e8c0d1049e33b393212f5a68aa9d0c6a999445126c9c8c699",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-28/arc44-verification/acceptance-report.json; scripts/acceptance/intent-transfer.mjs; arc-loop.research.json; src/modules/arc-research/index.ts; src/modules/cli/arc.ts; docs/research/2026-12-24/after-028/intent-trace.md",
+      "id": "check-0001",
+      "observed": "Установленный из архива 0.38.0 (4d6928…) на снимке tag v0.38.0 показал: arc show arc-000024 — position reached (3/3 intents), research содержит файл intent-trace.md, урок lesson-000016 с утверждением «У арки 24 различимость трёх действий проверили, а необходимость вручную переносить связи между ними — нет…», и решение vision-000009/decisions/20 с need ISC-42 (confirmed); arc show arc-000037 — research разрешает решение «принято: группа arc — основной язык… переименование само по себе недостаточно. Первая реализация — 37.» с подтверждённым need ISC-42, appliedLessons плана включают lesson-000016 с statement/appliesWhen/reconsiderWhen/source; prepare --moment planning и arc show/compare доступны без записи. Это авторская проверка чтения и разрешения ссылок, а не доказательство чтения новым независимым исполнителем.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc44-verification/acceptance-report.json#cases.arcShow; scripts/acceptance/intent-transfer.mjs; src/modules/provenance/index.ts; src/modules/vision/index.ts; src/modules/review/index.ts",
+      "id": "check-0002",
+      "observed": "Установленная приёмочная проба на одноразовом проекте: арка привязана к vision-000001; затем шесть изменений Vision (revise/reason decision D, add ISC-2, add ISC-3, confirm ISC-3, archive ISC-19, confirm ISC-1). sha256 arc.json до/после совпал, вклады арки остались только ISC-1→ISC-1; arc show показал reassessment.decisionsSincePin из 6 адресов (vision-000002/decisions/0 … vision-000007/decisions/5). Для need ISC-2 без подтверждения показан явный пробел «Глобальное подтверждение критерия ISC-2 не записано…» и адрес решения; для ISC-3 — записанное подтверждение «Observed once». Никакой причинности из параллельности/порядка вывод не содержит.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc44-verification/acceptance-report.json#cases.provenance; docs/research/2026-12-28/arc44-verification/acceptance-report.json#cases.history; src/modules/vision/index.ts; src/modules/provenance/index.ts; src/modules/cli/vision.ts",
+      "id": "check-0003",
+      "observed": "vision show --isc на установленном 0.38.0: ISC-1 — first vision-000001, editions total 7/unchanged 5/changed 1, единственное изменение vision-000007 verification-added [verification], вклад arc-000001 с localCriterion ISC-1, originalVision vision-000001/sha и reversePath arc show; ISC-19 — first vision-000001, изменение vision-000006 archived [archive], status archived, globalConfirmation null; ISC-2 — first vision-000003, подтверждение отсутствует, globalConfirmation null. motive и author — null с пояснением, без догадки. На реальном снимке: ISC-42 first vision-000009, confirm в vision-000010 (review-910750), вклад arc-000037 original vision-000009; ISC-19 archived в vision-000005; ISC-28 first vision-000002, вклады 24 и 37 с исходными версиями 000002/000009; ISC-44 first vision-000009 и null-неизвестные. Обратный путь: lineage в reassessment items / vision compare / prepare --isc.",
+      "outcome": "PASS"
+    },
+    {
+      "id": "check-0004",
+      "outcome": "NOT_RUN",
+      "reason": "Требуется свежий независимый исполнитель, который найдёт поздний материал от арки без подсказки пути и использует первоисточник. Автор не может дать независимое наблюдение; назначение передано independent-44-max. Наличие ссылок и разрешение адресов само по себе чтением не считается."
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc44-verification/check.txt; docs/research/2026-12-28/arc44-verification/build.txt; docs/research/2026-12-28/arc44-verification/test.txt; docs/research/2026-12-28/arc44-verification/acceptance-report.json; docs/research/2026-12-28/arc44-verification/archive-sha256.txt",
+      "id": "check-0005",
+      "observed": "Коммит 78bf88b, tag v0.38.0, origin/main; архив arc-loop-0.38.0.tgz sha256 4d69284a92e2357788881a19218a6ab041720d998abc2f6f9b0ff1c487b4526c. На чистом снимке коммита: npm run check -- 44 exit 0, npm run build exit 0, npm test 128/128 PASS. Установка архива в одноразовые проекты: scripts/acceptance/intent-transfer.mjs — все случаи прошли, включая MCP-эквивалентность и неизменность .arc-loop/arc.json; старые записи и байты arc.json не изменялись.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
