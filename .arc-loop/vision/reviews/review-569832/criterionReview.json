@@ -1,0 +1,51 @@
+{
+  "arcId": "arc-000044",
+  "conditionSha256": "b4692063cd991155c4ef80b4aa200820cd7a1ab8cbbe9e9cb94b0f59a6cf50c7",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc44-verification/independent-review-0.38.0.md; src/modules/vision/index.ts; src/modules/provenance/index.ts; .arc-loop/vision/versions/vision-000009/vision.json",
+        "id": "check-0003",
+        "observed": "Независимый не-автор на установленном 0.38.0 подтвердил: vision show --isc ISC-44 — first vision-000009 (3c72b6f8…), editions 29/28/0, confirmation recorded false, provenance motive/author/globalConfirmation null, вклады arc-000044 ISC-1/ISC-2 с originalVision vision-000009 и reversePath; ISC-42 — first v9, change vision-000010 verification-added [verification,verificationSource], source review-910750; ISC-19 — first v2, change vision-000005 archived [archive]; ISC-28 — first v2, change v19, вклады 24 (ISC-1..3, original v2) и 37 (ISC-1,ISC-6, original v9); vision show --decision vision-000009/decisions/20 совпал с decisions[20]; обратный путь lineage/reversePath/prepare --isc работает; ошибки UNKNOWN_VISION_ISC, UNKNOWN_VISION_DECISION, INVALID_VISION_DECISION_ADDRESS, AMBIGUOUS_VISION_SHOW; MCP-ответы побайтово равны CLI. Ограничения: ветки condition-changed/mixed недостижимы текущими записью/change; canonical/introducedAfter зависят от консистентности истории (D-1, исправляется новым витком).",
+        "outcome": "PASS"
+      },
+      "resultSha256": "13600bdc7cb7838abc1c3f2f5ea166795f1310a6db495301a3be9af45ef2ae33",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc44-verification/independent-review-0.39.2.md#check-0001--pass-d-1-явный-отказ-на-неконсистентной-истории-консистентные-ответы-и-mcp-не-изменились; src/modules/vision/index.ts; src/modules/cli/intent-transfer.test.ts; docs/research/2026-12-28/arc44-verification/0.39.2/acceptance-report.json",
+        "id": "check-0001",
+        "observed": "Независимый не-автор подтвердил закрытие D-1 на установленном из архива 0.39.2: на своей фикстуре C (v1 decisions=[first decision text], переписанный vision record v2 decisions=[rewritten decision text]) vision show --decision на оба адреса, vision compare и arc show дают exit 2 VISION_DECISION_HISTORY_MISMATCH; сырые vision show vision-000001/000002 читаемы; MCP vision_show {decision} даёт result.isError=true с _meta.error.code=VISION_DECISION_HISTORY_MISMATCH, а vision_show {version} читаем; сокращение decisions [a,b]→[a] также ловится. Консистентный фикстур A deep-equal выводам 0.38.0 (18 секций, MCP равен CLI); реальный снимок 24/37/44 vision show --isc/--decision/compare byte-identical 0.38.0, arc show 44 отличается только новыми записями; на настоящем tag-снимке v0.39.2 (39 версий) все чтения консистентны, canonical для decisions 24/52/53 верны, decisionsSincePin арки 44 = 30. Ограничения: vision record по-прежнему принимает переписанные decisions (сырая запись), отказ только у адресных/производных чтений.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "6d1ea0e8618439897995b69ed5acaa63631be35191e5ffa7e0e3b7078d211440",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "3d432be2c8037a8495bddd45e1207a1366895787ada2b5b24b1d0e5886d819df",
+  "outcome": "confirm",
+  "reason": "Уточнение текста подтверждения после независимой проверки arc-000044: факты и основание не изменились; устранена лишняя ссылка в verification.",
+  "reviewId": "review-569832",
+  "schemaVersion": 1,
+  "seenResults": [
+    "13600bdc7cb7838abc1c3f2f5ea166795f1310a6db495301a3be9af45ef2ae33",
+    "6d1ea0e8618439897995b69ed5acaa63631be35191e5ffa7e0e3b7078d211440"
+  ],
+  "sequence": 66,
+  "verification": "arc-000044: vision show --isc ISC-44 (first vision-000009, 29/28/0, null-неизвестные), ISC-42 (first v9, confirm v10, review-910750), ISC-19 (v2→archive v5), ISC-28 (v2, links 24/37 с originalVision v2/v9); reviewer 0.39.2 подтвердил те же ответы и явный отказ VISION_DECISION_HISTORY_MISMATCH на неконсистентной истории; review-journey фиксирует replace→archived без перепривязки и переноса зачёта.",
+  "visionBase": {
+    "sha256": "d9e9e61bdc142e507d687f6cb0b986f2620c8097727ff0bf8b755e3d3364f4bd",
+    "version": "vision-000041"
+  },
+  "visionCriterionId": "ISC-27"
+}

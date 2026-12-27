@@ -1,0 +1,107 @@
+{
+  "arcId": "arc-000044",
+  "conditionSha256": "294cfd249eef9fae90d8ff8345f5abc19666f9b15ad8fbee2fcaddf6d43ffec8",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc44-verification/independent-review-0.38.0.md; .arc-loop/memory/lesson-000016/lesson.json; .arc-loop/vision/versions/vision-000009/vision.json; .arc-loop/vision/reviews/review-910750/criterionReview.json; docs/research/2026-12-24/after-028/intent-trace.md",
+        "id": "check-0001",
+        "observed": "Независимый не-автор independent-44-max на установленном 0.38.0 и снимке tag v0.38.0 подтвердил: arc show arc-000024 показывает reached и три намерения, research разрешает lesson-000016 («различимость трёх действий проверили, а необходимость вручную переносить связи… — нет») и decision vision-000009/decisions/20 с need ISC-42 confirmed (review-910750, arc-000037); arc show arc-000037 показывает appliedLessons с lesson-000016 (statement/appliesWhen/reconsiderWhen/source) и решение «группа arc… переименование само по себе недостаточно. Первая реализация — 37.». На постановке prepare --moment planning содержит lesson-000016 (компактный индекс, unmarked), memory show отдаёт полный урок; на приёмке ориентир доступен через arc show. Ограничение: arc assess (record) и vision compare не повторяют appliedLessons.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "13600bdc7cb7838abc1c3f2f5ea166795f1310a6db495301a3be9af45ef2ae33",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc44-verification/independent-review-0.38.0.md; docs/research/2026-12-28/arc44-verification/acceptance-report.json; docs/research/2026-12-28/arc44-verification/archive-sha256.txt; scripts/acceptance/intent-transfer.mjs",
+        "id": "check-0005",
+        "observed": "Независимый не-автор подтвердил: архив 4d6928… совпал по SHA-256; tag v0.38.0 = 78bf88b; пересборка из git archive v0.38.0 даёт побайтово тот же dist, npm pack --ignore-scripts в клоне даёт тот же tgz SHA-256; чистая установка архива работает (0.38.0, CLI/MCP). npm run check -- 44 и build проходят; npm test в извлечении без .git — 122 pass, 0 fail, 6 skip (history sample tests), history.test.ts в клоне 9/9 pass (автор зафиксировал 128/128 при .git). Авторская установленная проба scripts/acceptance/intent-transfer.mjs с архивом и снимком — exit 0, report совпал; ручные чтения и --format md/MCP работают; байты arc.json 24/37/44 не изменены. Ограничение: полный прогон всех 128 в клоне с .git ревьюер не повторял.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "13600bdc7cb7838abc1c3f2f5ea166795f1310a6db495301a3be9af45ef2ae33",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc44-verification/independent-review-0.39.2.md#check-0002--pass-формулировка-совпадает-с-поведением-обещание-критерии-и-старые-записи-не-переписаны; docs/research/2026-12-28/arc44-provenance-and-research.md; .arc-loop/arcs/arc-000044/arc.json",
+        "id": "check-0002",
+        "observed": "Независимый не-автор подтвердил закрытие D-2: исправленная формулировка в docs/research/2026-12-28/arc44-provenance-and-research.md совпадает с установленным поведением — arc show содержит appliedLessons, memory show <lesson> отдаёт полный урок (statement/appliesWhen/reconsiderWhen/source/archived), prepare --moment planning даёт компактный индекс без statement/source/reconsiderWhen, arc assess record и vision compare appliedLessons не содержат. Сохранность: arc-000044/arc.json sha256 73044c21… одинаков в v0.38.0/2fad3ec/v0.39.2, loop-000001 plan/loop не менялись, observations run-000001 и run-000002 (loop-000001) сохранены; git diff --diff-filter=MD v0.38.0 v0.39.2 -- .arc-loop пуст (26 добавлений, 0 M/D).",
+        "outcome": "PASS"
+      },
+      "resultSha256": "6d1ea0e8618439897995b69ed5acaa63631be35191e5ffa7e0e3b7078d211440",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc44-verification/independent-review-0.39.2.md#check-0003--pass-поставка-0392-установка-проба-регрессии-сохранность-прежних-observations; docs/research/2026-12-28/arc44-verification/0.39.2/archive-sha256.txt; docs/research/2026-12-28/arc44-verification/0.39.2/acceptance-report-tag.json; docs/research/2026-12-28/arc44-verification/0.39.2/test.txt",
+        "id": "check-0003",
+        "observed": "Независимый не-автор подтвердил поставку 0.39.2: архив e92e5039… совпал; git archive v0.39.2→build даёт побайтово тот же dist; npm pack --ignore-scripts в клоне даёт тот же SHA-256 и состав; tag v0.39.2=1a5e98a отличается от 2fad3ec только 5 .arc-loop файлами и строкой docs; чистая установка работает (--version 0.39.2). npm run check -- 44 и build проходят; npm test в извлечении без .git — 124 pass, 0 fail, 7 git-skip (все 7 закрыты history.test.ts 11/11 в клоне; авторский test.txt 131/131). Авторская приёмочная проба EXIT 0 и на снимке из 2fad3ec, и на настоящем снимке tag v0.39.2 (decisionsSincePin 30). Регрессии 0.38.0-функций подтверждены; старые observations сохранены; полный 131 тест с .git в клоне ревьюер не перезапускал. Замечание D-4: предоставленный /tmp/arc44-snapshot-0.39.2 был из 2fad3ec, не из 1a5e98a; проверка на настоящем tag-снимке дополнительно EXIT 0; D-5: evidence-документы лежат на main после тега, как и для 0.38.0.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "6d1ea0e8618439897995b69ed5acaa63631be35191e5ffa7e0e3b7078d211440",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc44-verification/independent-review-0.38.0.md; .arc-loop/arcs/arc-000024/arc.json; .arc-loop/arcs/arc-000037/arc.json; .arc-loop/arcs/arc-000044/arc.json; src/modules/vision/index.ts",
+        "id": "check-0002",
+        "observed": "Независимый не-автор подтвердил: arc.json 24/37/44 не изменялись (по одному коммиту; 78bf88b не трогает .arc-loop; v0.37.4..v0.38.0 только 17 добавлений записей); arc show 24/37/44 даёт research decision 20 с need ISC-42 confirmed и decisionsSincePin (42 адреса у 24, 28 у 44); собственный фикстур v1→v7 показал неизменность arc.json, unconfirmed need с явным missing и confirmed с verification; параллельность не объявлена причиной (выдача только адреса/тексты/версии, skill прямо отрицает). Все чтения CLI/MCP оставили 1143 файла .arc-loop и фикстур неизменными. Замечание D-1: на специально неконсистентной истории, записанной через vision record (переписывание decisions), vision compare/arc show падают VISION_DECISION_HISTORY_MISMATCH, но vision show --decision не отказывал — вне формулировки критерия, исправляется новым витком.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "13600bdc7cb7838abc1c3f2f5ea166795f1310a6db495301a3be9af45ef2ae33",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc44-verification/independent-review-0.38.0.md; docs/research/2026-12-28/arc44-provenance-and-research.md; docs/research/2026-12-25/intent-controls/README.md; docs/research/2026-12-26/arc-44-transfer-trial.md",
+        "id": "check-0004",
+        "observed": "Холодный шаг независимого не-автора: в копии снимка первой командой только arc show arc-000044; до этого docs/research/README.md и arc-loop.research.json вручную не открывались. CLI дал 4 file-указателя (все ready/exists) с оговоркой, что указатель не доказывает чтение, appliedLessons, pending ISC-44/ISC-27 и 28 decisionsSincePin; по указанному первоисточнику (arc44-provenance-and-research.md, intent-trace.md, arc-44-transfer-trial.md, intent-controls/README.md), сверенному с vision-000009/decisions/20 и review-910750, респондент различил принятое решение D (группа arc принята, переименование недостаточно), непроверенный вариант ручного переноса связей и подтверждённую новую потребность ISC-42 (исходные ISC-44/ISC-27 pending). Ограничения: это не слепая проба совершенно нового исполнителя (респондент знал план/бриф); D-3: для 44 адрес decision 20 не виден напрямую в его research (доступен через указанный файл, arc show 24/37 или vision show --decision).",
+        "outcome": "PASS"
+      },
+      "resultSha256": "13600bdc7cb7838abc1c3f2f5ea166795f1310a6db495301a3be9af45ef2ae33",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "ebfc284d757c8facd9aef878221a7f81ccd50300ceda085f0e181df537f3bdd0",
+  "outcome": "confirm",
+  "reason": "Независимая проверка arc-000044 (independent-44-max, loop-000001/run-000002 5/5 PASS с последующим исправлением D-1/D-2 и loop-000002/run-000002 3/3 PASS) подтверждает: по 24/37 преемник различает проверенные три намерения и непроверенную ручную передачу связей, видит принятое решение о группе arc с границей «переименование недостаточно», находит позднее решение по адресу/указателю и различает подтверждённую новую потребность ISC-42 и явный пробел; arc.json и прежнее обещание не переписываются, параллельность не объявлена причиной.",
+  "reviewId": "review-979052",
+  "schemaVersion": 1,
+  "seenResults": [
+    "13600bdc7cb7838abc1c3f2f5ea166795f1310a6db495301a3be9af45ef2ae33",
+    "6d1ea0e8618439897995b69ed5acaa63631be35191e5ffa7e0e3b7078d211440"
+  ],
+  "sequence": 64,
+  "verification": "arc-000044: independent-44-max проверил 0.38.0 (5/5 PASS) и 0.39.2 после исправления D-1/D-2 (3/3 PASS); холодный шаг от arc show 24/37/44 открыл первоисточники и различил принятое решение D (vision-000009/decisions/20), непроверенный вариант ручного переноса связей и подтверждённую ISC-42; arc.json 24/37/44 byte-identical, чтения не пишут. Ограничения: не полностью слепой новый агент; см. assessment decision-000001.",
+  "visionBase": {
+    "sha256": "0c2cd3e6398ee999c25eea87566aea2a5382b62a48d4b6ecd9f64b2012f70056",
+    "version": "vision-000039"
+  },
+  "visionCriterionId": "ISC-44"
+}

@@ -1,0 +1,81 @@
+{
+  "arcId": "arc-000044",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000044",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "13600bdc7cb7838abc1c3f2f5ea166795f1310a6db495301a3be9af45ef2ae33",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000044",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "13600bdc7cb7838abc1c3f2f5ea166795f1310a6db495301a3be9af45ef2ae33",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000044",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "13600bdc7cb7838abc1c3f2f5ea166795f1310a6db495301a3be9af45ef2ae33",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000044",
+      "checkId": "check-0004",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "13600bdc7cb7838abc1c3f2f5ea166795f1310a6db495301a3be9af45ef2ae33",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000044",
+      "checkId": "check-0005",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "13600bdc7cb7838abc1c3f2f5ea166795f1310a6db495301a3be9af45ef2ae33",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000044",
+      "checkId": "check-0001",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000002",
+      "resultSha256": "6d1ea0e8618439897995b69ed5acaa63631be35191e5ffa7e0e3b7078d211440",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000044",
+      "checkId": "check-0002",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "resultSha256": "6d1ea0e8618439897995b69ed5acaa63631be35191e5ffa7e0e3b7078d211440",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000044",
+      "checkId": "check-0003",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "resultSha256": "6d1ea0e8618439897995b69ed5acaa63631be35191e5ffa7e0e3b7078d211440",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "reached по независимой проверке не-автора и исправлению. 0.38.0 (independent-44-max, loop-000001/run-000002): 5/5 PASS с замечаниями D-1 (vision show --decision не отказывал на переписанной истории decisions) и D-2 (неточность описания appliedLessons). 0.39.2 (loop-000002/run-000002): 3/3 PASS, D-1/D-2 закрыты, регрессий нет. ISC-1: на 24/37 различаются проверенные три намерения и непроверенная ручная передача связей, видно принятое решение о группе arc с границей «переименование недостаточно»; lesson-000016 доступен в arc show/appliedLessons, memory show и prepare --moment planning. ISC-2: поздние решения дают адреса в research/decisionsSincePin, arc.json и обещание не переписываются, подтверждение новой потребности или явный пробел видны, параллельность не объявлена причиной. ISC-3: vision show --isc восстанавливает первую редакцию, изменения, вклады и исходные версии арок, обратный путь из арки; motive/author/globalConfirmation без записи — null; на неконсистентной истории адресные чтения явно отказывают VISION_DECISION_HISTORY_MISMATCH. Ограничения: холодный шаг выполнял не-автор, знавший план/бриф (не полностью слепой новый агент); ревьюер не перезапускал полный 131 тест в клоне с .git (124 pass + 7 git-skip в извлечении, history.test.ts 11/11 в клоне; авторский test.txt 131/131); D-4: авторский снимок был из кодового коммита 2fad3ec, на настоящем tag v0.39.2 приёмочная проба также exit 0 (decisionsSincePin 30); D-5: evidence-документы лежат в main после тега; старые observations run-000001/run-000002 сохранены. Локальная оценка не подтверждает глобальные ISC-44/ISC-27 автоматически.",
+  "verdict": "reached"
+}
