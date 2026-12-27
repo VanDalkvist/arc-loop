@@ -68,7 +68,10 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
       const all=current.criteria.filter(c=>!c.archive);
       const selected=isc ? current.criteria.filter(c=>c.id===isc) : needle ? all.filter(c=>literal(c.id,c.criterion,c.probe.check,c.probe.threshold)) : [];
       const criteria=selected.map(c=>({id:c.id,criterion:c.criterion,archived:!!c.archive,
-        ...(c.archive?{archive:c.archive}:{}),reason:isc?{kind:"exact_isc",id:isc}:reason}));
+        ...(c.archive?{archive:c.archive}:{}),
+        ...(isc?{probe:c.probe,...(c.verification===undefined?{}:{verification:c.verification}),
+          ...(c.verificationSource===undefined?{}:{verificationSource:c.verificationSource})}:{}),
+        reason:isc?{kind:"exact_isc",id:isc}:reason}));
       return { status:"ready",version:current.version,sha256:v.value.sha256,name:current.name,
         direction:current.idealState.l3, constraints:current.constraints,
         milestone:{...current.milestone,progress:v.value.milestoneProgress},progress:v.value.progress,
@@ -144,7 +147,9 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
     })():{status:"not_requested"};
     return {project:projectDir,mode:needle||isc?"explicit_filter":"orientation",query:query?.trim()||null,isc:isc||null,
       scope:"Read-only index. Arcs list the promise, last assessment with verified basis, facts not cited by it, pending returns and explicit owner question; momentTools lists active project tools that declared the requested moment; no inferred task, semantic ranking, handler execution, acceptance or authorization.",
-      selection:"Agent chooses or rejects a candidate by its purpose and current work. Request the kind of help or purpose terms only when needed; the full catalog is separate. Refresh discovery before explicit invocation. MCP registration is the current command tree snapshot; reconnect for a changed binding.",
+      selection:"Agent chooses or rejects a candidate by its purpose and current work. Request the kind of help or purpose terms only when needed; the full catalog is separate. Refresh discovery before explicit invocation. MCP registration is the current command tree snapshot; reconnect for a changed binding."+
+        (v.status==="read"&&(moment==="planning"||moment==="assessment"||moment==="deviation")
+          ?" Consider which standing ISA conditions the intended change could disturb, including conditions not linked to this arc. Use targeted `prepare --query` candidates and `prepare --isc <id>` for the current probe and recorded verification when needed; literal matches do not establish applicability. Keep relevant preservation evidence in the ordinary plan and judgement. No complete ISA rerun, additional mandatory operation or automatic verification change.":""),
       page:{limit,offset,continuation:"Repeat prepare with same filters, limit and the section nextOffset; all sections use this offset."},
       vision:visionSection,arcs:arcsSection,lessons,tools,momentTools,contributions,actions:[fullIndex,source("arc-loop arc list --json","arc_list"),source("arc-loop memory list","memory_list"),{cli:"arc-loop memory show <lesson-id>",mcp:{name:"memory_show",arguments:{lesson:"<lesson-id>"}}}]};
   };

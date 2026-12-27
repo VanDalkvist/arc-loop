@@ -227,3 +227,28 @@ test("prepare --moment lists active project tools that declared that moment with
   assert.equal(call("prepare", "--moment", "assessment").momentTools.items[0].id, "moment-sensor");
   assert.equal(existsSync(marker), false, "reading a moment never calls provider code");
 });
+
+test("targeted preparation supplies the exact currently selected ISA probe, without guessing applicability", {timeout:30000}, t=>{
+  const root=mkdtempSync(join(tmpdir(),"arc-prepare-preserve-"));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const call=(...args:string[])=>{
+    const z=spawnSync(process.execPath,[cli,...args,"--json"],{cwd:root,encoding:"utf8"});
+    assert.equal(z.status,0,z.stdout+z.stderr);return JSON.parse(z.stdout);
+  };
+  const p={type:"manual",check:"Read existing report lookup with unchanged arguments.",threshold:"Exact receipt.",tool:"Consumer call"};
+  const v={schemaVersion:1,version:"vision-000001",name:"Fixture",phase:"marking",idealState:{l3:"Report read",l2:"Summary",l1:"Detail"},jobs:"Jobs",problem:"Problem",vision:"Scene",outOfScope:"Other",language:"Language",principles:"Principles",constraints:"Boundaries",criteria:[{id:"ISC-1",criterion:"Existing report lookup",probe:p,verification:"Prior recipient receipt"},{id:"ISC-2",criterion:"Unverified lookup",probe:p},{id:"ISC-3",criterion:"Legacy lookup",probe:p}],fog:[],milestone:{name:"First",criteria:["ISC-1"],context:"External"},testStrategyContext:"Test context",decisions:[],verificationContext:"Verification",references:"Sources"};
+  const pin=call("vision","record","--payload",JSON.stringify(v));
+  const next=call("vision","change","--payload",JSON.stringify({base:{version:v.version,sha256:pin.sha256},reason:"Owner intentionally retired the legacy lookup",operation:{kind:"archive",id:"ISC-3"}}));
+  const history=()=>Object.fromEntries(readdirSync(join(root,".arc-loop"),{recursive:true}).map(String).filter(p=>p.endsWith(".json")).map(p=>[p,readFileSync(join(root,".arc-loop",p)).toString()]));
+  const before=history();
+  const ordinary=call("prepare");assert.equal(ordinary.vision.criteria.status,"not_requested");assert.doesNotMatch(ordinary.selection,/standing ISA/);
+  const planning=call("prepare","--moment","planning");assert.equal(planning.vision.criteria.status,"not_requested");assert.match(planning.selection,/standing ISA/);
+  const assessment=call("prepare","--moment","assessment");assert.match(assessment.selection,/standing ISA/);
+  const query=call("prepare","--query","lookup");assert.deepEqual(query.vision.criteria.items.map((c:any)=>c.id),["ISC-1","ISC-2"]);assert.ok(query.vision.criteria.items.every((c:any)=>!("probe" in c)));
+  const exact=call("prepare","--isc","ISC-1");assert.equal(exact.vision.version,next.vision.version);assert.equal(exact.vision.sha256,next.sha256);
+  assert.deepEqual(exact.vision.criteria.items[0].probe,p);assert.equal(exact.vision.criteria.items[0].verification,"Prior recipient receipt");assert.equal(exact.vision.criteria.items[0].archived,false);
+  const unknown=call("prepare","--isc","ISC-2").vision.criteria.items[0];assert.deepEqual(unknown.probe,p);assert.equal(unknown.verification,undefined);
+  const archived=call("prepare","--isc","ISC-3").vision.criteria.items[0];assert.equal(archived.archived,true);assert.equal(archived.archive.reason,"Owner intentionally retired the legacy lookup");assert.deepEqual(archived.probe,p);
+  const missing=call("prepare","--isc","ISC-999");assert.equal(missing.vision.criteria.status,"no_match");assert.deepEqual(missing.vision.criteria.items,[]);
+  assert.deepEqual(history(),before);
+});
