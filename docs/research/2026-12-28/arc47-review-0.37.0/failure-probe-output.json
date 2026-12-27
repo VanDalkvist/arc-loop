@@ -1,0 +1,18 @@
+{
+  "explicitCodeStable": true,
+  "explicitCausePreserved": true,
+  "isError": true,
+  "isDomainFailure": true,
+  "tag": "DomainFailure",
+  "defaultPrefix": [
+    "OUTCOME_UNKNOWN",
+    "INVALID_INPUT"
+  ],
+  "defaultPrefixStable": false,
+  "failureCodeFromField": [
+    "OUTCOME_UNKNOWN",
+    "X"
+  ],
+  "untypedTextIgnored": "FALLBACK",
+  "nativeErrnoPreserved": "ENOENT"
+}

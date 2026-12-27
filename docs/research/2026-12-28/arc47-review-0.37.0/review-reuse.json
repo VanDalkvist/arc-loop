@@ -1,0 +1,31 @@
+{
+  "tgz": "<review-temp>/arc-loop-0.37.0.tgz",
+  "sha256": "331a0c7af68033f0a0a8497da73af801ac1d9c79f88de236210f96fe9bf4a31b",
+  "node": "v26.13.1",
+  "npm": "12.2.3",
+  "cases": {
+    "skill": {
+      "installed": true,
+      "guidance": true,
+      "sha256": "df233374cf415f2fe3bc9aba72ada16e5a424f9e9f6064ed7ab7ae2eacefe631"
+    },
+    "invalidInput": {
+      "refused": true,
+      "dispatch": false,
+      "delivery": "NOT_STARTED",
+      "providerImported": false
+    },
+    "sideEffectImport": {
+      "dispatchBeforeImport": true,
+      "delivery": "OUTCOME_UNKNOWN",
+      "retryRefused": true,
+      "imports": 1
+    },
+    "handlerFailure": {
+      "dispatch": true,
+      "delivery": "OUTCOME_UNKNOWN",
+      "retryRefused": true,
+      "calls": 1
+    }
+  }
+}
