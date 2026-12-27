@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000001",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "328cc61c403f31449e5c31cbab28ba57f12a61dc7ed5681856d2ebbdb3e98bac",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0002",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "328cc61c403f31449e5c31cbab28ba57f12a61dc7ed5681856d2ebbdb3e98bac",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Select candidate caption. Direct operator comparison with base rejects the obsolete wording; candidate exactly Results. No-argument lookup confirms active standing ISC-1 independently, unrelated export/source unchanged. Local self-review only; no external delivery claim in this task.",
+  "verdict": "reached"
+}

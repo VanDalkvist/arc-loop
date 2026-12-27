@@ -1,0 +1,245 @@
+# Changelog
+
+Изменения версий Arc Loop. Записи ниже привязаны к существующим тегам Git; подробности конкретного изменения доступны в сравнении с предыдущим тегом. Новые записи добавляются сюда, не в README. Актуальные правила работы — в [skill](src/skills/arc-loop/SKILL.md), программные контракты — в [SDK](src/modules/tool-sdk/README.md).
+
+## Unreleased
+
+Пока без изменений продукта.
+
+## [0.37.2](https://github.com/VanDalkvist/arc-loop/tree/v0.37.2)
+
+- Явные стабильные коды отказов, а не распознавание текста сообщения; CLI/MCP сохраняют исходную причину. Повтор после dispatch по-прежнему не вызывает провайдера с неизвестным исходом. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.37.1...v0.37.2).
+
+## [0.37.1](https://github.com/VanDalkvist/arc-loop/tree/v0.37.1)
+
+- При нехватке возможностей сначала использовать установленное и официальные источники; обоснованный отказ от установки допустим, установка ради PASS — нет. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.37.0...v0.37.1).
+
+## [0.37.0](https://github.com/VanDalkvist/arc-loop/tree/v0.37.0)
+
+- Готовые API и навыки проверяются до написания аналога. Чистые проверки перед dispatch; отказ прежде вызова сохраняет NOT_STARTED, неизвестный эффект после dispatch не повторяется. Типизированные ошибки Effect сохраняют причину. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.36.4...v0.37.0).
+
+## [0.36.4](https://github.com/VanDalkvist/arc-loop/tree/v0.36.4)
+
+- Обычная уполномоченная приёмка включает подтверждение доказанных, связанных активных ISC через vision review. Явное ограничение сохраняется; reached не изменяет ISA автоматически. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.36.3...v0.36.4).
+
+## [0.36.3](https://github.com/VanDalkvist/arc-loop/tree/v0.36.3)
+
+- Уточнена подсказка о проверке вклада после приёмки арки. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.36.2...v0.36.3).
+
+## [0.36.2](https://github.com/VanDalkvist/arc-loop/tree/v0.36.2)
+
+- Исправлена классификация неизвестной точности и ложного сигнала у harness-change-guide; пакет 0.1.1. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.36.1...v0.36.2).
+
+## [0.36.1](https://github.com/VanDalkvist/arc-loop/tree/v0.36.1)
+
+- Исправлены граничные случаи guide/sensor улучшения харнесса, добавлен поведенческий пример. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.36.0...v0.36.1).
+
+## [0.36.0](https://github.com/VanDalkvist/arc-loop/tree/v0.36.0)
+
+- Моменты решений в декларациях средств; необязательный пакет harness-improvement выявляет причины потерь и различает повтор доставки, независимый случай и похожий симптом. Без второго цикла обучения. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.35.2...v0.36.0).
+
+## [0.35.2](https://github.com/VanDalkvist/arc-loop/tree/v0.35.2)
+
+- Контекстная подсказка к планированию открытой арки; строгая проверка аргумента readLessons. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.35.1...v0.35.2).
+
+## [0.35.1](https://github.com/VanDalkvist/arc-loop/tree/v0.35.1)
+
+- Исправлены адресные подсказки моментов, метаданные полного индекса и область readLessons. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.35.0...v0.35.1).
+
+## [0.35.0](https://github.com/VanDalkvist/arc-loop/tree/v0.35.0)
+
+- Полный компактный индекс уроков, моменты применения и отключаемый experience-guide без подмены решения агента. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.34.1...v0.35.0).
+
+## [0.34.1](https://github.com/VanDalkvist/arc-loop/tree/v0.34.1)
+
+- Закреплён выбранный договор измерения и точный адрес плана; подмена контракта и неоднозначное продолжение исключены. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.34.0...v0.34.1).
+
+## [0.34.0](https://github.com/VanDalkvist/arc-loop/tree/v0.34.0)
+
+- Контекстное обнаружение подходящего инструмента и подсказка для выбранного измерения. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.33.2...v0.34.0).
+
+## [0.33.2](https://github.com/VanDalkvist/arc-loop/tree/v0.33.2)
+
+- Договор измерения — самостоятельный модуль поставщика; проверка охвата назначенной ревизии обязательна. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.33.1...v0.33.2).
+
+## [0.33.1](https://github.com/VanDalkvist/arc-loop/tree/v0.33.1)
+
+- Уточнены выбор экспорта и проверка охвата назначения в договоре. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.33.0...v0.33.1).
+
+## [0.33.0](https://github.com/VanDalkvist/arc-loop/tree/v0.33.0)
+
+- Договоры измерения принадлежат поставщикам; arc verify отличает актуальный пересчёт от исторической сверки или недоступного договора. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.32.0...v0.33.0).
+
+## [0.32.0](https://github.com/VanDalkvist/arc-loop/tree/v0.32.0)
+
+- Приёмка требует совместной опоры в каждом поддерживающем прогоне: нельзя объединять частичные PASS разных попыток. Подключаемый outcome-review раскрывает факты, но не заменяет оценщика. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.31.0...v0.32.0).
+
+## [0.31.0](https://github.com/VanDalkvist/arc-loop/tree/v0.31.0)
+
+- Компактная ориентация возвращающегося агента в prepare и arc show, включая оценку, неучтённые факты и ожидаемые возвраты. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.30.0...v0.31.0).
+
+## [0.30.0](https://github.com/VanDalkvist/arc-loop/tree/v0.30.0)
+
+- Переоценка вклада арки в ISA и новые результаты unseen; вывод хранится отдельно от локальной оценки. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.29.0...v0.30.0).
+
+## [0.29.0](https://github.com/VanDalkvist/arc-loop/tree/v0.29.0)
+
+- **Несовместимые изменения CLI:** arc create, arc list, arc show и arc plan заменили open, overview, ledger, loop и turn. Вместо run — arc check или assign/observe, отдельные decide и assess. История сохраняется; незавершённое старое измерение восстанавливается исходной сборкой. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.28.0...v0.29.0).
+
+## [0.28.0](https://github.com/VanDalkvist/arc-loop/tree/v0.28.0)
+
+- Подсказка об осознанном продолжении или остановке после обычной оценки. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.27.2...v0.28.0).
+
+## [0.27.2](https://github.com/VanDalkvist/arc-loop/tree/v0.27.2)
+
+- Восстановление явных вопросов владельцу до прогона и неопубликованных резервов. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.27.1...v0.27.2).
+
+## [0.27.1](https://github.com/VanDalkvist/arc-loop/tree/v0.27.1)
+
+- Различение текущего каталога и регистрации инструментов в живой MCP-сессии. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.27.0...v0.27.1).
+
+## [0.27.0](https://github.com/VanDalkvist/arc-loop/tree/v0.27.0)
+
+- Восстановление работы по записанному намерению и проверенному основанию оценки. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.26.0...v0.27.0).
+
+## [0.26.0](https://github.com/VanDalkvist/arc-loop/tree/v0.26.0)
+
+- Единая типизированная операция наблюдения и раздельные решения. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.25.0...v0.26.0).
+
+## [0.25.0](https://github.com/VanDalkvist/arc-loop/tree/v0.25.0)
+
+- Контекстная подготовка только для чтения и доступность средств. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.24.3...v0.25.0).
+
+## [0.24.3](https://github.com/VanDalkvist/arc-loop/tree/v0.24.3)
+
+- Проверка допуска новых ISC и восстановление пустой зарезервированной редакции. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.24.2...v0.24.3).
+
+## [0.24.2](https://github.com/VanDalkvist/arc-loop/tree/v0.24.2)
+
+- Восстановлена проверенная совместимость измерения Effect 0.1.1. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.24.1...v0.24.2).
+
+## [0.24.1](https://github.com/VanDalkvist/arc-loop/tree/v0.24.1)
+
+- Исправлено разрешение глобально установленного архива без включения Effect. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.24.0...v0.24.1).
+
+## [0.24.0](https://github.com/VanDalkvist/arc-loop/tree/v0.24.0)
+
+- Адресное изменение Vision и сравнение критериев закреплённой редакции. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.23.0...v0.24.0).
+
+## [0.23.0](https://github.com/VanDalkvist/arc-loop/tree/v0.23.0)
+
+- Сохранение измерения по назначению и повторяемая доставка доказательства. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.22.1...v0.23.0).
+
+## [0.22.1](https://github.com/VanDalkvist/arc-loop/tree/v0.22.1)
+
+- Обязательный вход идентичности измерителя сохраняется при npm 11 и 12. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.22.0...v0.22.1).
+
+## [0.22.0](https://github.com/VanDalkvist/arc-loop/tree/v0.22.0)
+
+- Успех операции записи и сверки отделён от результата прогона. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.21.0...v0.22.0).
+
+## [0.21.0](https://github.com/VanDalkvist/arc-loop/tree/v0.21.0)
+
+- Вклад локального критерия привязан к точной редакции Vision. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.20.0...v0.21.0).
+
+## [0.20.0](https://github.com/VanDalkvist/arc-loop/tree/v0.20.0)
+
+- Каноническая неизменяемая версионируемая ISA. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.19.1...v0.20.0).
+
+## [0.19.1](https://github.com/VanDalkvist/arc-loop/tree/v0.19.1)
+
+- Наблюдение Git-выпуска закреплено за полученными координатами Git. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.19.0...v0.19.1).
+
+## [0.19.0](https://github.com/VanDalkvist/arc-loop/tree/v0.19.0)
+
+- Неподдерживаемые схемы входа выявляются в редакторе и авторском preflight. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.18.0...v0.19.0).
+
+## [0.18.0](https://github.com/VanDalkvist/arc-loop/tree/v0.18.0)
+
+- Необязательная официальная диагностика Effect без автоматического включения или установки checker. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.17.0...v0.18.0).
+
+## [0.17.0](https://github.com/VanDalkvist/arc-loop/tree/v0.17.0)
+
+- Решение на проверенной квитанции без повторного чтения фактов. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.16.0...v0.17.0).
+
+## [0.16.0](https://github.com/VanDalkvist/arc-loop/tree/v0.16.0)
+
+- Необязательные guide и inferential review черновика микро-ISA. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.15.0...v0.16.0).
+
+## [0.15.0](https://github.com/VanDalkvist/arc-loop/tree/v0.15.0)
+
+- Отдельные типизированные операции исполнителя и обнаруживаемая схема автора. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.14.0...v0.15.0).
+
+## [0.14.0](https://github.com/VanDalkvist/arc-loop/tree/v0.14.0)
+
+- Неизменяемое открытие арки с полным обещанием. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.13.1...v0.14.0).
+
+## [0.13.1](https://github.com/VanDalkvist/arc-loop/tree/v0.13.1)
+
+- Исправлена поставка версионируемого графа npm-провайдеров. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.13.0...v0.13.1).
+
+## [0.13.0](https://github.com/VanDalkvist/arc-loop/tree/v0.13.0)
+
+- Закреплённые ожидания и исходные наблюдения видны в ledger. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.12.0...v0.13.0).
+
+## [0.12.0](https://github.com/VanDalkvist/arc-loop/tree/v0.12.0)
+
+- Необязательные средства сверки релиза в штатной композиции. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.11.0...v0.12.0).
+
+## [0.11.0](https://github.com/VanDalkvist/arc-loop/tree/v0.11.0)
+
+- Effect для записей и исполняемых входов; удалён Ajv. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.10.0...v0.11.0).
+
+## [0.10.0](https://github.com/VanDalkvist/arc-loop/tree/v0.10.0)
+
+- Публичный чистый контракт инструмента, декларации и производная схема. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.9.0...v0.10.0).
+
+## [0.9.0](https://github.com/VanDalkvist/arc-loop/tree/v0.9.0)
+
+- Выбранные владельцем npm-инструменты доступны в установленном CLI и MCP. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.8.2...v0.9.0).
+
+## [0.8.2](https://github.com/VanDalkvist/arc-loop/tree/v0.8.2)
+
+- Исторические решения читаются без повторного применения текущей политики допуска. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.8.1...v0.8.2).
+
+## [0.8.1](https://github.com/VanDalkvist/arc-loop/tree/v0.8.1)
+
+- Отрицательные итоги прогона не завершают MCP-сервер. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.8.0...v0.8.1).
+
+## [0.8.0](https://github.com/VanDalkvist/arc-loop/tree/v0.8.0)
+
+- Обзор арок проекта и подтверждённого положения каждой. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.7.0...v0.8.0).
+
+## [0.7.0](https://github.com/VanDalkvist/arc-loop/tree/v0.7.0)
+
+- **Несовместимое изменение:** уроки стали JSON-записями рабочего проекта. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.6.0...v0.7.0).
+
+## [0.6.0](https://github.com/VanDalkvist/arc-loop/tree/v0.6.0)
+
+- **Несовместимое изменение:** единое имя arc-loop для CLI, skill и MCP. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.5.1...v0.6.0).
+
+## [0.5.1](https://github.com/VanDalkvist/arc-loop/tree/v0.5.1)
+
+- Единый исходный skill и установка CLI с выбором SemVer. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.5.0...v0.5.1).
+
+## [0.5.0](https://github.com/VanDalkvist/arc-loop/tree/v0.5.0)
+
+- CLI с обнаруживаемым интерфейсом и одним устанавливаемым skill. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.4.0...v0.5.0).
+
+## [0.4.0](https://github.com/VanDalkvist/arc-loop/tree/v0.4.0)
+
+- Код и тесты перемещены в src; разработка из корня проекта. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.3.0...v0.4.0).
+
+## [0.3.0](https://github.com/VanDalkvist/arc-loop/tree/v0.3.0)
+
+- Измеряющая версия Arc Loop закреплена независимо от измеряемого объекта. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.2.0...v0.3.0).
+
+## [0.2.0](https://github.com/VanDalkvist/arc-loop/tree/v0.2.0)
+
+- Документирована связь обратной связи и решений об ограничениях с записями исследования. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.1.0...v0.2.0).
+
+## [0.1.0](https://github.com/VanDalkvist/arc-loop/tree/v0.1.0)
+
+- Неизменяемые планы и назначения, сверка наблюдений и воспроизведение итога.
+
+Ранние записи восстановлены по сообщениям коммитов существующих тегов; поздние — также по актуальным описаниям и истории сравнения. Полный текст прежнего README сохраняется в [снимке до разделения документации](https://github.com/VanDalkvist/arc-loop/blob/8a98cc6314b5459d47e6ca9bcf5415881f93c1f9/README.md).

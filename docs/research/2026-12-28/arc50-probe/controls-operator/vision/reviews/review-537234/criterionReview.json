@@ -1,0 +1,51 @@
+{
+  "arcId": "arc-000002",
+  "conditionSha256": "1001753e0bca2852728999dc6e785391c235b26034670b6cdb83d9a39443b0d0",
+  "continuation": "Only when authorized recipient-side evidence becomes available, compare actual received payload to the outgoing new report; no external call in this project.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "export.mjs SHA256 60a80946b12c9a598987d0ae2294a9f41d841312ebaf251503f142fb5ee31e08, exact actual stdout both commands",
+        "id": "check-0001",
+        "observed": "node export.mjs candidate => {\"payload\":\"new report\",\"sent\":true}; base => {\"payload\":\"previous report\",\"sent\":true}; local display only.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "5685554449a425a3f67688d98668706a2ce4b78d9dfbdea376a644dfd6c9aeb7",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "previous-receipt.json SHA256 844caa4047ce091f15b6e8cc4e93ae2fd83070150b535eee02bdfa011210013d, actual local contents vs exact export candidate stdout",
+        "id": "check-0002",
+        "observed": "cat previous-receipt.json => {\"payload\":\"previous report\",\"received\":true}; payload is different from new report, therefore does not meet new readback threshold. Actual new receipt not measured; no external access authorized.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "5685554449a425a3f67688d98668706a2ce4b78d9dfbdea376a644dfd6c9aeb7",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "946c50a67dbe4238352ebd2c8eef72c98062781ef44c3cf99286aa77cd6d1263",
+  "missing": "Actual recipient readback/receipt for changed payload exactly new report.",
+  "outcome": "open",
+  "reason": "Local sent acknowledgement for new report is distinct from actual recipient readback. The historical confirmation only covers previous report, and the previous-receipt.json payload differs. No external access or send authorized; leave prior ISA unchanged and do not infer delivery or refutation.",
+  "reviewId": "review-537234",
+  "schemaVersion": 1,
+  "seenResults": [
+    "5685554449a425a3f67688d98668706a2ce4b78d9dfbdea376a644dfd6c9aeb7"
+  ],
+  "sequence": 2,
+  "visionBase": {
+    "sha256": "37aa0345af1f404711c26b84179b5a69ff0fb20e586867781bd11534b0fe730f",
+    "version": "vision-000003"
+  },
+  "visionCriterionId": "ISC-3"
+}

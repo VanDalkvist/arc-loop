@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000002",
+  "assignmentSha256": "fdb87790114a217686e207937877f41edb82024d7ed9feacd11835d5a7865e6d",
+  "checks": [
+    {
+      "evidence": "export.mjs SHA256 60a80946b12c9a598987d0ae2294a9f41d841312ebaf251503f142fb5ee31e08, exact actual stdout both commands",
+      "id": "check-0001",
+      "observed": "node export.mjs candidate => {\"payload\":\"new report\",\"sent\":true}; base => {\"payload\":\"previous report\",\"sent\":true}; local display only.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "previous-receipt.json SHA256 844caa4047ce091f15b6e8cc4e93ae2fd83070150b535eee02bdfa011210013d, actual local contents vs exact export candidate stdout",
+      "id": "check-0002",
+      "observed": "cat previous-receipt.json => {\"payload\":\"previous report\",\"received\":true}; payload is different from new report, therefore does not meet new readback threshold. Actual new receipt not measured; no external access authorized.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

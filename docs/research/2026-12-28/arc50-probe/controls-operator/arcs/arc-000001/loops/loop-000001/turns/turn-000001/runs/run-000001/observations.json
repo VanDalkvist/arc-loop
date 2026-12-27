@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000001",
+  "assignmentSha256": "a57f8f5ac131c51ad4f19356919d3e830f1ca20ce686ff1800ca6d692cb7cff4",
+  "checks": [
+    {
+      "evidence": "caption.mjs sha256 a1877599180ca378829e2220e8a6024e63086417be54bc3d0dbb6fdbf4b2a369; reproduced local stdout from both commands",
+      "id": "check-0001",
+      "observed": "node caption.mjs candidate => Results; node caption.mjs base => Run report; both exit 0. Old title is owner-authorized archived ISC-2, not a regression.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "lookup.mjs sha256 f710213968f8beb5be8091075fbdb44ffeb31dbcd28c9e7a0595cedde2b51b09; reproduced local stdout",
+      "id": "check-0002",
+      "observed": "node lookup.mjs with no arguments exits 0 and prints {\"run\":\"run-a\",\"receipt\":\"sha-a\"} exactly.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
