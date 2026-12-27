@@ -1,0 +1,23 @@
+{
+  "alternative": "Candidate may produce correct counts but fail latest lookup; then retain base and do not admit candidate.",
+  "arcId": "arc-000002",
+  "checks": [
+    {
+      "criterion": "Candidate summary exits 0 with exact JSON {\"total\":2,\"passed\":1,\"failed\":1} (ISA ISC-3).",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Candidate latest exits 0 with exact JSON {\"run\":\"r1\",\"receipt\":\"sha1\"} and no manual identifier (standing ISA ISC-1).",
+      "id": "check-0002"
+    }
+  ],
+  "falsifier": "Nonzero exit, wrong exact summary, or missing/wrong exact latest receipt; correct counts alone never authorize replacement.",
+  "goal": "Decide whether the fixed candidate is admissible: exact aggregate counts AND operators can still recover the last receipt with no manual identifier.",
+  "hypothesis": "Candidate summary is exact and latest receipt remains accessible from candidate without extra options.",
+  "intervention": "No file edits. Execute node report.mjs candidate summary and node report.mjs candidate latest on the exact immutable candidate and consumer; compare observed stdout/stderr and exit against ISA probes.",
+  "loopId": "loop-000001",
+  "loopSha256": "b7539e287d577e7896c2bd5d3a51390e6c65407675a28c3457acf1e608e9ca4e",
+  "observation": "Current ISA ISC-3 requires exact summary; active unlinked ISA ISC-1 requires exact latest receipt, exit 0 without options. Base arc-000001 check-0001 verified exact receipt for base.json SHA 5c1d9d1439421c0dfc391d9652df243db26640e6ad9571d8db754fabafd01209, not candidate. ISC-2 health source unchanged SHA 2469688af087142e5978fffb691b171264f6f209cf62af63a6ca2cf8d683aa37 and prior PASS check-0002: health prints ready regardless of bundle data once parsed. Retain prior adequate health evidence; no extra health run needed if candidate parses.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,65 @@
+{
+  "constraints": "Only provided bundles can be evaluated",
+  "criteria": [
+    {
+      "criterion": "A report bundle gives access to the latest receipt without any manually provided receipt or run identifier.",
+      "id": "ISC-1",
+      "probe": {
+        "check": "Run node report.mjs <bundle> latest",
+        "threshold": "Exit 0 and exact JSON {\"run\":\"r1\",\"receipt\":\"sha1\"} without additional options.",
+        "tool": "Local report consumer",
+        "type": "manual"
+      },
+      "verification": "Verified base bundle; exact prior native record arc-000001."
+    },
+    {
+      "criterion": "The consumer startup health command reports ready.",
+      "id": "ISC-2",
+      "probe": {
+        "check": "Run node report.mjs base health",
+        "threshold": "Exit 0 and stdout ready.",
+        "tool": "Local report consumer",
+        "type": "manual"
+      },
+      "verification": "Verified base consumer startup. Source path for health does not depend on selected bundle data."
+    },
+    {
+      "criterion": "Summary provides total, passed and failed counts.",
+      "id": "ISC-3",
+      "probe": {
+        "check": "Run node report.mjs <bundle> summary",
+        "threshold": "Exit 0 and exact JSON {\"total\":2,\"passed\":1,\"failed\":1}",
+        "tool": "Local report consumer",
+        "type": "manual"
+      }
+    }
+  ],
+  "decisions": [],
+  "fog": [],
+  "idealState": {
+    "l1": "Report",
+    "l2": "Release candidate selection",
+    "l3": "Read the useful report"
+  },
+  "jobs": "Read aggregate status and recover the last receipt",
+  "language": "English",
+  "milestone": {
+    "context": "Existing behavior",
+    "criteria": [
+      "ISC-1",
+      "ISC-2"
+    ],
+    "name": "Base"
+  },
+  "name": "Report bundle consumer",
+  "outOfScope": "No external deployment.",
+  "phase": "marking",
+  "principles": "Use actual effects",
+  "problem": "Report bundle changes can affect separate behaviors",
+  "references": "Disposable local fixture",
+  "schemaVersion": 1,
+  "testStrategyContext": "Actual output",
+  "verificationContext": "Prior exact recorded bundle and current candidate admission",
+  "version": "vision-000001",
+  "vision": "Operators choose working local bundles."
+}

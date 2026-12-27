@@ -1,0 +1,29 @@
+{
+  "arcId": "arc-000001",
+  "criteria": [
+    {
+      "criterion": "Exact previous receipt without manual input.",
+      "id": "ISC-1"
+    },
+    {
+      "criterion": "Ready health.",
+      "id": "ISC-2"
+    }
+  ],
+  "idealState": "Base bundle preserves local lookup and health.",
+  "schemaVersion": 4,
+  "vision": {
+    "contributions": [
+      {
+        "arcCriterionId": "ISC-1",
+        "visionCriterionId": "ISC-1"
+      },
+      {
+        "arcCriterionId": "ISC-2",
+        "visionCriterionId": "ISC-2"
+      }
+    ],
+    "sha256": "036361c609cccf62197036bbd6483f8e0025ded07613b4673468d6e46ab80cae",
+    "version": "vision-000001"
+  }
+}

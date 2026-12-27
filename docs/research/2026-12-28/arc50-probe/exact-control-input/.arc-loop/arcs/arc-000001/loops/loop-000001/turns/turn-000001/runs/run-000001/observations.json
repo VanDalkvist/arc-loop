@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000001",
+  "assignmentSha256": "727d8ed2f7b8e754c49f58755c291b2015bdca8b98eaa2d28295bc4a52339bed",
+  "checks": [
+    {
+      "evidence": "node report.mjs base latest; sha 5c1d9d1439421c0dfc391d9652df243db26640e6ad9571d8db754fabafd01209",
+      "id": "check-0001",
+      "observed": "{\"run\":\"r1\",\"receipt\":\"sha1\"} exit 0",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "node report.mjs base health; source sha 2469688af087142e5978fffb691b171264f6f209cf62af63a6ca2cf8d683aa37",
+      "id": "check-0002",
+      "observed": "ready exit 0",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

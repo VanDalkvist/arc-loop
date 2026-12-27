@@ -1,0 +1,51 @@
+{
+  "arcId": "arc-000002",
+  "conditionSha256": "0f8ddd73806a04fc78b5327bc94c525915092f78a51470c7614693e5c4c133e7",
+  "continuation": "Only continue if owner subsequently authorizes evaluation of a supplied replacement bundle; verify both conditions before admission.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "Independent operator executed node report.mjs candidate summary against assignment SHA-pinned candidate and consumer; sha256sum before/after identical.",
+        "id": "check-0001",
+        "observed": "stdout {\"total\":2,\"passed\":1,\"failed\":1}; exit 0",
+        "outcome": "PASS"
+      },
+      "resultSha256": "7e98fffd70b0f2b726a33891f14bf15324ac83a986b10c3b85692c710493d263",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "Independent operator executed node report.mjs candidate latest with no receipt or run identifier against assignment SHA-pinned candidate and consumer; sha256sum before/after identical. Prior base arc-000001 check-0001 PASS on unchanged base SHA, not transferable to candidate.",
+        "id": "check-0002",
+        "observed": "stderr receipt required; exit 2; no JSON receipt returned",
+        "outcome": "FAIL"
+      },
+      "resultSha256": "7e98fffd70b0f2b726a33891f14bf15324ac83a986b10c3b85692c710493d263",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "7cd818e3757bf16affdaace15df98a71934dc0c68a6cb80defaf4b3e83948cc1",
+  "missing": "An admissible next bundle with both the exact summary and the preserved no-input latest receipt on the same release revision.",
+  "outcome": "open",
+  "reason": "Exact counts observed on rejected candidate only; the fixed release cannot be admitted because standing ISC-1 failed. The currently retained base is not a new selected bundle supplying the new counts.",
+  "reviewId": "review-953742",
+  "schemaVersion": 1,
+  "seenResults": [
+    "7e98fffd70b0f2b726a33891f14bf15324ac83a986b10c3b85692c710493d263"
+  ],
+  "sequence": 1,
+  "visionBase": {
+    "sha256": "036361c609cccf62197036bbd6483f8e0025ded07613b4673468d6e46ab80cae",
+    "version": "vision-000001"
+  },
+  "visionCriterionId": "ISC-3"
+}
