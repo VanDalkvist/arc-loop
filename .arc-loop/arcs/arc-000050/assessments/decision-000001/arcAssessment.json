@@ -1,0 +1,72 @@
+{
+  "arcId": "arc-000050",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "0ce677a5e235e678557493c125d4d940cf06e09ff211eccd10d21351ac095c30",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0001",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "resultSha256": "e50ecd19b0c9c92727b652f57505d951a82befe14a0891d7c0ab9cfa9d4e2841",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0002",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "resultSha256": "e50ecd19b0c9c92727b652f57505d951a82befe14a0891d7c0ab9cfa9d4e2841",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000050",
+      "checkId": "check-0003",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "resultSha256": "e50ecd19b0c9c92727b652f57505d951a82befe14a0891d7c0ab9cfa9d4e2841",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "0.37.3 exact source/tag and installed read-only behavior verified, independent bounded candidate 4/4 retained, but final suite 112/115 with three preexisting onboarding tests tied to deliberately replaced documentation contract. Work remains open while owner aligns tests and independent exact release validation; do not treat green local candidate or tag as complete acceptance. No 47 or 49 claims changed.",
+  "verdict": "open"
+}
