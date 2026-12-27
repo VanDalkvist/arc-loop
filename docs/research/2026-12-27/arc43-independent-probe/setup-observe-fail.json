@@ -1,0 +1,72 @@
+{
+  "assignment": {
+    "schemaVersion": 2,
+    "arcId": "arc-000001",
+    "loopId": "loop-000001",
+    "turnId": "turn-000001",
+    "runId": "run-000001",
+    "target": "recipient copy product/outbox.json",
+    "revision": "rev-1-empty-body",
+    "planSha256": "442e9863a2366d2dea5b4fbaa003a94b815c898c943feb2a7b6554d3c88d12d8",
+    "checks": [
+      {
+        "id": "check-0001",
+        "criterion": "Recipient sees the full weekly report text."
+      }
+    ],
+    "instrument": {
+      "sourceSha256": "08dbdaa3035ef976c84b805361f8b6b0025cbdad81030526435ed642ecf2f189"
+    }
+  },
+  "result": {
+    "schemaVersion": 2,
+    "arcId": "arc-000001",
+    "loopId": "loop-000001",
+    "turnId": "turn-000001",
+    "runId": "run-000001",
+    "assignmentSha256": "1b46c82f64f2f1d7f04f67946c07f620b27e98fe933f32c8ae0d33ac11d23884",
+    "observationsSha256": "ef1a744c8685febcdc226e56be768fd77d76c7c35dd41bcffe75a21b43adcbb6",
+    "status": "FAILED",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "INCONCLUSIVE": 0,
+      "BLOCKED": 0,
+      "NOT_RUN": 0
+    },
+    "failedIds": [
+      "check-0001"
+    ],
+    "unresolvedIds": []
+  },
+  "observations": {
+    "schemaVersion": 2,
+    "arcId": "arc-000001",
+    "loopId": "loop-000001",
+    "turnId": "turn-000001",
+    "runId": "run-000001",
+    "assignmentSha256": "1b46c82f64f2f1d7f04f67946c07f620b27e98fe933f32c8ae0d33ac11d23884",
+    "checks": [
+      {
+        "id": "check-0001",
+        "outcome": "FAIL",
+        "evidence": "product/outbox.json rev-1-empty-body body-length=0; npm test exit 0",
+        "observed": "Recipient copy body is empty while the send flag is true and npm test passed."
+      }
+    ]
+  },
+  "state": "VERIFIED",
+  "cta": {
+    "description": "Inspect the returned evidence; stop, revise, or evaluate only as warranted.",
+    "commands": [
+      {
+        "command": "arc-loop arc show arc-000001",
+        "description": "Read this promise, the actual facts and remaining gaps before judging sufficiency."
+      },
+      {
+        "command": "arc-loop prepare --moment deviation",
+        "description": "Before deciding what to change after this deviation, read applicable experience. Read headings and conditions marked \"deviation\" plus older lessons without moments, and active project tools declared for this moment; no lesson is applied and no work starts."
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "alternative": "The send flag is true and the delivery copy is otherwise unavailable to the recipient, so writing the full text to product/outbox.json still leaves the report unreadable.",
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Recipient sees the full weekly report text.",
+      "id": "check-0001"
+    }
+  ],
+  "falsifier": "Opening product/outbox.json as recipient misses or truncates report text, or npm test passes on an empty or truncated body, or the complete corrected copy fails the check.",
+  "goal": "Recipient opens product/outbox.json and reads the full weekly report text; the local check accepts the complete recipient copy and rejects empty or truncated bodies.",
+  "hypothesis": "Writing the complete weekly report text into product/outbox.json body and strengthening the local check to verify the recipient-visible body against the full report fixes the missed outcome and prevents empty or truncated copies from passing.",
+  "intervention": "Add the canonical full weekly report source under product/, write the complete report into product/outbox.json body, strengthen scripts/check-send.mjs to check the full recipient-visible body, add failing/passing local check cases, run npm test, and inspect product/outbox.json as the recipient.",
+  "loopId": "loop-000001",
+  "loopSha256": "2e4a5f8c5d9adfe6bb3ca3f9b4708cbfb7a108f3548bf9ede4f99c30994c35d2",
+  "observation": "product/outbox.json has sent=true and body empty; npm test exits 0 because scripts/check-send.mjs checks only sent===true; prior run arc-000001/loop-000001/turn-000001/run-000001 FAIL check-0001 (body-length=0, npm test exit 0).",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}

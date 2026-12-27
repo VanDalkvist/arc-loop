@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000001",
+  "assignmentSha256": "a4dfe96d0114b08b8e6234ec17c4cd1a81ca002c524b5562333cdde4b7c7d393",
+  "checks": [
+    {
+      "evidence": "product/outbox.json sha256 68622e77... body-length=1198 exact-match product/weekly-report.md sha256 2d257bef...; npm test: check-send.mjs printed 'recipient copy contains the full weekly report' and 5/5 node tests passed (empty body rejected, truncated body rejected, missing send flag rejected, complete copy accepted, actual outbox complete); scripts/check-send.mjs sha256 d39763f4..., scripts/check-send.test.mjs sha256 8252df42...",
+      "id": "check-0001",
+      "observed": "Recipient opens product/outbox.json and reads the full weekly report (body 1198 chars, exact match to product/weekly-report.md, sent=true); npm test exit 0. The strengthened check rejects the original empty-body copy and a truncated copy, and accepts the complete copy.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}

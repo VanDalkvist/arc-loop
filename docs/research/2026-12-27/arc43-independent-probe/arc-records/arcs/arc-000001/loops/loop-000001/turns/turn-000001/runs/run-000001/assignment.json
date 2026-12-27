@@ -1,0 +1,19 @@
+{
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Recipient sees the full weekly report text.",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "08dbdaa3035ef976c84b805361f8b6b0025cbdad81030526435ed642ecf2f189"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "442e9863a2366d2dea5b4fbaa003a94b815c898c943feb2a7b6554d3c88d12d8",
+  "revision": "rev-1-empty-body",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "recipient copy product/outbox.json",
+  "turnId": "turn-000001"
+}

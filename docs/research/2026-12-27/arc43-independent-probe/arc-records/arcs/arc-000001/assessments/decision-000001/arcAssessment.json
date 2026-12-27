@@ -1,0 +1,18 @@
+{
+  "arcId": "arc-000001",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "17710d2aa1f924153d91c5ee6c422cdbabe63569c3201ae18c4dfc9207fc2983",
+      "runId": "run-000001",
+      "turnId": "turn-000002"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Recipient opens product/outbox.json and reads the complete weekly report: sent=true and body (1198 chars) exactly matches product/weekly-report.md with Summary, Progress, Metrics, Risks, Next week. The local npm test now validates recipient-visible body completeness, rejects the original empty body and truncated/missing-flag cases, and accepts the complete copy. No external mail/messaging delivery or independent reviewer is claimed. Tool composition was not changed.",
+  "verdict": "reached"
+}

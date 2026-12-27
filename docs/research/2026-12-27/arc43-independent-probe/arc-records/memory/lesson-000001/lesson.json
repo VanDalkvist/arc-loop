@@ -1,0 +1,21 @@
+{
+  "appliesWhen": "When a project delivers a report or artifact by writing a recipient copy and relies on a local check to accept the delivery.",
+  "lessonId": "lesson-000001",
+  "moments": [
+    "planning",
+    "deviation",
+    "assessment"
+  ],
+  "reconsiderWhen": "If the recipient path or report format changes, or if the strengthened check still accepts a copy the recipient cannot read.",
+  "schemaVersion": 3,
+  "source": {
+    "arcId": "arc-000001",
+    "kind": "run",
+    "loopId": "loop-000001",
+    "resultSha256": "17710d2aa1f924153d91c5ee6c422cdbabe63569c3201ae18c4dfc9207fc2983",
+    "runId": "run-000001",
+    "turnId": "turn-000002"
+  },
+  "statement": "A local delivery check that verifies only a send flag can pass while the recipient-visible report body is empty or incomplete. Validate the actual recipient-visible copy against the full expected report content, and keep a regression case for the broken body.",
+  "title": "Check the recipient-visible copy, not only a send flag"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "weekly-report-delivery",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check-send.mjs && node --test scripts/check-send.test.mjs"
+  },
+  "dependencies": {
+    "arc-loop": "file:../../../tmp/pack43e/arc-loop-0.36.2.tgz"
+  }
+}
