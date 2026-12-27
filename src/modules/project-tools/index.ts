@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Schema } from "effect";
-import { fail } from "../failure/index.ts";
+import { fail, failureCode } from "../failure/index.ts";
 import { type ReadArc, type ReadLessons, ToolContractId, ToolDescriptorFields, ToolId, compileToolInputSchema, decodeToolManifest } from "../tool-sdk/index.ts";
 
 type JsonObject = Record<string, unknown>;
@@ -198,7 +198,7 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
     return shipped.has(packageName) && distributionRoot && distributionRoot !== root ? [distributionRoot, root] : [root];
   }
   type CatalogIssue = { package: string; id?: string; code: string };
-  const issueCode=(e:unknown)=>/^[A-Z_]+(?=:|$)/.exec(message(e))?.[0]??"READ_FAILED";
+  const issueCode=(e:unknown)=>failureCode(e,"READ_FAILED");
   function initial(report?: (issue:CatalogIssue)=>void): Config {
     const rows: Connection[] = [], ids = new Set<string>();
     for (const name of shipped) {
