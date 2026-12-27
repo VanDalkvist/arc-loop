@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000049",
+  "assignmentSha256": "b63db4fc92e2f2b1f9fc6c5c5cb9f760097d5645ae5d8808de9be1491c36e3a4",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-28/arc49-rat/review-0.39.1.md (check-0001); installed archive arc-loop-0.39.1.tgz sha256 ec7b476a6beda1618b8342da2a5032a062dbaaba1ab190b8fa60cfd6ec6b8093; snapshot e39e47c",
+      "id": "check-0001",
+      "observed": "Independent reviewer verified v4→v5 (3 added, 10 archived, 2 archived confirmed ISC-11/13, 38→31, 8→6, 25 open) and v30→v31 (46→46, 24→25, exactly ISC-39, proof review-697808→decision-000001 reached→turn-000003/run-000001/check-0004 PASS resultSha256 69ecd142…) on installed 0.39.1 and primary files; confirmed changed condition does not inherit confirmation and local reached is separate from global confirmation. Strongest counterexample did not work. Verdict PASS.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc49-rat/review-0.39.1.md (check-0002); tampered copy e39e47c",
+      "id": "check-0002",
+      "observed": "Independent reviewer verified installed 0.39.1 runs e39e47c 96 Run/353 checks (217/68/26/41/1; 52/35/9), arcs 37-43,46 26/158 (98/22/10/27/1; 14/9/3), negative example source/plan/citations, dedupe 219 links→56 runs and 26 local IDs/353 addresses; tampered copy gave warning/countsScope/verifiedScope, 7 explicit issues, 3 inconsistent runs and verified 93/339. Empty sample insufficient/delta null; stable errors. Verdict PASS.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc49-rat/review-0.39.1.md (check-0003); docs/research/2026-12-27/arc-43-session-comparative-audit.md",
+      "id": "check-0003",
+      "observed": "Independent reviewer verified compare 41→43: publication before observation 2/3→3/3 via Git and independent merge-base, handoff unknown in native records with separate audit 0/3→3/3 only, contract criteria 15 vs 18, environment targets/revisions/instruments differ, sample arcs/checks differ, withheld causality/timeBenefit/confirmedQuality; arc 39 4/4 preserved negative facts and new case ordering 0/2. Verdict PASS.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc49-rat/review-0.39.1.md (check-0004); installed archive 0.39.1; snapshot e39e47c",
+      "id": "check-0004",
+      "observed": "Independent reviewer verified installed 0.39.1 case 43: reached preserved, 5 links→4 distinct ISC: 1 confirm ISC-39 and 3 open ISC-48/49/40 with probe/facts/missing/continuation; availability scope snapshot_distribution (harness-improvement 0.1.1 defaultTool false not_connected), invocation not_recorded, observedApplication unknown, recipientResult kind recorded_local_assessment independentlyVerified false, transfer unknown; 40/46 histories and linked conclusions preserved; tool counts/tests not results. Verdict PASS.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc49-rat/review-0.39.1.md (check-0005); RAT reader-answer-7855881.md; questions.md/key.md",
+      "id": "check-0005",
+      "observed": "Independent reviewer verified blind RAT reduction 18 connections/27 files→4/0 with equal accuracy, byte-identical repeated reads, CLI↔MCP deepEqual for 9 calls, source production code read-only/no write/no measurements, hashes and mtime unchanged (686/613/612 files), module tests 11/11 and full 130/130, unknown/unavailable not confirmation, no /Users, /private or workspace temp paths/secrets beyond historical native evidence citations. Verdict PASS.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000003",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
