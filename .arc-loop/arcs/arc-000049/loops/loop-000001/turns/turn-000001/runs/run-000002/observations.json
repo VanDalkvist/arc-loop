@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000049",
+  "assignmentSha256": "fe913e5679c4c8ec2eacb9f605060e6aba229b457ee8e3401b828d0abddde27f",
+  "checks": [
+    {
+      "evidence": "reader answer docs/research/2026-12-28/arc49-rat/reader-answer-7855881.md; assignment run-000002; candidate 7855881/v0.39.0",
+      "id": "check-0001",
+      "observed": "Independent reader answered v4→v5 and v30→v31 with exact counts/ids and the review-697808→assessment→Run→observation chain, distinguishing local reached from global confirmation; matched pre-registered key.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "reader answer docs/research/2026-12-28/arc49-rat/reader-answer-7855881.md; tampered copy e39e47c",
+      "id": "check-0002",
+      "observed": "Independent reader restored 96/353 and 26/158, five outcomes, statuses, negative/incomplete runs, linked plan/assessment/source, dedupe (219→56; 26 local ids/353 addresses); tampered copy showed 3 inconsistent runs and 7 explicit integrity issues (verified 93/339).",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "reader answer docs/research/2026-12-28/arc49-rat/reader-answer-7855881.md; docs/research/2026-12-27/arc-43-session-comparative-audit.md",
+      "id": "check-0003",
+      "observed": "Independent reader confirmed 41→43 publication 2/3→3/3, handoff unknown in native records and 0/3 vs 3/3 only in the separate audit, contract/environment/sample changes, and that causality/time/quality cannot be claimed; arc 39 green 4/4 kept negative facts.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "reader answer docs/research/2026-12-28/arc49-rat/reader-answer-7855881.md; history case outputs 40/43/46",
+      "id": "check-0004",
+      "observed": "Independent reader confirmed case 43 reached with 1 confirm ISC-39 and 3 open ISC-48/49/40 incl. ISC-48 probe/facts/missing/continuation; separated availability/invocation-or-contract/application unknown/recipient result/transfer unknown for 40/43/46; excluded tool counts and green tests as results.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "reader answer docs/research/2026-12-28/arc49-rat/reader-answer-7855881.md; RAT protocol docs/research/2026-12-28/arc49-rat/questions.md",
+      "id": "check-0005",
+      "observed": "Independent reader reported 18 manual connections and 27 primary files on the standard route vs 4 connections and 0 primary files on candidate with identical factual accuracy; repeated snapshot reads byte-identical; read-only, no measurements, no unknown turned into confirmation, no private paths/secrets.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

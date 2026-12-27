@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000049",
+  "assignmentSha256": "209111cc4b4ddd05fc76f6e7c1543eae3158c2d6efd0d57b01e9b0e003e5adb4",
+  "checks": [
+    {
+      "evidence": "commit 7855881 tag v0.39.0; docs/research/2026-12-28/arc49-history-projection.md; node --test src/modules/history/history.test.ts 11/11",
+      "id": "check-0001",
+      "observed": "history vision v4→v5: added 3 (ISC-39/40/41), archived 10 (2 confirmed: ISC-11/13), active 38→31, confirmed 8→6, open 25; v30→v31: active 46→46, confirmed 24→25, exactly ISC-39 with verified proof chain review-697808→decision-000001 reached→turn-000003/run-000001/check-0004 PASS; changed condition does not carry confirmation; local reached separated from global confirmation.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "commit 7855881; docs/research/2026-12-28/arc49-history-projection.md; tests 11/11 incl fixture MISSING_OBSERVATIONS/RESULT_COUNTS_MISMATCH/ASSESSMENT_EVIDENCE_MISMATCH",
+      "id": "check-0002",
+      "observed": "history runs on e39e47c: 96 Run/353 checks, PASS 217/FAIL 68/INCONCLUSIVE 26/NOT_RUN 41/BLOCKED 1, SATISFIED 52/FAILED 35/INCOMPLETE 9; arcs 37-43,46: 26 Run/158 checks, 98/22/10/27/1, 14/9/3; linked plan/sha, assessments, sources; tampered/missing fixtures produce explicit issues; 219 citations→56 distinct runs; 26 local check IDs across 353 addresses; independentDeliveries 96.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "commit 7855881; docs/research/2026-12-27/arc-43-session-comparative-audit.md; docs/research/2026-12-25/arc-39-run-comparison-and-assignment-fit.md; docs/research/2026-12-28/arc49-history-projection.md",
+      "id": "check-0003",
+      "observed": "history compare 41→43: published before observation 2/3→3/3 from Git; native handoff unknown with separate-source boundary; contract criteria 15 vs 18, environment targets/revisions/instruments differ, sample arcs/checks differ; empty sample → insufficient, delta null; withheld causality/timeBenefit/confirmedQuality; separate audit establishes handoff 0/3 vs 3/3; arc 39 4/4 green keeps negative facts and 0/2 publication order.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "commit 7855881; docs/research/2026-12-28/arc49-history-projection.md; docs/research/2026-12-28/arc49-rat/reader-answer-7855881.md",
+      "id": "check-0004",
+      "observed": "history case 43 on e39e47c: reached preserved; 5 links→4 ISC: 1 confirm ISC-39, 3 open ISC-48/49/40 with current probe/threshold/facts and missing/continuation; availability shows @arc-loop/harness-improvement 0.1.1 shipped opt-in not_connected; invocation/contract not_recorded; observed application unknown; recipient result recorded reached; transfer unknown. Case 46 preserves open→reached; case 40 reached; tool counts and green tests not counted as results.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "commit 7855881; docs/research/2026-12-28/arc49-rat/reader-answer-7855881.md; docs/research/2026-12-28/arc49-rat/key.md; questions.md",
+      "id": "check-0005",
+      "observed": "Blind RAT by fresh independent reader independent-49-max on exact snapshot e39e47c: route A used 18 manual connections/27 primary files; route B used 4 connections/0 primary .arc-loop files with equal accuracy against the pre-registered key; repeated reads byte-identical; records unchanged, no measurements invoked, unknown/unavailable not confirmation, no private paths/secrets. Findings fixed in 0.39.1.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

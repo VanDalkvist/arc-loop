@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000049",
+  "assignmentSha256": "edbd59e0dfb8482741fdbb9e9d63f3bdd33ba536f74dfb18e81fde10f4a54907",
+  "checks": [
+    {
+      "evidence": "commit cfe3db9 tag v0.39.1; archive arc-loop-0.39.1.tgz sha256 ec7b476a6beda1618b8342da2a5032a062dbaaba1ab190b8fa60cfd6ec6b8093; docs/research/2026-12-28/arc49-history-projection.md",
+      "id": "check-0001",
+      "observed": "Post-assignment installed-archive 0.39.1 check: history vision v4→v5 3 added/10 archived/38→31/8→6/25 open; v30→v31 exactly ISC-39 proof verified, active 46→46; integrity ok.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "commit cfe3db9; module tests 11/11; docs/research/2026-12-28/arc49-history-projection.md",
+      "id": "check-0002",
+      "observed": "Post-assignment tests 11/11 and installed archive 0.39.1: runs e39e47c 96/353 (217/68/26/41/1; 52/35/9) integrity ok; arcs 37-43,46 26/158; tampered copy warns raw counts, 3 inconsistent, verified 93/339.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "commit cfe3db9; installed archive ec7b476; docs/research/2026-12-28/arc49-history-projection.md",
+      "id": "check-0003",
+      "observed": "Post-assignment installed archive 0.39.1: compare 41→43 ordering 2/3 and 3/3, handoff unknown, withheld causality/time/quality; case 43 ordering 3/3; insufficient empty sample delta null tested; no claim of handoff from Git.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "commit cfe3db9; installed archive ec7b476; docs/research/2026-12-28/arc49-history-projection.md",
+      "id": "check-0004",
+      "observed": "Post-assignment installed archive 0.39.1: case 43 1 confirm ISC-39/3 open ISC-48/49/40, ordering 3/3, availability scope snapshot_distribution, recipient kind recorded_local_assessment; 46 open→reached preserved; invocation not_recorded, application/transfer unknown; warning semantics fixed per RAT.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "commit cfe3db9 tag v0.39.1; archive ec7b476; docs/research/2026-12-28/arc49-rat/reader-answer-7855881.md; full npm test summary in research doc",
+      "id": "check-0005",
+      "observed": "RAT findings fixed in 0.39.1 (case ordering, raw-counts warning/scopes, assignment cause message, availability scope, recipientResult kind); full npm test 130/130; installed archive 0.39.1 reproduced key facts; independent reader evidence retained; independent review run-000003 requested for 0.39.1.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000004",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
