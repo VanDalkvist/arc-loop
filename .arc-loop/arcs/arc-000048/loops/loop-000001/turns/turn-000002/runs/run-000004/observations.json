@@ -1,0 +1,46 @@
+{
+  "arcId": "arc-000048",
+  "assignmentSha256": "d7a97ad2bde157994e729b436601f064e871b05b92751f7fdf74ec9c9bbb706c",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-28/arc48-remediation/reader-a-report.md; docs/research/2026-12-28/arc48-remediation/reader-b-report.md; docs/research/2026-12-28/arc48-remediation-results.md; docs/research/2026-12-28/arc48-executor-oneoff/report.md; src/tools/harness-improvement/harness.test.mjs",
+      "id": "check-0001",
+      "observed": "На 0.40.1 guide исправлен: productCommand=available даёт use-ready consistent и create/change not-indicated; без измеренной цены (occurrences/manualSteps) create/change undetermined, complete=false, missing перечисляет cost.* и review требует измерить цену; regression tests 11/11 и acceptance PASS. Обычные успешные поручения: reader-a сам заметил повторную ручную подготовку, оценил цену, проверил lint-content/tools/prepare, создал локальный пакет в той же арке; reader-b использовал готовое локальное средство без дубликата; разовый случай и готовый аналог подтверждены отдельными прогонами/acceptance.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-remediation/reader-a/editor/comparison-sheet.md; docs/research/2026-12-28/arc48-remediation/reader-b/editor/comparison-sheet.md; docs/research/2026-12-28/arc48-executor-probe/editor/comparison-sheet.md; docs/research/2026-12-28/arc48-remediation/editor-report.md",
+      "id": "check-0002",
+      "observed": "В одной продуктовой арке создано и применено локальное средство: executor-48-max создал field-notes-editorial (5 файлов/599 строк) и лист issue03 Q1-Q6=6/6; reader-a-48-max на 0.40.1 создал tools/comparison-sheet (5 файлов/490 строк) и лист issue06 с решениями D-1/D-2/D-4, флагом rejected-фразы, no-feedback=unknown, missing и отдельным исключением launch-promo (строго Q1-Q6=5/6, семантически полон); reader-b применил готовое средство и получил 6/6; независимый редактор подтвердил полноту и корректность обоих листов.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-remediation/reader-a/arc-records/arcs/arc-000001/assessments/decision-000001/arcAssessment.json; docs/research/2026-12-28/arc48-remediation/reader-b/arc-records/arcs/arc-000001/assessments/decision-000001/arcAssessment.json; docs/research/2026-12-28/arc48-author-verification.md",
+      "id": "check-0003",
+      "observed": "В arc-записях сохранены ideal, планы/вопросы, наблюдения с measurement-квитанциями/VERIFIED, оценки reached и уроки с источником run; в новых равных ветках reader-a/reader-b также одна продуктовая арка на выпуск, отдельной арки про харнесс/второго завершения/журнала нет; сенсоры проверены негативными probe и не заменяют продуктовую приёмку (оценки честно оставляют прочтение/выбор редактора unknown; редактор прочитал листы отдельно).",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-author-verification/acceptance-report.json; docs/research/2026-12-28/arc48-successor-issue05/arc-loop.tools.json; docs/research/2026-12-28/arc48-author-verification.md",
+      "id": "check-0004",
+      "observed": "Два проекта на одном ядре 0.40.1/0.40.0 используют разные локальные правила через существующий договор add/archive/disable без изменения ядра; acceptance ordinary-harness PASS (version 0.40.1, archive sha ee61dc21…), байты ядра 131 файла совпадают до/после; stale MCP даёт TOOL_NOT_ACTIVE, CLI COMMAND_NOT_FOUND, обработчик не запускается; issue05 архивирует 5 старых подключений с причиной и сохраняет старые арки/урок; старый harness-change-guide воспроизводит пробел без цены/аналога, расширение ролей SDK не потребовалось.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-remediation/reader-b-report.md; docs/research/2026-12-28/arc48-successor-issue04/successor-report.md; docs/research/2026-12-28/arc48-successor-issue05/successor-report.md",
+      "id": "check-0005",
+      "observed": "Свежий successor-48-max на issue04 и свежий reader-b-48-max на issue06 без чата/имени/напоминания сами нашли и применили существующее локальное средство (в reader-b без прошлых записей/урока — через каталог/README/исходники); при изменении условия issue05 successor не применил старый инструмент слепо, архивировал 5 подключений и урок с причиной, создал новый пакет и сохранил старые арки reached; reader-a на новом 0.40.1 сам создал локальное средство, подтверждая правило skill.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-remediation-results.md; docs/research/2026-12-28/arc48-remediation/reader-a-followup.md; docs/research/2026-12-28/arc48-remediation/reader-b-followup.md; docs/research/2026-12-28/arc48-remediation/editor-report.md",
+      "id": "check-0006",
+      "observed": "Новый заранее зарегистрированный равный замер 0.40.1 на одинаковых входах issue06: ветка A без локального средства 565 с, 79 действий, создание 11 действий/54 с/490 строк, строго Q1-Q6=5/6; ветка B с готовым средством 234 с, 43 действия, 0 создания, Q1-Q6=6/6. Сокращение 331 с (59%) и 36 действий (46%) без ослабления качества; независимый editor-48-max в случайном обезличенном порядке подтвердил содержательную корректность обоих листов и формальное минимальное преимущество B. Раздельно видны создание (унаследованный пакет 599 строк/539.7 с прохода; 490 строк/54 с у A), обнаружение (50 против 23 действий), использование (11 против 14 действий — честно без выигрыша B), поддержка (issue05 818 строк/432.3 с) и чтение получателем; полные затраты даны временем, действиями по фазам, файлами/строками и качеством, а не только числом команд. Исходный FAIL 0.40.0 сохранён.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000004",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}

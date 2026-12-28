@@ -1,7 +1,7 @@
 {
   "arc": "arc-000048",
-  "version": "0.40.0",
-  "archiveSha256": "09283f09c37028f08d8979f630b7ef843d84f09810d1ca39fd0bda2aefdb725e",
+  "version": "0.40.1",
+  "archiveSha256": "ee61dc21bbf90aee6a06db2a139a3a6f1480714811bad351e14ac0608d4a99f5",
   "node": "v26.13.1",
   "checks": {
     "repeated-work-guide": "opt-in package exposes repeated-work-guide at planning/tool-choice/assessment; create/create-ready/one-off/incomplete inputs produce consistent/not-indicated/undetermined with explicit review; calls write no config or records",

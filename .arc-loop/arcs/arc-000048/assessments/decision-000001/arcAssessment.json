@@ -1,0 +1,117 @@
+{
+  "arcId": "arc-000048",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000048",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "0ed79c3a1d0695810f28e7b97c69c8826a94c4d033da02ab78cb08ae5cc739c7",
+      "runId": "run-000004",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000048",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "0ed79c3a1d0695810f28e7b97c69c8826a94c4d033da02ab78cb08ae5cc739c7",
+      "runId": "run-000004",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000048",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "0ed79c3a1d0695810f28e7b97c69c8826a94c4d033da02ab78cb08ae5cc739c7",
+      "runId": "run-000004",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000048",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "0ed79c3a1d0695810f28e7b97c69c8826a94c4d033da02ab78cb08ae5cc739c7",
+      "runId": "run-000004",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000048",
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "0ed79c3a1d0695810f28e7b97c69c8826a94c4d033da02ab78cb08ae5cc739c7",
+      "runId": "run-000004",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000048",
+      "checkId": "check-0006",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000001",
+      "resultSha256": "0ed79c3a1d0695810f28e7b97c69c8826a94c4d033da02ab78cb08ae5cc739c7",
+      "runId": "run-000004",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000048",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "21f93029c139debb9164e37ad1fac19858e8c687fe6551d63412e362328c30ca",
+      "runId": "run-000005",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000048",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "21f93029c139debb9164e37ad1fac19858e8c687fe6551d63412e362328c30ca",
+      "runId": "run-000005",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000048",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "21f93029c139debb9164e37ad1fac19858e8c687fe6551d63412e362328c30ca",
+      "runId": "run-000005",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000048",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "21f93029c139debb9164e37ad1fac19858e8c687fe6551d63412e362328c30ca",
+      "runId": "run-000005",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000048",
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "21f93029c139debb9164e37ad1fac19858e8c687fe6551d63412e362328c30ca",
+      "runId": "run-000005",
+      "turnId": "turn-000002"
+    },
+    {
+      "arcId": "arc-000048",
+      "checkId": "check-0006",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000001",
+      "resultSha256": "21f93029c139debb9164e37ad1fac19858e8c687fe6551d63412e362328c30ca",
+      "runId": "run-000005",
+      "turnId": "turn-000002"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Обещание 48 выполнено на исправленном 0.40.1 (архив arc-loop-0.40.1.tgz sha256 ee61dc21bbf90aee6a06db2a139a3a6f1480714811bad351e14ac0608d4a99f5, продукт f6800de, основания 77fc2ce): skill и repeated-work-guide 0.2.1 закрывают обычную повторную ручную работу без ошибки, цену, проверку штатных средств/аналога, разовый случай и продуктовую границу; два Major-дефекта guide исправлены и подтверждены регрессиями; независимый executor создал и применил локальное средство в той же арке (issue 03), reader-a на 0.40.1 сделал то же для issue 06, reader-b нашёл и применил готовое средство без дубликата; изменённое условие issue 05 архивировало старое средство/урок с причиной и сохранило старые арки reached; два проекта на одном ядре используют разные правила через существующий договор add/archive/disable без изменения ядра (131 файл), отключённое действие не исполняется; новый заранее зарегистрированный равный замер 0.40.1 на одинаковых входах issue 06 показал сокращение полного времени 565→234 с (59%) и действий 79→43 (46%), отсутствие дублирующего создания 490 строк и качество не хуже (строго 5/6→6/6, слепой редактор: оба листа содержательно полны, минимальное формальное преимущество B), с раздельным учётом создания (в т.ч. унаследованные 599 строк/539.7 с), обнаружения, использования (11 vs 14 действий — без выигрыша B), поддержки (issue 05 818 строк/432.3 с) и чтения получателем. Независимое повторное ревью independent-48-max (run-000005) — PASS, блокеров нет; исходный FAIL 0.40.0 сохранён. Остаются Minor-замечания и границы: один проход, самоотчёт действий/времени, Q2 строгого скрипта строже буквального текста, первый совокупный проход B с унаследованным созданием ≈774 с > 565 с A, Minor-грани repeated-work-guide (complete при unknown repetition/readyAnalog или неполной продуктовой границе), редактор — независимый агент, а не человек; перенос на другие продукты не измерялся.",
+  "verdict": "reached"
+}

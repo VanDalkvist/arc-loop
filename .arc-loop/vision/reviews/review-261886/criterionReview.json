@@ -1,0 +1,79 @@
+{
+  "arcId": "arc-000048",
+  "conditionSha256": "92a0af8bf41fa6708182ae14598ad6fd2227a082412968e61aece89fe07058b9",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc48-remediation/reader-b-report.md; docs/research/2026-12-28/arc48-successor-issue04/successor-report.md; docs/research/2026-12-28/arc48-successor-issue05/successor-report.md",
+        "id": "check-0005",
+        "observed": "Свежий successor-48-max на issue04 и свежий reader-b-48-max на issue06 без чата/имени/напоминания сами нашли и применили существующее локальное средство (в reader-b без прошлых записей/урока — через каталог/README/исходники); при изменении условия issue05 successor не применил старый инструмент слепо, архивировал 5 подключений и урок с причиной, создал новый пакет и сохранил старые арки reached; reader-a на новом 0.40.1 сам создал локальное средство, подтверждая правило skill.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "0ed79c3a1d0695810f28e7b97c69c8826a94c4d033da02ab78cb08ae5cc739c7",
+      "runId": "run-000004",
+      "turnId": "turn-000002"
+    },
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc48-review-0.40.1.md; docs/research/2026-12-28/arc48-remediation/reader-b-report.md; docs/research/2026-12-28/arc48-successor-issue05/successor-report.md",
+        "id": "check-0005",
+        "observed": "Ревьюер подтвердил: свежий reader-b без прошлых записей/урока и имени средства сам нашёл field-notes-editorial через каталог/README/исходники, проверил применимость к issue 06 и применил без изменений; изменённое условие issue05 (архив 5 подключений с причиной, архив урока, новый field-notes-notice) сохранено и механически перепроверено на 0.40.1; старые арки читаются.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "21f93029c139debb9164e37ad1fac19858e8c687fe6551d63412e362328c30ca",
+      "runId": "run-000005",
+      "turnId": "turn-000002"
+    },
+    {
+      "checkId": "check-0006",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc48-remediation-results.md; docs/research/2026-12-28/arc48-remediation/reader-a-followup.md; docs/research/2026-12-28/arc48-remediation/reader-b-followup.md; docs/research/2026-12-28/arc48-remediation/editor-report.md",
+        "id": "check-0006",
+        "observed": "Новый заранее зарегистрированный равный замер 0.40.1 на одинаковых входах issue06: ветка A без локального средства 565 с, 79 действий, создание 11 действий/54 с/490 строк, строго Q1-Q6=5/6; ветка B с готовым средством 234 с, 43 действия, 0 создания, Q1-Q6=6/6. Сокращение 331 с (59%) и 36 действий (46%) без ослабления качества; независимый editor-48-max в случайном обезличенном порядке подтвердил содержательную корректность обоих листов и формальное минимальное преимущество B. Раздельно видны создание (унаследованный пакет 599 строк/539.7 с прохода; 490 строк/54 с у A), обнаружение (50 против 23 действий), использование (11 против 14 действий — честно без выигрыша B), поддержка (issue05 818 строк/432.3 с) и чтение получателем; полные затраты даны временем, действиями по фазам, файлами/строками и качеством, а не только числом команд. Исходный FAIL 0.40.0 сохранён.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "0ed79c3a1d0695810f28e7b97c69c8826a94c4d033da02ab78cb08ae5cc739c7",
+      "runId": "run-000004",
+      "turnId": "turn-000002"
+    },
+    {
+      "checkId": "check-0006",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "docs/research/2026-12-28/arc48-review-0.40.1.md; docs/research/2026-12-28/arc48-remediation-results.md; docs/research/2026-12-28/arc48-remediation/reader-a-followup.md; docs/research/2026-12-28/arc48-remediation/reader-b-followup.md; docs/research/2026-12-28/arc48-remediation/editor-report.md",
+        "id": "check-0006",
+        "observed": "Ревьюер закрыл прежний блокер: новый предзарегистрированный равный замер 0.40.1 на одинаковых входах issue06 — A 565с/79 действий/5 из 6, B 234с/43 действия/6 из 6; слепой редактор: оба листа содержательно корректны, минимальное формальное преимущество B; раздельные затраты (создание A 490 строк/54с, унаследованное B 599 строк/539.7с прохода, обнаружение 50 vs 23, использование 11 vs 14 честно без выигрыша B, поддержка issue05 818 строк/432.3с, чтение получателем) видны. Границы: один проход, самоотчёт, первый совокупный проход B с созданием ≈774с > 565с A, Q2 строже текста, редактор-агент; вывод ограничен продуктом/входами.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "21f93029c139debb9164e37ad1fac19858e8c687fe6551d63412e362328c30ca",
+      "runId": "run-000005",
+      "turnId": "turn-000002"
+    }
+  ],
+  "factsSha256": "f1b2aa0b771857c6bdad5bc556a0d3c003f138dc67c6835c502d716e046cfc03",
+  "outcome": "confirm",
+  "reason": "Следующий свежий исполнитель без пересказа и подсказки имени средства использует накопленную возможность проекта: reader-b-48-max без прошлых записей/урока сам нашёл подключённый field-notes-editorial и применил его к новому выпуску 06, а ранее successor-48-max применил средство к выпуску 04 и не перенёс старый выбор при изменении условия issue 05 (архив 5 подключений и урока с причиной, новый пакет, старые арки reached). На равных входах нового предзарегистрированного замера 0.40.1 ветка со средством против ветки без него: 234 с против 565 с, 43 против 79 действий, 0 против 490 строк нового создания, качество строго 6/6 против 5/6 (независимый слепой editor-48-max: оба листа содержательно полны, минимальное формальное преимущество у ветки со средством). Раздельно видны создание (унаследованные 599 строк/539.7 с прохода; 490 строк/54 с без средства), обнаружение (23 против 50 действий), использование (14 против 11 — здесь выигрыша нет), поддержка (issue 05 818 строк/432.3 с) и отдельное чтение получателем; полные затраты даны временем, действиями по фазам, файлами/строками и рубрикой, не только числом команд. Исходный FAIL 0.40.0 сохранён; независимое повторное ревью 0.40.1 — PASS. Границы: один проход на ветку, самоотчёт действий/времени, редактор — независимый агент, не человек; при включении унаследованного создания первый совокупный проход со средством дороже, окупаемость не заявляется; вывод ограничен этим продуктом и входами.",
+  "reviewId": "review-261886",
+  "schemaVersion": 1,
+  "seenResults": [
+    "0ed79c3a1d0695810f28e7b97c69c8826a94c4d033da02ab78cb08ae5cc739c7",
+    "21f93029c139debb9164e37ad1fac19858e8c687fe6551d63412e362328c30ca"
+  ],
+  "sequence": 68,
+  "verification": "docs/research/2026-12-28/arc48-remediation-results.md; docs/research/2026-12-28/arc48-remediation/reader-a-followup.md; docs/research/2026-12-28/arc48-remediation/reader-b-followup.md; docs/research/2026-12-28/arc48-remediation/reader-b-report.md; docs/research/2026-12-28/arc48-remediation/editor-report.md; docs/research/2026-12-28/arc48-successor-issue04/successor-report.md; docs/research/2026-12-28/arc48-successor-issue05/successor-report.md; docs/research/2026-12-28/arc48-review-0.40.1.md",
+  "visionBase": {
+    "sha256": "8c1a54cfedfda95448a0218f41b07015a6af5e8744473dc95e0354651679a5e9",
+    "version": "vision-000043"
+  },
+  "visionCriterionId": "ISC-56"
+}

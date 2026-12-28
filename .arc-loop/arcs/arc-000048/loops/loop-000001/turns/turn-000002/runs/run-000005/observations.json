@@ -1,0 +1,46 @@
+{
+  "arcId": "arc-000048",
+  "assignmentSha256": "37c5501215215ea0411f488c74723b02d2b55ba532e104081aca5df8707cf8d7",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-28/arc48-review-0.40.1.md; docs/research/2026-12-28/arc48-remediation-results.md; docs/research/2026-12-28/arc48-remediation/reader-a-report.md; docs/research/2026-12-28/arc48-remediation/reader-b-report.md",
+      "id": "check-0001",
+      "observed": "Повторное ревью PASS: оба прежних Major-дефекта guide исправлены и проверены на установленном 0.40.1 (productCommand=available -> use-ready consistent/create not-indicated; без cost create/change undetermined, complete=false, missing cost.*, review требует цену; regression unit/CLI/acceptance PASS). Обычные успешные ветки A/B, готовый аналог и one-off подтверждены; Minor-грани complete/review отмечены ревьюером как не-блокеры.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-review-0.40.1.md; docs/research/2026-12-28/arc48-remediation/reader-a/editor/comparison-sheet.md; docs/research/2026-12-28/arc48-remediation/reader-b/editor/comparison-sheet.md",
+      "id": "check-0002",
+      "observed": "Ревьюер подтвердил: A создал tools/comparison-sheet (5 файлов/490 строк) и применил в той же arc-000001, лист несёт D-1/D-2/D-4, флаг rejected-фразы, no-feedback=unknown, missing и отдельное E-1 (строго 5/6 из-за источника в подвале, содержательно корректен); B применил готовое средство, 6/6; issue03 6/6; A-сенсор не проверял per-row источник, независимая рубрика выявила, не скрыто.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-review-0.40.1.md; docs/research/2026-12-28/arc48-remediation/reader-a/arc-records/arcs/arc-000001/assessments/decision-000001/arcAssessment.json; docs/research/2026-12-28/arc48-remediation/reader-b/arc-records/arcs/arc-000001/assessments/decision-000001/arcAssessment.json",
+      "id": "check-0003",
+      "observed": "Ревьюер подтвердил: arc-000001 A/B хранят ideal, план/вопросы, наблюдения с measurement-квитанциями, reached и урок; отдельных арок про харнесс/второго завершения/журнала нет; выбор/прочтение редактора честно unknown, независимый редактор прочитал листы отдельно.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-review-0.40.1.md; docs/research/2026-12-28/arc48-author-verification/acceptance-report.json; docs/research/2026-12-28/arc48-successor-issue05/arc-loop.tools.json",
+      "id": "check-0004",
+      "observed": "Ревьюер подтвердил на 0.40.1: acceptance ordinary-harness PASS; два проекта на одном ядре с разными локальными правилами, add/archive/disable через явный договор, байты ядра 131 файла не меняются; disabled/archived не исполняется (CLI COMMAND_NOT_FOUND, stale MCP TOOL_NOT_ACTIVE), reason/revision сохраняются; issue05 archived 5 подключений, старые arc-000001/000002 читаются reached; роли SDK не расширялись. Minor: acceptance-report.json обновлён на 0.40.1, тег v0.40.1/исходный lesson.json добавлены после ревью.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-review-0.40.1.md; docs/research/2026-12-28/arc48-remediation/reader-b-report.md; docs/research/2026-12-28/arc48-successor-issue05/successor-report.md",
+      "id": "check-0005",
+      "observed": "Ревьюер подтвердил: свежий reader-b без прошлых записей/урока и имени средства сам нашёл field-notes-editorial через каталог/README/исходники, проверил применимость к issue 06 и применил без изменений; изменённое условие issue05 (архив 5 подключений с причиной, архив урока, новый field-notes-notice) сохранено и механически перепроверено на 0.40.1; старые арки читаются.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-review-0.40.1.md; docs/research/2026-12-28/arc48-remediation-results.md; docs/research/2026-12-28/arc48-remediation/reader-a-followup.md; docs/research/2026-12-28/arc48-remediation/reader-b-followup.md; docs/research/2026-12-28/arc48-remediation/editor-report.md",
+      "id": "check-0006",
+      "observed": "Ревьюер закрыл прежний блокер: новый предзарегистрированный равный замер 0.40.1 на одинаковых входах issue06 — A 565с/79 действий/5 из 6, B 234с/43 действия/6 из 6; слепой редактор: оба листа содержательно корректны, минимальное формальное преимущество B; раздельные затраты (создание A 490 строк/54с, унаследованное B 599 строк/539.7с прохода, обнаружение 50 vs 23, использование 11 vs 14 честно без выигрыша B, поддержка issue05 818 строк/432.3с, чтение получателем) видны. Границы: один проход, самоотчёт, первый совокупный проход B с созданием ≈774с > 565с A, Q2 строже текста, редактор-агент; вывод ограничен продуктом/входами.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000005",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}

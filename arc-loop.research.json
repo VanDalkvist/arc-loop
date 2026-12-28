@@ -83,16 +83,36 @@
     ],
     "arc-000048": [
       {
-        "title": "Реализация 0.40.0: skill, repeated-work-guide, мера и лаборатория",
+        "title": "Итог 0.40.1: skill, repeated-work-guide, равный замер, оценки и Vision",
         "path": "docs/research/2026-12-28/arc48-ordinary-harness.md"
       },
       {
-        "title": "Авторская сверка 0.40.0, независимые исполнители и раздельные затраты",
-        "path": "docs/research/2026-12-28/arc48-author-verification.md"
+        "title": "Протокол нового равного замера после FAIL 0.40.0",
+        "path": "docs/research/2026-12-28/arc48-remediation-measure.md"
       },
       {
-        "title": "Заранее выбранная мера, рубрика и раздельные затраты",
+        "title": "Результаты равного замера 0.40.1 и раздельные затраты",
+        "path": "docs/research/2026-12-28/arc48-remediation-results.md"
+      },
+      {
+        "title": "Независимое ревью 0.40.0 — FAIL",
+        "path": "docs/research/2026-12-28/arc48-review-0.40.0.md"
+      },
+      {
+        "title": "Повторное независимое ревью 0.40.1 — PASS",
+        "path": "docs/research/2026-12-28/arc48-review-0.40.1.md"
+      },
+      {
+        "title": "Ответы веток reader-a/reader-b и слепого редактора",
+        "path": "docs/research/2026-12-28/arc48-remediation/editor-report.md"
+      },
+      {
+        "title": "Заранее выбранная исходная мера и рубрика",
         "path": "docs/research/2026-12-28/arc48-measures.md"
+      },
+      {
+        "title": "Авторская сверка 0.40.0 (историческая)",
+        "path": "docs/research/2026-12-28/arc48-author-verification.md"
       },
       {
         "title": "Одноразовая фикстура Field Notes",
