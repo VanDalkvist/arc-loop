@@ -24,6 +24,74 @@
       "reviewer source/raw records": 21,
       "reader-b source/raw records": 2,
       "reader-a source/raw records": 8
+    },
+    "reaudit": {
+      "frozenCandidate": "947c0efddbaa73daab6cc764bb1de86d4e463d1e",
+      "frozenSites": 397,
+      "prospectivePlan": "8f13497b96db91304cf7e1a87c44513fbb885ff1",
+      "currentSites": 399,
+      "method": "Independent holdout identified 13 unmatched regex candidates. All 13 manually rechecked against source shell/codemode and matching response. Two executed sites added; eleven documentation/report/source-only exclusions retained. Existing events unchanged. Count remains explicit executable sites, not process/business-action cardinality.",
+      "addedEvents": [
+        "e398",
+        "e399"
+      ],
+      "excluded": [
+        {
+          "callRecord": 28256,
+          "resultRecord": 28258,
+          "reason": "heredoc writes package README, no CLI runtime"
+        },
+        {
+          "callRecord": 28361,
+          "resultRecord": 28363,
+          "reason": "heredocs create fixture README/AGENTS/docs; find lists files"
+        },
+        {
+          "callRecord": 28391,
+          "resultRecord": 28393,
+          "reason": "acceptance script authored and syntax checked only"
+        },
+        {
+          "callRecord": 28795,
+          "resultRecord": 28797,
+          "reason": "copies artifact + writes executor report"
+        },
+        {
+          "callRecord": 29208,
+          "resultRecord": 29210,
+          "reason": "writes successor issue04 report"
+        },
+        {
+          "callRecord": 29382,
+          "resultRecord": 29392,
+          "reason": "codemode writes local notice package files; README example not invocation"
+        },
+        {
+          "callRecord": 29575,
+          "resultRecord": 29577,
+          "reason": "copies artifact + writes successor issue05 report"
+        },
+        {
+          "callRecord": 29759,
+          "resultRecord": 29761,
+          "reason": "documentation and acceptance report serialization"
+        },
+        {
+          "callRecord": 30935,
+          "resultRecord": 30937,
+          "reason": "writes reader A self-report"
+        },
+        {
+          "callRecord": 30939,
+          "resultRecord": 30941,
+          "reason": "writes reader B self-report"
+        },
+        {
+          "callRecord": 30943,
+          "resultRecord": 30945,
+          "reason": "writes phase follow-up and editor report"
+        }
+      ]
     }
   },
   "commandInventory": [
@@ -871,7 +939,7 @@
       "command": "tools list",
       "role": "reviewer",
       "version": "0.40.0",
-      "count": 9,
+      "count": 10,
       "errorCount": 1,
       "helpOrSchemaCount": 0,
       "explicitErrorCount": 0,
@@ -884,7 +952,8 @@
         "e222",
         "e226",
         "e242",
-        "e253"
+        "e253",
+        "e398"
       ]
     },
     {
@@ -1776,7 +1845,7 @@
       "command": "vision show",
       "role": "developer",
       "version": "0.40.1 candidate/source",
-      "count": 5,
+      "count": 6,
       "errorCount": 1,
       "helpOrSchemaCount": 0,
       "explicitErrorCount": 0,
@@ -1785,7 +1854,8 @@
         "e390",
         "e391",
         "e393",
-        "e396"
+        "e396",
+        "e399"
       ]
     }
   ],
@@ -9329,6 +9399,45 @@
         "resultRecord": 31246
       },
       "multiplicity": 1
+    },
+    {
+      "eventId": "e398",
+      "time": "2026-12-28T00:54:17.702+00:00",
+      "role": "reviewer",
+      "version": "0.40.0",
+      "command": "tools list",
+      "kind": "shell",
+      "args": {
+        "options": [
+          "--json"
+        ],
+        "filter": "field-notes-editorial"
+      },
+      "outcome": "observed list output: five active connection rows; runtime provider unavailable in this history fixture",
+      "evidence": {
+        "callRecord": 30023,
+        "resultRecord": 30025
+      },
+      "multiplicity": 1
+    },
+    {
+      "eventId": "e399",
+      "time": "2026-12-28T01:44:16.888+00:00",
+      "role": "developer",
+      "version": "0.40.1 candidate/source",
+      "command": "vision show",
+      "kind": "shell",
+      "args": {
+        "options": [
+          "--json"
+        ]
+      },
+      "outcome": "observed current vision-000042 digest e7576a48417dccba2f241f147c810f5695e5b95a782ade176305ada4adf51960; preceding unrelated Python failed before attempting review",
+      "evidence": {
+        "callRecord": 31220,
+        "resultRecord": 31222
+      },
+      "multiplicity": 1
     }
   ],
   "capabilityMatrix": [
@@ -9526,11 +9635,29 @@
       "availability": "observed",
       "discovery": "observed",
       "invocation": "observed",
-      "signal": "First add fails ERR_PACKAGE_PATH_NOT_EXPORTED in both creator and A; repair exports and retry",
-      "subsequentAction": "Real package becomes discoverable and callable in consumer; no core role changes",
+      "signal": "First add fails ERR_PACKAGE_PATH_NOT_EXPORTED in both creator and A; repair exports and retry; independent review history copy had five `active` field-notes-editorial 0.1.0 connections even though provider files were missing and symlink dangling, `arc verify` returned CONTRACT_UNAVAILABLE. Catalog activity does not prove runnable implementation.",
+      "subsequentAction": "Real package becomes discoverable and callable in consumer; no core role changes; reviewer checked exact files and restored package from saved artifact, then repeated four historical receipt verifications, 4/4 VERIFIED (not new provider measurement).",
       "manualOperations": "Creation/setup/support not eliminated; reuse skips new package build",
-      "evidence": "28675→28685; 30775→30783; 28407→28409",
-      "boundary": "Tests prove compatible package, no universal simplicity."
+      "evidence": "28675→28685; 30775→30783; 28407→28409; 30019→30021; 30023→30025; 30027→30029; 30031→30033",
+      "boundary": "Tests prove compatible package, no universal simplicity. Active descriptor and executable availability explicitly separated: history copy active declaration observed but runtime unavailable before restore, verified historical receipts after restore. Review fixture repair is not product feature regression.",
+      "availabilityDetail": {
+        "stateDeclared": "active",
+        "catalogRows": 5,
+        "package": "field-notes-editorial",
+        "packageVersion": "0.1.0",
+        "runtimeBeforeRestore": "unavailable",
+        "reason": "missing package files; dangling symlink",
+        "runtimeAfterRestore": "observed",
+        "result": "4/4 historical receipts verified",
+        "evidence": [
+          30023,
+          30025,
+          30027,
+          30029,
+          30031,
+          30033
+        ]
+      }
     },
     {
       "capability": "arc plan/check computational measurement and durable verify",
@@ -9565,10 +9692,10 @@
       "availability": "observed",
       "discovery": "observed",
       "invocation": "observed",
-      "signal": "After assessment linked ISC55/56 pending; confirm on exact base. First Python script fails before invocation; retry accepted",
+      "signal": "After assessment linked ISC55/56 pending; confirm on exact base. First Python script fails before invocation; retry accepted; the separate shell command after Python error at 31220→31222 successfully read v42+digest before retry.",
       "subsequentAction": "Vision v42→43→44 after native reviews; confirmations before final handoff",
       "manualOperations": "Owner no longer asked for extra mandate; still agent performs two review calls with exact base",
-      "evidence": "31200→31202; 31204→31206; 31220→31222; 31224→31226; 31228→31230; 31244→31246",
+      "evidence": "31200→31202; 31204→31206; 31220→31222; 31224→31226; 31228→31230; 31244→31246; 31220→31222 (vision show succeeds; Python review never invoked)",
       "boundary": "No proof this eliminated total steps versus prior session; no new confirmation outside linked facts."
     },
     {
@@ -9824,7 +9951,7 @@
     {
       "recordId": 31222,
       "kind": "parse failure",
-      "summary": "Python encoding error before vision review; separate show command returned v42"
+      "summary": "Python encoding error before vision review; separate shell vision show succeeds, counted in e399."
     }
   ]
 }
