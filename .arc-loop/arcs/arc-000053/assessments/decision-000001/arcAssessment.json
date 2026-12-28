@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000053",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000053",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "bc19dba18b3dce7e1513a34054786f3fd46c1aaf7cbe79f6e3c8d017ba1ff2d2",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000053",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "bc19dba18b3dce7e1513a34054786f3fd46c1aaf7cbe79f6e3c8d017ba1ff2d2",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000053",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "bc19dba18b3dce7e1513a34054786f3fd46c1aaf7cbe79f6e3c8d017ba1ff2d2",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Авторская проверка 3/3 на точной ревизии 9e40fff6: GFM сводка и очередность разделов, 43 исходных обещания и 110 ссылок без потери, воспроизводимость и отсутствие изменений нативных данных. Пользовательская субъективная оценка нового стиля и настоящий GitHub viewport не измерялись; проверен GFM AST и HTML локально, критерии ограничены этой структурой. Vision не изменялся.",
+  "verdict": "reached"
+}

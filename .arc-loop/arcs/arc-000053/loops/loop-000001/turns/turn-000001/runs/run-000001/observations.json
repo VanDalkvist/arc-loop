@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000053",
+  "assignmentSha256": "0088a5af1a96d1a23718629c8639fbcd6c85e6f2f6b3b04beee0a8600e92bfc6",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/9e40fff631697039bbd6645a89b6734a60f30a0c/ROADMAP.md",
+      "id": "check-0001",
+      "observed": "В точном снимке 9e40fff6 GFM содержит одну короткую таблицу с цветными и текстовыми статусами 3 открыто/в работе, 1 запланировано, 0 не достигнуто, 39 достигнуто. Заголовки идут в том же порядке; строки незавершённых обещаний выше 39 достигнутых. Цвет не заменяет текст. Pandoc рендерит таблицу, заголовки и списки; субъективная оценка владельца и живой viewport GitHub не проверялись.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/9e40fff631697039bbd6645a89b6734a60f30a0c/src/modules/roadmap/roadmap.test.ts",
+      "id": "check-0002",
+      "observed": "Через AST pandoc -f gfm -t json независимо от генератора сверены 43/43 текста idealState после нормализации пробелов, статусы и 110/110 ссылок на существующие пути; связь с исходным Vision сохранена. Native fixture PASS: зелёный Run без решения не считается reached, поздняя оценка not_reached перемещает запись; повреждённый receipt отклоняется.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/9e40fff631697039bbd6645a89b6734a60f30a0c/src/modules/roadmap/index.ts",
+      "id": "check-0003",
+      "observed": "Две повторные регенерации и исходный файл совпали SHA256 aa3a7fb0195e13f1a64621d11ad61a7855a9a67fa51625663e65c30453dc1f7f; --check exit 0. Хеш всех .arc-loop файлов до/после регенераций совпадает 1dc017e7b317ee64d07bb7ba61b9f02af63de3d291dae16fe49816d0d76c207c. Pandoc 3.1.11.1 GFM parsed; новых зависимостей, CLI, CI/обязательных шагов нет. npm run check -- 53 и focused test PASS; полную regressions suite не запускали.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
