@@ -1,0 +1,4170 @@
+{
+  "schemaVersion": 1,
+  "snapshot": "255c1b233c258b5680a7094c3f8f7e1f69c71e56",
+  "note": "No private exports/content published. Counts are shell expressions/observed command forms, not precise processes or universal use. Timestamps on raw entries denote result messages, not invocation start; other events use historical report times. Availability distribution ≠ configured active ≠ discovered ≠ called. Zero not inferred. Source hashes pre read-only memory header normalization.",
+  "arcs": [
+    {
+      "arcId": "arc-000039",
+      "source": {
+        "report": "../2026-12-25/arc-39-run-and-tool-review.md",
+        "evidenceLevel": "scoped raw toolCall/result + published native receipts",
+        "sha256": "49f65d1c1b93081ecd1b2e271e833b75d6e43e48003fb32095c5c14fcbb286d1",
+        "coverage": "bounded roles; issued shell expressions recognisable from direct calls and nested toolResult details; not exhaustive execution count",
+        "inventorySnapshotSha256": "da48abf921d62faac44f2cf4bddf850f3d9f3fd75ac8d4b0dcedb25efc4d2708",
+        "scope": "25 Dec 12:18–13:51 UTC",
+        "crossCheck": "All 1971 relevant older rows from nine conversations matched exact record SHA in newer snapshot; later snapshot adds 7 rows to Arc43 conversation, outside prior completion window."
+      },
+      "commandInventory": [
+        {
+          "command": "--help",
+          "role": "developer",
+          "version": "initial version unknown; 0.33.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T12:18:40.460000+00:00",
+              "call": 6651,
+              "result": 6661,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T12:18:40.460000+00:00",
+              "call": 6651,
+              "result": 6661,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "--llms",
+          "role": "developer",
+          "version": "initial version unknown; 0.33.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T12:18:40.460000+00:00",
+              "call": 6651,
+              "result": 6661,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T12:18:40.460000+00:00",
+              "call": 6651,
+              "result": 6661,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc assess",
+          "role": "developer",
+          "version": "initial version unknown; 0.33.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T13:44:52.057000+00:00",
+              "call": 8880,
+              "result": 8888,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T13:44:52.057000+00:00",
+              "call": 8880,
+              "result": 8888,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc assign",
+          "role": "developer",
+          "version": "initial version unknown; 0.33.2; exact command version not established",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T13:07:57.940000+00:00",
+              "call": 8024,
+              "result": 8032,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T13:44:11.649000+00:00",
+              "call": 8862,
+              "result": 8868,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc decide",
+          "role": "developer",
+          "version": "initial version unknown; 0.33.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T12:48:25.374000+00:00",
+              "call": 7640,
+              "result": 7646,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T12:48:25.374000+00:00",
+              "call": 7640,
+              "result": 7646,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc list",
+          "role": "developer",
+          "version": "initial version unknown; 0.33.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T12:18:56.923000+00:00",
+              "call": 6673,
+              "result": 6683,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T12:18:56.923000+00:00",
+              "call": 6673,
+              "result": 6683,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc observe",
+          "role": "developer",
+          "version": "initial version unknown; 0.33.2; exact command version not established",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T13:08:03.276000+00:00",
+              "call": 8034,
+              "result": 8040,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T13:44:33.394000+00:00",
+              "call": 8870,
+              "result": 8878,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc plan",
+          "role": "developer",
+          "version": "initial version unknown; 0.33.2; exact command version not established",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T12:39:28.622000+00:00",
+              "call": 7336,
+              "result": 7344,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T12:39:45.535000+00:00",
+              "call": 7346,
+              "result": 7354,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc show",
+          "role": "developer",
+          "version": "initial version unknown; 0.33.2; exact command version not established",
+          "count": 5,
+          "errorCount": 1,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T12:18:43.869000+00:00",
+              "call": 6665,
+              "result": 6671,
+              "error": true,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T13:46:31.807000+00:00",
+              "call": 8958,
+              "result": 8964,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "list",
+          "role": "developer",
+          "version": "initial version unknown; 0.33.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T12:18:36.669000+00:00",
+              "call": 6641,
+              "result": 6649,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T12:18:36.669000+00:00",
+              "call": 6641,
+              "result": 6649,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "memory list",
+          "role": "developer",
+          "version": "initial version unknown; 0.33.2; exact command version not established",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T12:19:05.868000+00:00",
+              "call": 6694,
+              "result": 6702,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T12:19:08.667000+00:00",
+              "call": 6704,
+              "result": 6712,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "show",
+          "role": "developer",
+          "version": "initial version unknown; 0.33.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T12:18:36.669000+00:00",
+              "call": 6641,
+              "result": 6649,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T12:18:36.669000+00:00",
+              "call": 6641,
+              "result": 6649,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "vision compare",
+          "role": "developer",
+          "version": "initial version unknown; 0.33.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T13:45:01.428000+00:00",
+              "call": 8890,
+              "result": 8896,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T13:45:01.428000+00:00",
+              "call": 8890,
+              "result": 8896,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "vision review",
+          "role": "developer",
+          "version": "initial version unknown; 0.33.2; exact command version not established",
+          "count": 4,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T13:45:24.607000+00:00",
+              "call": 8914,
+              "result": 8920,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T13:46:23.004000+00:00",
+              "call": 8946,
+              "result": 8956,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "vision show",
+          "role": "developer",
+          "version": "initial version unknown; 0.33.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T12:39:28.622000+00:00",
+              "call": 7336,
+              "result": 7344,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T12:39:28.622000+00:00",
+              "call": 7336,
+              "result": 7344,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "npm run check",
+          "role": "developer",
+          "version": "initial version unknown; 0.33.2; exact command version not established",
+          "count": 4,
+          "errorCount": null,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": "../2026-12-25/arc-39-run-and-tool-review.md"
+        }
+      ],
+      "capabilityMatrix": [
+        {
+          "capability": "isa-draft-guide",
+          "originArc": null,
+          "version": "0.33.0–0.33.2",
+          "availability": "active_reported",
+          "discovery": "unknown",
+          "invocation": "not_observed",
+          "signal": "unknown",
+          "subsequentAction": null,
+          "manualOperations": "Direct Git remained; ISA draft not part of task",
+          "evidence": [
+            "../2026-12-25/arc-39-run-and-tool-review.md",
+            "raw result 8956"
+          ],
+          "boundary": "Prior report confirms availability and did not find invocation; lack of need is not regression."
+        },
+        {
+          "capability": "isa-draft-review",
+          "originArc": null,
+          "version": "0.33.0–0.33.2",
+          "availability": "active_reported",
+          "discovery": "unknown",
+          "invocation": "not_observed",
+          "signal": "unknown",
+          "subsequentAction": null,
+          "manualOperations": "Direct Git remained; ISA draft not part of task",
+          "evidence": [
+            "../2026-12-25/arc-39-run-and-tool-review.md",
+            "raw result 8956"
+          ],
+          "boundary": "Prior report confirms availability and did not find invocation; lack of need is not regression."
+        },
+        {
+          "capability": "semver-change-guide",
+          "originArc": null,
+          "version": "0.33.0–0.33.2",
+          "availability": "active_reported",
+          "discovery": "unknown",
+          "invocation": "not_observed",
+          "signal": "unknown",
+          "subsequentAction": "Git commands used for release verification",
+          "manualOperations": "Direct Git remained; ISA draft not part of task",
+          "evidence": [
+            "../2026-12-25/arc-39-run-and-tool-review.md",
+            "raw result 8956"
+          ],
+          "boundary": "Prior report confirms availability and did not find invocation; lack of need is not regression."
+        },
+        {
+          "capability": "git-release-observation",
+          "originArc": null,
+          "version": "0.33.0–0.33.2",
+          "availability": "active_reported",
+          "discovery": "unknown",
+          "invocation": "not_observed",
+          "signal": "unknown",
+          "subsequentAction": "Git commands used for release verification",
+          "manualOperations": "Direct Git remained; ISA draft not part of task",
+          "evidence": [
+            "../2026-12-25/arc-39-run-and-tool-review.md",
+            "raw result 8956"
+          ],
+          "boundary": "Prior report confirms availability and did not find invocation; lack of need is not regression."
+        },
+        {
+          "capability": "git-release-claim",
+          "originArc": null,
+          "version": "0.33.0–0.33.2",
+          "availability": "active_reported",
+          "discovery": "unknown",
+          "invocation": "not_observed",
+          "signal": "unknown",
+          "subsequentAction": "Git commands used for release verification",
+          "manualOperations": "Direct Git remained; ISA draft not part of task",
+          "evidence": [
+            "../2026-12-25/arc-39-run-and-tool-review.md",
+            "raw result 8956"
+          ],
+          "boundary": "Prior report confirms availability and did not find invocation; lack of need is not regression."
+        },
+        {
+          "capability": "outcome-review",
+          "originArc": 42,
+          "version": "0.33.0",
+          "availability": "unavailable_disabled",
+          "discovery": "unknown",
+          "invocation": "not_observed",
+          "signal": null,
+          "subsequentAction": "human/agent nonauthor reviewer found selector counterexample",
+          "manualOperations": "Separate receipt/reviewer handoff retained",
+          "evidence": [
+            "../2026-12-25/arc-39-run-and-tool-review.md",
+            "raw result 8956"
+          ],
+          "boundary": "Disabled by default, not expected to enable; separate review isn't tool invocation."
+        },
+        {
+          "capability": "effect-file-diagnostics",
+          "originArc": 10,
+          "version": "0.33.0–0.33.2",
+          "availability": "active_in_test_fixture",
+          "discovery": "observed_fixture",
+          "invocation": "observed_fixture",
+          "signal": "measurement contract distinguishes coverage, foreign assignment and provider change",
+          "subsequentAction": "installed acceptance and two consumer tests; separate revision after reviewer",
+          "manualOperations": "Exact contract text still repeated, raw reads",
+          "evidence": "[measurement-contracts.mjs](https://github.com/VanDalkvist/arc-loop/blob/8668e71f29ef9625035fd8775db0cdaa33b8133a/scripts/acceptance/measurement-contracts.mjs)",
+          "boundary": "Fixture execution not ordinary source development."
+        },
+        {
+          "capability": "vision compare/review",
+          "originArc": null,
+          "version": "0.33.2",
+          "availability": "observed",
+          "discovery": "observed",
+          "invocation": "observed",
+          "signal": "ISC50 authority; ISC22 authority; ISC10 retain",
+          "subsequentAction": "three criterion reviews after reached, unchanged ISA where mandate absent",
+          "manualOperations": "Separate review calls and readback retained",
+          "evidence": [
+            "raw call 8946/result 8956",
+            "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/.arc-loop/vision/reviews/review-386490/criterionReview.json",
+            "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/.arc-loop/vision/reviews/review-816195/criterionReview.json",
+            "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/.arc-loop/vision/reviews/review-535419/criterionReview.json"
+          ],
+          "boundary": "Review existed before 46; explicit authority differs. Do not equate 46 with introducing review."
+        },
+        {
+          "capability": "arc assign/observe",
+          "originArc": 39,
+          "version": "0.33.0–0.33.2",
+          "availability": "observed",
+          "discovery": "observed",
+          "invocation": "observed",
+          "signal": "4 PASS before independently found counterexample",
+          "subsequentAction": "assignment after measurement; independent review and second run",
+          "manualOperations": "Manual fact array and late assignment; no handoff simplification yet",
+          "evidence": [
+            "../2026-12-25/arc-39-run-and-tool-review.md",
+            "raw result 8956"
+          ],
+          "boundary": "Raw calls and historical native records; parent case versus fixture runs separate."
+        }
+      ],
+      "events": [
+        {
+          "time": "2026-12-25T13:46:23.004Z",
+          "role": "developer",
+          "command": "vision review",
+          "argsSummary": null,
+          "outcome": "3 distinct outcomes authority/authority/retain",
+          "evidence": "raw result 8956",
+          "subsequentAction": "no ISA mutation without mandate"
+        }
+      ],
+      "roleCoverage": [
+        {
+          "role": "developer",
+          "version": "0.32.x–0.33.2; exact command version not established",
+          "matchedResultMessages": 270,
+          "bashCalls": 172,
+          "truncatedNestedArguments": 74,
+          "rawReadExpressions": 8,
+          "rawReadBoundary": "not complete read count; shell/read expressions only"
+        }
+      ]
+    },
+    {
+      "arcId": "arc-000040",
+      "source": {
+        "report": "../2026-12-25/arc-40-selected-contract-verification.md",
+        "evidenceLevel": "published controlled experimental evidence; raw session not located",
+        "sha256": null,
+        "coverage": "partial: exact commands supplied by published probes, no complete production-session trace"
+      },
+      "commandInventory": [
+        {
+          "command": "prepare",
+          "role": "cold consumer A/B/C",
+          "version": "0.33.2/0.34.0/0.34.1",
+          "count": null,
+          "errorCount": null,
+          "countKind": "published invocation evidence; total unknown",
+          "evidence": [
+            "../2026-12-25/arc-40-selected-contract-verification.md",
+            "../2026-12-25/arc-40-cold-operator-evidence.md"
+          ]
+        },
+        {
+          "command": "prepare --tool-role sensor",
+          "role": "cold consumer A/B/C",
+          "version": "0.33.2/0.34.0/0.34.1",
+          "count": null,
+          "errorCount": null,
+          "countKind": "published invocation evidence; total unknown",
+          "evidence": [
+            "../2026-12-25/arc-40-selected-contract-verification.md",
+            "../2026-12-25/arc-40-cold-operator-evidence.md"
+          ]
+        },
+        {
+          "command": "arc plan --sensor",
+          "role": "cold consumer A/B/C",
+          "version": "0.33.2/0.34.0/0.34.1",
+          "count": null,
+          "errorCount": null,
+          "countKind": "published invocation evidence; total unknown",
+          "evidence": [
+            "../2026-12-25/arc-40-selected-contract-verification.md",
+            "../2026-12-25/arc-40-cold-operator-evidence.md"
+          ]
+        },
+        {
+          "command": "arc check",
+          "role": "cold consumer A/B/C",
+          "version": "0.33.2/0.34.0/0.34.1",
+          "count": null,
+          "errorCount": null,
+          "countKind": "published invocation evidence; total unknown",
+          "evidence": [
+            "../2026-12-25/arc-40-selected-contract-verification.md",
+            "../2026-12-25/arc-40-cold-operator-evidence.md"
+          ]
+        },
+        {
+          "command": "arc assign",
+          "role": "cold consumer A/B/C",
+          "version": "0.33.2/0.34.0/0.34.1",
+          "count": null,
+          "errorCount": null,
+          "countKind": "published invocation evidence; total unknown",
+          "evidence": [
+            "../2026-12-25/arc-40-selected-contract-verification.md",
+            "../2026-12-25/arc-40-cold-operator-evidence.md"
+          ]
+        },
+        {
+          "command": "arc observe",
+          "role": "cold consumer A/B/C",
+          "version": "0.33.2/0.34.0/0.34.1",
+          "count": null,
+          "errorCount": null,
+          "countKind": "published invocation evidence; total unknown",
+          "evidence": [
+            "../2026-12-25/arc-40-selected-contract-verification.md",
+            "../2026-12-25/arc-40-cold-operator-evidence.md"
+          ]
+        }
+      ],
+      "capabilityMatrix": [
+        {
+          "capability": "effect-file-diagnostics",
+          "originArc": 10,
+          "version": "0.33.2 → 0.34.0 → 0.34.1",
+          "availability": "active_in_controlled_consumer",
+          "discovery": "observed",
+          "invocation": "observed_via_arc_check",
+          "signal": "FAIL floatingEffect 3, 1/1; PASS 0 errors; separate recipient 100 USD not EUR",
+          "subsequentAction": "yield* repair and separate not_reached of recipient; chose exact sensor/contract",
+          "manualOperations": "Known criterion no longer manually retyped into Plan (A checks literal → B --sensor → C --measurement and exact Plan). Arc criterion still voluntarily repeated",
+          "evidence": [
+            "../2026-12-25/arc-40-selected-contract-verification.md",
+            "../2026-12-25/arc-40-cold-operator-evidence.md"
+          ],
+          "boundary": "Independent cold control same input and versions; report supplied explicit commands, not raw universal session coverage."
+        },
+        {
+          "capability": "isa-draft-guide",
+          "originArc": null,
+          "version": "0.34.1",
+          "availability": "active_in_controlled_consumer",
+          "discovery": "observed_catalogue",
+          "invocation": "not_observed_selected_task",
+          "signal": null,
+          "subsequentAction": "Effect selected instead",
+          "manualOperations": "none established",
+          "evidence": [
+            "../2026-12-25/arc-40-selected-contract-verification.md"
+          ],
+          "boundary": "7 active tools (2 guide/4 sensor/1 gate); others not applicable here. No claim about author session."
+        },
+        {
+          "capability": "isa-draft-review",
+          "originArc": null,
+          "version": "0.34.1",
+          "availability": "active_in_controlled_consumer",
+          "discovery": "observed_catalogue",
+          "invocation": "not_observed_selected_task",
+          "signal": null,
+          "subsequentAction": "Effect selected instead",
+          "manualOperations": "none established",
+          "evidence": [
+            "../2026-12-25/arc-40-selected-contract-verification.md"
+          ],
+          "boundary": "7 active tools (2 guide/4 sensor/1 gate); others not applicable here. No claim about author session."
+        },
+        {
+          "capability": "semver-change-guide",
+          "originArc": null,
+          "version": "0.34.1",
+          "availability": "active_in_controlled_consumer",
+          "discovery": "observed_catalogue",
+          "invocation": "not_observed_selected_task",
+          "signal": null,
+          "subsequentAction": "Effect selected instead",
+          "manualOperations": "none established",
+          "evidence": [
+            "../2026-12-25/arc-40-selected-contract-verification.md"
+          ],
+          "boundary": "7 active tools (2 guide/4 sensor/1 gate); others not applicable here. No claim about author session."
+        },
+        {
+          "capability": "git-release-observation",
+          "originArc": null,
+          "version": "0.34.1",
+          "availability": "active_in_controlled_consumer",
+          "discovery": "observed_catalogue",
+          "invocation": "not_observed_selected_task",
+          "signal": null,
+          "subsequentAction": "Effect selected instead",
+          "manualOperations": "none established",
+          "evidence": [
+            "../2026-12-25/arc-40-selected-contract-verification.md"
+          ],
+          "boundary": "7 active tools (2 guide/4 sensor/1 gate); others not applicable here. No claim about author session."
+        },
+        {
+          "capability": "git-release-claim",
+          "originArc": null,
+          "version": "0.34.1",
+          "availability": "active_in_controlled_consumer",
+          "discovery": "observed_catalogue",
+          "invocation": "not_observed_selected_task",
+          "signal": null,
+          "subsequentAction": "Effect selected instead",
+          "manualOperations": "none established",
+          "evidence": [
+            "../2026-12-25/arc-40-selected-contract-verification.md"
+          ],
+          "boundary": "7 active tools (2 guide/4 sensor/1 gate); others not applicable here. No claim about author session."
+        },
+        {
+          "capability": "AP-020 arch-boundary",
+          "originArc": null,
+          "version": "0.34.1",
+          "availability": "active_in_controlled_consumer",
+          "discovery": "observed_catalogue",
+          "invocation": "not_observed_selected_task",
+          "signal": null,
+          "subsequentAction": "Effect selected instead",
+          "manualOperations": "none established",
+          "evidence": [
+            "../2026-12-25/arc-40-selected-contract-verification.md"
+          ],
+          "boundary": "7 active tools (2 guide/4 sensor/1 gate); others not applicable here. No claim about author session."
+        },
+        {
+          "capability": "prepare/selected measurement contract",
+          "originArc": 40,
+          "version": "0.34.1",
+          "availability": "observed",
+          "discovery": "observed",
+          "invocation": "observed",
+          "signal": "exact role-filtered card and selected contract; exact --plan continuation",
+          "subsequentAction": "two checks without reselecting sensor; no substituted package on retired contract",
+          "manualOperations": "manual transfer of known Check to plan removed; candidate still enters hypothesis/criterion",
+          "evidence": [
+            "../2026-12-25/arc-40-selected-contract-verification.md"
+          ],
+          "boundary": "Reported cold C; old 0.34.0 B used --sensor at Check, separate consumer fixture not product-wide count."
+        }
+      ],
+      "events": [],
+      "roleCoverage": []
+    },
+    {
+      "arcId": "arc-000041",
+      "source": {
+        "report": "../2026-12-26/arc-41-session-review.md",
+        "evidenceLevel": "scoped raw toolCall/result + published native receipts",
+        "sha256": "49f65d1c1b93081ecd1b2e271e833b75d6e43e48003fb32095c5c14fcbb286d1",
+        "coverage": "bounded roles; issued shell expressions recognisable from direct calls and nested toolResult details; not exhaustive execution count",
+        "inventorySnapshotSha256": "da48abf921d62faac44f2cf4bddf850f3d9f3fd75ac8d4b0dcedb25efc4d2708",
+        "scope": "25 Dec 21:22–22:59 UTC (separate controls, reviewer, developer)",
+        "crossCheck": "All 1971 relevant older rows from nine conversations matched exact record SHA in newer snapshot; later snapshot adds 7 rows to Arc43 conversation, outside prior completion window."
+      },
+      "commandInventory": [
+        {
+          "command": "--help",
+          "role": "baseline-consumer-a",
+          "version": "0.35.0",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:49:58.097000+00:00",
+              "call": 10369,
+              "result": 10378,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T21:49:58.097000+00:00",
+              "call": 10369,
+              "result": 10378,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "memory show",
+          "role": "baseline-consumer-a",
+          "version": "0.35.0",
+          "count": 4,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:50:09.366000+00:00",
+              "call": 10445,
+              "result": 10453,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T21:50:09.419000+00:00",
+              "call": 10445,
+              "result": 10459,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "prepare",
+          "role": "baseline-consumer-a",
+          "version": "0.35.0",
+          "count": 3,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:49:59.893000+00:00",
+              "call": 10388,
+              "result": 10392,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T21:50:09.414000+00:00",
+              "call": 10445,
+              "result": 10458,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "--help",
+          "role": "baseline-consumer-b",
+          "version": "0.35.0",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:49:58.410000+00:00",
+              "call": 10371,
+              "result": 10380,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T21:49:58.410000+00:00",
+              "call": 10371,
+              "result": 10380,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "memory list",
+          "role": "baseline-consumer-b",
+          "version": "0.35.0",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:50:26.718000+00:00",
+              "call": 10511,
+              "result": 10523,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T21:50:26.718000+00:00",
+              "call": 10511,
+              "result": 10523,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "memory show",
+          "role": "baseline-consumer-b",
+          "version": "0.35.0",
+          "count": 4,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:50:13.171000+00:00",
+              "call": 10461,
+              "result": 10481,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T21:50:13.171000+00:00",
+              "call": 10461,
+              "result": 10481,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "prepare",
+          "role": "baseline-consumer-b",
+          "version": "0.35.0",
+          "count": 3,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:50:02.405000+00:00",
+              "call": 10396,
+              "result": 10412,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T21:50:13.171000+00:00",
+              "call": 10461,
+              "result": 10481,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "--help",
+          "role": "candidate-consumer-a",
+          "version": "0.35.2",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:09.952000+00:00",
+              "call": 14446,
+              "result": 14456,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:09.952000+00:00",
+              "call": 14446,
+              "result": 14456,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc list",
+          "role": "candidate-consumer-a",
+          "version": "0.35.2",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:21.998000+00:00",
+              "call": 14529,
+              "result": 14545,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:21.998000+00:00",
+              "call": 14529,
+              "result": 14545,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "memory list",
+          "role": "candidate-consumer-a",
+          "version": "0.35.2",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:21.998000+00:00",
+              "call": 14529,
+              "result": 14545,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:21.998000+00:00",
+              "call": 14529,
+              "result": 14545,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "memory show",
+          "role": "candidate-consumer-a",
+          "version": "0.35.2",
+          "count": 7,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:42.319000+00:00",
+              "call": 14599,
+              "result": 14619,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:42.319000+00:00",
+              "call": 14599,
+              "result": 14619,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "prepare",
+          "role": "candidate-consumer-a",
+          "version": "0.35.2",
+          "count": 3,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:14.162000+00:00",
+              "call": 14468,
+              "result": 14493,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:21.998000+00:00",
+              "call": 14529,
+              "result": 14545,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "tools call",
+          "role": "candidate-consumer-a",
+          "version": "0.35.2",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:37.077000+00:00",
+              "call": 14585,
+              "result": 14593,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:37.077000+00:00",
+              "call": 14585,
+              "result": 14593,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "tools list",
+          "role": "candidate-consumer-a",
+          "version": "0.35.2",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:21.998000+00:00",
+              "call": 14529,
+              "result": 14545,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:21.998000+00:00",
+              "call": 14529,
+              "result": 14545,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "vision show",
+          "role": "candidate-consumer-a",
+          "version": "0.35.2",
+          "count": 1,
+          "errorCount": 1,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:21.998000+00:00",
+              "call": 14529,
+              "result": 14545,
+              "error": true,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:21.998000+00:00",
+              "call": 14529,
+              "result": 14545,
+              "error": true,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "--help",
+          "role": "candidate-consumer-b",
+          "version": "0.35.2",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:07.096000+00:00",
+              "call": 14418,
+              "result": 14425,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:07.096000+00:00",
+              "call": 14418,
+              "result": 14425,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc list",
+          "role": "candidate-consumer-b",
+          "version": "0.35.2",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:24.764000+00:00",
+              "call": 14547,
+              "result": 14561,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:24.764000+00:00",
+              "call": 14547,
+              "result": 14561,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "memory list",
+          "role": "candidate-consumer-b",
+          "version": "0.35.2",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:24.764000+00:00",
+              "call": 14547,
+              "result": 14561,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:24.764000+00:00",
+              "call": 14547,
+              "result": 14561,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "memory show",
+          "role": "candidate-consumer-b",
+          "version": "0.35.2",
+          "count": 5,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:18.785000+00:00",
+              "call": 14503,
+              "result": 14519,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:18.785000+00:00",
+              "call": 14503,
+              "result": 14519,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "prepare",
+          "role": "candidate-consumer-b",
+          "version": "0.35.2",
+          "count": 4,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:10.410000+00:00",
+              "call": 14436,
+              "result": 14462,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:33.071000+00:00",
+              "call": 14573,
+              "result": 14581,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "tools call",
+          "role": "candidate-consumer-b",
+          "version": "0.35.2",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:24.764000+00:00",
+              "call": 14547,
+              "result": 14561,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:33.071000+00:00",
+              "call": 14573,
+              "result": 14581,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "tools list",
+          "role": "candidate-consumer-b",
+          "version": "0.35.2",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:24.764000+00:00",
+              "call": 14547,
+              "result": 14561,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:24.764000+00:00",
+              "call": 14547,
+              "result": 14561,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "vision show",
+          "role": "candidate-consumer-b",
+          "version": "0.35.2",
+          "count": 1,
+          "errorCount": 1,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:24.764000+00:00",
+              "call": 14547,
+              "result": 14561,
+              "error": true,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:24.764000+00:00",
+              "call": 14547,
+              "result": 14561,
+              "error": true,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "--llms",
+          "role": "developer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:52:40.871000+00:00",
+              "call": 10694,
+              "result": 10697,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T21:52:40.871000+00:00",
+              "call": 10694,
+              "result": 10697,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "--version",
+          "role": "developer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:57:49.533000+00:00",
+              "call": 14747,
+              "result": 14757,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:57:49.533000+00:00",
+              "call": 14747,
+              "result": 14757,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc assess",
+          "role": "developer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:58:59.810000+00:00",
+              "call": 14807,
+              "result": 14809,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:58:59.810000+00:00",
+              "call": 14807,
+              "result": 14809,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc assign",
+          "role": "developer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 4,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:00:41.681000+00:00",
+              "call": 11029,
+              "result": 11034,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:52:15.010000+00:00",
+              "call": 14299,
+              "result": 14301,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc create",
+          "role": "developer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 4,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:40:25.082000+00:00",
+              "call": 9961,
+              "result": 9963,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:49:26.872000+00:00",
+              "call": 14265,
+              "result": 14269,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc observe",
+          "role": "developer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 3,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:04:54.764000+00:00",
+              "call": 11108,
+              "result": 11110,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:58:16.369000+00:00",
+              "call": 14781,
+              "result": 14783,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc plan",
+          "role": "developer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 4,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:33:18.021000+00:00",
+              "call": 9755,
+              "result": 9757,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:44:32.084000+00:00",
+              "call": 14209,
+              "result": 14211,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc show",
+          "role": "developer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 3,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:43:06.240000+00:00",
+              "call": 14195,
+              "result": 14199,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:21.331000+00:00",
+              "call": 14521,
+              "result": 14539,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "memory list",
+          "role": "developer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 5,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:24:50.201000+00:00",
+              "call": 9564,
+              "result": 9577,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T21:52:41.259000+00:00",
+              "call": 10694,
+              "result": 10698,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "memory show",
+          "role": "developer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:52:41.259000+00:00",
+              "call": 10694,
+              "result": 10698,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T21:52:41.259000+00:00",
+              "call": 10694,
+              "result": 10698,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "prepare",
+          "role": "developer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 4,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:34:58.425000+00:00",
+              "call": 9803,
+              "result": 9807,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:21.331000+00:00",
+              "call": 14521,
+              "result": 14539,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "vision compare",
+          "role": "developer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:58:18.803000+00:00",
+              "call": 10923,
+              "result": 10939,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T21:58:18.803000+00:00",
+              "call": 10923,
+              "result": 10939,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "vision show",
+          "role": "developer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 2,
+          "errorCount": 1,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:58:29.109000+00:00",
+              "call": 10943,
+              "result": 10951,
+              "error": true,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T21:58:37.143000+00:00",
+              "call": 10955,
+              "result": 10961,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "npm run check",
+          "role": "developer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 2,
+          "errorCount": null,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": "../2026-12-26/arc-41-session-review.md"
+        },
+        {
+          "command": "npm run ready",
+          "role": "developer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 3,
+          "errorCount": null,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": "../2026-12-26/arc-41-session-review.md"
+        },
+        {
+          "command": "--version",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 8,
+          "errorCount": 2,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:52:54.867000+00:00",
+              "call": 10704,
+              "result": 10706,
+              "error": true,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:05.220000+00:00",
+              "call": 14378,
+              "result": 14416,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc assess",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 2,
+          "errorCount": 2,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:41.688000+00:00",
+              "call": 14595,
+              "result": 14613,
+              "error": true,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:41.688000+00:00",
+              "call": 14595,
+              "result": 14613,
+              "error": true,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc assign",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 4,
+          "errorCount": 4,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:41.688000+00:00",
+              "call": 14595,
+              "result": 14613,
+              "error": true,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:41.688000+00:00",
+              "call": 14595,
+              "result": 14613,
+              "error": true,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc create",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 8,
+          "errorCount": 4,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:54:35.561000+00:00",
+              "call": 10756,
+              "result": 10758,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:41.688000+00:00",
+              "call": 14595,
+              "result": 14613,
+              "error": true,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc observe",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 3,
+          "errorCount": 2,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:54:41.688000+00:00",
+              "call": 14595,
+              "result": 14613,
+              "error": true,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:56:09.932000+00:00",
+              "call": 14710,
+              "result": 14712,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc plan",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 10,
+          "errorCount": 5,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:54:35.561000+00:00",
+              "call": 10756,
+              "result": 10758,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:54:41.688000+00:00",
+              "call": 14595,
+              "result": 14613,
+              "error": true,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc show",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 12,
+          "errorCount": 4,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:01:59.782000+00:00",
+              "call": 11056,
+              "result": 11060,
+              "error": true,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:56:09.932000+00:00",
+              "call": 14710,
+              "result": 14712,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "memory add",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 4,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:54:00.232000+00:00",
+              "call": 10738,
+              "result": 10742,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:42:05.960000+00:00",
+              "call": 14161,
+              "result": 14163,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "memory archive",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 3,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:54:00.232000+00:00",
+              "call": 10738,
+              "result": 10742,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:39:37.714000+00:00",
+              "call": 14046,
+              "result": 14058,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "memory list",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 7,
+          "errorCount": 1,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:56:19.043000+00:00",
+              "call": 10812,
+              "result": 10826,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:39:51.742000+00:00",
+              "call": 14075,
+              "result": 14079,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "memory show",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 4,
+          "errorCount": 1,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T22:01:59.782000+00:00",
+              "call": 11056,
+              "result": 11060,
+              "error": true,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:42:05.960000+00:00",
+              "call": 14161,
+              "result": 14163,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "prepare",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 10,
+          "errorCount": 1,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:56:28.041000+00:00",
+              "call": 10834,
+              "result": 10836,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:42:05.960000+00:00",
+              "call": 14161,
+              "result": 14163,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "show",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:56:53.223000+00:00",
+              "call": 10857,
+              "result": 10863,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T21:56:53.223000+00:00",
+              "call": 10857,
+              "result": 10863,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "tools call",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 26,
+          "errorCount": 2,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:54:00.232000+00:00",
+              "call": 10738,
+              "result": 10742,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:55:47.865000+00:00",
+              "call": 14701,
+              "result": 14703,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "tools disable",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 4,
+          "errorCount": 1,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:56:53.223000+00:00",
+              "call": 10857,
+              "result": 10863,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:40:46.691000+00:00",
+              "call": 14108,
+              "result": 14116,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "tools enable",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 9,
+          "errorCount": 2,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:56:53.223000+00:00",
+              "call": 10857,
+              "result": 10863,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:40:46.691000+00:00",
+              "call": 14108,
+              "result": 14116,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "tools list",
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "count": 10,
+          "errorCount": 2,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-25T21:56:35.334000+00:00",
+              "call": 10844,
+              "result": 10846,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-25T22:40:10.828000+00:00",
+              "call": 14086,
+              "result": 14088,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        }
+      ],
+      "capabilityMatrix": [
+        {
+          "capability": "prepare/selected measurement contract",
+          "originArc": 40,
+          "version": "0.34.1 → 0.35.2",
+          "availability": "observed",
+          "discovery": "observed",
+          "invocation": "observed_after_first_edit",
+          "signal": "first arc plan returned prepare --tool-role sensor and exact --plan CTA",
+          "subsequentAction": "no role-filtered measure discovery before author edit found; later prepare controls",
+          "manualOperations": "direct arc/ISA/lesson reads, manual assignment late; tool card not enough",
+          "evidence": [
+            "../2026-12-26/arc-41-session-review.md",
+            "raw call 9803/result 9807"
+          ],
+          "boundary": "Prior record shows received CTA; author uses raw before plan. Do not call all prepare absence."
+        },
+        {
+          "capability": "experience-guide",
+          "originArc": 41,
+          "version": "0.35.0 → 0.35.2",
+          "availability": "active_in_controlled_consumers",
+          "discovery": "observed",
+          "invocation": "observed_candidate_only",
+          "signal": "lesson 16 relevant at assessment; baseline correct without explicit call",
+          "subsequentAction": "both 0.35.2 candidate consumers invoked guide and chose evidence based decision; queued acknowledgement held; recipient actual EUR accepted",
+          "manualOperations": "candidate accessed memory show and raw listing too; no manual step saved established",
+          "evidence": [
+            "../2026-12-26/arc-41-session-review.md",
+            "raw 10458/10481 (baseline catalogues); 14561/14593 (candidate guide outputs)"
+          ],
+          "boundary": "Instruction requested experience, did not name tool/lesson; both baseline correct. Two pairs no causal efficacy."
+        },
+        {
+          "capability": "isa-draft-guide",
+          "originArc": null,
+          "version": "0.35.0/0.35.2",
+          "availability": "active_in_controlled_consumers",
+          "discovery": "observed_catalogue",
+          "invocation": "not_observed_in_consumer_scope",
+          "signal": null,
+          "subsequentAction": "not selected",
+          "manualOperations": "unknown",
+          "evidence": [
+            "raw 10481,14545,14581",
+            "../2026-12-26/arc-41-session-review.md"
+          ],
+          "boundary": "Six active (3 guide/2 sensor/1 gate) includes experience-guide. Developer core config not verified."
+        },
+        {
+          "capability": "isa-draft-review",
+          "originArc": null,
+          "version": "0.35.0/0.35.2",
+          "availability": "active_in_controlled_consumers",
+          "discovery": "observed_catalogue",
+          "invocation": "not_observed_in_consumer_scope",
+          "signal": null,
+          "subsequentAction": "not selected",
+          "manualOperations": "unknown",
+          "evidence": [
+            "raw 10481,14545,14581",
+            "../2026-12-26/arc-41-session-review.md"
+          ],
+          "boundary": "Six active (3 guide/2 sensor/1 gate) includes experience-guide. Developer core config not verified."
+        },
+        {
+          "capability": "semver-change-guide",
+          "originArc": null,
+          "version": "0.35.0/0.35.2",
+          "availability": "active_in_controlled_consumers",
+          "discovery": "observed_catalogue",
+          "invocation": "not_observed_in_consumer_scope",
+          "signal": null,
+          "subsequentAction": "not selected",
+          "manualOperations": "unknown",
+          "evidence": [
+            "raw 10481,14545,14581",
+            "../2026-12-26/arc-41-session-review.md"
+          ],
+          "boundary": "Six active (3 guide/2 sensor/1 gate) includes experience-guide. Developer core config not verified."
+        },
+        {
+          "capability": "git-release-observation",
+          "originArc": null,
+          "version": "0.35.0/0.35.2",
+          "availability": "active_in_controlled_consumers",
+          "discovery": "observed_catalogue",
+          "invocation": "not_observed_in_consumer_scope",
+          "signal": null,
+          "subsequentAction": "not selected",
+          "manualOperations": "unknown",
+          "evidence": [
+            "raw 10481,14545,14581",
+            "../2026-12-26/arc-41-session-review.md"
+          ],
+          "boundary": "Six active (3 guide/2 sensor/1 gate) includes experience-guide. Developer core config not verified."
+        },
+        {
+          "capability": "git-release-claim",
+          "originArc": null,
+          "version": "0.35.0/0.35.2",
+          "availability": "active_in_controlled_consumers",
+          "discovery": "observed_catalogue",
+          "invocation": "not_observed_in_consumer_scope",
+          "signal": null,
+          "subsequentAction": "not selected",
+          "manualOperations": "unknown",
+          "evidence": [
+            "raw 10481,14545,14581",
+            "../2026-12-26/arc-41-session-review.md"
+          ],
+          "boundary": "Six active (3 guide/2 sensor/1 gate) includes experience-guide. Developer core config not verified."
+        },
+        {
+          "capability": "tools administration/role controls",
+          "originArc": null,
+          "version": "0.35.0–0.35.2",
+          "availability": "active_in_reviewer_fixture",
+          "discovery": "observed",
+          "invocation": "observed_fixture",
+          "signal": "COMMAND_NOT_FOUND for experience guide on disabled/incorrect setup; role/port probes",
+          "subsequentAction": "two independent counterexamples and fixes; repeated review, retained history",
+          "manualOperations": "configuration changes were tests not regular agent requirement",
+          "evidence": [
+            "raw results 10846,11064,14088,14703",
+            "../2026-12-26/arc-41-session-review.md"
+          ],
+          "boundary": "26 issued tools call expressions in reviewer shell; includes test branches and failed probes; not production invocation count."
+        },
+        {
+          "capability": "arc assign/observe",
+          "originArc": 39,
+          "version": "0.35.0–0.35.2",
+          "availability": "observed",
+          "discovery": "observed",
+          "invocation": "observed",
+          "signal": "old assignment replaced before commit; later complete run",
+          "subsequentAction": "manual deletion/reassign; 3rd published before independent handoff only after two explicit reminders",
+          "manualOperations": "first 2 handoffs before assignment or published, same-address replacement",
+          "evidence": [
+            "../2026-12-26/arc-41-session-review.md"
+          ],
+          "boundary": "Native revision mismatch was anticipated, not actual observed refusal on first assignment."
+        },
+        {
+          "capability": "vision compare/review",
+          "originArc": null,
+          "version": "0.35.2",
+          "availability": "compare_observed_review_distributed",
+          "discovery": "observed_compare",
+          "invocation": "not_observed_review",
+          "signal": "compare after explicit request; 3 conditions no decision",
+          "subsequentAction": "local reached not global review",
+          "manualOperations": "coordinator must ask",
+          "evidence": [
+            "../2026-12-26/arc-41-session-review.md"
+          ],
+          "boundary": "39 had explicit review; 41 absent can be workflow gap, not functionality absent."
+        }
+      ],
+      "events": [
+        {
+          "time": "2026-12-25T21:34:58.425Z",
+          "role": "developer",
+          "command": "prepare",
+          "argsSummary": null,
+          "outcome": "first after edit",
+          "evidence": "raw result 9807",
+          "subsequentAction": "no preplan use established"
+        },
+        {
+          "time": "2026-12-25T22:54:24.764Z",
+          "role": "candidate-consumer-b",
+          "command": "tools call experience-guide",
+          "argsSummary": null,
+          "outcome": "candidate lesson16",
+          "evidence": "raw result 14561",
+          "subsequentAction": "decision based on recipient evidence"
+        },
+        {
+          "time": "2026-12-25T22:54:37.077Z",
+          "role": "candidate-consumer-a",
+          "command": "tools call experience-guide",
+          "argsSummary": null,
+          "outcome": "candidate lesson16",
+          "evidence": "raw result 14593",
+          "subsequentAction": "decision based on recipient evidence"
+        }
+      ],
+      "roleCoverage": [
+        {
+          "role": "baseline-consumer-a",
+          "version": "0.35.0",
+          "matchedResultMessages": 10,
+          "bashCalls": 10,
+          "truncatedNestedArguments": 0,
+          "rawReadExpressions": 0,
+          "rawReadBoundary": "not complete read count; shell/read expressions only"
+        },
+        {
+          "role": "baseline-consumer-b",
+          "version": "0.35.0",
+          "matchedResultMessages": 5,
+          "bashCalls": 11,
+          "truncatedNestedArguments": 0,
+          "rawReadExpressions": 0,
+          "rawReadBoundary": "not complete read count; shell/read expressions only"
+        },
+        {
+          "role": "candidate-consumer-a",
+          "version": "0.35.2",
+          "matchedResultMessages": 8,
+          "bashCalls": 25,
+          "truncatedNestedArguments": 2,
+          "rawReadExpressions": 0,
+          "rawReadBoundary": "not complete read count; shell/read expressions only"
+        },
+        {
+          "role": "candidate-consumer-b",
+          "version": "0.35.2",
+          "matchedResultMessages": 6,
+          "bashCalls": 21,
+          "truncatedNestedArguments": 1,
+          "rawReadExpressions": 0,
+          "rawReadBoundary": "not complete read count; shell/read expressions only"
+        },
+        {
+          "role": "developer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "matchedResultMessages": 309,
+          "bashCalls": 259,
+          "truncatedNestedArguments": 0,
+          "rawReadExpressions": 18,
+          "rawReadBoundary": "not complete read count; shell/read expressions only"
+        },
+        {
+          "role": "reviewer",
+          "version": "0.34.1–0.35.2; exact command version not established",
+          "matchedResultMessages": 117,
+          "bashCalls": 117,
+          "truncatedNestedArguments": 0,
+          "rawReadExpressions": 5,
+          "rawReadBoundary": "not complete read count; shell/read expressions only"
+        }
+      ]
+    },
+    {
+      "arcId": "arc-000043",
+      "source": {
+        "report": "../2026-12-27/arc-43-session-comparative-audit.md",
+        "evidenceLevel": "scoped raw toolCall/result + published native receipts",
+        "sha256": "49f65d1c1b93081ecd1b2e271e833b75d6e43e48003fb32095c5c14fcbb286d1",
+        "coverage": "bounded roles; issued shell expressions recognisable from direct calls and nested toolResult details; not exhaustive execution count",
+        "inventorySnapshotSha256": "da48abf921d62faac44f2cf4bddf850f3d9f3fd75ac8d4b0dcedb25efc4d2708",
+        "scope": "27 Dec 18:29–19:47 UTC; reviewer 19:10–19:47, consumer 19:37–19:40",
+        "crossCheck": "All 1971 relevant older rows from nine conversations matched exact record SHA in newer snapshot; later snapshot adds 7 rows to Arc43 conversation, outside prior completion window."
+      },
+      "commandInventory": [
+        {
+          "command": "--llms",
+          "role": "developer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T18:29:29.030000+00:00",
+              "call": 16874,
+              "result": 16880,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T18:29:29.030000+00:00",
+              "call": 16874,
+              "result": 16880,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "--version",
+          "role": "developer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T18:34:01.550000+00:00",
+              "call": 17305,
+              "result": 17317,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T18:34:01.550000+00:00",
+              "call": 17305,
+              "result": 17317,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc assess",
+          "role": "developer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 2,
+          "errorCount": 1,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:22:33.395000+00:00",
+              "call": 18511,
+              "result": 18517,
+              "error": true,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:46:27.265000+00:00",
+              "call": 19106,
+              "result": 19114,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc assign",
+          "role": "developer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 3,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T18:54:12.195000+00:00",
+              "call": 18059,
+              "result": 18065,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:41:15.352000+00:00",
+              "call": 19037,
+              "result": 19043,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc list",
+          "role": "developer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T18:30:11.679000+00:00",
+              "call": 16882,
+              "result": 16903,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T18:30:11.679000+00:00",
+              "call": 16882,
+              "result": 16903,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc observe",
+          "role": "developer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:17:00.927000+00:00",
+              "call": 18301,
+              "result": 18307,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:17:49.784000+00:00",
+              "call": 18347,
+              "result": 18353,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc plan",
+          "role": "developer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 3,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T18:33:45.184000+00:00",
+              "call": 17277,
+              "result": 17287,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:32:26.110000+00:00",
+              "call": 18670,
+              "result": 18678,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc show",
+          "role": "developer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 3,
+          "errorCount": 1,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T18:30:11.679000+00:00",
+              "call": 16882,
+              "result": 16903,
+              "error": true,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:46:40.840000+00:00",
+              "call": 19116,
+              "result": 19122,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "memory list",
+          "role": "developer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 5,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T18:30:11.679000+00:00",
+              "call": 16882,
+              "result": 16903,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T18:34:11.433000+00:00",
+              "call": 17327,
+              "result": 17333,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "prepare",
+          "role": "developer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 3,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:21:05.197000+00:00",
+              "call": 18463,
+              "result": 18469,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:37:04.852000+00:00",
+              "call": 18786,
+              "result": 18792,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "tools list",
+          "role": "developer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:40:35.235000+00:00",
+              "call": 19011,
+              "result": 19017,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:40:35.235000+00:00",
+              "call": 19011,
+              "result": 19017,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "vision compare",
+          "role": "developer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:46:40.840000+00:00",
+              "call": 19116,
+              "result": 19122,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:46:40.840000+00:00",
+              "call": 19116,
+              "result": 19122,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "vision show",
+          "role": "developer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T18:30:11.679000+00:00",
+              "call": 16882,
+              "result": 16903,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T18:31:53.064000+00:00",
+              "call": 17145,
+              "result": 17151,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "npm run ready",
+          "role": "developer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 1,
+          "errorCount": null,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": "../2026-12-27/arc-43-session-comparative-audit.md"
+        },
+        {
+          "command": "npm run check",
+          "role": "developer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 4,
+          "errorCount": null,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": "../2026-12-27/arc-43-session-comparative-audit.md"
+        },
+        {
+          "command": "--version",
+          "role": "reviewer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:30:26.165000+00:00",
+              "call": 18651,
+              "result": 18653,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T19:44:41.608000+00:00",
+              "call": 19075,
+              "result": 19079,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc assign",
+          "role": "reviewer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:14:45.899000+00:00",
+              "call": 18256,
+              "result": 18258,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T19:30:26.165000+00:00",
+              "call": 18651,
+              "result": 18653,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc create",
+          "role": "reviewer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:14:45.899000+00:00",
+              "call": 18256,
+              "result": 18258,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T19:30:26.165000+00:00",
+              "call": 18651,
+              "result": 18653,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc observe",
+          "role": "reviewer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:14:45.899000+00:00",
+              "call": 18256,
+              "result": 18258,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T19:30:26.165000+00:00",
+              "call": 18651,
+              "result": 18653,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc plan",
+          "role": "reviewer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:14:45.899000+00:00",
+              "call": 18256,
+              "result": 18258,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T19:30:26.165000+00:00",
+              "call": 18651,
+              "result": 18653,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc show",
+          "role": "reviewer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 4,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:14:45.899000+00:00",
+              "call": 18256,
+              "result": 18258,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T19:44:36.792000+00:00",
+              "call": 19075,
+              "result": 19078,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc verify",
+          "role": "reviewer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 3,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:29:48.661000+00:00",
+              "call": 18641,
+              "result": 18643,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T19:44:36.792000+00:00",
+              "call": 19075,
+              "result": 19078,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "memory list",
+          "role": "reviewer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:44:36.792000+00:00",
+              "call": 19075,
+              "result": 19078,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T19:44:36.792000+00:00",
+              "call": 19075,
+              "result": 19078,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "memory show",
+          "role": "reviewer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:44:36.792000+00:00",
+              "call": 19075,
+              "result": 19078,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T19:44:36.792000+00:00",
+              "call": 19075,
+              "result": 19078,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "tools call",
+          "role": "reviewer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 13,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:14:45.899000+00:00",
+              "call": 18256,
+              "result": 18258,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T19:44:41.608000+00:00",
+              "call": 19075,
+              "result": 19079,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "tools list",
+          "role": "reviewer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:44:41.608000+00:00",
+              "call": 19075,
+              "result": 19079,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T19:44:41.608000+00:00",
+              "call": 19075,
+              "result": 19079,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "--llms",
+          "role": "consumer",
+          "version": "0.36.2",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:37:28.355000+00:00",
+              "call": 18822,
+              "result": 18832,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:37:28.355000+00:00",
+              "call": 18822,
+              "result": 18832,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "--version",
+          "role": "consumer",
+          "version": "0.36.2",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:37:22.437000+00:00",
+              "call": 18812,
+              "result": 18820,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:37:22.437000+00:00",
+              "call": 18812,
+              "result": 18820,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc assess",
+          "role": "consumer",
+          "version": "0.36.2",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:37:41.909000+00:00",
+              "call": 18846,
+              "result": 18856,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:39:31.955000+00:00",
+              "call": 18966,
+              "result": 18972,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc assign",
+          "role": "consumer",
+          "version": "0.36.2",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:37:49.586000+00:00",
+              "call": 18858,
+              "result": 18868,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:37:49.586000+00:00",
+              "call": 18858,
+              "result": 18868,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc check",
+          "role": "consumer",
+          "version": "0.36.2",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:37:41.909000+00:00",
+              "call": 18846,
+              "result": 18856,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:37:41.909000+00:00",
+              "call": 18846,
+              "result": 18856,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc decide",
+          "role": "consumer",
+          "version": "0.36.2",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:37:49.586000+00:00",
+              "call": 18858,
+              "result": 18868,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:37:49.586000+00:00",
+              "call": 18858,
+              "result": 18868,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc observe",
+          "role": "consumer",
+          "version": "0.36.2",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:37:41.909000+00:00",
+              "call": 18846,
+              "result": 18856,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:39:18.545000+00:00",
+              "call": 18948,
+              "result": 18954,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc plan",
+          "role": "consumer",
+          "version": "0.36.2",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:37:41.909000+00:00",
+              "call": 18846,
+              "result": 18856,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:38:47.663000+00:00",
+              "call": 18908,
+              "result": 18914,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc show",
+          "role": "consumer",
+          "version": "0.36.2",
+          "count": 3,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:37:22.437000+00:00",
+              "call": 18812,
+              "result": 18820,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:39:38.222000+00:00",
+              "call": 18974,
+              "result": 18982,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "arc verify",
+          "role": "consumer",
+          "version": "0.36.2",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:37:49.586000+00:00",
+              "call": 18858,
+              "result": 18868,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:37:49.586000+00:00",
+              "call": 18858,
+              "result": 18868,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "memory add",
+          "role": "consumer",
+          "version": "0.36.2",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:39:38.222000+00:00",
+              "call": 18974,
+              "result": 18982,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:39:45.233000+00:00",
+              "call": 18984,
+              "result": 18990,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "memory list",
+          "role": "consumer",
+          "version": "0.36.2",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:37:28.355000+00:00",
+              "call": 18822,
+              "result": 18832,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:37:28.355000+00:00",
+              "call": 18822,
+              "result": 18832,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "prepare",
+          "role": "consumer",
+          "version": "0.36.2",
+          "count": 5,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:37:28.355000+00:00",
+              "call": 18822,
+              "result": 18832,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:39:24.659000+00:00",
+              "call": 18956,
+              "result": 18964,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        },
+        {
+          "command": "tools call",
+          "role": "consumer",
+          "version": "0.36.2",
+          "count": 5,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T19:37:28.355000+00:00",
+              "call": 18822,
+              "result": 18832,
+              "error": false,
+              "method": "nested"
+            },
+            "last": {
+              "at": "2026-12-27T19:38:29.089000+00:00",
+              "call": 18900,
+              "result": 18906,
+              "error": false,
+              "method": "nested"
+            }
+          }
+        }
+      ],
+      "capabilityMatrix": [
+        {
+          "capability": "harness-repetition-sensor",
+          "originArc": 43,
+          "version": "0.36.2/package 0.1.1",
+          "availability": "active_in_consumer",
+          "discovery": "observed",
+          "invocation": "observed",
+          "signal": "repeat_delivery; sameAddress=true; independentCases=0; timing/clarity/accuracy unknown",
+          "subsequentAction": "guide considered same case; no new recurrence/causal claim",
+          "manualOperations": "No new package; local correction; raw reads/plan/assignment still performed",
+          "evidence": [
+            "../2026-12-27/arc-43-session-comparative-audit.md",
+            "../2026-12-27/harness-improvement-independent-probe.md",
+            "raw results 18856/18890/18898/18906"
+          ],
+          "boundary": "Isolated ordinary consumer task, already enabled; no no-tool counterfactual. Developer and reviewer tool tests not ordinary application."
+        },
+        {
+          "capability": "harness-change-guide",
+          "originArc": 43,
+          "version": "0.36.2/package 0.1.1",
+          "availability": "active_in_consumer",
+          "discovery": "observed",
+          "invocation": "observed",
+          "signal": "change consistent; create/move-moment not-indicated; disable also consistent; requiredJustification.complete=true",
+          "subsequentAction": "same arc plan → change existing check → 5 tests and exact recipient body 1198 characters",
+          "manualOperations": "No new package; local correction; raw reads/plan/assignment still performed",
+          "evidence": [
+            "../2026-12-27/arc-43-session-comparative-audit.md",
+            "../2026-12-27/harness-improvement-independent-probe.md",
+            "raw results 18856/18890/18898/18906"
+          ],
+          "boundary": "Isolated ordinary consumer task, already enabled; no no-tool counterfactual. Developer and reviewer tool tests not ordinary application."
+        },
+        {
+          "capability": "isa-draft-guide",
+          "originArc": null,
+          "version": "0.36.2",
+          "availability": "active_in_consumer",
+          "discovery": "observed_catalogue",
+          "invocation": "not_observed_in_consumer_scope",
+          "signal": null,
+          "subsequentAction": "not selected",
+          "manualOperations": "unknown",
+          "evidence": [
+            "raw result 18856",
+            "../2026-12-27/arc-43-session-comparative-audit.md"
+          ],
+          "boundary": "Seven active (3 guide/3 sensor/1 gate); no relevant need proven."
+        },
+        {
+          "capability": "isa-draft-review",
+          "originArc": null,
+          "version": "0.36.2",
+          "availability": "active_in_consumer",
+          "discovery": "observed_catalogue",
+          "invocation": "not_observed_in_consumer_scope",
+          "signal": null,
+          "subsequentAction": "not selected",
+          "manualOperations": "unknown",
+          "evidence": [
+            "raw result 18856",
+            "../2026-12-27/arc-43-session-comparative-audit.md"
+          ],
+          "boundary": "Seven active (3 guide/3 sensor/1 gate); no relevant need proven."
+        },
+        {
+          "capability": "semver-change-guide",
+          "originArc": null,
+          "version": "0.36.2",
+          "availability": "active_in_consumer",
+          "discovery": "observed_catalogue",
+          "invocation": "not_observed_in_consumer_scope",
+          "signal": null,
+          "subsequentAction": "not selected",
+          "manualOperations": "unknown",
+          "evidence": [
+            "raw result 18856",
+            "../2026-12-27/arc-43-session-comparative-audit.md"
+          ],
+          "boundary": "Seven active (3 guide/3 sensor/1 gate); no relevant need proven."
+        },
+        {
+          "capability": "git-release-observation",
+          "originArc": null,
+          "version": "0.36.2",
+          "availability": "active_in_consumer",
+          "discovery": "observed_catalogue",
+          "invocation": "not_observed_in_consumer_scope",
+          "signal": null,
+          "subsequentAction": "not selected",
+          "manualOperations": "unknown",
+          "evidence": [
+            "raw result 18856",
+            "../2026-12-27/arc-43-session-comparative-audit.md"
+          ],
+          "boundary": "Seven active (3 guide/3 sensor/1 gate); no relevant need proven."
+        },
+        {
+          "capability": "git-release-claim",
+          "originArc": null,
+          "version": "0.36.2",
+          "availability": "active_in_consumer",
+          "discovery": "observed_catalogue",
+          "invocation": "not_observed_in_consumer_scope",
+          "signal": null,
+          "subsequentAction": "not selected",
+          "manualOperations": "unknown",
+          "evidence": [
+            "raw result 18856",
+            "../2026-12-27/arc-43-session-comparative-audit.md"
+          ],
+          "boundary": "Seven active (3 guide/3 sensor/1 gate); no relevant need proven."
+        },
+        {
+          "capability": "experience-guide",
+          "originArc": 41,
+          "version": "0.36.2",
+          "availability": "distributed_optional_not_in_consumer_catalogue",
+          "discovery": "unknown",
+          "invocation": "not_observed",
+          "signal": "none",
+          "subsequentAction": "consumer read raw files and catalog; developer memory list before plan",
+          "manualOperations": "no proof use disappeared; consumer not configured",
+          "evidence": [
+            "raw result 18856",
+            "https://github.com/VanDalkvist/arc-loop/blob/v0.36.2/src/tools/experience-guide/README.md"
+          ],
+          "boundary": "Optional package absent in exact consumer active 7. Core author's config not established."
+        },
+        {
+          "capability": "prepare/contextual moment",
+          "originArc": 40,
+          "version": "0.36.0–0.36.2",
+          "availability": "observed",
+          "discovery": "observed",
+          "invocation": "observed_fixture_and_consumer",
+          "signal": "developer after candidate tests shows two moment tools; consumer planning card lists active package",
+          "subsequentAction": "ordinary consumer used tools then planned; author did not initially prepare",
+          "manualOperations": "author raw source reads remain; consumer direct catalogue/schema/raw reads also remain",
+          "evidence": [
+            "raw 18469/18477/18792/18856/18890",
+            "../2026-12-27/arc-43-session-comparative-audit.md"
+          ],
+          "boundary": "Author tests 3 explicit prepare expressions after initial plan, not routine initial discovery."
+        },
+        {
+          "capability": "arc assign/observe",
+          "originArc": 39,
+          "version": "0.36.0–0.36.2",
+          "availability": "observed",
+          "discovery": "observed",
+          "invocation": "observed",
+          "signal": "INSTRUMENT_MISMATCH then exact revision success",
+          "subsequentAction": "same address retained; 3/3 published before handoff; consumer assigned after test",
+          "manualOperations": "manual worktree and exact earlier CLI remained; no remeasurement or deletion",
+          "evidence": [
+            "../2026-12-27/arc-43-session-comparative-audit.md"
+          ],
+          "boundary": "Sequence fits lesson-000012, causality unisolated."
+        },
+        {
+          "capability": "vision compare/review",
+          "originArc": null,
+          "version": "0.36.2",
+          "availability": "compare_observed_review_distributed",
+          "discovery": "observed_compare",
+          "invocation": "not_observed_review",
+          "signal": "four linked pending",
+          "subsequentAction": "reached and compare but no review because no mandate understood",
+          "manualOperations": "review itself omitted; explicit correction later",
+          "evidence": [
+            "../2026-12-27/arc-43-session-comparative-audit.md"
+          ],
+          "boundary": "Contrast 39 three reviews authority/retain; no rollout causality."
+        }
+      ],
+      "events": [
+        {
+          "time": "2026-12-27T19:17:00Z",
+          "role": "developer",
+          "command": "arc observe",
+          "argsSummary": null,
+          "outcome": "INSTRUMENT_MISMATCH",
+          "evidence": "../2026-12-27/arc-43-session-comparative-audit.md",
+          "subsequentAction": "restored original revision"
+        },
+        {
+          "time": "2026-12-27T19:17:49Z",
+          "role": "developer",
+          "command": "arc observe",
+          "argsSummary": null,
+          "outcome": "success on same Run",
+          "evidence": "../2026-12-27/arc-43-session-comparative-audit.md",
+          "subsequentAction": "no reassignment or repeated experiment"
+        },
+        {
+          "time": "2026-12-27T19:21:05.197Z",
+          "role": "developer",
+          "command": "prepare --moment planning",
+          "argsSummary": null,
+          "outcome": "fixture both moment tools",
+          "evidence": "raw result 18469",
+          "subsequentAction": "not initial ordinary orientation"
+        },
+        {
+          "time": "2026-12-27T19:37:41.909Z",
+          "role": "consumer",
+          "command": "prepare --all-tools",
+          "argsSummary": null,
+          "outcome": "7 active actions 3g/3s/1gate",
+          "evidence": "raw result 18856",
+          "subsequentAction": "looked up schema and moments"
+        },
+        {
+          "time": "2026-12-27T19:38:21.522Z",
+          "role": "consumer",
+          "command": "tools call harness-repetition-sensor",
+          "argsSummary": null,
+          "outcome": "repeat_delivery, no independent repeat",
+          "evidence": "raw result 18898",
+          "subsequentAction": "guide next"
+        },
+        {
+          "time": "2026-12-27T19:38:29.089Z",
+          "role": "consumer",
+          "command": "tools call harness-change-guide",
+          "argsSummary": null,
+          "outcome": "change consistent",
+          "evidence": "raw result 18906",
+          "subsequentAction": "new plan and local repair, 1198 chars"
+        }
+      ],
+      "roleCoverage": [
+        {
+          "role": "developer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "matchedResultMessages": 207,
+          "bashCalls": 217,
+          "truncatedNestedArguments": 47,
+          "rawReadExpressions": 8,
+          "rawReadBoundary": "not complete read count; shell/read expressions only"
+        },
+        {
+          "role": "reviewer",
+          "version": "0.35.2/0.36.0–0.36.2; exact command version not established",
+          "matchedResultMessages": 47,
+          "bashCalls": 47,
+          "truncatedNestedArguments": 0,
+          "rawReadExpressions": 1,
+          "rawReadBoundary": "not complete read count; shell/read expressions only"
+        },
+        {
+          "role": "consumer",
+          "version": "0.36.2",
+          "matchedResultMessages": 19,
+          "bashCalls": 34,
+          "truncatedNestedArguments": 24,
+          "rawReadExpressions": 0,
+          "rawReadBoundary": "not complete read count; shell/read expressions only"
+        }
+      ]
+    },
+    {
+      "arcId": "arc-000047",
+      "source": {
+        "report": "../2026-12-28/arc-47-session-comparative-audit.md",
+        "evidenceLevel": "scoped raw toolCall/result + published native receipts",
+        "sha256": "da48abf921d62faac44f2cf4bddf850f3d9f3fd75ac8d4b0dcedb25efc4d2708",
+        "coverage": "bounded roles; issued shell expressions recognisable from direct calls and nested toolResult details; not exhaustive execution count",
+        "inventorySnapshotSha256": "da48abf921d62faac44f2cf4bddf850f3d9f3fd75ac8d4b0dcedb25efc4d2708",
+        "scope": "27 Dec 20:27–22:04 UTC; author and two reviewer roles"
+      },
+      "commandInventory": [
+        {
+          "command": "--version",
+          "role": "developer",
+          "version": "0.36.4/0.37.0–0.37.2; exact command version not established",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T20:31:36.465000+00:00",
+              "call": 19632,
+              "result": 19637,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T20:31:46.114000+00:00",
+              "call": 19640,
+              "result": 19646,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc assess",
+          "role": "developer",
+          "version": "0.36.4/0.37.0–0.37.2; exact command version not established",
+          "count": 3,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T21:03:44.462000+00:00",
+              "call": 20170,
+              "result": 20173,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T22:02:05.375000+00:00",
+              "call": 21793,
+              "result": 21795,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc assign",
+          "role": "developer",
+          "version": "0.36.4/0.37.0–0.37.2; exact command version not established",
+          "count": 4,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T21:03:55.309000+00:00",
+              "call": 20176,
+              "result": 20178,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T21:44:34.912000+00:00",
+              "call": 21048,
+              "result": 21050,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc list",
+          "role": "developer",
+          "version": "0.36.4/0.37.0–0.37.2; exact command version not established",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T20:28:55.403000+00:00",
+              "call": 19448,
+              "result": 19474,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T20:30:27.059000+00:00",
+              "call": 19536,
+              "result": 19570,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc observe",
+          "role": "developer",
+          "version": "0.36.4/0.37.0–0.37.2; exact command version not established",
+          "count": 7,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T20:31:36.701000+00:00",
+              "call": 19632,
+              "result": 19638,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T22:01:15.249000+00:00",
+              "call": 21783,
+              "result": 21785,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc plan",
+          "role": "developer",
+          "version": "0.36.4/0.37.0–0.37.2; exact command version not established",
+          "count": 4,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T20:31:36.701000+00:00",
+              "call": 19632,
+              "result": 19638,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T21:35:21.805000+00:00",
+              "call": 20902,
+              "result": 20904,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "arc show",
+          "role": "developer",
+          "version": "0.36.4/0.37.0–0.37.2; exact command version not established",
+          "count": 9,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T20:28:04.107000+00:00",
+              "call": 19440,
+              "result": 19445,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T22:03:42.537000+00:00",
+              "call": 21814,
+              "result": 21816,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "memory list",
+          "role": "developer",
+          "version": "0.36.4/0.37.0–0.37.2; exact command version not established",
+          "count": 7,
+          "errorCount": 1,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T20:28:04.387000+00:00",
+              "call": 19440,
+              "result": 19446,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T20:32:20.110000+00:00",
+              "call": 19679,
+              "result": 19683,
+              "error": true,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "prepare",
+          "role": "developer",
+          "version": "0.36.4/0.37.0–0.37.2; exact command version not established",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T20:32:21.829000+00:00",
+              "call": 19679,
+              "result": 19684,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T20:32:21.829000+00:00",
+              "call": 19679,
+              "result": 19684,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "vision compare",
+          "role": "developer",
+          "version": "0.36.4/0.37.0–0.37.2; exact command version not established",
+          "count": 6,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T20:57:02.513000+00:00",
+              "call": 20112,
+              "result": 20118,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T22:03:42.537000+00:00",
+              "call": 21814,
+              "result": 21816,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "vision review",
+          "role": "developer",
+          "version": "0.36.4/0.37.0–0.37.2; exact command version not established",
+          "count": 2,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T21:03:44.462000+00:00",
+              "call": 20170,
+              "result": 20173,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T21:05:27.521000+00:00",
+              "call": 20200,
+              "result": 20202,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "vision show",
+          "role": "developer",
+          "version": "0.36.4/0.37.0–0.37.2; exact command version not established",
+          "count": 6,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T20:28:04.387000+00:00",
+              "call": 19440,
+              "result": 19446,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T22:01:40.123000+00:00",
+              "call": 21787,
+              "result": 21791,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "npm run ready",
+          "role": "developer",
+          "version": "0.36.4/0.37.0–0.37.2; exact command version not established",
+          "count": 3,
+          "errorCount": null,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": "../2026-12-28/arc-47-session-comparative-audit.md"
+        },
+        {
+          "command": "npm run check",
+          "role": "developer",
+          "version": "0.36.4/0.37.0–0.37.2; exact command version not established",
+          "count": 6,
+          "errorCount": null,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": "../2026-12-28/arc-47-session-comparative-audit.md"
+        },
+        {
+          "command": "vision compare",
+          "role": "reviewer1",
+          "version": "0.37.0",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T21:25:42.484000+00:00",
+              "call": 20705,
+              "result": 20711,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T21:25:42.484000+00:00",
+              "call": 20705,
+              "result": 20711,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "vision show",
+          "role": "reviewer1",
+          "version": "0.37.0",
+          "count": 1,
+          "errorCount": 0,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": {
+            "first": {
+              "at": "2026-12-27T21:22:19.770000+00:00",
+              "call": 20615,
+              "result": 20619,
+              "error": false,
+              "method": "direct"
+            },
+            "last": {
+              "at": "2026-12-27T21:22:19.770000+00:00",
+              "call": 20615,
+              "result": 20619,
+              "error": false,
+              "method": "direct"
+            }
+          }
+        },
+        {
+          "command": "npm run check",
+          "role": "reviewer1",
+          "version": "0.37.0",
+          "count": 2,
+          "errorCount": null,
+          "countKind": "explicit matched shell expression lower-bound inventory; may include help/schema, test fixtures or short-circuited commands; wrapper errors not independent CLI status",
+          "evidence": "../2026-12-28/arc-47-session-comparative-audit.md"
+        }
+      ],
+      "capabilityMatrix": [
+        {
+          "capability": "prepare/contextual experience",
+          "originArc": 41,
+          "version": "0.36.4",
+          "availability": "observed",
+          "discovery": "observed",
+          "invocation": "observed",
+          "signal": "prepare --moment planning 15/15 lesson headings; 4/4/3 lesson refs in plans",
+          "subsequentAction": "plans before work, read installed Effect source",
+          "manualOperations": "no pagination for 15 headings, but manual raw/reading refs still present",
+          "evidence": [
+            "raw call 19679/result 19684",
+            "../2026-12-28/arc-47-session-comparative-audit.md"
+          ],
+          "boundary": "Delivery observed; applied lesson causal impact not proved."
+        },
+        {
+          "capability": "experience-guide",
+          "originArc": 41,
+          "version": "0.36.4–0.37.2",
+          "availability": "distributed_optional_active_unknown",
+          "discovery": "unknown",
+          "invocation": "not_observed_in_developer_scope",
+          "signal": null,
+          "subsequentAction": "author read installed Effect source, not a harness package",
+          "manualOperations": "unknown; previous configured control not same core project",
+          "evidence": [
+            "https://github.com/VanDalkvist/arc-loop/blob/v0.36.4/src/tools/experience-guide/README.md",
+            "../2026-12-28/arc-47-session-comparative-audit.md"
+          ],
+          "boundary": "No tools call in developer explicit shell extraction. Reviewer2 truncated 67/73 nested args; cannot establish global absence. Never claim loss of use given unknown activation."
+        },
+        {
+          "capability": "harness-change-guide",
+          "originArc": 43,
+          "version": "0.36.4–0.37.2",
+          "availability": "distributed_optional_active_unknown",
+          "discovery": "unknown",
+          "invocation": "not_observed_in_developer_scope",
+          "signal": null,
+          "subsequentAction": "author read installed Effect source, not a harness package",
+          "manualOperations": "unknown; previous configured control not same core project",
+          "evidence": [
+            "https://github.com/VanDalkvist/arc-loop/blob/v0.36.4/src/tools/harness-improvement/README.md",
+            "../2026-12-28/arc-47-session-comparative-audit.md"
+          ],
+          "boundary": "No tools call in developer explicit shell extraction. Reviewer2 truncated 67/73 nested args; cannot establish global absence. Never claim loss of use given unknown activation."
+        },
+        {
+          "capability": "harness-repetition-sensor",
+          "originArc": 43,
+          "version": "0.36.4–0.37.2",
+          "availability": "distributed_optional_active_unknown",
+          "discovery": "unknown",
+          "invocation": "not_observed_in_developer_scope",
+          "signal": null,
+          "subsequentAction": "author read installed Effect source, not a harness package",
+          "manualOperations": "unknown; previous configured control not same core project",
+          "evidence": [
+            "https://github.com/VanDalkvist/arc-loop/blob/v0.36.4/src/tools/harness-improvement/README.md",
+            "../2026-12-28/arc-47-session-comparative-audit.md"
+          ],
+          "boundary": "No tools call in developer explicit shell extraction. Reviewer2 truncated 67/73 nested args; cannot establish global absence. Never claim loss of use given unknown activation."
+        },
+        {
+          "capability": "isa-draft-guide",
+          "originArc": null,
+          "version": "0.36.4–0.37.2",
+          "availability": "distributed_active_unknown",
+          "discovery": "unknown",
+          "invocation": "not_observed_in_developer_scope",
+          "signal": null,
+          "subsequentAction": "manual Git tag/archive verification, tests, independent reader; no tool-specific evidence",
+          "manualOperations": "manual release/measurement retained",
+          "evidence": [
+            "../2026-12-28/arc-47-session-comparative-audit.md"
+          ],
+          "boundary": "Package distribution verified by tag tree; exact ordinary project catalog not in filtered prepare. No reason to call all tools."
+        },
+        {
+          "capability": "isa-draft-review",
+          "originArc": null,
+          "version": "0.36.4–0.37.2",
+          "availability": "distributed_active_unknown",
+          "discovery": "unknown",
+          "invocation": "not_observed_in_developer_scope",
+          "signal": null,
+          "subsequentAction": "manual Git tag/archive verification, tests, independent reader; no tool-specific evidence",
+          "manualOperations": "manual release/measurement retained",
+          "evidence": [
+            "../2026-12-28/arc-47-session-comparative-audit.md"
+          ],
+          "boundary": "Package distribution verified by tag tree; exact ordinary project catalog not in filtered prepare. No reason to call all tools."
+        },
+        {
+          "capability": "semver-change-guide",
+          "originArc": null,
+          "version": "0.36.4–0.37.2",
+          "availability": "distributed_active_unknown",
+          "discovery": "unknown",
+          "invocation": "not_observed_in_developer_scope",
+          "signal": null,
+          "subsequentAction": "manual Git tag/archive verification, tests, independent reader; no tool-specific evidence",
+          "manualOperations": "manual release/measurement retained",
+          "evidence": [
+            "../2026-12-28/arc-47-session-comparative-audit.md"
+          ],
+          "boundary": "Package distribution verified by tag tree; exact ordinary project catalog not in filtered prepare. No reason to call all tools."
+        },
+        {
+          "capability": "git-release-observation",
+          "originArc": null,
+          "version": "0.36.4–0.37.2",
+          "availability": "distributed_active_unknown",
+          "discovery": "unknown",
+          "invocation": "not_observed_in_developer_scope",
+          "signal": null,
+          "subsequentAction": "manual Git tag/archive verification, tests, independent reader; no tool-specific evidence",
+          "manualOperations": "manual release/measurement retained",
+          "evidence": [
+            "../2026-12-28/arc-47-session-comparative-audit.md"
+          ],
+          "boundary": "Package distribution verified by tag tree; exact ordinary project catalog not in filtered prepare. No reason to call all tools."
+        },
+        {
+          "capability": "git-release-claim",
+          "originArc": null,
+          "version": "0.36.4–0.37.2",
+          "availability": "distributed_active_unknown",
+          "discovery": "unknown",
+          "invocation": "not_observed_in_developer_scope",
+          "signal": null,
+          "subsequentAction": "manual Git tag/archive verification, tests, independent reader; no tool-specific evidence",
+          "manualOperations": "manual release/measurement retained",
+          "evidence": [
+            "../2026-12-28/arc-47-session-comparative-audit.md"
+          ],
+          "boundary": "Package distribution verified by tag tree; exact ordinary project catalog not in filtered prepare. No reason to call all tools."
+        },
+        {
+          "capability": "effect-file-diagnostics",
+          "originArc": null,
+          "version": "0.36.4–0.37.2",
+          "availability": "distributed_active_unknown",
+          "discovery": "unknown",
+          "invocation": "not_observed_in_developer_scope",
+          "signal": null,
+          "subsequentAction": "manual Git tag/archive verification, tests, independent reader; no tool-specific evidence",
+          "manualOperations": "manual release/measurement retained",
+          "evidence": [
+            "../2026-12-28/arc-47-session-comparative-audit.md"
+          ],
+          "boundary": "Package distribution verified by tag tree; exact ordinary project catalog not in filtered prepare. No reason to call all tools."
+        },
+        {
+          "capability": "outcome-review",
+          "originArc": null,
+          "version": "0.36.4–0.37.2",
+          "availability": "distributed_active_unknown",
+          "discovery": "unknown",
+          "invocation": "not_observed_in_developer_scope",
+          "signal": null,
+          "subsequentAction": "manual Git tag/archive verification, tests, independent reader; no tool-specific evidence",
+          "manualOperations": "manual release/measurement retained",
+          "evidence": [
+            "../2026-12-28/arc-47-session-comparative-audit.md"
+          ],
+          "boundary": "Package distribution verified by tag tree; exact ordinary project catalog not in filtered prepare. No reason to call all tools."
+        },
+        {
+          "capability": "arc assign/observe",
+          "originArc": 39,
+          "version": "0.36.4–0.37.2",
+          "availability": "observed",
+          "discovery": "observed",
+          "invocation": "observed",
+          "signal": "exact original tool revisions f37d537,842948b; no mismatch on delivery",
+          "subsequentAction": "3/3 address published before independent handoff; separate return same Run",
+          "manualOperations": "manual worktree/select prior revision and address pairing still needed; no rerunning reviewer",
+          "evidence": [
+            "../2026-12-28/arc-47-session-comparative-audit.md"
+          ],
+          "boundary": "Independent returned results preserved; author retrospective assignment kept separate."
+        },
+        {
+          "capability": "vision compare/review",
+          "originArc": 46,
+          "version": "0.37.0/0.37.2",
+          "availability": "observed",
+          "discovery": "observed",
+          "invocation": "observed",
+          "signal": "two decisions, two linked ISC (53/54) open both times, pending=[] allConcluded=true",
+          "subsequentAction": "both ordinary compare/review before handover despite open verdict",
+          "manualOperations": "no explicit new prompt to review needed; separate calls retained",
+          "evidence": [
+            "../2026-12-28/arc-47-session-comparative-audit.md",
+            "raw call 20200/result 20202"
+          ],
+          "boundary": "46 improved ordinary closure, prior 39 review already existed. No reached→confirm here."
+        },
+        {
+          "capability": "official-source-first skill acquisition",
+          "originArc": 47,
+          "version": "0.37.0→0.37.2/Effect4.2.1",
+          "availability": "available_installed_docs",
+          "discovery": "observed",
+          "invocation": "observed",
+          "signal": "author installed third-party skill in disposable test; later official-first refusal; independent INCONCLUSIVE on acquisition",
+          "subsequentAction": "code Effect Data.TaggedError and explicit code; official docs suffice, no install in core",
+          "manualOperations": "manual source exploration remains; avoid artificial install",
+          "evidence": "../2026-12-28/arc-47-session-comparative-audit.md",
+          "boundary": "Real skill acquisition only fixture; core effect code change actual; no independent capability gap transfer."
+        }
+      ],
+      "events": [
+        {
+          "time": "2026-12-27T20:32:21.829Z",
+          "role": "developer",
+          "command": "prepare --moment planning",
+          "argsSummary": null,
+          "outcome": "15/15 headings",
+          "evidence": "raw result 19684",
+          "subsequentAction": "plans with lesson references"
+        },
+        {
+          "time": "2026-12-27T21:05:27.521Z",
+          "role": "developer",
+          "command": "vision review",
+          "argsSummary": null,
+          "outcome": "2 ISC open",
+          "evidence": "../2026-12-28/arc-47-session-comparative-audit.md",
+          "subsequentAction": "readback pending before independent Run"
+        },
+        {
+          "time": "2026-12-27T22:02:05Z",
+          "role": "developer",
+          "command": "vision compare/review",
+          "argsSummary": null,
+          "outcome": "2 ISC open, no pending",
+          "evidence": "../2026-12-28/arc-47-session-comparative-audit.md",
+          "subsequentAction": "final readback before report"
+        }
+      ],
+      "roleCoverage": [
+        {
+          "role": "developer",
+          "version": "0.36.4/0.37.0–0.37.2; exact command version not established",
+          "matchedResultMessages": 377,
+          "bashCalls": 347,
+          "truncatedNestedArguments": 0,
+          "rawReadExpressions": 10,
+          "rawReadBoundary": "not complete read count; shell/read expressions only"
+        },
+        {
+          "role": "reviewer1",
+          "version": "0.37.0",
+          "matchedResultMessages": 114,
+          "bashCalls": 114,
+          "truncatedNestedArguments": 0,
+          "rawReadExpressions": 5,
+          "rawReadBoundary": "not complete read count; shell/read expressions only"
+        },
+        {
+          "role": "reviewer2",
+          "version": "0.37.2",
+          "matchedResultMessages": 73,
+          "bashCalls": 73,
+          "truncatedNestedArguments": 67,
+          "rawReadExpressions": 2,
+          "rawReadBoundary": "not complete read count; shell/read expressions only"
+        }
+      ]
+    }
+  ]
+}
