@@ -49,6 +49,22 @@
       {
         "title": "Слепые вопросы RAT и отдельный ключ оценщика",
         "path": "docs/research/2026-12-28/arc49-rat/questions.md"
+      },
+      {
+        "title": "Независимый сравнительный аудит сессии 49",
+        "path": "docs/research/2026-12-28/arc-49-session-comparative-audit.md"
+      },
+      {
+        "title": "Сводка 44/49/48 и проверка достаточности аналитики",
+        "path": "docs/research/2026-12-28/arc-44-49-48-comparative-synthesis.md"
+      },
+      {
+        "title": "Достаточность реализованной аналитики: независимый read-only аудит",
+        "path": "docs/research/2026-12-28/arc49-analytics-sufficiency-audit.md"
+      },
+      {
+        "title": "Машиночитаемый структурный реестр всех 41 арки",
+        "path": "docs/research/2026-12-28/arc49-analytics-sufficiency-coverage.json"
       }
     ],
     "arc-000044": [
@@ -67,6 +83,14 @@
       {
         "title": "Холодная проба передачи 44 и её пределы",
         "path": "docs/research/2026-12-26/arc-44-transfer-trial.md"
+      },
+      {
+        "title": "Независимый сравнительный аудит сессии 44",
+        "path": "docs/research/2026-12-28/arc-44-session-comparative-audit.md"
+      },
+      {
+        "title": "Сводка 44/49/48 и проверка достаточности аналитики",
+        "path": "docs/research/2026-12-28/arc-44-49-48-comparative-synthesis.md"
       }
     ],
     "arc-000047": [
@@ -141,6 +165,14 @@
       {
         "title": "48: сверка времени и вызовов по сессиям A/B",
         "path": "docs/research/2026-12-28/arc48-session-check.md"
+      },
+      {
+        "title": "Независимый сравнительный аудит сессии 48",
+        "path": "docs/research/2026-12-28/arc-48-session-comparative-audit.md"
+      },
+      {
+        "title": "Сводка 44/49/48 и проверка достаточности аналитики",
+        "path": "docs/research/2026-12-28/arc-44-49-48-comparative-synthesis.md"
       }
     ]
   }
