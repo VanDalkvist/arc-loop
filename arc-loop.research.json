@@ -137,6 +137,10 @@
       {
         "title": "Контроль разового случая",
         "path": "docs/research/2026-12-28/arc48-executor-oneoff/report.md"
+      },
+      {
+        "title": "48: сверка времени и вызовов по сессиям A/B",
+        "path": "docs/research/2026-12-28/arc48-session-check.md"
       }
     ]
   }
