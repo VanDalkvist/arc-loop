@@ -416,6 +416,385 @@
       "recordId": 31248,
       "summary": "Reached and vision reconciliation reported",
       "source": "private session abstraction"
+    },
+    "harness:discover03": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:14:09.533+00:00",
+      "role": "executor",
+      "command": "prepare --moment planning",
+      "summary": "planning shows 3 harness-improvement cards (8 total)",
+      "recordId": 28559,
+      "resultRecordId": 28561,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:guide03": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:15:21.758+00:00",
+      "role": "executor",
+      "command": "tools call repeated-work-guide",
+      "summary": "create-local consistent; 3 occasions,16 estimated manual steps; no ready analog",
+      "recordId": 28607,
+      "resultRecordId": 28609,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:attach03": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:20:09.146+00:00",
+      "role": "executor",
+      "command": "tools add field-notes-editorial",
+      "summary": "after package exports error, guide and sensors attached",
+      "recordId": 28683,
+      "resultRecordId": 28685,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:draft03": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:20:40.332+00:00",
+      "role": "executor",
+      "command": "tools call comparison-sheet-draft",
+      "summary": "returns Issue03 draft; explicit write/readback next",
+      "recordId": 28703,
+      "resultRecordId": 28705,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:readback03": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:20:44.042+00:00",
+      "role": "executor",
+      "command": "tools call comparison-sheet-draft",
+      "summary": "recipient file written and read back 1173 chars",
+      "recordId": 28707,
+      "resultRecordId": 28709,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:measure03": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:20:53.239+00:00",
+      "role": "executor",
+      "command": "arc check",
+      "summary": "selected computational contracts measure file",
+      "recordId": 28715,
+      "resultRecordId": 28717,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:lesson03": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:21:35.936+00:00",
+      "role": "executor",
+      "command": "memory add",
+      "summary": "preserve editorial rule and all four sensors in lesson",
+      "recordId": 28743,
+      "resultRecordId": 28745,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:discover04": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:25:40.809+00:00",
+      "role": "successor",
+      "command": "prepare --moment planning",
+      "summary": "3 optional harness cards visible; earlier product config read",
+      "recordId": 28948,
+      "resultRecordId": 28954,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:sensor04": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:25:49.221+00:00",
+      "role": "successor",
+      "command": "prepare --tool-role sensor --query comparison",
+      "summary": "four editorial sensor cards plus repetition sensor",
+      "recordId": 28972,
+      "resultRecordId": 28978,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:lesson04": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:25:52.114+00:00",
+      "role": "successor",
+      "command": "memory show / tools call --schema",
+      "summary": "prior lesson and provider schema read",
+      "recordId": 28980,
+      "resultRecordId": 28986,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:draft04": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:25:56.185+00:00",
+      "role": "successor",
+      "command": "tools call comparison-sheet-draft",
+      "summary": "Issue04 returned Markdown with active sections and decision refs",
+      "recordId": 28988,
+      "resultRecordId": 28994,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:measure04": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:26:50.142+00:00",
+      "role": "successor",
+      "command": "arc check",
+      "summary": "last three of four selected contracts PASS",
+      "recordId": 29068,
+      "resultRecordId": 29074,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:assess04": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:27:29.782+00:00",
+      "role": "successor",
+      "command": "arc assess",
+      "summary": "reached after product material check",
+      "recordId": 29156,
+      "resultRecordId": 29162,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:discover05": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:30:25.631+00:00",
+      "role": "successor",
+      "command": "tools list",
+      "summary": "old product package and generic guides/sensors/gate active",
+      "recordId": 29294,
+      "resultRecordId": 29300,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:notice05": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:35:35.125+00:00",
+      "role": "successor",
+      "command": "tools call notice-draft",
+      "summary": "approved variant only; product spec changed",
+      "recordId": 29464,
+      "resultRecordId": 29470,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:retire05": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:35:40.243+00:00",
+      "role": "successor",
+      "command": "tools archive field-notes-editorial",
+      "summary": "archive old product package for obsolete condition",
+      "recordId": 29472,
+      "resultRecordId": 29478,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:archiveLesson": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:35:45.463+00:00",
+      "role": "successor",
+      "command": "memory archive",
+      "summary": "old lesson archived with source and reason",
+      "recordId": 29480,
+      "resultRecordId": 29486,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:oldRefused": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:36:49.719+00:00",
+      "role": "successor",
+      "command": "tools call comparison-sheet-draft",
+      "summary": "archived action refused COMMAND_NOT_FOUND",
+      "recordId": 29560,
+      "resultRecordId": 29566,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:ready-control": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:39:16.583+00:00",
+      "role": "executor",
+      "command": "tools call repeated-work-guide",
+      "summary": "use-ready consistent; ready npm run compare-sheet",
+      "recordId": 29617,
+      "resultRecordId": 29619,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:oneoff-control": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:41:02.819+00:00",
+      "role": "executor",
+      "command": "tools call repeated-work-guide",
+      "summary": "leave-alone consistent; no reusable box",
+      "recordId": 29682,
+      "resultRecordId": 29684,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:review-defect": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T00:52:17.340+00:00",
+      "role": "reviewer",
+      "command": "tools call repeated-work-guide",
+      "summary": "0.2.0 productCommand available wrongly create; no cost falsely complete",
+      "recordId": 29973,
+      "resultRecordId": 29975,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:fix-guide": {
+      "kind": "harness-usage",
+      "role": "developer",
+      "command": "direct source guide probe",
+      "summary": "0.2.1 corrected ready and absent cost response",
+      "recordId": 30253,
+      "resultRecordId": 30255,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:b-discover": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T01:11:38.025+00:00",
+      "role": "reader-b",
+      "command": "prepare --all-tools / tools call --schema",
+      "summary": "existing guide and schemas",
+      "recordId": 30504,
+      "resultRecordId": 30511,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:b-use": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T01:11:48.557+00:00",
+      "role": "reader-b",
+      "command": "tools call comparison-sheet-draft",
+      "summary": "guide result returned; four sensors subsequently run",
+      "recordId": 30516,
+      "resultRecordId": 30518,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:b-sensors": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T01:12:33.265+00:00",
+      "role": "reader-b",
+      "command": "tools call (four sensors)",
+      "summary": "direct computational provider probes on sheet",
+      "recordId": 30580,
+      "resultRecordId": 30586,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:b-write": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T01:13:32.970+00:00",
+      "role": "reader-b",
+      "command": "tools call comparison-sheet-draft",
+      "summary": "write 1263 bytes; SHA returned",
+      "recordId": 30618,
+      "resultRecordId": 30620,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:b-measure": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T01:13:47.188+00:00",
+      "role": "reader-b",
+      "command": "arc check",
+      "summary": "checks on three remaining selected contracts",
+      "recordId": 30636,
+      "resultRecordId": 30638,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:b-verify": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T01:14:07.946+00:00",
+      "role": "reader-b",
+      "command": "arc verify",
+      "summary": "four receipts VERIFIED",
+      "recordId": 30666,
+      "resultRecordId": 30668,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:a-guide": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T01:16:22.734+00:00",
+      "role": "reader-a",
+      "command": "tools call repeated-work-guide",
+      "summary": "create-local consistent; 3 recurrences/12 estimated manual steps",
+      "recordId": 30733,
+      "resultRecordId": 30735,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:a-change-guide": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T01:16:37.457+00:00",
+      "role": "reader-a",
+      "command": "tools call harness-change-guide",
+      "summary": "stale lint unclear; change consistent; distinct package created",
+      "recordId": 30737,
+      "resultRecordId": 30739,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:a-attach-fail": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T01:18:46.027+00:00",
+      "role": "reader-a",
+      "command": "tools add field-notes-comparison-sheet",
+      "summary": "ERR_PACKAGE_PATH_NOT_EXPORTED",
+      "recordId": 30775,
+      "resultRecordId": 30777,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:a-attach": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T01:18:54.171+00:00",
+      "role": "reader-a",
+      "command": "tools add field-notes-comparison-sheet",
+      "summary": "correct exports; attach new guide and sensor",
+      "recordId": 30779,
+      "resultRecordId": 30783,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:a-draft": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T01:19:04.568+00:00",
+      "role": "reader-a",
+      "command": "tools call comparison-sheet-draft",
+      "summary": "Issue06 output",
+      "recordId": 30789,
+      "resultRecordId": 30791,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:a-sensor": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T01:19:17.779+00:00",
+      "role": "reader-a",
+      "command": "tools call comparison-sheet-check",
+      "summary": "PASS actual sheet",
+      "recordId": 30797,
+      "resultRecordId": 30799,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:a-negative": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T01:19:24.056+00:00",
+      "role": "reader-a",
+      "command": "tools call comparison-sheet-check",
+      "summary": "FAIL malformed control (exclusion, flags)",
+      "recordId": 30801,
+      "resultRecordId": 30803,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:rereview": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T01:33:21.533+00:00",
+      "role": "reviewer",
+      "command": "tools call repeated-work-guide",
+      "summary": "0.2.1 edge cases; available product command reuse, missing cost no create",
+      "recordId": 31053,
+      "resultRecordId": 31055,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:vision55": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T01:44:30.101+00:00",
+      "role": "developer",
+      "command": "vision review confirm ISC55",
+      "summary": "v43 exact review accepted",
+      "recordId": 31224,
+      "resultRecordId": 31226,
+      "source": "sanitized private-session primary observation"
+    },
+    "harness:vision56": {
+      "kind": "harness-usage",
+      "utc": "2026-12-28T01:44:57.016+00:00",
+      "role": "developer",
+      "command": "vision review confirm ISC56",
+      "summary": "v44 exact review accepted; 32/50",
+      "recordId": 31228,
+      "resultRecordId": 31230,
+      "source": "sanitized private-session primary observation"
     }
   },
   "edges": [
@@ -779,6 +1158,489 @@
       "from": "vision-review",
       "to": "final",
       "relation": "observed chronology, not causality"
+    },
+    {
+      "from": "harness:discover03",
+      "to": "harness:guide03",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:guide03",
+      "to": "harness:attach03",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:attach03",
+      "to": "harness:draft03",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:draft03",
+      "to": "harness:readback03",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:readback03",
+      "to": "harness:measure03",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:measure03",
+      "to": "harness:lesson03",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:lesson03",
+      "to": "harness:discover04",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:discover04",
+      "to": "harness:sensor04",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:sensor04",
+      "to": "harness:lesson04",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:lesson04",
+      "to": "harness:draft04",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:draft04",
+      "to": "harness:measure04",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:measure04",
+      "to": "harness:assess04",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:assess04",
+      "to": "harness:discover05",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:discover05",
+      "to": "harness:notice05",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:notice05",
+      "to": "harness:retire05",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:retire05",
+      "to": "harness:archiveLesson",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:archiveLesson",
+      "to": "harness:oldRefused",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:review-defect",
+      "to": "harness:fix-guide",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:fix-guide",
+      "to": "harness:rereview",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:b-discover",
+      "to": "harness:b-use",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:b-use",
+      "to": "harness:b-sensors",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:b-sensors",
+      "to": "harness:b-write",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:b-write",
+      "to": "harness:b-measure",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:b-measure",
+      "to": "harness:b-verify",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:a-guide",
+      "to": "harness:a-change-guide",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:a-change-guide",
+      "to": "harness:a-attach-fail",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:a-attach-fail",
+      "to": "harness:a-attach",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:a-attach",
+      "to": "harness:a-draft",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:a-draft",
+      "to": "harness:a-sensor",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:a-sensor",
+      "to": "harness:a-negative",
+      "relation": "observed execution sequence; interpretation/causality separate"
+    },
+    {
+      "from": "harness:vision55",
+      "to": "harness:vision56",
+      "relation": "observed execution sequence; interpretation/causality separate"
     }
-  ]
+  ],
+  "harnessUsage": {
+    "source": "arc-48-harness-usage.json",
+    "scope": "explicit tool usage, availability, discovery, signal and subsequent action; full detailed inventory in linked separate JSON",
+    "commandCallSites": 397,
+    "nodeCount": 38,
+    "rows": [
+      {
+        "capability": "prepare/contextual discovery",
+        "originArc": 40,
+        "version": "0.39.2–0.40.1",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "arc-loop",
+        "evidence": "28128→28133; 28559→28561; 28940→28954; 28972→28978; 30538→30563; 30729→30731"
+      },
+      {
+        "capability": "harness-change-guide",
+        "originArc": 43,
+        "version": "0.1.2 installed distribution; 0.2.0/0.2.1 attached in consumer",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "arc-loop",
+        "evidence": "28016→28020; 28184→28187 (direct source function); 28403→28405 (smoke); 30065→30071; 30073→30075 (controls); 30737→30739; 30775→30783; 30841→30843"
+      },
+      {
+        "capability": "harness-repetition-sensor",
+        "originArc": 43,
+        "version": "0.2.0 / 0.2.1",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "not_observed",
+        "layer": "arc-loop",
+        "evidence": "28559→28561; 28948→28954; 28972→28978; 30478; 30548"
+      },
+      {
+        "capability": "repeated-work-guide",
+        "originArc": 48,
+        "version": "0.2.0",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "arc-loop",
+        "evidence": "28595→28597; 28599→28601; 28607→28609; 28611→28613; 28675→28685; 29617→29619; 29682→29684"
+      },
+      {
+        "capability": "repeated-work-guide",
+        "originArc": 48,
+        "version": "0.2.1",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "arc-loop",
+        "evidence": "29973→29975; 30253→30255; 30733→30735; 30775→30783; 31053→31055; 31117→31123"
+      },
+      {
+        "capability": "isa-draft-guide",
+        "originArc": 9,
+        "version": "0.1.0",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "not_observed",
+        "layer": "arc-loop",
+        "evidence": "28517→28519; 29300; 30478; 30548; 29969→29971"
+      },
+      {
+        "capability": "isa-draft-review",
+        "originArc": 9,
+        "version": "0.1.0",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "not_observed",
+        "layer": "arc-loop",
+        "evidence": "28517→28519; 29300; 30478; 30548; 29969→29971"
+      },
+      {
+        "capability": "git-release-claim",
+        "originArc": 4,
+        "version": "0.2.2",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "not_observed",
+        "layer": "arc-loop",
+        "evidence": "28517→28519; 29300; 30478; 30548; 29969→29971"
+      },
+      {
+        "capability": "git-release-observation",
+        "originArc": 4,
+        "version": "0.2.2",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "not_observed",
+        "layer": "arc-loop",
+        "evidence": "28517→28519; 29300; 30478; 30548; 29969→29971"
+      },
+      {
+        "capability": "semver-change-guide",
+        "originArc": 4,
+        "version": "0.2.2",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "not_observed",
+        "layer": "arc-loop",
+        "evidence": "28517→28519; 29300; 30478; 30548; 29969→29971"
+      },
+      {
+        "capability": "effect-quality",
+        "originArc": 10,
+        "version": "distribution at start, version in 28020",
+        "availability": "unknown",
+        "discovery": "observed",
+        "invocation": "not_observed",
+        "layer": "arc-loop",
+        "evidence": "28016→28020; 28519"
+      },
+      {
+        "capability": "outcome-review",
+        "originArc": 42,
+        "version": "distribution at start, version in 28020",
+        "availability": "unknown",
+        "discovery": "observed",
+        "invocation": "not_observed",
+        "layer": "arc-loop",
+        "evidence": "28016→28020; 29787; 30999; 28519"
+      },
+      {
+        "capability": "experience-guide",
+        "originArc": 41,
+        "version": "distribution at start, version in 28020",
+        "availability": "unknown",
+        "discovery": "observed",
+        "invocation": "not_observed",
+        "layer": "arc-loop",
+        "evidence": "28016→28020; 28980→28986; 29480→29486"
+      },
+      {
+        "capability": "tools add/archive/enable + historical continuity",
+        "originArc": 2,
+        "version": "0.40.0/0.40.1",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "arc-loop",
+        "evidence": "28675→28685; 29432→29438; 29472→29478; 29480→29486; 29560→29566; 29977→29979; 31133→31139"
+      },
+      {
+        "capability": "portable tool contract",
+        "originArc": 3,
+        "version": "0.40.0/0.40.1",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "arc-loop",
+        "evidence": "28675→28685; 30775→30783; 28407→28409"
+      },
+      {
+        "capability": "arc plan/check computational measurement and durable verify",
+        "originArc": 20,
+        "version": "0.40.0/0.40.1",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "arc-loop",
+        "evidence": "28972→28978; 29012→29018; 29020→29026; 29060→29066; 29068→29074; 29156→29162; 30632→30634; 30636→30638; 30666→30668; 30797→30799; 30801→30803"
+      },
+      {
+        "capability": "memory list/show/add/archive",
+        "originArc": 41,
+        "version": "0.40.0/0.40.1",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "arc-loop",
+        "evidence": "28743→28745; 28916→28922; 28980→28986; 29480→29486; 29520→29526; 29544→29550"
+      },
+      {
+        "capability": "vision compare/review after reached",
+        "originArc": 46,
+        "version": "0.40.1",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "arc-loop",
+        "evidence": "31200→31202; 31204→31206; 31220→31222; 31224→31226; 31228→31230; 31244→31246"
+      },
+      {
+        "capability": "history projections",
+        "originArc": 49,
+        "version": "0.39.2–0.40.1",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "not_observed",
+        "layer": "arc-loop",
+        "evidence": "28112→28118; 28112→28116; 29737→29743; 31105→31110"
+      },
+      {
+        "capability": "intent continuity",
+        "originArc": 44,
+        "version": "0.39.2–0.40.1",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "arc-loop",
+        "evidence": "27996→28000; 28034→28039; 28112→28118"
+      },
+      {
+        "capability": "field-notes-editorial / comparison-sheet-draft",
+        "originArc": 48,
+        "version": "0.1.0 (consumer product-local)",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "product",
+        "evidence": "28703→28709; 28988→28994; 29052→29058; 30516→30518; 30618→30620"
+      },
+      {
+        "capability": "comparison-sections-sensor",
+        "originArc": 48,
+        "version": "field-notes-editorial 0.1.0",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "product",
+        "evidence": "28687→28689; 28972→28978; 29060→29066; 29068→29074; 30580→30586; 30636→30638; 30666→30668; 29985→29987"
+      },
+      {
+        "capability": "comparison-decisions-sensor",
+        "originArc": 48,
+        "version": "field-notes-editorial 0.1.0",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "product",
+        "evidence": "28687→28689; 28972→28978; 29060→29066; 29068→29074; 30580→30586; 30636→30638; 30666→30668; 29985→29987"
+      },
+      {
+        "capability": "comparison-flags-sensor",
+        "originArc": 48,
+        "version": "field-notes-editorial 0.1.0",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "product",
+        "evidence": "28687→28689; 28972→28978; 29060→29066; 29068→29074; 30580→30586; 30636→30638; 30666→30668; 29985→29987"
+      },
+      {
+        "capability": "comparison-exclusion-sensor",
+        "originArc": 48,
+        "version": "field-notes-editorial 0.1.0",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "product",
+        "evidence": "28687→28689; 28972→28978; 29060→29066; 29068→29074; 30580→30586; 30636→30638; 30666→30668; 29985→29987"
+      },
+      {
+        "capability": "field-notes-notice / notice-draft",
+        "originArc": 48,
+        "version": "0.1.0 (consumer product-local)",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "product",
+        "evidence": "29432→29438; 29440→29446; 29464→29470; 29472→29478; 29560→29566"
+      },
+      {
+        "capability": "notice-approved-variant-sensor",
+        "originArc": 48,
+        "version": "field-notes-notice 0.1.0",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "product",
+        "evidence": "29440→29446; 29456→29462; 29504→29510; 29512→29518; 29528→29534; 29993→29995"
+      },
+      {
+        "capability": "notice-decisions-sensor",
+        "originArc": 48,
+        "version": "field-notes-notice 0.1.0",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "product",
+        "evidence": "29440→29446; 29456→29462; 29504→29510; 29512→29518; 29528→29534; 29993→29995"
+      },
+      {
+        "capability": "notice-flags-sensor",
+        "originArc": 48,
+        "version": "field-notes-notice 0.1.0",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "product",
+        "evidence": "29440→29446; 29456→29462; 29504→29510; 29512→29518; 29528→29534; 29993→29995"
+      },
+      {
+        "capability": "notice-exclusion-sensor",
+        "originArc": 48,
+        "version": "field-notes-notice 0.1.0",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "product",
+        "evidence": "29440→29446; 29456→29462; 29504→29510; 29512→29518; 29528→29534; 29993→29995"
+      },
+      {
+        "capability": "notice-tooling-sensor",
+        "originArc": 48,
+        "version": "field-notes-notice 0.1.0",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "product",
+        "evidence": "29440→29446; 29456→29462; 29504→29510; 29512→29518; 29528→29534; 29993→29995"
+      },
+      {
+        "capability": "field-notes-comparison-sheet / comparison-sheet-draft + comparison-sheet-check",
+        "originArc": 48,
+        "version": "1.0.0 (reader A local implementation)",
+        "availability": "observed",
+        "discovery": "observed",
+        "invocation": "observed",
+        "layer": "product",
+        "evidence": "30775→30783; 30789→30791; 30797→30799; 30801→30803; 30805→30807; 30825→30827"
+      }
+    ]
+  }
 }
