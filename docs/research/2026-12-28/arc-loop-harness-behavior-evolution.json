@@ -204,8 +204,8 @@
           "source": "arc-48-harness-usage.json"
         },
         "49": {
-          "state": "unavailable",
-          "finding": "Descriptor read, not attached",
+          "state": "not_observed",
+          "finding": "Actual baseline catalogue lacks optional tools; descriptor read but no attachment observed. Candidate snapshots declare optional not enabled by default; live runtime unknown. No handler observed in scoped trace.",
           "source": "arc-49-harness-usage.json"
         }
       }
@@ -250,8 +250,8 @@
           "source": "arc-48-harness-usage.json"
         },
         "49": {
-          "state": "unavailable",
-          "finding": "Descriptor read, not attached",
+          "state": "not_observed",
+          "finding": "Actual baseline catalogue lacks optional tools; descriptor read but no attachment observed. Candidate snapshots declare optional not enabled by default; live runtime unknown. No handler observed in scoped trace.",
           "source": "arc-49-harness-usage.json"
         }
       }
@@ -491,7 +491,8 @@
     "Derived crosswalk; source JSON files retain detailed evidence row IDs, version and role.",
     "Cells are qualitative and non-scoring; no causal claims or missing-to-zero conversion.",
     "Core capabilities origins indicate material change in studied arc, not first availability when earlier implementation existed.",
-    "No direct counts aggregated across heterogeneous extraction methods."
+    "No direct counts aggregated across heterogeneous extraction methods.",
+    "Arc49 candidate snapshot declarations do not establish live runtime enablement. Literal `default_declared` / `optional_not_enabled_in_snapshot` are not execution facts."
   ],
   "corrections": [
     {
@@ -506,6 +507,14 @@
         "31220→31222"
       ],
       "excludedFalseCandidates": 11
+    },
+    {
+      "frozenCandidate": "947c0efddbaa73daab6cc764bb1de86d4e463d1e",
+      "plan": "audit-method-arc/.arc-loop/arcs/arc-000001/loops/loop-000001/turns/turn-000003/plan.json",
+      "arc": 49,
+      "ratQuestions": 10,
+      "groupedOperationRows": 8,
+      "correction": "Distinguish snapshot defaults from exact runtime; correct RAT question denominator without changing reported counts."
     }
   ]
 }
