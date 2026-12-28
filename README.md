@@ -48,7 +48,7 @@ npm exec -- arc-loop arc plan arc-000001 --question 'Can the recipient read it?'
 
 ## Разработка Arc Loop
 
-[Правила разработки](AGENTS.md) · [Vision](.arc-loop/vision/versions/) · [Арки](.arc-loop/arcs/) · [Исследования](docs/research/README.md) · [CHANGELOG](CHANGELOG.md)
+[Правила разработки](AGENTS.md) · [Vision](.arc-loop/vision/versions/) · [Арки](.arc-loop/arcs/) · [Roadmap](ROADMAP.md) · [Исследования](docs/research/README.md) · [CHANGELOG](CHANGELOG.md)
 
 Для разработки из исходников: `npm ci`, `npm run check`, `npm test`. Архив npm создаёт `npm pack`.
 

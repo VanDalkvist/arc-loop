@@ -14,7 +14,8 @@
     "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && node scripts/emit-record-schema.mjs dist && tsc -p src/modules/tool-sdk/tsconfig.types.json --outDir dist/modules/tool-sdk && node scripts/emit-tool-manifest.mjs dist && node scripts/emit-instrument-input.mjs",
     "prepare": "npm run build",
     "schema:records": "node scripts/emit-record-schema.mjs src",
-    "schema:tools": "node scripts/emit-tool-manifest.mjs src"
+    "schema:tools": "node scripts/emit-tool-manifest.mjs src",
+    "roadmap": "node src/composition/roadmap.ts"
   },
   "dependencies": {
     "@arc-loop/release-evidence": "0.2.2",
