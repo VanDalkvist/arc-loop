@@ -1,0 +1,870 @@
+{
+  "snapshot": "54d45bc3a3a3723af15d0a954efcca90fb34b08f",
+  "productVersion": "0.40.1",
+  "nativeJson": 763,
+  "arcs": [
+    {
+      "arc": "arc-000001",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000001/assessments/decision-000002/arcAssessment.json",
+      "runs": 2,
+      "checks": 6,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 3,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 3
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 1
+      },
+      "visionLinked": false
+    },
+    {
+      "arc": "arc-000002",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000002/assessments/decision-000001/arcAssessment.json",
+      "runs": 1,
+      "checks": 3,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 3
+      },
+      "runStatuses": {
+        "SATISFIED": 1
+      },
+      "visionLinked": false
+    },
+    {
+      "arc": "arc-000003",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000003/assessments/decision-000001/arcAssessment.json",
+      "runs": 1,
+      "checks": 3,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 3
+      },
+      "runStatuses": {
+        "SATISFIED": 1
+      },
+      "visionLinked": false
+    },
+    {
+      "arc": "arc-000004",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000004/assessments/decision-000003/arcAssessment.json",
+      "runs": 5,
+      "checks": 15,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 1,
+        "INCONCLUSIVE": 4,
+        "NOT_RUN": 4,
+        "PASS": 6
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "INCOMPLETE": 3,
+        "FAILED": 1
+      },
+      "visionLinked": false
+    },
+    {
+      "arc": "arc-000005",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000005/assessments/decision-000001/arcAssessment.json",
+      "runs": 1,
+      "checks": 4,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 4
+      },
+      "runStatuses": {
+        "SATISFIED": 1
+      },
+      "visionLinked": false
+    },
+    {
+      "arc": "arc-000006",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000006/assessments/decision-000001/arcAssessment.json",
+      "runs": 2,
+      "checks": 6,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 1,
+        "PASS": 3
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 1
+      },
+      "visionLinked": false
+    },
+    {
+      "arc": "arc-000007",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000007/assessments/decision-000001/arcAssessment.json",
+      "runs": 2,
+      "checks": 6,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 1,
+        "INCONCLUSIVE": 2,
+        "NOT_RUN": 0,
+        "PASS": 3
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 1
+      },
+      "visionLinked": false
+    },
+    {
+      "arc": "arc-000008",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000008/assessments/decision-000001/arcAssessment.json",
+      "runs": 3,
+      "checks": 12,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 1,
+        "PASS": 9
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "INCOMPLETE": 1,
+        "FAILED": 1
+      },
+      "visionLinked": false
+    },
+    {
+      "arc": "arc-000009",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000009/assessments/decision-000001/arcAssessment.json",
+      "runs": 3,
+      "checks": 3,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 3
+      },
+      "runStatuses": {
+        "SATISFIED": 3
+      },
+      "visionLinked": false
+    },
+    {
+      "arc": "arc-000010",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000010/assessments/decision-000001/arcAssessment.json",
+      "runs": 2,
+      "checks": 8,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 8
+      },
+      "runStatuses": {
+        "SATISFIED": 2
+      },
+      "visionLinked": false
+    },
+    {
+      "arc": "arc-000011",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000011/assessments/decision-000001/arcAssessment.json",
+      "runs": 2,
+      "checks": 6,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 1,
+        "NOT_RUN": 0,
+        "PASS": 3
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 1
+      },
+      "visionLinked": false
+    },
+    {
+      "arc": "arc-000012",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000012/assessments/decision-000001/arcAssessment.json",
+      "runs": 2,
+      "checks": 6,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 4
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 1
+      },
+      "visionLinked": false
+    },
+    {
+      "arc": "arc-000013",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000013/assessments/decision-000001/arcAssessment.json",
+      "runs": 3,
+      "checks": 3,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 3
+      },
+      "runStatuses": {
+        "SATISFIED": 3
+      },
+      "visionLinked": false
+    },
+    {
+      "arc": "arc-000014",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000014/assessments/decision-000001/arcAssessment.json",
+      "runs": 2,
+      "checks": 6,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 1,
+        "INCONCLUSIVE": 2,
+        "NOT_RUN": 0,
+        "PASS": 3
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 1
+      },
+      "visionLinked": false
+    },
+    {
+      "arc": "arc-000015",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000015/assessments/decision-000001/arcAssessment.json",
+      "runs": 2,
+      "checks": 6,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 3,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 3
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 1
+      },
+      "visionLinked": false
+    },
+    {
+      "arc": "arc-000016",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000016/assessments/decision-000001/arcAssessment.json",
+      "runs": 1,
+      "checks": 3,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 3
+      },
+      "runStatuses": {
+        "SATISFIED": 1
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000020",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000020/assessments/decision-000003/arcAssessment.json",
+      "runs": 4,
+      "checks": 12,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 4,
+        "INCONCLUSIVE": 1,
+        "NOT_RUN": 1,
+        "PASS": 6
+      },
+      "runStatuses": {
+        "SATISFIED": 2,
+        "FAILED": 2
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000024",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000024/assessments/decision-000001/arcAssessment.json",
+      "runs": 2,
+      "checks": 6,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 4
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 1
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000025",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000025/assessments/decision-000001/arcAssessment.json",
+      "runs": 3,
+      "checks": 6,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 3,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 3
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 2
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000026",
+      "verdict": "open",
+      "assessment": ".arc-loop/arcs/arc-000026/assessments/decision-000001/arcAssessment.json",
+      "runs": 1,
+      "checks": 3,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 3,
+        "NOT_RUN": 0,
+        "PASS": 0
+      },
+      "runStatuses": {
+        "INCOMPLETE": 1
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000031",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000031/assessments/decision-000003/arcAssessment.json",
+      "runs": 4,
+      "checks": 12,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 1,
+        "NOT_RUN": 3,
+        "PASS": 6
+      },
+      "runStatuses": {
+        "SATISFIED": 2,
+        "FAILED": 2
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000032",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000032/assessments/decision-000003/arcAssessment.json",
+      "runs": 6,
+      "checks": 12,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 5,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 7
+      },
+      "runStatuses": {
+        "SATISFIED": 3,
+        "FAILED": 3
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000033",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000033/assessments/decision-000002/arcAssessment.json",
+      "runs": 6,
+      "checks": 14,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 5,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 9
+      },
+      "runStatuses": {
+        "SATISFIED": 3,
+        "FAILED": 3
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000034",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000034/assessments/decision-000001/arcAssessment.json",
+      "runs": 2,
+      "checks": 8,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 1,
+        "NOT_RUN": 1,
+        "PASS": 4
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 1
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000035",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000035/assessments/decision-000001/arcAssessment.json",
+      "runs": 2,
+      "checks": 4,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 2
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 1
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000036",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000036/assessments/decision-000001/arcAssessment.json",
+      "runs": 2,
+      "checks": 6,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 3,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 3
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 1
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000037",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000037/assessments/decision-000001/arcAssessment.json",
+      "runs": 2,
+      "checks": 52,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 8,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 17,
+        "PASS": 27
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 1
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000038",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000038/assessments/decision-000003/arcAssessment.json",
+      "runs": 5,
+      "checks": 20,
+      "outcomes": {
+        "BLOCKED": 1,
+        "FAIL": 0,
+        "INCONCLUSIVE": 1,
+        "NOT_RUN": 3,
+        "PASS": 15
+      },
+      "runStatuses": {
+        "SATISFIED": 3,
+        "INCOMPLETE": 2
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000039",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000039/assessments/decision-000001/arcAssessment.json",
+      "runs": 2,
+      "checks": 8,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 8
+      },
+      "runStatuses": {
+        "SATISFIED": 2
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000040",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000040/assessments/decision-000001/arcAssessment.json",
+      "runs": 3,
+      "checks": 15,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 4,
+        "INCONCLUSIVE": 3,
+        "NOT_RUN": 0,
+        "PASS": 8
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 2
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000041",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000041/assessments/decision-000001/arcAssessment.json",
+      "runs": 3,
+      "checks": 15,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 3,
+        "INCONCLUSIVE": 2,
+        "NOT_RUN": 0,
+        "PASS": 10
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 2
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000042",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000042/assessments/decision-000001/arcAssessment.json",
+      "runs": 2,
+      "checks": 8,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 1,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 3,
+        "PASS": 4
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 1
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000043",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000043/assessments/decision-000001/arcAssessment.json",
+      "runs": 3,
+      "checks": 18,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 4,
+        "INCONCLUSIVE": 4,
+        "NOT_RUN": 0,
+        "PASS": 10
+      },
+      "runStatuses": {
+        "SATISFIED": 1,
+        "FAILED": 2
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000044",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000044/assessments/decision-000001/arcAssessment.json",
+      "runs": 4,
+      "checks": 16,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 2,
+        "PASS": 14
+      },
+      "runStatuses": {
+        "SATISFIED": 2,
+        "INCOMPLETE": 2
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000045",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000045/assessments/decision-000002/arcAssessment.json",
+      "runs": 4,
+      "checks": 16,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 1,
+        "INCONCLUSIVE": 1,
+        "NOT_RUN": 3,
+        "PASS": 11
+      },
+      "runStatuses": {
+        "SATISFIED": 2,
+        "FAILED": 1,
+        "INCOMPLETE": 1
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000046",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000046/assessments/decision-000002/arcAssessment.json",
+      "runs": 6,
+      "checks": 22,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 4,
+        "PASS": 16
+      },
+      "runStatuses": {
+        "SATISFIED": 4,
+        "INCOMPLETE": 1,
+        "FAILED": 1
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000047",
+      "verdict": "open",
+      "assessment": ".arc-loop/arcs/arc-000047/assessments/decision-000002/arcAssessment.json",
+      "runs": 6,
+      "checks": 30,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 1,
+        "INCONCLUSIVE": 3,
+        "NOT_RUN": 0,
+        "PASS": 26
+      },
+      "runStatuses": {
+        "SATISFIED": 3,
+        "INCOMPLETE": 2,
+        "FAILED": 1
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000048",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000048/assessments/decision-000001/arcAssessment.json",
+      "runs": 12,
+      "checks": 72,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 9,
+        "NOT_RUN": 36,
+        "PASS": 25
+      },
+      "runStatuses": {
+        "SATISFIED": 2,
+        "INCOMPLETE": 9,
+        "FAILED": 1
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000049",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000049/assessments/decision-000001/arcAssessment.json",
+      "runs": 4,
+      "checks": 20,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 0,
+        "INCONCLUSIVE": 0,
+        "NOT_RUN": 0,
+        "PASS": 20
+      },
+      "runStatuses": {
+        "SATISFIED": 4
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000050",
+      "verdict": "reached",
+      "assessment": ".arc-loop/arcs/arc-000050/assessments/decision-000003/arcAssessment.json",
+      "runs": 5,
+      "checks": 17,
+      "outcomes": {
+        "BLOCKED": 0,
+        "FAIL": 2,
+        "INCONCLUSIVE": 1,
+        "NOT_RUN": 1,
+        "PASS": 13
+      },
+      "runStatuses": {
+        "SATISFIED": 3,
+        "FAILED": 2
+      },
+      "visionLinked": true
+    },
+    {
+      "arc": "arc-000051",
+      "verdict": "unassessed",
+      "assessment": null,
+      "runs": 0,
+      "checks": 0,
+      "outcomes": {},
+      "runStatuses": {},
+      "visionLinked": true
+    }
+  ],
+  "totals": {
+    "arcs": 41,
+    "reached": 38,
+    "open": 2,
+    "unassessed": 1,
+    "visionLinked": 26,
+    "runs": 127,
+    "checks": 508,
+    "outcomes": {
+      "PASS": 315,
+      "FAIL": 73,
+      "INCONCLUSIVE": 39,
+      "NOT_RUN": 80,
+      "BLOCKED": 1
+    },
+    "runStatuses": {
+      "SATISFIED": 66,
+      "FAILED": 39,
+      "INCOMPLETE": 22
+    },
+    "refs": 295,
+    "errors": 0,
+    "typedMeasurements": 0,
+    "assignmentPublication": {
+      "before": 87,
+      "same": 39,
+      "unknown": 1
+    },
+    "planPublication": {
+      "before": 99,
+      "same": 26,
+      "unknown": 2
+    }
+  },
+  "coverage": [
+    {
+      "question": "Stock продукта",
+      "status": "sufficient",
+      "source": "history vision; changes + denominator + verification chain",
+      "limitation": "Не истинность внешнего наблюдения и не число независимых выпущенных возможностей"
+    },
+    {
+      "question": "Все арки и статус",
+      "status": "partial",
+      "source": "history runs + native arc list; 41/38/2/1",
+      "limitation": "history runs не перечисляет обещание 51 без Run; использовать arc list, не новая таблица хранения"
+    },
+    {
+      "question": "Исходы, повторные Run и negative evidence",
+      "status": "sufficient",
+      "source": "127/508 и 295 ссылок; все пять outcomes",
+      "limitation": "127 distinct delivery addresses ≠ 127 independent tasks"
+    },
+    {
+      "question": "Границы сопоставимости и Git chronology",
+      "status": "sufficient",
+      "source": "history compare + case ordering; 87/39/1",
+      "limitation": "Фактическое время работы, actor и handoff unknown"
+    },
+    {
+      "question": "Изменение решения и источник",
+      "status": "partial",
+      "source": "history runs/vision proof + case; arc show/research index",
+      "limitation": "Поздняя поправка результата 48 отсутствует в case, присутствует в research manifest"
+    },
+    {
+      "question": "Доступность харнесса",
+      "status": "partial",
+      "source": "history case availability snapshot_distribution default/bundled/config",
+      "limitation": "Не исторический stock реально применённых коробочек"
+    },
+    {
+      "question": "Фактический вызов и использование",
+      "status": "not_supported",
+      "source": "all three case invocationOrContract not_recorded; observedApplication unknown",
+      "limitation": "Сессия/первичный trace; 0 typed measurement из 508"
+    },
+    {
+      "question": "Результат получателя и независимый перенос",
+      "status": "partial",
+      "source": "recorded local assessment; global confirmations separate; transfer unknown",
+      "limitation": "Независимый квалифицированный факт и условия сравнения из внешнего источника"
+    },
+    {
+      "question": "Объём ручной работы и стоимость",
+      "status": "partial",
+      "source": "49 historical RAT 18→4 at same answers",
+      "limitation": "48 primary 606.112→264.260s,85→46 calls; history does not calculate them; no $/tokens"
+    },
+    {
+      "question": "Семантическая связь новых арок с прежними достигнутыми ISC",
+      "status": "partial",
+      "source": "case linkedCriteria + vision delta; old unlinked preservation requires actual plan/read of prior criteria",
+      "limitation": "50's native negative fixture evidence not inferred from global count"
+    }
+  ],
+  "sourceBoundary": "Independent exact Git structural verification; no raw session traces, proof of subject truth, or new acceptance."
+}
