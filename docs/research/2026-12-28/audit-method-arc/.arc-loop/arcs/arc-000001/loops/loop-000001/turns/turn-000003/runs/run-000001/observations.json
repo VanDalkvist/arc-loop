@@ -1,0 +1,46 @@
+{
+  "arcId": "arc-000001",
+  "assignmentSha256": "6dd3363761fe447a656531f018c0692baf476199d8fd19448da73a35b07a346d",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/9ffdbb00a98dd1b6fbbb06c6ab72ceaf852b53c9/docs/research/2026-12-28/audit-method-arc/final-candidate-check.md",
+      "id": "check-0001",
+      "observed": "24/24 sample address pairs and role; 44 26 candidate wrappers=24 explicit+2 source-only; 49 43=42 explicit+1 handoff example; corrected 48 197 regex wrappers=186 explicit+11 exclusions, 0 unclassified in scoped regex. 399 events/inventory, 397 unchanged, 2 added. Hidden children, non-literal AST, incomplete old trace remain unknown.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/9ffdbb00a98dd1b6fbbb06c6ab72ceaf852b53c9/docs/research/2026-12-28/audit-method-arc/final-candidate-check.md",
+      "id": "check-0002",
+      "observed": "30 snapshot rows actual availability unknown, distinct default/optional distribution; 39/39 manifest path/blob hashes and config absence verified 3 trees; 5 observed baseline package-role cards separate. Active 48 descriptor not executable prior to missing-provider restore; four historical checks VERIFIED after restore.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/9ffdbb00a98dd1b6fbbb06c6ab72ceaf852b53c9/docs/research/2026-12-28/audit-method-arc/final-candidate-check.md",
+      "id": "check-0003",
+      "observed": "48 active/CONTRACT_UNAVAILABLE 30023→25, missing files 30027→29, restoration and 4/4 30031→33 now per evidence linked; independent successor e91/e100/e101/e102/e105 unchanged, older exact recovery and linked reviews preserved; no causal claim.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/9ffdbb00a98dd1b6fbbb06c6ab72ceaf852b53c9/docs/research/2026-12-28/audit-method-arc/final-candidate-check.md",
+      "id": "check-0004",
+      "observed": "Exact 10 numbered RAT questions, 8 grouped operation rows; old 18→4,27→0,58→24 self-count and 48 primary 606.112→264.260/85→46 and self-report boundaries unchanged. Eight arc matrix keeps unknown/negative.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/9ffdbb00a98dd1b6fbbb06c6ab72ceaf852b53c9/docs/research/2026-12-28/audit-method-arc/final-candidate-check.md",
+      "id": "check-0005",
+      "observed": "Frozen A/B independent reader 6/6 in B vs 4/6 A with no raw; final nonauthor targeted delta validates Q1/2/3/4/5/6 source applicability; old answer not revised, no second blind RAT. 18/17 files and 92/61s descriptive, not causal.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/9ffdbb00a98dd1b6fbbb06c6ab72ceaf852b53c9/docs/research/2026-12-28/audit-method-arc/final-candidate-check.md",
+      "id": "check-0006",
+      "observed": "Git tree baseline→final 42 research/index changes, 0 removals, 0 core code/Vision/config change, no raw DB path. Original and first candidate graph IDs retained. First FAIL immutable in its own Run/assessment.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000003"
+}

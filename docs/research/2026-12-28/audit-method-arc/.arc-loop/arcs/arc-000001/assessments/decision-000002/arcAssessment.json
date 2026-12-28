@@ -1,0 +1,63 @@
+{
+  "arcId": "arc-000001",
+  "decisionId": "decision-000002",
+  "evidence": [
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "983125b1ec106f28b5091e7e8c35aa7d2594d2b58fcbdea87a5d10cab26948f0",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "983125b1ec106f28b5091e7e8c35aa7d2594d2b58fcbdea87a5d10cab26948f0",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "983125b1ec106f28b5091e7e8c35aa7d2594d2b58fcbdea87a5d10cab26948f0",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "983125b1ec106f28b5091e7e8c35aa7d2594d2b58fcbdea87a5d10cab26948f0",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "983125b1ec106f28b5091e7e8c35aa7d2594d2b58fcbdea87a5d10cab26948f0",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0006",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000001",
+      "resultSha256": "983125b1ec106f28b5091e7e8c35aa7d2594d2b58fcbdea87a5d10cab26948f0",
+      "runId": "run-000001",
+      "turnId": "turn-000003"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Corrected frozen audit 3f4addd001ed3004ead8dbaea0a5aab3fc081940 reached its bounded research promise, 6/6 PASS in one final Run. Earlier FAILED 2/6 and open decision unchanged. Prospective Turn2/3 corrected real missing 48 command sites and 49 availability states/10-question denominator, reader 6/6 on first frozen candidate is preserved and applicability checked through targeted nonauthor delta. This is not exhaustive arbitrary runner/AST coverage, not another blind full RAT, not causal/generalized benefit or proof of transfer. No core changes, no mandatory manual step, no global ISA links.",
+  "verdict": "reached"
+}

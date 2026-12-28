@@ -23,3 +23,10 @@
 - Статус на момент появления этого коммита: **открытая арка, план зафиксирован; независимая проверка и наблюдения ещё не получены.**
 
 Контекст: canonical workspace policy at 8321a3a1 (MAIN-001, Development-first, MOD-001, NATIVE-001), context-recovery d23c9464, Arc Loop source main 255c1b23, product skill and README, historical reports pinned at baseline.
+
+## Итог после проверки
+
+- [Первый замороженный кандидат](first-candidate-check.md) FAILED (2 PASS/4 FAIL), [нативное open решение](.arc-loop/arcs/arc-000001/assessments/decision-000001/arcAssessment.json). Независимый читатель дал 6/6 с адресуемыми фактами, но не закрывал полноту инвентаря сам по себе.
+- [Turn2](.arc-loop/arcs/arc-000001/loops/loop-000001/turns/turn-000002/plan.json): исправление двух пропущенных команд 48, не выдаётся за отдельный внешний Run.
+- [Turn3](.arc-loop/arcs/arc-000001/loops/loop-000001/turns/turn-000003/plan.json) и [финальный контроль](final-candidate-check.md): 6/6 PASS, VERIFIED на исправленном frozen candidate 3f4addd0, [нативная оценка reached](.arc-loop/arcs/arc-000001/assessments/decision-000002/arcAssessment.json). Независимое чтение первого кандидата и точечная проверка изменённых фактов; не повторный blind RAT или доказательство всей будущей истории.
+- [Реальная диагностическая работа с существующими средствами](harness-deviation.md) и [локальный урок](.arc-loop/memory/lesson-000001/lesson.json) из первого отрицательного Run. Core Vision не изменялся, в этом изолированном проекте нет отдельной глобальной ISA. Новое средство не создавалось.
