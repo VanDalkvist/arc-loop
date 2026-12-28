@@ -1,0 +1,475 @@
+{
+  "snapshot": "54d45bc3a3a3723af15d0a954efcca90fb34b08f",
+  "scope": "Arc49 session audit, UTC; no private paths, raw trace omitted; graph edges temporal or digest, not causal.",
+  "nodes": {
+    "arc.json": {
+      "path": ".arc-loop/arcs/arc-000049/arc.json",
+      "sha256": "aaa5533653beb3ea41129dd777e77d5fbf64b4b1e22123e6063b5eb867f2a1ff"
+    },
+    "assessments:decision-000001:arcAssessment.json": {
+      "path": ".arc-loop/arcs/arc-000049/assessments/decision-000001/arcAssessment.json",
+      "sha256": "46fd5ad5ee86d737983488fac33157db45917c0b4ba1018884d05bdc6b28e67c"
+    },
+    "loops:loop-000001:loop.json": {
+      "path": ".arc-loop/arcs/arc-000049/loops/loop-000001/loop.json",
+      "sha256": "e071f2dc8cc8bf2e52976954bf24a967993e967454e0ee5f93aa449f42081d96"
+    },
+    "loops:loop-000001:turns:turn-000001:plan.json": {
+      "path": ".arc-loop/arcs/arc-000049/loops/loop-000001/turns/turn-000001/plan.json",
+      "sha256": "a324b7e8e66bb5cac59c220a8f545589cf3289d2d650ddcf5a061c90a9109598"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000001:assignment.json": {
+      "path": ".arc-loop/arcs/arc-000049/loops/loop-000001/turns/turn-000001/runs/run-000001/assignment.json",
+      "sha256": "209111cc4b4ddd05fc76f6e7c1543eae3158c2d6efd0d57b01e9b0e003e5adb4"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000001:observations.json": {
+      "path": ".arc-loop/arcs/arc-000049/loops/loop-000001/turns/turn-000001/runs/run-000001/observations.json",
+      "sha256": "e6028378a5ee52d405e3f10e2920a4ca6cc7504c6942066ec6457c7cfd7dac8a"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000001:result.json": {
+      "path": ".arc-loop/arcs/arc-000049/loops/loop-000001/turns/turn-000001/runs/run-000001/result.json",
+      "sha256": "47e70b6abd91a72f8dea2e90be9ed4ad38b63bfcbc9747ecbb95732713aa2039"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000002:assignment.json": {
+      "path": ".arc-loop/arcs/arc-000049/loops/loop-000001/turns/turn-000001/runs/run-000002/assignment.json",
+      "sha256": "fe913e5679c4c8ec2eacb9f605060e6aba229b457ee8e3401b828d0abddde27f"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000002:observations.json": {
+      "path": ".arc-loop/arcs/arc-000049/loops/loop-000001/turns/turn-000001/runs/run-000002/observations.json",
+      "sha256": "b52ff7e60b9f1abcd78dddcb212626cf22b7427237747697af70cd9796976dff"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000002:result.json": {
+      "path": ".arc-loop/arcs/arc-000049/loops/loop-000001/turns/turn-000001/runs/run-000002/result.json",
+      "sha256": "6b00086085e8f8daf566ec313827cd127b03d72d093fcb16e9236a89fec695f3"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000003:assignment.json": {
+      "path": ".arc-loop/arcs/arc-000049/loops/loop-000001/turns/turn-000001/runs/run-000003/assignment.json",
+      "sha256": "b63db4fc92e2f2b1f9fc6c5c5cb9f760097d5645ae5d8808de9be1491c36e3a4"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000003:observations.json": {
+      "path": ".arc-loop/arcs/arc-000049/loops/loop-000001/turns/turn-000001/runs/run-000003/observations.json",
+      "sha256": "0492fb644e4d816887f35540fe048ce988b37d0ac996e9916f0f76cc11cd023e"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000003:result.json": {
+      "path": ".arc-loop/arcs/arc-000049/loops/loop-000001/turns/turn-000001/runs/run-000003/result.json",
+      "sha256": "5194177678d35b8cd62aa8d8ccfacd2c2aa821271412948bbc7489213b8a0cc8"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000004:assignment.json": {
+      "path": ".arc-loop/arcs/arc-000049/loops/loop-000001/turns/turn-000001/runs/run-000004/assignment.json",
+      "sha256": "edbd59e0dfb8482741fdbb9e9d63f3bdd33ba536f74dfb18e81fde10f4a54907"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000004:observations.json": {
+      "path": ".arc-loop/arcs/arc-000049/loops/loop-000001/turns/turn-000001/runs/run-000004/observations.json",
+      "sha256": "ba3ce9dbf1b19512be2d8e631778a5c8dd97c999bdaebb90452f28ac0e0da0ac"
+    },
+    "loops:loop-000001:turns:turn-000001:runs:run-000004:result.json": {
+      "path": ".arc-loop/arcs/arc-000049/loops/loop-000001/turns/turn-000001/runs/run-000004/result.json",
+      "sha256": "a476df82efd193a8edd794c11002f4f742e7e98c3a9c238f35f6ca598a3bd7a7"
+    },
+    "event:intake": {
+      "utc": "2026-12-27T22:17:20Z",
+      "label": "developer mandate",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:plan": {
+      "utc": "2026-12-27T22:26:20Z",
+      "label": "1bf4020",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:ready": {
+      "utc": "2026-12-27T22:26:47Z",
+      "label": "ready",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:proto": {
+      "utc": "2026-12-27T22:42:59Z",
+      "label": "fa5324d questions/key",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:candidate": {
+      "utc": "2026-12-27T22:57:36Z",
+      "label": "7855881 candidate",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:assignment12": {
+      "utc": "2026-12-27T22:59:26Z",
+      "label": "9da6722 push",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:rat-intake": {
+      "utc": "2026-12-27T22:59:51Z",
+      "label": "reader receives task; no full run address",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:rat-B": {
+      "utc": "2026-12-27T23:05:28Z",
+      "label": "switch A→B",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:rat-return": {
+      "utc": "2026-12-27T23:08:34Z",
+      "label": "82 call pairs, 18→4 self-count",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:fix": {
+      "utc": "2026-12-27T23:16:21Z",
+      "label": "cfe3db9",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:assignment34": {
+      "utc": "2026-12-27T23:17:25Z",
+      "label": "35d65e7 push",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:refusal": {
+      "utc": "2026-12-27T23:18:38Z",
+      "label": "INSTRUMENT_MISMATCH",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:recover": {
+      "utc": "2026-12-27T23:19:27Z",
+      "label": "exact prior two instrument revisions",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:obs124": {
+      "utc": "2026-12-27T23:19:46Z",
+      "label": "0628531 push",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:review-intake": {
+      "utc": "2026-12-27T23:20:12Z",
+      "label": "full run-000003 address",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:review-return": {
+      "utc": "2026-12-27T23:29:25Z",
+      "label": "36 call pairs, 5/5 PASS",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:obs3": {
+      "utc": "2026-12-27T23:31:02Z",
+      "label": "0fdf42d push",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:assess": {
+      "utc": "2026-12-27T23:31:19Z",
+      "label": "reached",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:compare": {
+      "utc": "2026-12-27T23:31:34Z",
+      "label": "before review",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:confirm57": {
+      "utc": "2026-12-27T23:31:49Z",
+      "label": "review-106542",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:confirm58": {
+      "utc": "2026-12-27T23:32:15Z",
+      "label": "review-737790",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:final": {
+      "utc": "2026-12-27T23:32:55Z",
+      "label": "1a5e98a push",
+      "source": "scoped session trace; Git when commit listed"
+    },
+    "event:readback": {
+      "utc": "2026-12-27T23:33:22Z",
+      "label": "compare/readback",
+      "source": "scoped session trace; Git when commit listed"
+    }
+  },
+  "edges": [
+    {
+      "start": "arc.json",
+      "relation": "promise",
+      "end": "loops:loop-000001:turns:turn-000001:plan.json",
+      "basis": "field"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:plan.json",
+      "relation": "defines",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000001:assignment.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000001:assignment.json",
+      "relation": "binds",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000001:observations.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000001:assignment.json",
+      "relation": "binds",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000001:result.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000001:observations.json",
+      "relation": "summarized",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000001:result.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000001:result.json",
+      "relation": "5 PASS links",
+      "end": "assessments:decision-000001:arcAssessment.json",
+      "basis": "5 checked resultSha256/checkId/PASS"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:plan.json",
+      "relation": "defines",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000002:assignment.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000002:assignment.json",
+      "relation": "binds",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000002:observations.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000002:assignment.json",
+      "relation": "binds",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000002:result.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000002:observations.json",
+      "relation": "summarized",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000002:result.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000002:result.json",
+      "relation": "5 PASS links",
+      "end": "assessments:decision-000001:arcAssessment.json",
+      "basis": "5 checked resultSha256/checkId/PASS"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:plan.json",
+      "relation": "defines",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000003:assignment.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000003:assignment.json",
+      "relation": "binds",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000003:observations.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000003:assignment.json",
+      "relation": "binds",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000003:result.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000003:observations.json",
+      "relation": "summarized",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000003:result.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000003:result.json",
+      "relation": "5 PASS links",
+      "end": "assessments:decision-000001:arcAssessment.json",
+      "basis": "5 checked resultSha256/checkId/PASS"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:plan.json",
+      "relation": "defines",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000004:assignment.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000004:assignment.json",
+      "relation": "binds",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000004:observations.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000004:assignment.json",
+      "relation": "binds",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000004:result.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000004:observations.json",
+      "relation": "summarized",
+      "end": "loops:loop-000001:turns:turn-000001:runs:run-000004:result.json",
+      "basis": "digest"
+    },
+    {
+      "start": "loops:loop-000001:turns:turn-000001:runs:run-000004:result.json",
+      "relation": "5 PASS links",
+      "end": "assessments:decision-000001:arcAssessment.json",
+      "basis": "5 checked resultSha256/checkId/PASS"
+    },
+    {
+      "start": "event:intake",
+      "relation": "observed sequence",
+      "end": "event:plan",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:plan",
+      "relation": "observed sequence",
+      "end": "event:ready",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:ready",
+      "relation": "observed sequence",
+      "end": "event:proto",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:proto",
+      "relation": "observed sequence",
+      "end": "event:candidate",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:candidate",
+      "relation": "observed sequence",
+      "end": "event:assignment12",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:assignment12",
+      "relation": "observed sequence",
+      "end": "event:rat-intake",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:rat-intake",
+      "relation": "observed sequence",
+      "end": "event:rat-B",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:rat-B",
+      "relation": "observed sequence",
+      "end": "event:rat-return",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:rat-return",
+      "relation": "observed sequence",
+      "end": "event:fix",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:fix",
+      "relation": "observed sequence",
+      "end": "event:assignment34",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:assignment34",
+      "relation": "observed sequence",
+      "end": "event:refusal",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:refusal",
+      "relation": "observed sequence",
+      "end": "event:recover",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:recover",
+      "relation": "observed sequence",
+      "end": "event:obs124",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:obs124",
+      "relation": "observed sequence",
+      "end": "event:review-intake",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:review-intake",
+      "relation": "observed sequence",
+      "end": "event:review-return",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:review-return",
+      "relation": "observed sequence",
+      "end": "event:obs3",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:obs3",
+      "relation": "observed sequence",
+      "end": "event:assess",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:assess",
+      "relation": "observed sequence",
+      "end": "event:compare",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:compare",
+      "relation": "observed sequence",
+      "end": "event:confirm57",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:confirm57",
+      "relation": "observed sequence",
+      "end": "event:confirm58",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:confirm58",
+      "relation": "observed sequence",
+      "end": "event:final",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:final",
+      "relation": "observed sequence",
+      "end": "event:readback",
+      "basis": "session timestamps, not causal"
+    },
+    {
+      "start": "event:plan",
+      "relation": "publishes",
+      "end": "loops:loop-000001:turns:turn-000001:plan.json",
+      "basis": "Git"
+    },
+    {
+      "start": "event:assignment12",
+      "relation": "precedes",
+      "end": "event:rat-intake",
+      "basis": "Git+intake"
+    },
+    {
+      "start": "event:assignment34",
+      "relation": "precedes",
+      "end": "event:review-intake",
+      "basis": "Git+intake"
+    },
+    {
+      "start": "event:assess",
+      "relation": "records",
+      "end": "assessments:decision-000001:arcAssessment.json",
+      "basis": "native"
+    },
+    {
+      "start": "event:refusal",
+      "relation": "recovered without reassignment",
+      "end": "event:recover",
+      "basis": "session results"
+    }
+  ]
+}
