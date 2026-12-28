@@ -20,6 +20,11 @@ def obj(a):
   try:return json.loads(a)
   except:return {}
  return a if isinstance(a,dict) else {}
+def argument_state(a):
+ if isinstance(a,str):
+  try: json.loads(a); return 'json_complete'
+  except: return 'nonparseable_or_truncated'
+ return 'object' if isinstance(a,dict) else 'unknown'
 def shell_info(a): 
  c=obj(a).get('command','')
  if not isinstance(c,str):return []
@@ -66,7 +71,7 @@ for t,role in threads.items():
      if m.get('toolName')!='codemode':continue
      n=safe_name(x.get('name')); st=x.get('status') if x.get('status') in ('ok','error','incomplete') else 'unknown'
      nested[n,st]+=1
-     r['nested'].append({'tool':n,'status':st,'command_candidates':shell_info(x.get('args')) if n=='bash' else []})
+     r['nested'].append({'tool':n,'status':st,'argumentState':argument_state(x.get('args')),'command_candidates':shell_info(x.get('args')) if n=='bash' else []})
     calls.append(r)
  allrows+=calls
  summ.append({'thread':t,'role':role,'entries':sum(kinds.values()),'entryKinds':kinds,'paired':sum(x['call']!=None for x in calls),'unmatchedResults':sum(x['call']==None for x in calls),'unmatchedCalls':[(i,n) for i,n,_ in pending.values()],'wrapperErrors':sum(x['error'] for x in calls),'wrapperNames':collections.Counter(x['tool'] for x in calls),'nested':{f'{n}:{s}':c for (n,s),c in nested.items()},'inputAuthors':input_authors,'usageSums':usage_numeric})
