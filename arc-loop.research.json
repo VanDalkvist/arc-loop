@@ -65,6 +65,22 @@
       {
         "title": "Машиночитаемый структурный реестр всех 41 арки",
         "path": "docs/research/2026-12-28/arc49-analytics-sufficiency-coverage.json"
+      },
+      {
+        "title": "Сквозное исследование фактического использования харнесса",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.md"
+      },
+      {
+        "title": "Машиночитаемая матрица фактического использования",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.json"
+      },
+      {
+        "title": "История доступности Guide/Sensor/Gate и ядра",
+        "path": "docs/research/2026-12-28/arc-loop-harness-capability-history.md"
+      },
+      {
+        "title": "Команды, сигналы, действия, ручная работа",
+        "path": "docs/research/2026-12-28/arc-49-harness-usage.json"
       }
     ],
     "arc-000044": [
@@ -91,12 +107,44 @@
       {
         "title": "Сводка 44/49/48 и проверка достаточности аналитики",
         "path": "docs/research/2026-12-28/arc-44-49-48-comparative-synthesis.md"
+      },
+      {
+        "title": "Сквозное исследование фактического использования харнесса",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.md"
+      },
+      {
+        "title": "Машиночитаемая матрица фактического использования",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.json"
+      },
+      {
+        "title": "История доступности Guide/Sensor/Gate и ядра",
+        "path": "docs/research/2026-12-28/arc-loop-harness-capability-history.md"
+      },
+      {
+        "title": "Команды, сигналы, действия, ручная работа",
+        "path": "docs/research/2026-12-28/arc-44-harness-usage.json"
       }
     ],
     "arc-000047": [
       {
         "title": "Что показали 44 и 49: штатный Effect и пределы переноса",
         "path": "docs/research/2026-12-28/arc-47-26-after-44-49.md"
+      },
+      {
+        "title": "Сквозное исследование фактического использования харнесса",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.md"
+      },
+      {
+        "title": "Машиночитаемая матрица фактического использования",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.json"
+      },
+      {
+        "title": "История доступности Guide/Sensor/Gate и ядра",
+        "path": "docs/research/2026-12-28/arc-loop-harness-capability-history.md"
+      },
+      {
+        "title": "Команды, сигналы, действия, ручная работа",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-baseline.json"
       }
     ],
     "arc-000026": [
@@ -173,6 +221,94 @@
       {
         "title": "Сводка 44/49/48 и проверка достаточности аналитики",
         "path": "docs/research/2026-12-28/arc-44-49-48-comparative-synthesis.md"
+      },
+      {
+        "title": "Сквозное исследование фактического использования харнесса",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.md"
+      },
+      {
+        "title": "Машиночитаемая матрица фактического использования",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.json"
+      },
+      {
+        "title": "История доступности Guide/Sensor/Gate и ядра",
+        "path": "docs/research/2026-12-28/arc-loop-harness-capability-history.md"
+      },
+      {
+        "title": "Команды, сигналы, действия, ручная работа",
+        "path": "docs/research/2026-12-28/arc-48-harness-usage.json"
+      }
+    ],
+    "arc-000039": [
+      {
+        "title": "Сквозное исследование фактического использования харнесса",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.md"
+      },
+      {
+        "title": "Машиночитаемая матрица фактического использования",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.json"
+      },
+      {
+        "title": "История доступности Guide/Sensor/Gate и ядра",
+        "path": "docs/research/2026-12-28/arc-loop-harness-capability-history.md"
+      },
+      {
+        "title": "Команды, сигналы, действия, ручная работа",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-baseline.json"
+      }
+    ],
+    "arc-000040": [
+      {
+        "title": "Сквозное исследование фактического использования харнесса",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.md"
+      },
+      {
+        "title": "Машиночитаемая матрица фактического использования",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.json"
+      },
+      {
+        "title": "История доступности Guide/Sensor/Gate и ядра",
+        "path": "docs/research/2026-12-28/arc-loop-harness-capability-history.md"
+      },
+      {
+        "title": "Команды, сигналы, действия, ручная работа",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-baseline.json"
+      }
+    ],
+    "arc-000041": [
+      {
+        "title": "Сквозное исследование фактического использования харнесса",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.md"
+      },
+      {
+        "title": "Машиночитаемая матрица фактического использования",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.json"
+      },
+      {
+        "title": "История доступности Guide/Sensor/Gate и ядра",
+        "path": "docs/research/2026-12-28/arc-loop-harness-capability-history.md"
+      },
+      {
+        "title": "Команды, сигналы, действия, ручная работа",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-baseline.json"
+      }
+    ],
+    "arc-000043": [
+      {
+        "title": "Сквозное исследование фактического использования харнесса",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.md"
+      },
+      {
+        "title": "Машиночитаемая матрица фактического использования",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.json"
+      },
+      {
+        "title": "История доступности Guide/Sensor/Gate и ядра",
+        "path": "docs/research/2026-12-28/arc-loop-harness-capability-history.md"
+      },
+      {
+        "title": "Команды, сигналы, действия, ручная работа",
+        "path": "docs/research/2026-12-28/arc-loop-harness-behavior-baseline.json"
       }
     ]
   }

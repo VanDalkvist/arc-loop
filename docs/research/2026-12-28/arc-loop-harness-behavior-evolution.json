@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "study": "Longitudinal harness behavior, independent evidence dimensions",
+  "arcOrder": [
+    39,
+    40,
+    41,
+    43,
+    47,
+    44,
+    49,
+    48
+  ],
+  "states": {
+    "observed": "Observed invocation/action with scoped evidence",
+    "partial": "Some stages observed; no complete transfer/causal claim",
+    "not_observed": "No named observed invocation in covered scope; not proof of global absence",
+    "unavailable": "Not shipped or not enabled in verified context",
+    "unknown": "Evidence or configuration insufficient"
+  },
+  "sources": {
+    "44": "arc-44-harness-usage.json",
+    "48": "arc-48-harness-usage.json",
+    "49": "arc-49-harness-usage.json",
+    "availability": "arc-loop-harness-capability-history.json",
+    "historical": "arc-loop-harness-behavior-baseline.json"
+  },
+  "rows": [
+    {
+      "capability": "contextual-prepare",
+      "originArc": 40,
+      "cells": {
+        "39": {
+          "state": "partial",
+          "finding": "CLI help, address attempts",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "40": {
+          "state": "observed",
+          "finding": "Controlled cold operator role selection",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "41": {
+          "state": "partial",
+          "finding": "Late prepare, author did not use suggested sensor before edit",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "43": {
+          "state": "observed",
+          "finding": "Consumer catalogue and moment, author fixture after plan",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "44": {
+          "state": "observed",
+          "finding": "7 prepare calls; no ordinary leaf calls",
+          "source": "arc-44-harness-usage.json"
+        },
+        "47": {
+          "state": "observed",
+          "finding": "Pre-plan 15/15 lesson headings",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "48": {
+          "state": "observed",
+          "finding": "Fixture executor/successor find moment tools and use named handlers",
+          "source": "arc-48-harness-usage.json"
+        },
+        "49": {
+          "state": "observed",
+          "finding": "Reviewer only: prepare then all-tools; author not observed",
+          "source": "arc-49-harness-usage.json"
+        }
+      }
+    },
+    {
+      "capability": "instrument-contract-and-address-recovery",
+      "originArc": 39,
+      "cells": {
+        "39": {
+          "state": "partial",
+          "finding": "Late assignment, manual facts",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "40": {
+          "state": "observed",
+          "finding": "Selected contract carries into Plan and Check",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "41": {
+          "state": "partial",
+          "finding": "Original assignment deleted before Git publication",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "43": {
+          "state": "observed",
+          "finding": "INSTRUMENT_MISMATCH→same Run recovered",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "44": {
+          "state": "observed",
+          "finding": "Source 9b7aa3c restored, same address accepted",
+          "source": "arc-44-harness-usage.json"
+        },
+        "47": {
+          "state": "observed",
+          "finding": "Full reviewer addresses and earlier Git; independent tests kept",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "48": {
+          "state": "partial",
+          "finding": "Refusal remains visible; not falsely approved",
+          "source": "arc-48-harness-usage.json"
+        },
+        "49": {
+          "state": "observed",
+          "finding": "set -e abort retained, original source worktrees restored",
+          "source": "arc-49-harness-usage.json"
+        }
+      }
+    },
+    {
+      "capability": "experience-guide-and-memory",
+      "originArc": 41,
+      "cells": {
+        "39": {
+          "state": "unavailable",
+          "finding": "Guide not shipped in release",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "40": {
+          "state": "unavailable",
+          "finding": "Guide not shipped",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "41": {
+          "state": "observed",
+          "finding": "Both candidate consumers invoked; both baseline correct without",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "43": {
+          "state": "partial",
+          "finding": "Memory use; optional guide not active in consumer",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "44": {
+          "state": "partial",
+          "finding": "Lesson reads and lessonRefs; guide invocation not observed",
+          "source": "arc-44-harness-usage.json"
+        },
+        "47": {
+          "state": "partial",
+          "finding": "15/15 headings and plans; guide invocation not found",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "48": {
+          "state": "observed",
+          "finding": "Lesson read/use/archive; distinguish from named guide",
+          "source": "arc-48-harness-usage.json"
+        },
+        "49": {
+          "state": "partial",
+          "finding": "Six lessonRefs; handler not observed",
+          "source": "arc-49-harness-usage.json"
+        }
+      }
+    },
+    {
+      "capability": "harness-change-guide",
+      "originArc": 43,
+      "cells": {
+        "39": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "40": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "41": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "43": {
+          "state": "observed",
+          "finding": "Consumer sensor then guide, changed recipient check",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "44": {
+          "state": "not_observed",
+          "finding": "Default catalogue lacks optional tool; no ordinary call",
+          "source": "arc-44-harness-usage.json"
+        },
+        "47": {
+          "state": "unknown",
+          "finding": "Optional shipped; author exact active catalogue unknown",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "48": {
+          "state": "observed",
+          "finding": "Reader A call 30737→30739; distinct tool built, old lint untouched",
+          "source": "arc-48-harness-usage.json"
+        },
+        "49": {
+          "state": "unavailable",
+          "finding": "Descriptor read, not attached",
+          "source": "arc-49-harness-usage.json"
+        }
+      }
+    },
+    {
+      "capability": "harness-repetition-sensor",
+      "originArc": 43,
+      "cells": {
+        "39": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "40": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "41": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "43": {
+          "state": "observed",
+          "finding": "repeat_delivery; no independent repeat established",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "44": {
+          "state": "not_observed",
+          "finding": "Default catalogue lacks optional tool; no ordinary call",
+          "source": "arc-44-harness-usage.json"
+        },
+        "47": {
+          "state": "unknown",
+          "finding": "Optional shipped; author exact active catalogue unknown",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "48": {
+          "state": "not_observed",
+          "finding": "Visible in Field Notes, no named invocation",
+          "source": "arc-48-harness-usage.json"
+        },
+        "49": {
+          "state": "unavailable",
+          "finding": "Descriptor read, not attached",
+          "source": "arc-49-harness-usage.json"
+        }
+      }
+    },
+    {
+      "capability": "post-assess-vision-review",
+      "originArc": 46,
+      "cells": {
+        "39": {
+          "state": "observed",
+          "finding": "Pre-existing review authority/authority/retain",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "40": {
+          "state": "unknown",
+          "finding": "No full raw session",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "41": {
+          "state": "partial",
+          "finding": "Compare after request; no linked conclusions",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "43": {
+          "state": "partial",
+          "finding": "Compare four pending, no review",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "44": {
+          "state": "observed",
+          "finding": "Three review calls, two new confirmations",
+          "source": "arc-44-harness-usage.json"
+        },
+        "47": {
+          "state": "observed",
+          "finding": "Two open decisions after each of two assessments",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "48": {
+          "state": "observed",
+          "finding": "Two confirms before report",
+          "source": "arc-48-harness-usage.json"
+        },
+        "49": {
+          "state": "observed",
+          "finding": "Two confirms, no extra nudge in export",
+          "source": "arc-49-harness-usage.json"
+        }
+      }
+    },
+    {
+      "capability": "effect-native-first",
+      "originArc": 47,
+      "cells": {
+        "39": {
+          "state": "unknown",
+          "finding": "No matching measurement",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "40": {
+          "state": "partial",
+          "finding": "Effect sensor control, not acquisition",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "41": {
+          "state": "unknown",
+          "finding": "No acquisition measurement",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "43": {
+          "state": "unknown",
+          "finding": "No acquisition measurement",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "44": {
+          "state": "observed",
+          "finding": "Read official installed Schema; used Record/Union",
+          "source": "arc-44-harness-usage.json"
+        },
+        "47": {
+          "state": "partial",
+          "finding": "Installed API applied; independent skill gap remains open",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "48": {
+          "state": "unknown",
+          "finding": "Product tool reuse not Effect skill acquisition",
+          "source": "arc-48-harness-usage.json"
+        },
+        "49": {
+          "state": "unknown",
+          "finding": "Prior reading not proof of acquisition",
+          "source": "arc-49-harness-usage.json"
+        }
+      }
+    },
+    {
+      "capability": "history-read-only-projections",
+      "originArc": 49,
+      "cells": {
+        "39": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "40": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "41": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "43": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "44": {
+          "state": "unknown",
+          "finding": "No established actual history use",
+          "source": "arc-44-harness-usage.json"
+        },
+        "47": {
+          "state": "unavailable",
+          "finding": "Not shipped in 0.37.2",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "48": {
+          "state": "not_observed",
+          "finding": "No history command in studied calls; manual source/index reads",
+          "source": "arc-48-harness-usage.json"
+        },
+        "49": {
+          "state": "observed",
+          "finding": "RAT with CLI, 9 MCP parity calls",
+          "source": "arc-49-harness-usage.json"
+        }
+      }
+    },
+    {
+      "capability": "repeated-work-guide",
+      "originArc": 48,
+      "cells": {
+        "39": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "40": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "41": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "43": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "44": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-44-harness-usage.json"
+        },
+        "47": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-loop-harness-behavior-baseline.json"
+        },
+        "48": {
+          "state": "observed",
+          "finding": "0.2.0 real create/ready/leave cases; 0.2.1 correction; product guide reused",
+          "source": "arc-48-harness-usage.json"
+        },
+        "49": {
+          "state": "unavailable",
+          "finding": "Not shipped",
+          "source": "arc-49-harness-usage.json"
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Derived crosswalk; source JSON files retain detailed evidence row IDs, version and role.",
+    "Cells are qualitative and non-scoring; no causal claims or missing-to-zero conversion.",
+    "Core capabilities origins indicate material change in studied arc, not first availability when earlier implementation existed.",
+    "No direct counts aggregated across heterogeneous extraction methods."
+  ]
+}
