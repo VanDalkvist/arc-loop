@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000052",
+  "checks": [
+    {
+      "criterion": "Вердикты и ссылки соответствуют нативным опубликованным аркам.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Повторная генерация побайтно одинакова; негативные случаи и изменение статуса проверены.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "README ведёт к карте; нативные записи не меняются, скрытых обязательных действий нет.",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "gitRevision": "fa5fe6d796341b9cbce70d63449c0c62789a0789",
+    "sourceSha256": "c84f056e23183780e5cabc1f573cd7f0f31216332d05ef5645ef1852523fac34"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "69deadeb869414e224f0ff3f8f7d2a1acf456ba8a8cf4ff8b3bdfba761250eb3",
+  "revision": "fa5fe6d796341b9cbce70d63449c0c62789a0789",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "ROADMAP.md",
+  "turnId": "turn-000001"
+}
