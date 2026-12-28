@@ -180,6 +180,2291 @@
       "utc": "2026-12-27T23:33:22Z",
       "label": "compare/readback",
       "source": "scoped session trace; Git when commit listed"
+    },
+    "usage:49:21960:1": {
+      "utc": "2026-12-27T22:17:24.352000+00:00",
+      "label": "show ",
+      "role": "developer",
+      "version": "0.32.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "refused",
+      "signal": "UNKNOWN: unexpected argument show",
+      "source": "arc-49-harness-usage.json#49:21960:1",
+      "traceRows": {
+        "callRow": 21960,
+        "resultRow": 21968
+      }
+    },
+    "usage:49:21974:1": {
+      "utc": "2026-12-27T22:17:26.507000+00:00",
+      "label": "--help ",
+      "role": "developer",
+      "version": "0.32.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "help",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:21974:1",
+      "traceRows": {
+        "callRow": 21974,
+        "resultRow": 21990
+      }
+    },
+    "usage:49:21974:2": {
+      "utc": "2026-12-27T22:17:26.507000+00:00",
+      "label": "show --help",
+      "role": "developer",
+      "version": "0.32.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "help_or_refusal_unknown",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:21974:2",
+      "traceRows": {
+        "callRow": 21974,
+        "resultRow": 21990
+      }
+    },
+    "usage:49:21996:1": {
+      "utc": "2026-12-27T22:17:28.795000+00:00",
+      "label": "arc show arc-000049 --json",
+      "role": "developer",
+      "version": "0.32.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:21996:1",
+      "traceRows": {
+        "callRow": 21996,
+        "resultRow": 22025
+      }
+    },
+    "usage:49:21996:2": {
+      "utc": "2026-12-27T22:17:28.795000+00:00",
+      "label": "arc list --json",
+      "role": "developer",
+      "version": "0.32.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:21996:2",
+      "traceRows": {
+        "callRow": 21996,
+        "resultRow": 22025
+      }
+    },
+    "usage:49:22116:1": {
+      "utc": "2026-12-27T22:19:03.033000+00:00",
+      "label": "vision show --json",
+      "role": "developer",
+      "version": "0.32.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:22116:1",
+      "traceRows": {
+        "callRow": 22116,
+        "resultRow": 22124
+      }
+    },
+    "usage:49:22116:2": {
+      "utc": "2026-12-27T22:19:03.033000+00:00",
+      "label": "memory list ",
+      "role": "developer",
+      "version": "0.32.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:22116:2",
+      "traceRows": {
+        "callRow": 22116,
+        "resultRow": 22124
+      }
+    },
+    "usage:49:22126:1": {
+      "utc": "2026-12-27T22:19:06.626000+00:00",
+      "label": "vision show --json",
+      "role": "developer",
+      "version": "0.32.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:22126:1",
+      "traceRows": {
+        "callRow": 22126,
+        "resultRow": 22134
+      }
+    },
+    "usage:49:22355:1": {
+      "utc": "2026-12-27T22:20:11.140000+00:00",
+      "label": "--version ",
+      "role": "developer",
+      "version": "0.37.4",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:22355:1",
+      "traceRows": {
+        "callRow": 22355,
+        "resultRow": 22361
+      }
+    },
+    "usage:49:22472:1": {
+      "utc": "2026-12-27T22:21:03.319000+00:00",
+      "label": "vision compare arc-000043 --json",
+      "role": "developer",
+      "version": "0.37.4",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:22472:1",
+      "traceRows": {
+        "callRow": 22472,
+        "resultRow": 22480
+      }
+    },
+    "usage:49:22810:1": {
+      "utc": "2026-12-27T22:25:29.596000+00:00",
+      "label": "memory list --full --json",
+      "role": "developer",
+      "version": "0.37.4",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:22810:1",
+      "traceRows": {
+        "callRow": 22810,
+        "resultRow": 22820
+      }
+    },
+    "usage:49:22837:1": {
+      "utc": "2026-12-27T22:25:44.927000+00:00",
+      "label": "arc show arc-000049 --json",
+      "role": "developer",
+      "version": "0.37.4",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:22837:1",
+      "traceRows": {
+        "callRow": 22837,
+        "resultRow": 22853
+      }
+    },
+    "usage:49:22872:1": {
+      "utc": "2026-12-27T22:26:07.061000+00:00",
+      "label": "arc plan arc-000049 --question --prediction",
+      "role": "developer",
+      "version": "0.37.4",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:22872:1",
+      "traceRows": {
+        "callRow": 22872,
+        "resultRow": 22880
+      }
+    },
+    "usage:49:22920:1": {
+      "utc": "2026-12-27T22:26:47.428000+00:00",
+      "label": "npm run ready -- 49 ",
+      "role": "developer",
+      "version": "0.37.4",
+      "transport": "npm",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:22920:1",
+      "traceRows": {
+        "callRow": 22920,
+        "resultRow": 22926
+      }
+    },
+    "usage:49:23611:1": {
+      "utc": "2026-12-27T22:42:01Z",
+      "label": "history vision vision-000030 vision-000031 --revision e39e47c --json",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "CLI",
+      "scope": "isolated_adapter_fixture",
+      "outcome": "returned",
+      "signal": "exit 0; projection keys",
+      "source": "arc-49-harness-usage.json#49:23611:1",
+      "traceRows": {
+        "callRow": 23611,
+        "resultRow": 23617
+      }
+    },
+    "usage:49:23619:1": {
+      "utc": "2026-12-27T22:42:10Z",
+      "label": "history runs ",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "CLI",
+      "scope": "isolated_adapter_fixture",
+      "outcome": "refused",
+      "signal": "ERR_MODULE_NOT_FOUND; no handler executed",
+      "source": "arc-49-harness-usage.json#49:23619:1",
+      "traceRows": {
+        "callRow": 23619,
+        "resultRow": 23626
+      }
+    },
+    "usage:49:23619:2": {
+      "utc": "2026-12-27T22:42:10Z",
+      "label": "history compare ",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "CLI",
+      "scope": "isolated_adapter_fixture",
+      "outcome": "refused",
+      "signal": "ERR_MODULE_NOT_FOUND; no handler executed",
+      "source": "arc-49-harness-usage.json#49:23619:2",
+      "traceRows": {
+        "callRow": 23619,
+        "resultRow": 23626
+      }
+    },
+    "usage:49:23619:3": {
+      "utc": "2026-12-27T22:42:10Z",
+      "label": "history case ",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "CLI",
+      "scope": "isolated_adapter_fixture",
+      "outcome": "refused",
+      "signal": "ERR_MODULE_NOT_FOUND; no handler executed",
+      "source": "arc-49-harness-usage.json#49:23619:3",
+      "traceRows": {
+        "callRow": 23619,
+        "resultRow": 23626
+      }
+    },
+    "usage:49:23619:4": {
+      "utc": "2026-12-27T22:42:10Z",
+      "label": "history volo ",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "CLI",
+      "scope": "isolated_adapter_fixture",
+      "outcome": "refused",
+      "signal": "ERR_MODULE_NOT_FOUND; no handler executed",
+      "source": "arc-49-harness-usage.json#49:23619:4",
+      "traceRows": {
+        "callRow": 23619,
+        "resultRow": 23626
+      }
+    },
+    "usage:49:23628:1": {
+      "utc": "2026-12-27T22:42:17Z",
+      "label": "history runs ",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "CLI",
+      "scope": "isolated_adapter_fixture",
+      "outcome": "returned",
+      "signal": "2 runs/8 checks/integrity ok",
+      "source": "arc-49-harness-usage.json#49:23628:1",
+      "traceRows": {
+        "callRow": 23628,
+        "resultRow": 23634
+      }
+    },
+    "usage:49:23636:1": {
+      "utc": "2026-12-27T22:42:23Z",
+      "label": "history --help ",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "CLI",
+      "scope": "isolated_adapter_fixture",
+      "outcome": "returned",
+      "signal": "help/schema and compare smoke",
+      "source": "arc-49-harness-usage.json#49:23636:1",
+      "traceRows": {
+        "callRow": 23636,
+        "resultRow": 23642
+      }
+    },
+    "usage:49:23636:2": {
+      "utc": "2026-12-27T22:42:23Z",
+      "label": "history runs ",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "CLI",
+      "scope": "isolated_adapter_fixture",
+      "outcome": "returned",
+      "signal": "help/schema and compare smoke",
+      "source": "arc-49-harness-usage.json#49:23636:2",
+      "traceRows": {
+        "callRow": 23636,
+        "resultRow": 23642
+      }
+    },
+    "usage:49:23636:3": {
+      "utc": "2026-12-27T22:42:23Z",
+      "label": "history compare ",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "CLI",
+      "scope": "isolated_adapter_fixture",
+      "outcome": "returned",
+      "signal": "help/schema and compare smoke",
+      "source": "arc-49-harness-usage.json#49:23636:3",
+      "traceRows": {
+        "callRow": 23636,
+        "resultRow": 23642
+      }
+    },
+    "usage:49:23678:1": {
+      "utc": "2026-12-27T22:43:18.090000+00:00",
+      "label": "--version ",
+      "role": "developer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "refused",
+      "signal": "ERR_MODULE_NOT_FOUND",
+      "source": "arc-49-harness-usage.json#49:23678:1",
+      "traceRows": {
+        "callRow": 23678,
+        "resultRow": 23684
+      }
+    },
+    "usage:49:23678:2": {
+      "utc": "2026-12-27T22:43:18.090000+00:00",
+      "label": "vision show vision-000030 --json",
+      "role": "developer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "refused",
+      "signal": "ERR_MODULE_NOT_FOUND",
+      "source": "arc-49-harness-usage.json#49:23678:2",
+      "traceRows": {
+        "callRow": 23678,
+        "resultRow": 23684
+      }
+    },
+    "usage:49:23686:1": {
+      "utc": "2026-12-27T22:43:45.672000+00:00",
+      "label": "--version ",
+      "role": "developer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:23686:1",
+      "traceRows": {
+        "callRow": 23686,
+        "resultRow": 23692
+      }
+    },
+    "usage:49:23686:2": {
+      "utc": "2026-12-27T22:43:45.672000+00:00",
+      "label": "vision show vision-000030 --json",
+      "role": "developer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:23686:2",
+      "traceRows": {
+        "callRow": 23686,
+        "resultRow": 23692
+      }
+    },
+    "usage:49:23686:3": {
+      "utc": "2026-12-27T22:43:45.672000+00:00",
+      "label": "arc show arc-000043 --json",
+      "role": "developer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:23686:3",
+      "traceRows": {
+        "callRow": 23686,
+        "resultRow": 23692
+      }
+    },
+    "usage:49:23743:1": {
+      "utc": "2026-12-27T22:44:43Z",
+      "label": "tools/list ",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "MCP",
+      "scope": "isolated_adapter_fixture",
+      "outcome": "returned",
+      "signal": "history tools exposed, history_runs 2 runs",
+      "source": "arc-49-harness-usage.json#49:23743:1",
+      "traceRows": {
+        "callRow": 23743,
+        "resultRow": 23749
+      }
+    },
+    "usage:49:23743:2": {
+      "utc": "2026-12-27T22:44:43Z",
+      "label": "history_runs ",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "MCP",
+      "scope": "isolated_adapter_fixture",
+      "outcome": "returned",
+      "signal": "history tools exposed, history_runs 2 runs",
+      "source": "arc-49-harness-usage.json#49:23743:2",
+      "traceRows": {
+        "callRow": 23743,
+        "resultRow": 23749
+      }
+    },
+    "usage:49:24318:1": {
+      "utc": "2026-12-27T22:56:53.619000+00:00",
+      "label": "npm run check -- 49 ",
+      "role": "developer",
+      "version": "0.39.0",
+      "transport": "npm",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24318:1",
+      "traceRows": {
+        "callRow": 24318,
+        "resultRow": 24356
+      }
+    },
+    "usage:49:24377:1": {
+      "utc": "2026-12-27T22:57:24.054000+00:00",
+      "label": "--version ",
+      "role": "developer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24377:1",
+      "traceRows": {
+        "callRow": 24377,
+        "resultRow": 24383
+      }
+    },
+    "usage:49:24377:2": {
+      "utc": "2026-12-27T22:57:24.054000+00:00",
+      "label": "history runs --arcs arc-000037 arc-000038 arc-000039 arc-000040 arc-000041 arc-000042 arc-000043 arc-000046 --revision e39e47c --json",
+      "role": "developer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24377:2",
+      "traceRows": {
+        "callRow": 24377,
+        "resultRow": 24383
+      }
+    },
+    "usage:49:24454:1": {
+      "utc": "2026-12-27T22:58:07.008000+00:00",
+      "label": "--version ",
+      "role": "developer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24454:1",
+      "traceRows": {
+        "callRow": 24454,
+        "resultRow": 24541
+      }
+    },
+    "usage:49:24454:2": {
+      "utc": "2026-12-27T22:58:07.008000+00:00",
+      "label": "history runs --arcs arc-000039 --revision e39e47c --json",
+      "role": "developer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24454:2",
+      "traceRows": {
+        "callRow": 24454,
+        "resultRow": 24541
+      }
+    },
+    "usage:49:24454:3": {
+      "utc": "2026-12-27T22:58:07.008000+00:00",
+      "label": "arc list --json",
+      "role": "developer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24454:3",
+      "traceRows": {
+        "callRow": 24454,
+        "resultRow": 24541
+      }
+    },
+    "usage:49:24551:1": {
+      "utc": "2026-12-27T22:59:10.219000+00:00",
+      "label": "arc assign arc-000049 --target",
+      "role": "developer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24551:1",
+      "traceRows": {
+        "callRow": 24551,
+        "resultRow": 24557
+      }
+    },
+    "usage:49:24551:2": {
+      "utc": "2026-12-27T22:59:10.219000+00:00",
+      "label": "arc assign arc-000049 --target",
+      "role": "developer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24551:2",
+      "traceRows": {
+        "callRow": 24551,
+        "resultRow": 24557
+      }
+    },
+    "usage:49:24649:1": {
+      "utc": "2026-12-27T23:00:00.217000+00:00",
+      "label": "--help ",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "outcome": "help",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24649:1",
+      "traceRows": {
+        "callRow": 24649,
+        "resultRow": 24651
+      }
+    },
+    "usage:49:24657:1": {
+      "utc": "2026-12-27T23:00:02.864000+00:00",
+      "label": "vision --help ",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "outcome": "help",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24657:1",
+      "traceRows": {
+        "callRow": 24657,
+        "resultRow": 24663
+      }
+    },
+    "usage:49:24665:1": {
+      "utc": "2026-12-27T23:00:04.881000+00:00",
+      "label": "vision show --help",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "outcome": "help",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24665:1",
+      "traceRows": {
+        "callRow": 24665,
+        "resultRow": 24667
+      }
+    },
+    "usage:49:24665:2": {
+      "utc": "2026-12-27T23:00:04.881000+00:00",
+      "label": "vision compare --help",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "outcome": "help",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24665:2",
+      "traceRows": {
+        "callRow": 24665,
+        "resultRow": 24667
+      }
+    },
+    "usage:49:24665:3": {
+      "utc": "2026-12-27T23:00:04.881000+00:00",
+      "label": "arc --help ",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "outcome": "help",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24665:3",
+      "traceRows": {
+        "callRow": 24665,
+        "resultRow": 24667
+      }
+    },
+    "usage:49:24677:1": {
+      "utc": "2026-12-27T23:00:07.791000+00:00",
+      "label": "vision show vision-000004 --json",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24677:1",
+      "traceRows": {
+        "callRow": 24677,
+        "resultRow": 24679
+      }
+    },
+    "usage:49:24677:2": {
+      "utc": "2026-12-27T23:00:07.791000+00:00",
+      "label": "vision show vision-000005 --json",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24677:2",
+      "traceRows": {
+        "callRow": 24677,
+        "resultRow": 24679
+      }
+    },
+    "usage:49:24709:1": {
+      "utc": "2026-12-27T23:00:28.235000+00:00",
+      "label": "vision show vision-000004 --schema --json",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "outcome": "schema",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24709:1",
+      "traceRows": {
+        "callRow": 24709,
+        "resultRow": 24711
+      }
+    },
+    "usage:49:24733:1": {
+      "utc": "2026-12-27T23:00:40.973000+00:00",
+      "label": "vision show vision-000030 --json",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24733:1",
+      "traceRows": {
+        "callRow": 24733,
+        "resultRow": 24739
+      }
+    },
+    "usage:49:24733:2": {
+      "utc": "2026-12-27T23:00:40.973000+00:00",
+      "label": "vision show vision-000031 --json",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24733:2",
+      "traceRows": {
+        "callRow": 24733,
+        "resultRow": 24739
+      }
+    },
+    "usage:49:24869:1": {
+      "utc": "2026-12-27T23:02:28.995000+00:00",
+      "label": "vision compare arc-000043 --json",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24869:1",
+      "traceRows": {
+        "callRow": 24869,
+        "resultRow": 24871
+      }
+    },
+    "usage:49:24903:1": {
+      "utc": "2026-12-27T23:03:02.640000+00:00",
+      "label": "arc show arc-000040 --json",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24903:1",
+      "traceRows": {
+        "callRow": 24903,
+        "resultRow": 24905
+      }
+    },
+    "usage:49:24903:2": {
+      "utc": "2026-12-27T23:03:02.640000+00:00",
+      "label": "arc show arc-000046 --json",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:24903:2",
+      "traceRows": {
+        "callRow": 24903,
+        "resultRow": 24905
+      }
+    },
+    "usage:49:24983:1": {
+      "utc": "2026-12-27T23:03:44.432000+00:00",
+      "label": "prepare --json",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "outcome": "returned",
+      "signal": "5 available, 0 displayed; momentTools not_requested",
+      "source": "arc-49-harness-usage.json#49:24983:1",
+      "traceRows": {
+        "callRow": 24983,
+        "resultRow": 24987
+      }
+    },
+    "usage:49:25009:1": {
+      "utc": "2026-12-27T23:04:02.512000+00:00",
+      "label": "prepare --all-tools --json",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "outcome": "returned",
+      "signal": "5 ready: 2 guide/2 sensor/1 gate; actual runtime release-evidence0.2.2, isa-quality0.1.0",
+      "source": "arc-49-harness-usage.json#49:25009:1",
+      "traceRows": {
+        "callRow": 25009,
+        "resultRow": 25011
+      }
+    },
+    "usage:49:25085:1": {
+      "utc": "2026-12-27T23:04:56.183000+00:00",
+      "label": "arc show arc-000038 --json",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "tampered_control",
+      "outcome": "refused",
+      "signal": "ENOENT",
+      "source": "arc-49-harness-usage.json#49:25085:1",
+      "traceRows": {
+        "callRow": 25085,
+        "resultRow": 25095
+      }
+    },
+    "usage:49:25085:2": {
+      "utc": "2026-12-27T23:04:56.183000+00:00",
+      "label": "arc show arc-000040 --json",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "tampered_control",
+      "outcome": "refused",
+      "signal": "RESULT_MISMATCH",
+      "source": "arc-49-harness-usage.json#49:25085:2",
+      "traceRows": {
+        "callRow": 25085,
+        "resultRow": 25095
+      }
+    },
+    "usage:49:25085:3": {
+      "utc": "2026-12-27T23:04:56.183000+00:00",
+      "label": "arc show arc-000041 --json",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "tampered_control",
+      "outcome": "refused",
+      "signal": "RESULT_MISMATCH",
+      "source": "arc-49-harness-usage.json#49:25085:3",
+      "traceRows": {
+        "callRow": 25085,
+        "resultRow": 25095
+      }
+    },
+    "usage:49:25152:1": {
+      "utc": "2026-12-27T23:05:28.886000+00:00",
+      "label": "history --help ",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "help",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25152:1",
+      "traceRows": {
+        "callRow": 25152,
+        "resultRow": 25154
+      }
+    },
+    "usage:49:25158:1": {
+      "utc": "2026-12-27T23:05:50.838000+00:00",
+      "label": "history vision --help",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "help",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25158:1",
+      "traceRows": {
+        "callRow": 25158,
+        "resultRow": 25160
+      }
+    },
+    "usage:49:25158:2": {
+      "utc": "2026-12-27T23:05:50.838000+00:00",
+      "label": "history runs --help",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "help",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25158:2",
+      "traceRows": {
+        "callRow": 25158,
+        "resultRow": 25160
+      }
+    },
+    "usage:49:25158:3": {
+      "utc": "2026-12-27T23:05:50.838000+00:00",
+      "label": "history compare --help",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "help",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25158:3",
+      "traceRows": {
+        "callRow": 25158,
+        "resultRow": 25160
+      }
+    },
+    "usage:49:25158:4": {
+      "utc": "2026-12-27T23:05:50.838000+00:00",
+      "label": "history case --help",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "help",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25158:4",
+      "traceRows": {
+        "callRow": 25158,
+        "resultRow": 25160
+      }
+    },
+    "usage:49:25164:1": {
+      "utc": "2026-12-27T23:05:56.781000+00:00",
+      "label": "history vision vision-000004 vision-000005 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25164:1",
+      "traceRows": {
+        "callRow": 25164,
+        "resultRow": 25166
+      }
+    },
+    "usage:49:25164:2": {
+      "utc": "2026-12-27T23:05:56.781000+00:00",
+      "label": "history vision vision-000030 vision-000031 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25164:2",
+      "traceRows": {
+        "callRow": 25164,
+        "resultRow": 25166
+      }
+    },
+    "usage:49:25200:1": {
+      "utc": "2026-12-27T23:06:19.386000+00:00",
+      "label": "history runs --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25200:1",
+      "traceRows": {
+        "callRow": 25200,
+        "resultRow": 25202
+      }
+    },
+    "usage:49:25224:1": {
+      "utc": "2026-12-27T23:06:33.298000+00:00",
+      "label": "history runs --revision e39e47c --arcs arc-000037 arc-000038 arc-000039 arc-000040 arc-000041 arc-000042 arc-000043 arc-000046 --json",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25224:1",
+      "traceRows": {
+        "callRow": 25224,
+        "resultRow": 25226
+      }
+    },
+    "usage:49:25236:1": {
+      "utc": "2026-12-27T23:06:38.957000+00:00",
+      "label": "history compare --before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25236:1",
+      "traceRows": {
+        "callRow": 25236,
+        "resultRow": 25238
+      }
+    },
+    "usage:49:25262:1": {
+      "utc": "2026-12-27T23:06:47.891000+00:00",
+      "label": "history case arc-000039 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25262:1",
+      "traceRows": {
+        "callRow": 25262,
+        "resultRow": 25264
+      }
+    },
+    "usage:49:25356:1": {
+      "utc": "2026-12-27T23:07:10.965000+00:00",
+      "label": "history runs --arcs arc-000039 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25356:1",
+      "traceRows": {
+        "callRow": 25356,
+        "resultRow": 25366
+      }
+    },
+    "usage:49:25356:2": {
+      "utc": "2026-12-27T23:07:10.965000+00:00",
+      "label": "history compare --before arc-000039 --after arc-000039 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25356:2",
+      "traceRows": {
+        "callRow": 25356,
+        "resultRow": 25366
+      }
+    },
+    "usage:49:25384:1": {
+      "utc": "2026-12-27T23:07:22.048000+00:00",
+      "label": "history case arc-000043 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25384:1",
+      "traceRows": {
+        "callRow": 25384,
+        "resultRow": 25392
+      }
+    },
+    "usage:49:25411:1": {
+      "utc": "2026-12-27T23:07:30.130000+00:00",
+      "label": "history case arc-000040 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25411:1",
+      "traceRows": {
+        "callRow": 25411,
+        "resultRow": 25429
+      }
+    },
+    "usage:49:25411:2": {
+      "utc": "2026-12-27T23:07:30.130000+00:00",
+      "label": "history case arc-000046 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25411:2",
+      "traceRows": {
+        "callRow": 25411,
+        "resultRow": 25429
+      }
+    },
+    "usage:49:25451:1": {
+      "utc": "2026-12-27T23:07:43.736000+00:00",
+      "label": "history runs --json",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "tampered_control",
+      "outcome": "returned",
+      "signal": "raw 96/349, verified 93/339; 3 inconsistent; exit 0",
+      "source": "arc-49-harness-usage.json#49:25451:1",
+      "traceRows": {
+        "callRow": 25451,
+        "resultRow": 25453
+      }
+    },
+    "usage:49:25488:1": {
+      "utc": "2026-12-27T23:07:58.802000+00:00",
+      "label": "history runs --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25488:1",
+      "traceRows": {
+        "callRow": 25488,
+        "resultRow": 25491
+      }
+    },
+    "usage:49:25488:2": {
+      "utc": "2026-12-27T23:07:58.802000+00:00",
+      "label": "history vision vision-000004 vision-000005 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25488:2",
+      "traceRows": {
+        "callRow": 25488,
+        "resultRow": 25491
+      }
+    },
+    "usage:49:25488:3": {
+      "utc": "2026-12-27T23:07:58.802000+00:00",
+      "label": "history case arc-000043 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25488:3",
+      "traceRows": {
+        "callRow": 25488,
+        "resultRow": 25491
+      }
+    },
+    "usage:49:25488:4": {
+      "utc": "2026-12-27T23:07:58.802000+00:00",
+      "label": "history compare --before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:25488:4",
+      "traceRows": {
+        "callRow": 25488,
+        "resultRow": 25491
+      }
+    },
+    "usage:49:26379:1": {
+      "utc": "2026-12-27T23:15:50.278000+00:00",
+      "label": "npm run check -- 49 ",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "npm",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26379:1",
+      "traceRows": {
+        "callRow": 26379,
+        "resultRow": 26425
+      }
+    },
+    "usage:49:26379:2": {
+      "utc": "2026-12-27T23:15:50.278000+00:00",
+      "label": "--version ",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26379:2",
+      "traceRows": {
+        "callRow": 26379,
+        "resultRow": 26425
+      }
+    },
+    "usage:49:26379:3": {
+      "utc": "2026-12-27T23:15:50.278000+00:00",
+      "label": "history case arc-000043 --revision e39e47c --json",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26379:3",
+      "traceRows": {
+        "callRow": 26379,
+        "resultRow": 26425
+      }
+    },
+    "usage:49:26541:1": {
+      "utc": "2026-12-27T23:17:09.322000+00:00",
+      "label": "arc assign arc-000049 --target",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26541:1",
+      "traceRows": {
+        "callRow": 26541,
+        "resultRow": 26555
+      }
+    },
+    "usage:49:26541:2": {
+      "utc": "2026-12-27T23:17:09.322000+00:00",
+      "label": "arc assign arc-000049 --target",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26541:2",
+      "traceRows": {
+        "callRow": 26541,
+        "resultRow": 26555
+      }
+    },
+    "usage:49:26651:1": {
+      "utc": "2026-12-27T23:17:55.240000+00:00",
+      "label": "history vision vision-000004 vision-000005 --revision e39e47c --json",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26651:1",
+      "traceRows": {
+        "callRow": 26651,
+        "resultRow": 26721
+      }
+    },
+    "usage:49:26651:2": {
+      "utc": "2026-12-27T23:17:55.240000+00:00",
+      "label": "history vision vision-000030 vision-000031 --revision e39e47c --json",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26651:2",
+      "traceRows": {
+        "callRow": 26651,
+        "resultRow": 26721
+      }
+    },
+    "usage:49:26651:3": {
+      "utc": "2026-12-27T23:17:55.240000+00:00",
+      "label": "history runs --revision e39e47c --json",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26651:3",
+      "traceRows": {
+        "callRow": 26651,
+        "resultRow": 26721
+      }
+    },
+    "usage:49:26651:4": {
+      "utc": "2026-12-27T23:17:55.240000+00:00",
+      "label": "history compare --before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26651:4",
+      "traceRows": {
+        "callRow": 26651,
+        "resultRow": 26721
+      }
+    },
+    "usage:49:26651:5": {
+      "utc": "2026-12-27T23:17:55.240000+00:00",
+      "label": "history case arc-000043 --revision e39e47c --json",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26651:5",
+      "traceRows": {
+        "callRow": 26651,
+        "resultRow": 26721
+      }
+    },
+    "usage:49:26651:6": {
+      "utc": "2026-12-27T23:17:55.240000+00:00",
+      "label": "history runs --json",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26651:6",
+      "traceRows": {
+        "callRow": 26651,
+        "resultRow": 26721
+      }
+    },
+    "usage:49:26758:1": {
+      "utc": "2026-12-27T23:18:38.738000+00:00",
+      "label": "arc observe arc-000049/loop-000001/turn-000001/run-000001",
+      "role": "developer",
+      "version": "unknown-current-main",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "refused",
+      "signal": "INSTRUMENT_MISMATCH (readback row 26787)",
+      "source": "arc-49-harness-usage.json#49:26758:1",
+      "traceRows": {
+        "callRow": 26758,
+        "resultRow": 26766
+      }
+    },
+    "usage:49:26829:1": {
+      "utc": "2026-12-27T23:19:27.967000+00:00",
+      "label": "arc observe arc-000049 --address arc-000049 loop-000001 turn-000001 run-000001 --facts",
+      "role": "developer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": "SATISFIED 5/5, original address",
+      "source": "arc-49-harness-usage.json#49:26829:1",
+      "traceRows": {
+        "callRow": 26829,
+        "resultRow": 26841
+      }
+    },
+    "usage:49:26829:2": {
+      "utc": "2026-12-27T23:19:27.967000+00:00",
+      "label": "arc observe arc-000049 --address arc-000049 loop-000001 turn-000001 run-000002 --facts",
+      "role": "developer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": "SATISFIED 5/5, original address",
+      "source": "arc-49-harness-usage.json#49:26829:2",
+      "traceRows": {
+        "callRow": 26829,
+        "resultRow": 26841
+      }
+    },
+    "usage:49:26829:3": {
+      "utc": "2026-12-27T23:19:27.967000+00:00",
+      "label": "arc observe arc-000049 --address arc-000049 loop-000001 turn-000001 run-000004 --facts",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": "SATISFIED 5/5, original address",
+      "source": "arc-49-harness-usage.json#49:26829:3",
+      "traceRows": {
+        "callRow": 26829,
+        "resultRow": 26841
+      }
+    },
+    "usage:49:26892:1": {
+      "utc": "2026-12-27T23:20:12.695000+00:00",
+      "label": "--version ",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26892:1",
+      "traceRows": {
+        "callRow": 26892,
+        "resultRow": 26896
+      }
+    },
+    "usage:49:26978:1": {
+      "utc": "2026-12-27T23:21:35.775000+00:00",
+      "label": "--version ",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26978:1",
+      "traceRows": {
+        "callRow": 26978,
+        "resultRow": 26986
+      }
+    },
+    "usage:49:26978:2": {
+      "utc": "2026-12-27T23:21:35.775000+00:00",
+      "label": "history vision vision-000004 vision-000005 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26978:2",
+      "traceRows": {
+        "callRow": 26978,
+        "resultRow": 26986
+      }
+    },
+    "usage:49:26978:3": {
+      "utc": "2026-12-27T23:21:35.775000+00:00",
+      "label": "history vision vision-000030 vision-000031 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26978:3",
+      "traceRows": {
+        "callRow": 26978,
+        "resultRow": 26986
+      }
+    },
+    "usage:49:26978:4": {
+      "utc": "2026-12-27T23:21:35.775000+00:00",
+      "label": "history runs --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26978:4",
+      "traceRows": {
+        "callRow": 26978,
+        "resultRow": 26986
+      }
+    },
+    "usage:49:26978:5": {
+      "utc": "2026-12-27T23:21:35.775000+00:00",
+      "label": "history runs --revision e39e47c --arcs arc-000037 arc-000038 arc-000039 arc-000040 arc-000041 arc-000042 arc-000043 arc-000046 --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26978:5",
+      "traceRows": {
+        "callRow": 26978,
+        "resultRow": 26986
+      }
+    },
+    "usage:49:26978:6": {
+      "utc": "2026-12-27T23:21:35.775000+00:00",
+      "label": "history compare --before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26978:6",
+      "traceRows": {
+        "callRow": 26978,
+        "resultRow": 26986
+      }
+    },
+    "usage:49:26978:7": {
+      "utc": "2026-12-27T23:21:35.775000+00:00",
+      "label": "history case arc-000039 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26978:7",
+      "traceRows": {
+        "callRow": 26978,
+        "resultRow": 26986
+      }
+    },
+    "usage:49:26978:8": {
+      "utc": "2026-12-27T23:21:35.775000+00:00",
+      "label": "history case arc-000040 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26978:8",
+      "traceRows": {
+        "callRow": 26978,
+        "resultRow": 26986
+      }
+    },
+    "usage:49:26978:9": {
+      "utc": "2026-12-27T23:21:35.775000+00:00",
+      "label": "history case arc-000043 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26978:9",
+      "traceRows": {
+        "callRow": 26978,
+        "resultRow": 26986
+      }
+    },
+    "usage:49:26978:10": {
+      "utc": "2026-12-27T23:21:35.775000+00:00",
+      "label": "history case arc-000046 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26978:10",
+      "traceRows": {
+        "callRow": 26978,
+        "resultRow": 26986
+      }
+    },
+    "usage:49:26978:11": {
+      "utc": "2026-12-27T23:21:35.775000+00:00",
+      "label": "history runs --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:26978:11",
+      "traceRows": {
+        "callRow": 26978,
+        "resultRow": 26986
+      }
+    },
+    "usage:49:27018:1": {
+      "utc": "2026-12-27T23:22:42Z",
+      "label": "tools/list ",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "MCP",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "source": "arc-49-harness-usage.json#49:27018:1",
+      "traceRows": {
+        "callRow": 27018,
+        "resultRow": 27040
+      }
+    },
+    "usage:49:27018:2": {
+      "utc": "2026-12-27T23:22:42Z",
+      "label": "history_vision ",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "MCP",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "source": "arc-49-harness-usage.json#49:27018:2",
+      "traceRows": {
+        "callRow": 27018,
+        "resultRow": 27040
+      }
+    },
+    "usage:49:27018:3": {
+      "utc": "2026-12-27T23:22:42Z",
+      "label": "history_vision ",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "MCP",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "source": "arc-49-harness-usage.json#49:27018:3",
+      "traceRows": {
+        "callRow": 27018,
+        "resultRow": 27040
+      }
+    },
+    "usage:49:27018:4": {
+      "utc": "2026-12-27T23:22:42Z",
+      "label": "history_runs ",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "MCP",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "source": "arc-49-harness-usage.json#49:27018:4",
+      "traceRows": {
+        "callRow": 27018,
+        "resultRow": 27040
+      }
+    },
+    "usage:49:27018:5": {
+      "utc": "2026-12-27T23:22:42Z",
+      "label": "history_runs ",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "MCP",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "source": "arc-49-harness-usage.json#49:27018:5",
+      "traceRows": {
+        "callRow": 27018,
+        "resultRow": 27040
+      }
+    },
+    "usage:49:27018:6": {
+      "utc": "2026-12-27T23:22:42Z",
+      "label": "history_compare ",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "MCP",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "source": "arc-49-harness-usage.json#49:27018:6",
+      "traceRows": {
+        "callRow": 27018,
+        "resultRow": 27040
+      }
+    },
+    "usage:49:27018:7": {
+      "utc": "2026-12-27T23:22:42Z",
+      "label": "history_case ",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "MCP",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "source": "arc-49-harness-usage.json#49:27018:7",
+      "traceRows": {
+        "callRow": 27018,
+        "resultRow": 27040
+      }
+    },
+    "usage:49:27018:8": {
+      "utc": "2026-12-27T23:22:42Z",
+      "label": "history_case ",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "MCP",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "source": "arc-49-harness-usage.json#49:27018:8",
+      "traceRows": {
+        "callRow": 27018,
+        "resultRow": 27040
+      }
+    },
+    "usage:49:27018:9": {
+      "utc": "2026-12-27T23:22:42Z",
+      "label": "history_case ",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "MCP",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "source": "arc-49-harness-usage.json#49:27018:9",
+      "traceRows": {
+        "callRow": 27018,
+        "resultRow": 27040
+      }
+    },
+    "usage:49:27018:10": {
+      "utc": "2026-12-27T23:22:42Z",
+      "label": "history_case ",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "MCP",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "source": "arc-49-harness-usage.json#49:27018:10",
+      "traceRows": {
+        "callRow": 27018,
+        "resultRow": 27040
+      }
+    },
+    "usage:49:27076:1": {
+      "utc": "2026-12-27T23:23:29.318000+00:00",
+      "label": "history runs --revision no-such-revision --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "refused",
+      "signal": "UNKNOWN_REVISION",
+      "source": "arc-49-harness-usage.json#49:27076:1",
+      "traceRows": {
+        "callRow": 27076,
+        "resultRow": 27078
+      }
+    },
+    "usage:49:27076:2": {
+      "utc": "2026-12-27T23:23:29.318000+00:00",
+      "label": "history runs --revision e39e47c --arcs arc-1 --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "refused",
+      "signal": "INVALID_ARC_ID",
+      "source": "arc-49-harness-usage.json#49:27076:2",
+      "traceRows": {
+        "callRow": 27076,
+        "resultRow": 27078
+      }
+    },
+    "usage:49:27076:3": {
+      "utc": "2026-12-27T23:23:29.318000+00:00",
+      "label": "history runs --revision e39e47c --arcs --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "refused",
+      "signal": "EMPTY_ARC_SELECTION",
+      "source": "arc-49-harness-usage.json#49:27076:3",
+      "traceRows": {
+        "callRow": 27076,
+        "resultRow": 27078
+      }
+    },
+    "usage:49:27076:4": {
+      "utc": "2026-12-27T23:23:29.318000+00:00",
+      "label": "history case --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "refused",
+      "signal": "INVALID_ID",
+      "source": "arc-49-harness-usage.json#49:27076:4",
+      "traceRows": {
+        "callRow": 27076,
+        "resultRow": 27078
+      }
+    },
+    "usage:49:27076:5": {
+      "utc": "2026-12-27T23:23:29.318000+00:00",
+      "label": "history compare --before arc-000041 --after arc-000099 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": "MISSING_ARC; insufficient or empty selection (not success of task)",
+      "source": "arc-49-harness-usage.json#49:27076:5",
+      "traceRows": {
+        "callRow": 27076,
+        "resultRow": 27078
+      }
+    },
+    "usage:49:27076:6": {
+      "utc": "2026-12-27T23:23:29.318000+00:00",
+      "label": "history runs --revision e39e47c --arcs arc-000099 --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": "MISSING_ARC; insufficient or empty selection (not success of task)",
+      "source": "arc-49-harness-usage.json#49:27076:6",
+      "traceRows": {
+        "callRow": 27076,
+        "resultRow": 27078
+      }
+    },
+    "usage:49:27097:1": {
+      "utc": "2026-12-27T23:23:44.982000+00:00",
+      "label": "history vision vision-000004 vision-000005 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:27097:1",
+      "traceRows": {
+        "callRow": 27097,
+        "resultRow": 27099
+      }
+    },
+    "usage:49:27097:2": {
+      "utc": "2026-12-27T23:23:44.982000+00:00",
+      "label": "history vision vision-000030 vision-000031 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:27097:2",
+      "traceRows": {
+        "callRow": 27097,
+        "resultRow": 27099
+      }
+    },
+    "usage:49:27097:3": {
+      "utc": "2026-12-27T23:23:44.982000+00:00",
+      "label": "history runs --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:27097:3",
+      "traceRows": {
+        "callRow": 27097,
+        "resultRow": 27099
+      }
+    },
+    "usage:49:27097:4": {
+      "utc": "2026-12-27T23:23:44.982000+00:00",
+      "label": "history runs --revision e39e47c --arcs arc-000037 arc-000038 arc-000039 arc-000040 arc-000041 arc-000042 arc-000043 arc-000046 --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:27097:4",
+      "traceRows": {
+        "callRow": 27097,
+        "resultRow": 27099
+      }
+    },
+    "usage:49:27097:5": {
+      "utc": "2026-12-27T23:23:44.982000+00:00",
+      "label": "history compare --before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:27097:5",
+      "traceRows": {
+        "callRow": 27097,
+        "resultRow": 27099
+      }
+    },
+    "usage:49:27097:6": {
+      "utc": "2026-12-27T23:23:44.982000+00:00",
+      "label": "history case arc-000043 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:27097:6",
+      "traceRows": {
+        "callRow": 27097,
+        "resultRow": 27099
+      }
+    },
+    "usage:49:27097:7": {
+      "utc": "2026-12-27T23:23:44.982000+00:00",
+      "label": "history runs --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:27097:7",
+      "traceRows": {
+        "callRow": 27097,
+        "resultRow": 27099
+      }
+    },
+    "usage:49:27097:8": {
+      "utc": "2026-12-27T23:23:44.982000+00:00",
+      "label": "history vision vision-000004 vision-000005 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:27097:8",
+      "traceRows": {
+        "callRow": 27097,
+        "resultRow": 27099
+      }
+    },
+    "usage:49:27097:9": {
+      "utc": "2026-12-27T23:23:44.982000+00:00",
+      "label": "history compare --before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:27097:9",
+      "traceRows": {
+        "callRow": 27097,
+        "resultRow": 27099
+      }
+    },
+    "usage:49:27097:10": {
+      "utc": "2026-12-27T23:23:44.982000+00:00",
+      "label": "history case arc-000043 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:27097:10",
+      "traceRows": {
+        "callRow": 27097,
+        "resultRow": 27099
+      }
+    },
+    "usage:49:27261:1": {
+      "utc": "2026-12-27T23:28:08.867000+00:00",
+      "label": "history runs --arcs arc-000039 --revision e39e47c --json",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:27261:1",
+      "traceRows": {
+        "callRow": 27261,
+        "resultRow": 27263
+      }
+    },
+    "usage:49:27383:1": {
+      "utc": "2026-12-27T23:30:51.661000+00:00",
+      "label": "arc observe arc-000049 --address arc-000049 loop-000001 turn-000001 run-000003 --facts",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": "SATISFIED 5/5",
+      "source": "arc-49-harness-usage.json#49:27383:1",
+      "traceRows": {
+        "callRow": 27383,
+        "resultRow": 27391
+      }
+    },
+    "usage:49:27419:1": {
+      "utc": "2026-12-27T23:31:19.825000+00:00",
+      "label": "arc assess arc-000049 --judgement",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": "reached decision-000001, 20 evidence links",
+      "source": "arc-49-harness-usage.json#49:27419:1",
+      "traceRows": {
+        "callRow": 27419,
+        "resultRow": 27429
+      }
+    },
+    "usage:49:27431:1": {
+      "utc": "2026-12-27T23:31:34.643000+00:00",
+      "label": "arc show arc-000049 --json",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:27431:1",
+      "traceRows": {
+        "callRow": 27431,
+        "resultRow": 27439
+      }
+    },
+    "usage:49:27431:2": {
+      "utc": "2026-12-27T23:31:34.643000+00:00",
+      "label": "vision compare arc-000049 --json",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:27431:2",
+      "traceRows": {
+        "callRow": 27431,
+        "resultRow": 27439
+      }
+    },
+    "usage:49:27431:3": {
+      "utc": "2026-12-27T23:31:34.643000+00:00",
+      "label": "vision show --json",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:27431:3",
+      "traceRows": {
+        "callRow": 27431,
+        "resultRow": 27439
+      }
+    },
+    "usage:49:27443:1": {
+      "utc": "2026-12-27T23:31:49.645000+00:00",
+      "label": "vision review arc-000049 --payload",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": "ISC-57 confirm review-106542; pending ISC-58",
+      "source": "arc-49-harness-usage.json#49:27443:1",
+      "traceRows": {
+        "callRow": 27443,
+        "resultRow": 27451
+      }
+    },
+    "usage:49:27453:1": {
+      "utc": "2026-12-27T23:32:15.273000+00:00",
+      "label": "vision review arc-000049 --payload",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": "ISC-58 confirm review-737790; pending=[] allConcluded",
+      "source": "arc-49-harness-usage.json#49:27453:1",
+      "traceRows": {
+        "callRow": 27453,
+        "resultRow": 27469
+      }
+    },
+    "usage:49:27471:1": {
+      "utc": "2026-12-27T23:32:39.577000+00:00",
+      "label": "arc show arc-000049 --json",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:27471:1",
+      "traceRows": {
+        "callRow": 27471,
+        "resultRow": 27477
+      }
+    },
+    "usage:49:27471:2": {
+      "utc": "2026-12-27T23:32:39.577000+00:00",
+      "label": "vision compare arc-000049 --json",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": null,
+      "source": "arc-49-harness-usage.json#49:27471:2",
+      "traceRows": {
+        "callRow": 27471,
+        "resultRow": 27477
+      }
+    },
+    "usage:49:27497:1": {
+      "utc": "2026-12-27T23:33:22.331000+00:00",
+      "label": "arc show arc-000049 --json",
+      "role": "developer",
+      "version": "0.39.2",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": "reached; 2 confirm; check source 0.39.2",
+      "source": "arc-49-harness-usage.json#49:27497:1",
+      "traceRows": {
+        "callRow": 27497,
+        "resultRow": 27503
+      }
+    },
+    "usage:49:27497:2": {
+      "utc": "2026-12-27T23:33:22.331000+00:00",
+      "label": "vision compare arc-000049 --json",
+      "role": "developer",
+      "version": "0.39.2",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": "reached; 2 confirm; check source 0.39.2",
+      "source": "arc-49-harness-usage.json#49:27497:2",
+      "traceRows": {
+        "callRow": 27497,
+        "resultRow": 27503
+      }
+    },
+    "usage:49:27497:3": {
+      "utc": "2026-12-27T23:33:22.331000+00:00",
+      "label": "npm run check -- 49 ",
+      "role": "developer",
+      "version": "0.39.2",
+      "transport": "npm",
+      "scope": "ordinary_work",
+      "outcome": "returned",
+      "signal": "reached; 2 confirm; check source 0.39.2",
+      "source": "arc-49-harness-usage.json#49:27497:3",
+      "traceRows": {
+        "callRow": 27497,
+        "resultRow": 27503
+      }
+    },
+    "capability:harness-change-guide:e39e47c/harness-improvement@0.1.1": {
+      "label": "harness-change-guide",
+      "originArc": null,
+      "version": "e39e47c/harness-improvement@0.1.1",
+      "availability": "unavailable",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "signal": null,
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "capability:harness-repetition-sensor:e39e47c/harness-improvement@0.1.1": {
+      "label": "harness-repetition-sensor",
+      "originArc": null,
+      "version": "e39e47c/harness-improvement@0.1.1",
+      "availability": "unavailable",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "signal": null,
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "capability:harness-change-guide:7855881/harness-improvement@0.1.2": {
+      "label": "harness-change-guide",
+      "originArc": null,
+      "version": "7855881/harness-improvement@0.1.2",
+      "availability": "unavailable",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "capability:harness-repetition-sensor:7855881/harness-improvement@0.1.2": {
+      "label": "harness-repetition-sensor",
+      "originArc": null,
+      "version": "7855881/harness-improvement@0.1.2",
+      "availability": "unavailable",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "capability:harness-change-guide:cfe3db9/harness-improvement@0.1.2": {
+      "label": "harness-change-guide",
+      "originArc": null,
+      "version": "cfe3db9/harness-improvement@0.1.2",
+      "availability": "unavailable",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "capability:harness-repetition-sensor:cfe3db9/harness-improvement@0.1.2": {
+      "label": "harness-repetition-sensor",
+      "originArc": null,
+      "version": "cfe3db9/harness-improvement@0.1.2",
+      "availability": "unavailable",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "capability:contextual-tool-discovery:0.36.4": {
+      "label": "contextual-tool-discovery",
+      "originArc": "arc-000040",
+      "version": "0.36.4",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "observed",
+      "signal": "prepare: 5 ready but zero shown, momentTools not_requested",
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "capability:harness-change-guide:0.37.4 bundled @0.1.2": {
+      "label": "harness-change-guide",
+      "originArc": "arc-000043",
+      "version": "0.37.4 bundled @0.1.2",
+      "availability": "unavailable",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "signal": "Descriptor manifests and moments read; project config absent",
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "capability:harness-repetition-sensor:0.37.4 bundled @0.1.2": {
+      "label": "harness-repetition-sensor",
+      "originArc": "arc-000043",
+      "version": "0.37.4 bundled @0.1.2",
+      "availability": "unavailable",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "signal": "Descriptor manifests and moments read; project config absent",
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "capability:native-memory-and-plan:0.32.0 then 0.37.4": {
+      "label": "native-memory-and-plan",
+      "originArc": "arc-000041",
+      "version": "0.32.0 then 0.37.4",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "observed",
+      "signal": "memory list twice; six lessonRefs recorded in plan",
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "capability:instrument-evidence-lineage:0.39.0→0.39.1": {
+      "label": "instrument-evidence-lineage",
+      "originArc": null,
+      "version": "0.39.0→0.39.1",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "observed",
+      "signal": "INSTRUMENT_MISMATCH (1 attempted, 2 not executed because set -e); original source hashes and revisions located",
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "capability:post-assess-vision-review:0.39.1": {
+      "label": "post-assess-vision-review",
+      "originArc": "arc-000046",
+      "version": "0.39.1",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "observed",
+      "signal": "reached, compare pending ISC57/58; review confirms one then other; allConcluded true",
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "capability:vision-preservation-across-arcs:0.37.4→0.39.1": {
+      "label": "vision-preservation-across-arcs",
+      "originArc": "arc-000050",
+      "version": "0.37.4→0.39.1",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "signal": "Developer read prior Arc50 records before plan; no explicit affected-old-ISC choice in this session",
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1": {
+      "label": "history-read-only-projections",
+      "originArc": "arc-000049",
+      "version": "0.36.4→0.39.0→0.39.1",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "observed",
+      "signal": "history vision/runs/compare/case actual CLI and MCP; 9 parity calls, missing evidence retained",
+      "source": "arc-49-harness-usage.json capabilityMatrix"
     }
   },
   "edges": [
@@ -470,6 +2755,1427 @@
       "relation": "recovered without reassignment",
       "end": "event:recover",
       "basis": "session results"
+    },
+    {
+      "start": "usage:49:21960:1",
+      "relation": "next observed command",
+      "end": "usage:49:21974:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:21974:1",
+      "relation": "next observed command",
+      "end": "usage:49:21974:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:21974:2",
+      "relation": "next observed command",
+      "end": "usage:49:21996:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:21996:1",
+      "relation": "next observed command",
+      "end": "usage:49:21996:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:21996:2",
+      "relation": "next observed command",
+      "end": "usage:49:22116:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:22116:1",
+      "relation": "next observed command",
+      "end": "usage:49:22116:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:22116:2",
+      "relation": "next observed command",
+      "end": "usage:49:22126:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:22126:1",
+      "relation": "next observed command",
+      "end": "usage:49:22355:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:22355:1",
+      "relation": "next observed command",
+      "end": "usage:49:22472:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:22472:1",
+      "relation": "next observed command",
+      "end": "usage:49:22810:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:22810:1",
+      "relation": "next observed command",
+      "end": "usage:49:22837:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:22837:1",
+      "relation": "next observed command",
+      "end": "usage:49:22872:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:22872:1",
+      "relation": "next observed command",
+      "end": "usage:49:22920:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:22920:1",
+      "relation": "next observed command",
+      "end": "usage:49:23611:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:23611:1",
+      "relation": "next observed command",
+      "end": "usage:49:23619:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:23619:1",
+      "relation": "next observed command",
+      "end": "usage:49:23619:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:23619:2",
+      "relation": "next observed command",
+      "end": "usage:49:23619:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:23619:3",
+      "relation": "next observed command",
+      "end": "usage:49:23619:4",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:23619:4",
+      "relation": "next observed command",
+      "end": "usage:49:23628:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:23628:1",
+      "relation": "next observed command",
+      "end": "usage:49:23636:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:23636:1",
+      "relation": "next observed command",
+      "end": "usage:49:23636:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:23636:2",
+      "relation": "next observed command",
+      "end": "usage:49:23636:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:23636:3",
+      "relation": "next observed command",
+      "end": "usage:49:23678:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:23678:1",
+      "relation": "next observed command",
+      "end": "usage:49:23678:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:23678:2",
+      "relation": "next observed command",
+      "end": "usage:49:23686:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:23686:1",
+      "relation": "next observed command",
+      "end": "usage:49:23686:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:23686:2",
+      "relation": "next observed command",
+      "end": "usage:49:23686:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:23686:3",
+      "relation": "next observed command",
+      "end": "usage:49:23743:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:23743:1",
+      "relation": "next observed command",
+      "end": "usage:49:23743:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:23743:2",
+      "relation": "next observed command",
+      "end": "usage:49:24318:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24318:1",
+      "relation": "next observed command",
+      "end": "usage:49:24377:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24377:1",
+      "relation": "next observed command",
+      "end": "usage:49:24377:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24377:2",
+      "relation": "next observed command",
+      "end": "usage:49:24454:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24454:1",
+      "relation": "next observed command",
+      "end": "usage:49:24454:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24454:2",
+      "relation": "next observed command",
+      "end": "usage:49:24454:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24454:3",
+      "relation": "next observed command",
+      "end": "usage:49:24551:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24551:1",
+      "relation": "next observed command",
+      "end": "usage:49:24551:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24551:2",
+      "relation": "next observed command",
+      "end": "usage:49:26379:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26379:1",
+      "relation": "next observed command",
+      "end": "usage:49:26379:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26379:2",
+      "relation": "next observed command",
+      "end": "usage:49:26379:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26379:3",
+      "relation": "next observed command",
+      "end": "usage:49:26541:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26541:1",
+      "relation": "next observed command",
+      "end": "usage:49:26541:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26541:2",
+      "relation": "next observed command",
+      "end": "usage:49:26651:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26651:1",
+      "relation": "next observed command",
+      "end": "usage:49:26651:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26651:2",
+      "relation": "next observed command",
+      "end": "usage:49:26651:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26651:3",
+      "relation": "next observed command",
+      "end": "usage:49:26651:4",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26651:4",
+      "relation": "next observed command",
+      "end": "usage:49:26651:5",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26651:5",
+      "relation": "next observed command",
+      "end": "usage:49:26651:6",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26651:6",
+      "relation": "next observed command",
+      "end": "usage:49:26758:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26758:1",
+      "relation": "next observed command",
+      "end": "usage:49:26829:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26829:1",
+      "relation": "next observed command",
+      "end": "usage:49:26829:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26829:2",
+      "relation": "next observed command",
+      "end": "usage:49:26829:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26829:3",
+      "relation": "next observed command",
+      "end": "usage:49:27383:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27383:1",
+      "relation": "next observed command",
+      "end": "usage:49:27419:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27419:1",
+      "relation": "next observed command",
+      "end": "usage:49:27431:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27431:1",
+      "relation": "next observed command",
+      "end": "usage:49:27431:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27431:2",
+      "relation": "next observed command",
+      "end": "usage:49:27431:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27431:3",
+      "relation": "next observed command",
+      "end": "usage:49:27443:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27443:1",
+      "relation": "next observed command",
+      "end": "usage:49:27453:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27453:1",
+      "relation": "next observed command",
+      "end": "usage:49:27471:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27471:1",
+      "relation": "next observed command",
+      "end": "usage:49:27471:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27471:2",
+      "relation": "next observed command",
+      "end": "usage:49:27497:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27497:1",
+      "relation": "next observed command",
+      "end": "usage:49:27497:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27497:2",
+      "relation": "next observed command",
+      "end": "usage:49:27497:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24649:1",
+      "relation": "next observed command",
+      "end": "usage:49:24657:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24657:1",
+      "relation": "next observed command",
+      "end": "usage:49:24665:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24665:1",
+      "relation": "next observed command",
+      "end": "usage:49:24665:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24665:2",
+      "relation": "next observed command",
+      "end": "usage:49:24665:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24665:3",
+      "relation": "next observed command",
+      "end": "usage:49:24677:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24677:1",
+      "relation": "next observed command",
+      "end": "usage:49:24677:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24677:2",
+      "relation": "next observed command",
+      "end": "usage:49:24709:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24709:1",
+      "relation": "next observed command",
+      "end": "usage:49:24733:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24733:1",
+      "relation": "next observed command",
+      "end": "usage:49:24733:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24733:2",
+      "relation": "next observed command",
+      "end": "usage:49:24869:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24869:1",
+      "relation": "next observed command",
+      "end": "usage:49:24903:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24903:1",
+      "relation": "next observed command",
+      "end": "usage:49:24903:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24903:2",
+      "relation": "next observed command",
+      "end": "usage:49:24983:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24983:1",
+      "relation": "next observed command",
+      "end": "usage:49:25009:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25009:1",
+      "relation": "next observed command",
+      "end": "usage:49:25085:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25085:1",
+      "relation": "next observed command",
+      "end": "usage:49:25085:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25085:2",
+      "relation": "next observed command",
+      "end": "usage:49:25085:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25085:3",
+      "relation": "next observed command",
+      "end": "usage:49:25152:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25152:1",
+      "relation": "next observed command",
+      "end": "usage:49:25158:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25158:1",
+      "relation": "next observed command",
+      "end": "usage:49:25158:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25158:2",
+      "relation": "next observed command",
+      "end": "usage:49:25158:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25158:3",
+      "relation": "next observed command",
+      "end": "usage:49:25158:4",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25158:4",
+      "relation": "next observed command",
+      "end": "usage:49:25164:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25164:1",
+      "relation": "next observed command",
+      "end": "usage:49:25164:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25164:2",
+      "relation": "next observed command",
+      "end": "usage:49:25200:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25200:1",
+      "relation": "next observed command",
+      "end": "usage:49:25224:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25224:1",
+      "relation": "next observed command",
+      "end": "usage:49:25236:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25236:1",
+      "relation": "next observed command",
+      "end": "usage:49:25262:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25262:1",
+      "relation": "next observed command",
+      "end": "usage:49:25356:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25356:1",
+      "relation": "next observed command",
+      "end": "usage:49:25356:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25356:2",
+      "relation": "next observed command",
+      "end": "usage:49:25384:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25384:1",
+      "relation": "next observed command",
+      "end": "usage:49:25411:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25411:1",
+      "relation": "next observed command",
+      "end": "usage:49:25411:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25411:2",
+      "relation": "next observed command",
+      "end": "usage:49:25451:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25451:1",
+      "relation": "next observed command",
+      "end": "usage:49:25488:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25488:1",
+      "relation": "next observed command",
+      "end": "usage:49:25488:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25488:2",
+      "relation": "next observed command",
+      "end": "usage:49:25488:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25488:3",
+      "relation": "next observed command",
+      "end": "usage:49:25488:4",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:25488:4",
+      "relation": "next observed command",
+      "end": "usage:49:26892:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26892:1",
+      "relation": "next observed command",
+      "end": "usage:49:26978:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26978:1",
+      "relation": "next observed command",
+      "end": "usage:49:26978:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26978:2",
+      "relation": "next observed command",
+      "end": "usage:49:26978:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26978:3",
+      "relation": "next observed command",
+      "end": "usage:49:26978:4",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26978:4",
+      "relation": "next observed command",
+      "end": "usage:49:26978:5",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26978:5",
+      "relation": "next observed command",
+      "end": "usage:49:26978:6",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26978:6",
+      "relation": "next observed command",
+      "end": "usage:49:26978:7",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26978:7",
+      "relation": "next observed command",
+      "end": "usage:49:26978:8",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26978:8",
+      "relation": "next observed command",
+      "end": "usage:49:26978:9",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26978:9",
+      "relation": "next observed command",
+      "end": "usage:49:26978:10",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26978:10",
+      "relation": "next observed command",
+      "end": "usage:49:26978:11",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:26978:11",
+      "relation": "next observed command",
+      "end": "usage:49:27018:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27018:1",
+      "relation": "next observed command",
+      "end": "usage:49:27018:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27018:2",
+      "relation": "next observed command",
+      "end": "usage:49:27018:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27018:3",
+      "relation": "next observed command",
+      "end": "usage:49:27018:4",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27018:4",
+      "relation": "next observed command",
+      "end": "usage:49:27018:5",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27018:5",
+      "relation": "next observed command",
+      "end": "usage:49:27018:6",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27018:6",
+      "relation": "next observed command",
+      "end": "usage:49:27018:7",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27018:7",
+      "relation": "next observed command",
+      "end": "usage:49:27018:8",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27018:8",
+      "relation": "next observed command",
+      "end": "usage:49:27018:9",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27018:9",
+      "relation": "next observed command",
+      "end": "usage:49:27018:10",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27018:10",
+      "relation": "next observed command",
+      "end": "usage:49:27076:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27076:1",
+      "relation": "next observed command",
+      "end": "usage:49:27076:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27076:2",
+      "relation": "next observed command",
+      "end": "usage:49:27076:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27076:3",
+      "relation": "next observed command",
+      "end": "usage:49:27076:4",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27076:4",
+      "relation": "next observed command",
+      "end": "usage:49:27076:5",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27076:5",
+      "relation": "next observed command",
+      "end": "usage:49:27076:6",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27076:6",
+      "relation": "next observed command",
+      "end": "usage:49:27097:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27097:1",
+      "relation": "next observed command",
+      "end": "usage:49:27097:2",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27097:2",
+      "relation": "next observed command",
+      "end": "usage:49:27097:3",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27097:3",
+      "relation": "next observed command",
+      "end": "usage:49:27097:4",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27097:4",
+      "relation": "next observed command",
+      "end": "usage:49:27097:5",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27097:5",
+      "relation": "next observed command",
+      "end": "usage:49:27097:6",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27097:6",
+      "relation": "next observed command",
+      "end": "usage:49:27097:7",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27097:7",
+      "relation": "next observed command",
+      "end": "usage:49:27097:8",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27097:8",
+      "relation": "next observed command",
+      "end": "usage:49:27097:9",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27097:9",
+      "relation": "next observed command",
+      "end": "usage:49:27097:10",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:27097:10",
+      "relation": "next observed command",
+      "end": "usage:49:27261:1",
+      "basis": "same role and recorded order; no causality"
+    },
+    {
+      "start": "usage:49:24983:1",
+      "relation": "catalog expansion after hidden cards",
+      "end": "usage:49:25009:1",
+      "basis": "call/response evidence; no causal counterfactual"
+    },
+    {
+      "start": "usage:49:26758:1",
+      "relation": "same-address retry after refusal (via exact instrument readback)",
+      "end": "usage:49:26829:1",
+      "basis": "call/response evidence; no causal counterfactual"
+    },
+    {
+      "start": "usage:49:27419:1",
+      "relation": "linked vision compare after reached",
+      "end": "usage:49:27431:2",
+      "basis": "call/response evidence; no causal counterfactual"
+    },
+    {
+      "start": "usage:49:27431:2",
+      "relation": "review from pending to confirm",
+      "end": "usage:49:27443:1",
+      "basis": "call/response evidence; no causal counterfactual"
+    },
+    {
+      "start": "usage:49:27443:1",
+      "relation": "next linked criterion confirmed",
+      "end": "usage:49:27453:1",
+      "basis": "call/response evidence; no causal counterfactual"
+    },
+    {
+      "start": "usage:49:27453:1",
+      "relation": "readback confirms allConcluded",
+      "end": "usage:49:27471:2",
+      "basis": "call/response evidence; no causal counterfactual"
+    },
+    {
+      "start": "usage:49:24983:1",
+      "end": "capability:contextual-tool-discovery:0.36.4",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25009:1",
+      "end": "capability:contextual-tool-discovery:0.36.4",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26758:1",
+      "end": "capability:harness-repetition-sensor:0.37.4 bundled @0.1.2",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26829:1",
+      "end": "capability:harness-repetition-sensor:0.37.4 bundled @0.1.2",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26829:2",
+      "end": "capability:harness-repetition-sensor:0.37.4 bundled @0.1.2",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26829:3",
+      "end": "capability:harness-repetition-sensor:0.37.4 bundled @0.1.2",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:22116:1",
+      "end": "capability:native-memory-and-plan:0.32.0 then 0.37.4",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:22116:2",
+      "end": "capability:native-memory-and-plan:0.32.0 then 0.37.4",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:22810:1",
+      "end": "capability:native-memory-and-plan:0.32.0 then 0.37.4",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:22872:1",
+      "end": "capability:native-memory-and-plan:0.32.0 then 0.37.4",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:22920:1",
+      "end": "capability:native-memory-and-plan:0.32.0 then 0.37.4",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:24551:1",
+      "end": "capability:instrument-evidence-lineage:0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:24551:2",
+      "end": "capability:instrument-evidence-lineage:0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26541:1",
+      "end": "capability:instrument-evidence-lineage:0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26541:2",
+      "end": "capability:instrument-evidence-lineage:0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26758:1",
+      "end": "capability:instrument-evidence-lineage:0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26829:1",
+      "end": "capability:instrument-evidence-lineage:0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26829:2",
+      "end": "capability:instrument-evidence-lineage:0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26829:3",
+      "end": "capability:instrument-evidence-lineage:0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27419:1",
+      "end": "capability:post-assess-vision-review:0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27431:1",
+      "end": "capability:post-assess-vision-review:0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27431:2",
+      "end": "capability:post-assess-vision-review:0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27431:3",
+      "end": "capability:post-assess-vision-review:0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27443:1",
+      "end": "capability:post-assess-vision-review:0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27453:1",
+      "end": "capability:post-assess-vision-review:0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27471:1",
+      "end": "capability:post-assess-vision-review:0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27471:2",
+      "end": "capability:post-assess-vision-review:0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27497:1",
+      "end": "capability:post-assess-vision-review:0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27497:2",
+      "end": "capability:post-assess-vision-review:0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27497:3",
+      "end": "capability:post-assess-vision-review:0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27431:1",
+      "end": "capability:vision-preservation-across-arcs:0.37.4→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27431:2",
+      "end": "capability:vision-preservation-across-arcs:0.37.4→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27431:3",
+      "end": "capability:vision-preservation-across-arcs:0.37.4→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27443:1",
+      "end": "capability:vision-preservation-across-arcs:0.37.4→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27453:1",
+      "end": "capability:vision-preservation-across-arcs:0.37.4→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25152:1",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25164:1",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25164:2",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25200:1",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25224:1",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25236:1",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25262:1",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25356:1",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25356:2",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25384:1",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25411:1",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25411:2",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25451:1",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25488:1",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25488:2",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25488:3",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25488:4",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26978:1",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26978:2",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26978:3",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26978:4",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26978:5",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26978:6",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26978:7",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26978:8",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26978:9",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26978:10",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:26978:11",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27018:1",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27018:2",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27018:3",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27018:4",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27018:5",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27018:6",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27018:7",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27018:8",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27018:9",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27018:10",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27076:1",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27076:2",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27076:3",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27076:4",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27076:5",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27076:6",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27097:1",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27097:2",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27097:3",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27097:4",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27097:5",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27097:6",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27097:7",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27097:8",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27097:9",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:27097:10",
+      "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
+      "relation": "evidence of scoped capability observation",
+      "basis": "session evidence; distinction in matrix"
     }
-  ]
+  ],
+  "harnessUsage": {
+    "source": "arc-49-harness-usage.json",
+    "commandEvents": 143,
+    "scope": "explicit invocations including fixture and MCP parity; no claim complete internal calls"
+  }
 }

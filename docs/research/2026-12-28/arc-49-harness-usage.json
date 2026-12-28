@@ -1,0 +1,4355 @@
+{
+  "schemaVersion": 1,
+  "arcId": "arc-000049",
+  "source": {
+    "sha256": "e6bb5f4eede819ac9dbd46f58d24be6513c8c293899de1c4a34a0495b2964881",
+    "coverage": {
+      "rows": 635,
+      "threads": 2,
+      "matchedWrapperPairs": 307,
+      "developer": 189,
+      "reviewer": 118,
+      "quickCheck": "ok",
+      "explicitCommandEvents": 143
+    },
+    "method": "SQLite immutable/read-only, pair by toolCallId, inspect actual shell strings/loops/RPC + replies; count explicit top-level and explicit nested calls incl tests, separately scope and transport. No internal spawned calls inside test runner or library implementation expanded. Returned means matched response/evidence not universally exit 0; some wrappers use pipes/redirects. errorCount is verified lower bound. No raw arguments; sanitize to public IDs/flags. Dynamic interrupted set -e: only actual command invoked counted.",
+    "limitations": "No raw source published; private row identifiers retained, event IDs reference original supplied export; not evidence of unseen calls. OriginArc null when not verified. Candidate manifest declaration only, not runtime discovery. No causality inferred from temporal edges."
+  },
+  "commandInventory": [
+    {
+      "command": "show",
+      "role": "developer",
+      "version": "0.32.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 2,
+      "errorCount": 1,
+      "uncertainCount": 1,
+      "evidence": [
+        "49:21960:1",
+        "49:21974:2"
+      ]
+    },
+    {
+      "command": "--help",
+      "role": "developer",
+      "version": "0.32.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:21974:1"
+      ]
+    },
+    {
+      "command": "arc show",
+      "role": "developer",
+      "version": "0.32.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:21996:1"
+      ]
+    },
+    {
+      "command": "arc list",
+      "role": "developer",
+      "version": "0.32.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:21996:2"
+      ]
+    },
+    {
+      "command": "vision show",
+      "role": "developer",
+      "version": "0.32.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:22116:1",
+        "49:22126:1"
+      ]
+    },
+    {
+      "command": "memory list",
+      "role": "developer",
+      "version": "0.32.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:22116:2"
+      ]
+    },
+    {
+      "command": "--version",
+      "role": "developer",
+      "version": "0.37.4",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:22355:1"
+      ]
+    },
+    {
+      "command": "vision compare",
+      "role": "developer",
+      "version": "0.37.4",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:22472:1"
+      ]
+    },
+    {
+      "command": "memory list",
+      "role": "developer",
+      "version": "0.37.4",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:22810:1"
+      ]
+    },
+    {
+      "command": "arc show",
+      "role": "developer",
+      "version": "0.37.4",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:22837:1"
+      ]
+    },
+    {
+      "command": "arc plan",
+      "role": "developer",
+      "version": "0.37.4",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:22872:1"
+      ]
+    },
+    {
+      "command": "npm run ready -- 49",
+      "role": "developer",
+      "version": "0.37.4",
+      "transport": "npm",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:22920:1"
+      ]
+    },
+    {
+      "command": "history vision",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "CLI",
+      "scope": "isolated_adapter_fixture",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:23611:1"
+      ]
+    },
+    {
+      "command": "history runs",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "CLI",
+      "scope": "isolated_adapter_fixture",
+      "count": 3,
+      "errorCount": 1,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:23619:1",
+        "49:23628:1",
+        "49:23636:2"
+      ]
+    },
+    {
+      "command": "history compare",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "CLI",
+      "scope": "isolated_adapter_fixture",
+      "count": 2,
+      "errorCount": 1,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:23619:2",
+        "49:23636:3"
+      ]
+    },
+    {
+      "command": "history case",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "CLI",
+      "scope": "isolated_adapter_fixture",
+      "count": 1,
+      "errorCount": 1,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:23619:3"
+      ]
+    },
+    {
+      "command": "history volo",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "CLI",
+      "scope": "isolated_adapter_fixture",
+      "count": 1,
+      "errorCount": 1,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:23619:4"
+      ]
+    },
+    {
+      "command": "history --help",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "CLI",
+      "scope": "isolated_adapter_fixture",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:23636:1"
+      ]
+    },
+    {
+      "command": "--version",
+      "role": "developer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "count": 2,
+      "errorCount": 1,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:23678:1",
+        "49:23686:1"
+      ]
+    },
+    {
+      "command": "vision show",
+      "role": "developer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "count": 2,
+      "errorCount": 1,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:23678:2",
+        "49:23686:2"
+      ]
+    },
+    {
+      "command": "arc show",
+      "role": "developer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:23686:3"
+      ]
+    },
+    {
+      "command": "tools/list",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "MCP",
+      "scope": "isolated_adapter_fixture",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:23743:1"
+      ]
+    },
+    {
+      "command": "history_runs",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "transport": "MCP",
+      "scope": "isolated_adapter_fixture",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:23743:2"
+      ]
+    },
+    {
+      "command": "npm run check -- 49",
+      "role": "developer",
+      "version": "0.39.0",
+      "transport": "npm",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:24318:1"
+      ]
+    },
+    {
+      "command": "--version",
+      "role": "developer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:24377:1",
+        "49:24454:1"
+      ]
+    },
+    {
+      "command": "history runs",
+      "role": "developer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:24377:2",
+        "49:24454:2"
+      ]
+    },
+    {
+      "command": "arc list",
+      "role": "developer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:24454:3"
+      ]
+    },
+    {
+      "command": "arc assign",
+      "role": "developer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:24551:1",
+        "49:24551:2"
+      ]
+    },
+    {
+      "command": "--help",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:24649:1"
+      ]
+    },
+    {
+      "command": "vision --help",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:24657:1"
+      ]
+    },
+    {
+      "command": "vision show",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "count": 6,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:24665:1",
+        "49:24677:1",
+        "49:24677:2",
+        "49:24709:1",
+        "49:24733:1",
+        "49:24733:2"
+      ]
+    },
+    {
+      "command": "vision compare",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:24665:2",
+        "49:24869:1"
+      ]
+    },
+    {
+      "command": "arc --help",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:24665:3"
+      ]
+    },
+    {
+      "command": "arc show",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:24903:1",
+        "49:24903:2"
+      ]
+    },
+    {
+      "command": "prepare",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "RAT-A",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:24983:1",
+        "49:25009:1"
+      ]
+    },
+    {
+      "command": "arc show",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "transport": "CLI",
+      "scope": "tampered_control",
+      "count": 3,
+      "errorCount": 3,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:25085:1",
+        "49:25085:2",
+        "49:25085:3"
+      ]
+    },
+    {
+      "command": "history --help",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:25152:1"
+      ]
+    },
+    {
+      "command": "history vision",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "count": 4,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:25158:1",
+        "49:25164:1",
+        "49:25164:2",
+        "49:25488:2"
+      ]
+    },
+    {
+      "command": "history runs",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "count": 5,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:25158:2",
+        "49:25200:1",
+        "49:25224:1",
+        "49:25356:1",
+        "49:25488:1"
+      ]
+    },
+    {
+      "command": "history compare",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "count": 4,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:25158:3",
+        "49:25236:1",
+        "49:25356:2",
+        "49:25488:4"
+      ]
+    },
+    {
+      "command": "history case",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "RAT-B",
+      "count": 6,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:25158:4",
+        "49:25262:1",
+        "49:25384:1",
+        "49:25411:1",
+        "49:25411:2",
+        "49:25488:3"
+      ]
+    },
+    {
+      "command": "history runs",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "tampered_control",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:25451:1"
+      ]
+    },
+    {
+      "command": "npm run check -- 49",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "npm",
+      "scope": "candidate_or_baseline_smoke",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:26379:1"
+      ]
+    },
+    {
+      "command": "--version",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:26379:2"
+      ]
+    },
+    {
+      "command": "history case",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:26379:3",
+        "49:26651:5"
+      ]
+    },
+    {
+      "command": "arc assign",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:26541:1",
+        "49:26541:2"
+      ]
+    },
+    {
+      "command": "history vision",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:26651:1",
+        "49:26651:2"
+      ]
+    },
+    {
+      "command": "history runs",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:26651:3",
+        "49:26651:6"
+      ]
+    },
+    {
+      "command": "history compare",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "candidate_or_baseline_smoke",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:26651:4"
+      ]
+    },
+    {
+      "command": "arc observe",
+      "role": "developer",
+      "version": "unknown-current-main",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 1,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:26758:1"
+      ]
+    },
+    {
+      "command": "arc observe",
+      "role": "developer",
+      "version": "0.39.0",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:26829:1",
+        "49:26829:2"
+      ]
+    },
+    {
+      "command": "arc observe",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:26829:3",
+        "49:27383:1"
+      ]
+    },
+    {
+      "command": "--version",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:26892:1",
+        "49:26978:1"
+      ]
+    },
+    {
+      "command": "history vision",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "count": 5,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:26978:2",
+        "49:26978:3",
+        "49:27097:1",
+        "49:27097:2",
+        "49:27097:8"
+      ]
+    },
+    {
+      "command": "history runs",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "count": 11,
+      "errorCount": 3,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:26978:4",
+        "49:26978:5",
+        "49:26978:11",
+        "49:27076:1",
+        "49:27076:2",
+        "49:27076:3",
+        "49:27076:6",
+        "49:27097:3",
+        "49:27097:4",
+        "49:27097:7",
+        "49:27261:1"
+      ]
+    },
+    {
+      "command": "history compare",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "count": 4,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:26978:6",
+        "49:27076:5",
+        "49:27097:5",
+        "49:27097:9"
+      ]
+    },
+    {
+      "command": "history case",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "independent_review",
+      "count": 7,
+      "errorCount": 1,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:26978:7",
+        "49:26978:8",
+        "49:26978:9",
+        "49:26978:10",
+        "49:27076:4",
+        "49:27097:6",
+        "49:27097:10"
+      ]
+    },
+    {
+      "command": "tools/list",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "MCP",
+      "scope": "independent_review",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:27018:1"
+      ]
+    },
+    {
+      "command": "history_vision",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "MCP",
+      "scope": "independent_review",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:27018:2",
+        "49:27018:3"
+      ]
+    },
+    {
+      "command": "history_runs",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "MCP",
+      "scope": "independent_review",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:27018:4",
+        "49:27018:5"
+      ]
+    },
+    {
+      "command": "history_compare",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "MCP",
+      "scope": "independent_review",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:27018:6"
+      ]
+    },
+    {
+      "command": "history_case",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "transport": "MCP",
+      "scope": "independent_review",
+      "count": 4,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:27018:7",
+        "49:27018:8",
+        "49:27018:9",
+        "49:27018:10"
+      ]
+    },
+    {
+      "command": "arc assess",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:27419:1"
+      ]
+    },
+    {
+      "command": "arc show",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:27431:1",
+        "49:27471:1"
+      ]
+    },
+    {
+      "command": "vision compare",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:27431:2",
+        "49:27471:2"
+      ]
+    },
+    {
+      "command": "vision show",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:27431:3"
+      ]
+    },
+    {
+      "command": "vision review",
+      "role": "developer",
+      "version": "0.39.1",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 2,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:27443:1",
+        "49:27453:1"
+      ]
+    },
+    {
+      "command": "arc show",
+      "role": "developer",
+      "version": "0.39.2",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:27497:1"
+      ]
+    },
+    {
+      "command": "vision compare",
+      "role": "developer",
+      "version": "0.39.2",
+      "transport": "CLI",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:27497:2"
+      ]
+    },
+    {
+      "command": "npm run check -- 49",
+      "role": "developer",
+      "version": "0.39.2",
+      "transport": "npm",
+      "scope": "ordinary_work",
+      "count": 1,
+      "errorCount": 0,
+      "uncertainCount": 0,
+      "evidence": [
+        "49:27497:3"
+      ]
+    }
+  ],
+  "capabilityMatrix": [
+    {
+      "capability": "semver-change-guide",
+      "originArc": null,
+      "version": "e39e47c/release-evidence@0.2.1",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [
+        "49:24983:1",
+        "49:25009:1"
+      ],
+      "boundary": "Runtime catalog was read, but symlink resolves release-evidence 0.2.2 (snapshot 0.2.1); exact names verified from snapshot manifests; role/package/version rows not named in truncated prepare output. No handler invocation in either conversation."
+    },
+    {
+      "capability": "git-release-observation",
+      "originArc": null,
+      "version": "e39e47c/release-evidence@0.2.1",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [
+        "49:24983:1",
+        "49:25009:1"
+      ],
+      "boundary": "Runtime catalog was read, but symlink resolves release-evidence 0.2.2 (snapshot 0.2.1); exact names verified from snapshot manifests; role/package/version rows not named in truncated prepare output. No handler invocation in either conversation."
+    },
+    {
+      "capability": "git-release-claim",
+      "originArc": null,
+      "version": "e39e47c/release-evidence@0.2.1",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [
+        "49:24983:1",
+        "49:25009:1"
+      ],
+      "boundary": "Runtime catalog was read, but symlink resolves release-evidence 0.2.2 (snapshot 0.2.1); exact names verified from snapshot manifests; role/package/version rows not named in truncated prepare output. No handler invocation in either conversation."
+    },
+    {
+      "capability": "isa-draft-guide",
+      "originArc": null,
+      "version": "e39e47c/isa-quality@0.1.0",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [
+        "49:24983:1",
+        "49:25009:1"
+      ],
+      "boundary": "Runtime catalog was read, but symlink resolves release-evidence 0.2.2 (snapshot 0.2.1); exact names verified from snapshot manifests; role/package/version rows not named in truncated prepare output. No handler invocation in either conversation."
+    },
+    {
+      "capability": "isa-draft-review",
+      "originArc": null,
+      "version": "e39e47c/isa-quality@0.1.0",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [
+        "49:24983:1",
+        "49:25009:1"
+      ],
+      "boundary": "Runtime catalog was read, but symlink resolves release-evidence 0.2.2 (snapshot 0.2.1); exact names verified from snapshot manifests; role/package/version rows not named in truncated prepare output. No handler invocation in either conversation."
+    },
+    {
+      "capability": "effect-file-diagnostics",
+      "originArc": null,
+      "version": "e39e47c/effect-quality@0.2.2",
+      "availability": "unavailable",
+      "discovery": "not_observed",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+    },
+    {
+      "capability": "outcome-review",
+      "originArc": null,
+      "version": "e39e47c/outcome-review@0.1.0",
+      "availability": "unavailable",
+      "discovery": "not_observed",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+    },
+    {
+      "capability": "experience-guide",
+      "originArc": null,
+      "version": "e39e47c/experience-guide@0.1.0",
+      "availability": "unavailable",
+      "discovery": "not_observed",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+    },
+    {
+      "capability": "harness-change-guide",
+      "originArc": null,
+      "version": "e39e47c/harness-improvement@0.1.1",
+      "availability": "unavailable",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+    },
+    {
+      "capability": "harness-repetition-sensor",
+      "originArc": null,
+      "version": "e39e47c/harness-improvement@0.1.1",
+      "availability": "unavailable",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+    },
+    {
+      "capability": "semver-change-guide",
+      "originArc": null,
+      "version": "7855881/release-evidence@0.2.2",
+      "availability": "available",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+    },
+    {
+      "capability": "git-release-observation",
+      "originArc": null,
+      "version": "7855881/release-evidence@0.2.2",
+      "availability": "available",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+    },
+    {
+      "capability": "git-release-claim",
+      "originArc": null,
+      "version": "7855881/release-evidence@0.2.2",
+      "availability": "available",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+    },
+    {
+      "capability": "isa-draft-guide",
+      "originArc": null,
+      "version": "7855881/isa-quality@0.1.0",
+      "availability": "available",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+    },
+    {
+      "capability": "isa-draft-review",
+      "originArc": null,
+      "version": "7855881/isa-quality@0.1.0",
+      "availability": "available",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+    },
+    {
+      "capability": "effect-file-diagnostics",
+      "originArc": null,
+      "version": "7855881/effect-quality@0.2.2",
+      "availability": "unavailable",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+    },
+    {
+      "capability": "outcome-review",
+      "originArc": null,
+      "version": "7855881/outcome-review@0.1.1",
+      "availability": "unavailable",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+    },
+    {
+      "capability": "experience-guide",
+      "originArc": null,
+      "version": "7855881/experience-guide@0.1.1",
+      "availability": "unavailable",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+    },
+    {
+      "capability": "harness-change-guide",
+      "originArc": null,
+      "version": "7855881/harness-improvement@0.1.2",
+      "availability": "unavailable",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+    },
+    {
+      "capability": "harness-repetition-sensor",
+      "originArc": null,
+      "version": "7855881/harness-improvement@0.1.2",
+      "availability": "unavailable",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+    },
+    {
+      "capability": "semver-change-guide",
+      "originArc": null,
+      "version": "cfe3db9/release-evidence@0.2.2",
+      "availability": "available",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+    },
+    {
+      "capability": "git-release-observation",
+      "originArc": null,
+      "version": "cfe3db9/release-evidence@0.2.2",
+      "availability": "available",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+    },
+    {
+      "capability": "git-release-claim",
+      "originArc": null,
+      "version": "cfe3db9/release-evidence@0.2.2",
+      "availability": "available",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+    },
+    {
+      "capability": "isa-draft-guide",
+      "originArc": null,
+      "version": "cfe3db9/isa-quality@0.1.0",
+      "availability": "available",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+    },
+    {
+      "capability": "isa-draft-review",
+      "originArc": null,
+      "version": "cfe3db9/isa-quality@0.1.0",
+      "availability": "available",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+    },
+    {
+      "capability": "effect-file-diagnostics",
+      "originArc": null,
+      "version": "cfe3db9/effect-quality@0.2.2",
+      "availability": "unavailable",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+    },
+    {
+      "capability": "outcome-review",
+      "originArc": null,
+      "version": "cfe3db9/outcome-review@0.1.1",
+      "availability": "unavailable",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+    },
+    {
+      "capability": "experience-guide",
+      "originArc": null,
+      "version": "cfe3db9/experience-guide@0.1.1",
+      "availability": "unavailable",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+    },
+    {
+      "capability": "harness-change-guide",
+      "originArc": null,
+      "version": "cfe3db9/harness-improvement@0.1.2",
+      "availability": "unavailable",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+    },
+    {
+      "capability": "harness-repetition-sensor",
+      "originArc": null,
+      "version": "cfe3db9/harness-improvement@0.1.2",
+      "availability": "unavailable",
+      "discovery": "unknown",
+      "invocation": "not_observed",
+      "signal": null,
+      "subsequentAction": null,
+      "manualOperations": "unknown",
+      "evidence": [],
+      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+    },
+    {
+      "capability": "contextual-tool-discovery",
+      "originArc": "arc-000040",
+      "version": "0.36.4",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "observed",
+      "signal": "prepare: 5 ready but zero shown, momentTools not_requested",
+      "subsequentAction": "prepare --all-tools then 5 catalog cards; compare availability with package manifests and surface version contamination",
+      "manualOperations": "Manual catalog inspection remains; no role-specific moment call",
+      "evidence": [
+        "49:24983:1",
+        "49:25009:1"
+      ],
+      "boundary": "RAT explicitly asks about availability; no evidence tool influenced ordinary development."
+    },
+    {
+      "capability": "harness-change-guide",
+      "originArc": "arc-000043",
+      "version": "0.37.4 bundled @0.1.2",
+      "availability": "unavailable",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "signal": "Descriptor manifests and moments read; project config absent",
+      "subsequentAction": "No attachment or handler call; normal development continues",
+      "manualOperations": "No demonstrated eliminated work",
+      "evidence": [
+        {
+          "callRow": 22529,
+          "resultRow": 22535
+        },
+        {
+          "callRow": 22960,
+          "resultRow": 22966
+        }
+      ],
+      "boundary": "Opt-in source exists; negative observation only for scoped trace."
+    },
+    {
+      "capability": "harness-repetition-sensor",
+      "originArc": "arc-000043",
+      "version": "0.37.4 bundled @0.1.2",
+      "availability": "unavailable",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "signal": "Descriptor manifests and moments read; project config absent",
+      "subsequentAction": "No call even after later mismatch; recovery uses original instrument rather than sensor",
+      "manualOperations": "No demonstrated eliminated work",
+      "evidence": [
+        {
+          "callRow": 22529,
+          "resultRow": 22535
+        },
+        {
+          "callRow": 22960,
+          "resultRow": 22966
+        },
+        "49:26758:1",
+        "49:26829:1",
+        "49:26829:2",
+        "49:26829:3"
+      ],
+      "boundary": "No evidence of active attachment."
+    },
+    {
+      "capability": "native-memory-and-plan",
+      "originArc": "arc-000041",
+      "version": "0.32.0 then 0.37.4",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "observed",
+      "signal": "memory list twice; six lessonRefs recorded in plan",
+      "subsequentAction": "plan published before code and ready; independent RAT negative controls",
+      "manualOperations": "Manual lesson selection and checks remain",
+      "evidence": [
+        "49:22116:1",
+        "49:22116:2",
+        "49:22810:1",
+        "49:22872:1",
+        "49:22920:1"
+      ],
+      "boundary": "Lesson selection observed, no attribution of behavior to lesson or evidence of independently transferred learning. Origin relates to comparison baseline, not first introduction."
+    },
+    {
+      "capability": "instrument-evidence-lineage",
+      "originArc": null,
+      "version": "0.39.0→0.39.1",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "observed",
+      "signal": "INSTRUMENT_MISMATCH (1 attempted, 2 not executed because set -e); original source hashes and revisions located",
+      "subsequentAction": "retry via exact instrument worktrees, 3 original addresses SATISFIED; no rerun of reader RAT",
+      "manualOperations": "Manual Git/worktree restoration still required",
+      "evidence": [
+        "49:24551:1",
+        "49:24551:2",
+        "49:26541:1",
+        "49:26541:2",
+        "49:26758:1",
+        "49:26829:1",
+        "49:26829:2",
+        "49:26829:3"
+      ],
+      "boundary": "Native refusal correctly prevented wrong instrument acceptance; sequence evidenced, not comparison of independent cases."
+    },
+    {
+      "capability": "post-assess-vision-review",
+      "originArc": "arc-000046",
+      "version": "0.39.1",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "observed",
+      "signal": "reached, compare pending ISC57/58; review confirms one then other; allConcluded true",
+      "subsequentAction": "Two confirms v37→v39; readback and publication before final report",
+      "manualOperations": "No separate owner nudge in scoped two conversations; two explicit review calls remain",
+      "evidence": [
+        "49:27419:1",
+        "49:27431:1",
+        "49:27431:2",
+        "49:27431:3",
+        "49:27443:1",
+        "49:27453:1",
+        "49:27471:1",
+        "49:27471:2",
+        "49:27497:1",
+        "49:27497:2",
+        "49:27497:3"
+      ],
+      "boundary": "Ordinary use of prior behavior observed. Not proof against all owner/external interactions."
+    },
+    {
+      "capability": "vision-preservation-across-arcs",
+      "originArc": "arc-000050",
+      "version": "0.37.4→0.39.1",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "signal": "Developer read prior Arc50 records before plan; no explicit affected-old-ISC choice in this session",
+      "subsequentAction": "Retained unchanged old conditions in actual Vision delta, but decision attribution unknown",
+      "manualOperations": "unknown",
+      "evidence": [
+        {
+          "callRow": 22273
+        },
+        {
+          "callRow": 22580
+        },
+        "49:27431:1",
+        "49:27431:2",
+        "49:27431:3",
+        "49:27443:1",
+        "49:27453:1"
+      ],
+      "boundary": "Reading historical record not actual invocation of protection in a regression scenario."
+    },
+    {
+      "capability": "history-read-only-projections",
+      "originArc": "arc-000049",
+      "version": "0.36.4→0.39.0→0.39.1",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "observed",
+      "signal": "history vision/runs/compare/case actual CLI and MCP; 9 parity calls, missing evidence retained",
+      "subsequentAction": "RAT A→B; reader identifies five gaps; author fixes 0.39.1, review PASS; repeat byte-identical",
+      "manualOperations": "18→4 reported joins, 27→0 reported manually opened primary files, Q5/Q6/Q4 residual; independent reread on another task not established",
+      "evidence": [
+        "49:25152:1",
+        "49:25164:1",
+        "49:25164:2",
+        "49:25200:1",
+        "49:25224:1",
+        "49:25236:1",
+        "49:25262:1",
+        "49:25356:1",
+        "49:25356:2",
+        "49:25384:1",
+        "49:25411:1",
+        "49:25411:2",
+        "49:25451:1",
+        "49:25488:1",
+        "49:25488:2",
+        "49:25488:3",
+        "49:25488:4",
+        "49:26978:1",
+        "49:26978:2",
+        "49:26978:3",
+        "49:26978:4",
+        "49:26978:5",
+        "49:26978:6",
+        "49:26978:7",
+        "49:26978:8",
+        "49:26978:9",
+        "49:26978:10",
+        "49:26978:11",
+        "49:27018:1",
+        "49:27018:2",
+        "49:27018:3",
+        "49:27018:4",
+        "49:27018:5",
+        "49:27018:6",
+        "49:27018:7",
+        "49:27018:8",
+        "49:27018:9",
+        "49:27018:10",
+        "49:27076:1",
+        "49:27076:2",
+        "49:27076:3",
+        "49:27076:4",
+        "49:27076:5",
+        "49:27076:6",
+        "49:27097:1",
+        "49:27097:2",
+        "49:27097:3",
+        "49:27097:4",
+        "49:27097:5",
+        "49:27097:6",
+        "49:27097:7",
+        "49:27097:8",
+        "49:27097:9",
+        "49:27097:10"
+      ],
+      "boundary": "RAT same reader A then B, first input explicitly tells command; one reader, self-count, no repeat full RAT 0.39.1; native projections not proof independent transfer."
+    }
+  ],
+  "events": [
+    {
+      "id": "49:21960:1",
+      "time": "2026-12-27T22:17:24.352000+00:00",
+      "role": "developer",
+      "version": "0.32.0",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "show",
+      "args": "",
+      "summary": "show",
+      "outcome": "refused",
+      "signal": "UNKNOWN: unexpected argument show",
+      "evidence": {
+        "callRow": 21960,
+        "resultRow": 21968
+      },
+      "count": 1
+    },
+    {
+      "id": "49:21974:1",
+      "time": "2026-12-27T22:17:26.507000+00:00",
+      "role": "developer",
+      "version": "0.32.0",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "--help",
+      "args": "",
+      "summary": "--help",
+      "outcome": "help",
+      "signal": null,
+      "evidence": {
+        "callRow": 21974,
+        "resultRow": 21990
+      },
+      "count": 1
+    },
+    {
+      "id": "49:21974:2",
+      "time": "2026-12-27T22:17:26.507000+00:00",
+      "role": "developer",
+      "version": "0.32.0",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "show",
+      "args": "--help",
+      "summary": "--help",
+      "outcome": "help_or_refusal_unknown",
+      "signal": null,
+      "evidence": {
+        "callRow": 21974,
+        "resultRow": 21990
+      },
+      "count": 1
+    },
+    {
+      "id": "49:21996:1",
+      "time": "2026-12-27T22:17:28.795000+00:00",
+      "role": "developer",
+      "version": "0.32.0",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc show",
+      "args": "arc-000049 --json",
+      "summary": "arc-000049 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 21996,
+        "resultRow": 22025
+      },
+      "count": 1
+    },
+    {
+      "id": "49:21996:2",
+      "time": "2026-12-27T22:17:28.795000+00:00",
+      "role": "developer",
+      "version": "0.32.0",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc list",
+      "args": "--json",
+      "summary": "--json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 21996,
+        "resultRow": 22025
+      },
+      "count": 1
+    },
+    {
+      "id": "49:22116:1",
+      "time": "2026-12-27T22:19:03.033000+00:00",
+      "role": "developer",
+      "version": "0.32.0",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "vision show",
+      "args": "--json",
+      "summary": "--json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 22116,
+        "resultRow": 22124
+      },
+      "count": 1
+    },
+    {
+      "id": "49:22116:2",
+      "time": "2026-12-27T22:19:03.033000+00:00",
+      "role": "developer",
+      "version": "0.32.0",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "memory list",
+      "args": "",
+      "summary": "memory list",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 22116,
+        "resultRow": 22124
+      },
+      "count": 1
+    },
+    {
+      "id": "49:22126:1",
+      "time": "2026-12-27T22:19:06.626000+00:00",
+      "role": "developer",
+      "version": "0.32.0",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "vision show",
+      "args": "--json",
+      "summary": "--json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 22126,
+        "resultRow": 22134
+      },
+      "count": 1
+    },
+    {
+      "id": "49:22355:1",
+      "time": "2026-12-27T22:20:11.140000+00:00",
+      "role": "developer",
+      "version": "0.37.4",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "--version",
+      "args": "",
+      "summary": "--version",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 22355,
+        "resultRow": 22361
+      },
+      "count": 1
+    },
+    {
+      "id": "49:22472:1",
+      "time": "2026-12-27T22:21:03.319000+00:00",
+      "role": "developer",
+      "version": "0.37.4",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "vision compare",
+      "args": "arc-000043 --json",
+      "summary": "arc-000043 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 22472,
+        "resultRow": 22480
+      },
+      "count": 1
+    },
+    {
+      "id": "49:22810:1",
+      "time": "2026-12-27T22:25:29.596000+00:00",
+      "role": "developer",
+      "version": "0.37.4",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "memory list",
+      "args": "--full --json",
+      "summary": "--full --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 22810,
+        "resultRow": 22820
+      },
+      "count": 1
+    },
+    {
+      "id": "49:22837:1",
+      "time": "2026-12-27T22:25:44.927000+00:00",
+      "role": "developer",
+      "version": "0.37.4",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc show",
+      "args": "arc-000049 --json",
+      "summary": "arc-000049 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 22837,
+        "resultRow": 22853
+      },
+      "count": 1
+    },
+    {
+      "id": "49:22872:1",
+      "time": "2026-12-27T22:26:07.061000+00:00",
+      "role": "developer",
+      "version": "0.37.4",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc plan",
+      "args": "arc-000049 --question --prediction",
+      "summary": "arc-000049 --question --prediction",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 22872,
+        "resultRow": 22880
+      },
+      "count": 1
+    },
+    {
+      "id": "49:22920:1",
+      "time": "2026-12-27T22:26:47.428000+00:00",
+      "role": "developer",
+      "version": "0.37.4",
+      "scope": "ordinary_work",
+      "transport": "npm",
+      "command": "npm run ready -- 49",
+      "args": "",
+      "summary": "npm run ready -- 49",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 22920,
+        "resultRow": 22926
+      },
+      "count": 1
+    },
+    {
+      "id": "49:23611:1",
+      "time": "2026-12-27T22:42:01Z",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "scope": "isolated_adapter_fixture",
+      "transport": "CLI",
+      "command": "history vision",
+      "args": "vision-000030 vision-000031 --revision e39e47c --json",
+      "summary": "isolated adapter smoke",
+      "outcome": "returned",
+      "signal": "exit 0; projection keys",
+      "count": 1,
+      "evidence": {
+        "callRow": 23611,
+        "resultRow": 23617
+      }
+    },
+    {
+      "id": "49:23619:1",
+      "time": "2026-12-27T22:42:10Z",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "scope": "isolated_adapter_fixture",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "",
+      "summary": "history runs",
+      "outcome": "refused",
+      "signal": "ERR_MODULE_NOT_FOUND; no handler executed",
+      "evidence": {
+        "callRow": 23619,
+        "resultRow": 23626
+      },
+      "count": 1
+    },
+    {
+      "id": "49:23619:2",
+      "time": "2026-12-27T22:42:10Z",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "scope": "isolated_adapter_fixture",
+      "transport": "CLI",
+      "command": "history compare",
+      "args": "",
+      "summary": "history compare",
+      "outcome": "refused",
+      "signal": "ERR_MODULE_NOT_FOUND; no handler executed",
+      "evidence": {
+        "callRow": 23619,
+        "resultRow": 23626
+      },
+      "count": 1
+    },
+    {
+      "id": "49:23619:3",
+      "time": "2026-12-27T22:42:10Z",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "scope": "isolated_adapter_fixture",
+      "transport": "CLI",
+      "command": "history case",
+      "args": "",
+      "summary": "history case",
+      "outcome": "refused",
+      "signal": "ERR_MODULE_NOT_FOUND; no handler executed",
+      "evidence": {
+        "callRow": 23619,
+        "resultRow": 23626
+      },
+      "count": 1
+    },
+    {
+      "id": "49:23619:4",
+      "time": "2026-12-27T22:42:10Z",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "scope": "isolated_adapter_fixture",
+      "transport": "CLI",
+      "command": "history volo",
+      "args": "",
+      "summary": "history volo",
+      "outcome": "refused",
+      "signal": "ERR_MODULE_NOT_FOUND; no handler executed",
+      "evidence": {
+        "callRow": 23619,
+        "resultRow": 23626
+      },
+      "count": 1
+    },
+    {
+      "id": "49:23628:1",
+      "time": "2026-12-27T22:42:17Z",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "scope": "isolated_adapter_fixture",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "",
+      "summary": "history runs",
+      "outcome": "returned",
+      "signal": "2 runs/8 checks/integrity ok",
+      "evidence": {
+        "callRow": 23628,
+        "resultRow": 23634
+      },
+      "count": 1
+    },
+    {
+      "id": "49:23636:1",
+      "time": "2026-12-27T22:42:23Z",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "scope": "isolated_adapter_fixture",
+      "transport": "CLI",
+      "command": "history --help",
+      "args": "",
+      "summary": "history --help",
+      "outcome": "returned",
+      "signal": "help/schema and compare smoke",
+      "evidence": {
+        "callRow": 23636,
+        "resultRow": 23642
+      },
+      "count": 1
+    },
+    {
+      "id": "49:23636:2",
+      "time": "2026-12-27T22:42:23Z",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "scope": "isolated_adapter_fixture",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "",
+      "summary": "history runs",
+      "outcome": "returned",
+      "signal": "help/schema and compare smoke",
+      "evidence": {
+        "callRow": 23636,
+        "resultRow": 23642
+      },
+      "count": 1
+    },
+    {
+      "id": "49:23636:3",
+      "time": "2026-12-27T22:42:23Z",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "scope": "isolated_adapter_fixture",
+      "transport": "CLI",
+      "command": "history compare",
+      "args": "",
+      "summary": "history compare",
+      "outcome": "returned",
+      "signal": "help/schema and compare smoke",
+      "evidence": {
+        "callRow": 23636,
+        "resultRow": 23642
+      },
+      "count": 1
+    },
+    {
+      "id": "49:23678:1",
+      "time": "2026-12-27T22:43:18.090000+00:00",
+      "role": "developer",
+      "version": "0.36.4",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "--version",
+      "args": "",
+      "summary": "--version",
+      "outcome": "refused",
+      "signal": "ERR_MODULE_NOT_FOUND",
+      "evidence": {
+        "callRow": 23678,
+        "resultRow": 23684
+      },
+      "count": 1
+    },
+    {
+      "id": "49:23678:2",
+      "time": "2026-12-27T22:43:18.090000+00:00",
+      "role": "developer",
+      "version": "0.36.4",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "vision show",
+      "args": "vision-000030 --json",
+      "summary": "vision-000030 --json",
+      "outcome": "refused",
+      "signal": "ERR_MODULE_NOT_FOUND",
+      "evidence": {
+        "callRow": 23678,
+        "resultRow": 23684
+      },
+      "count": 1
+    },
+    {
+      "id": "49:23686:1",
+      "time": "2026-12-27T22:43:45.672000+00:00",
+      "role": "developer",
+      "version": "0.36.4",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "--version",
+      "args": "",
+      "summary": "--version",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 23686,
+        "resultRow": 23692
+      },
+      "count": 1
+    },
+    {
+      "id": "49:23686:2",
+      "time": "2026-12-27T22:43:45.672000+00:00",
+      "role": "developer",
+      "version": "0.36.4",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "vision show",
+      "args": "vision-000030 --json",
+      "summary": "vision-000030 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 23686,
+        "resultRow": 23692
+      },
+      "count": 1
+    },
+    {
+      "id": "49:23686:3",
+      "time": "2026-12-27T22:43:45.672000+00:00",
+      "role": "developer",
+      "version": "0.36.4",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "arc show",
+      "args": "arc-000043 --json",
+      "summary": "arc-000043 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 23686,
+        "resultRow": 23692
+      },
+      "count": 1
+    },
+    {
+      "id": "49:23743:1",
+      "time": "2026-12-27T22:44:43Z",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "scope": "isolated_adapter_fixture",
+      "transport": "MCP",
+      "command": "tools/list",
+      "args": "",
+      "summary": "tools/list",
+      "outcome": "returned",
+      "signal": "history tools exposed, history_runs 2 runs",
+      "evidence": {
+        "callRow": 23743,
+        "resultRow": 23749
+      },
+      "count": 1
+    },
+    {
+      "id": "49:23743:2",
+      "time": "2026-12-27T22:44:43Z",
+      "role": "developer",
+      "version": "temporary isolated adapter",
+      "scope": "isolated_adapter_fixture",
+      "transport": "MCP",
+      "command": "history_runs",
+      "args": "",
+      "summary": "history_runs",
+      "outcome": "returned",
+      "signal": "history tools exposed, history_runs 2 runs",
+      "evidence": {
+        "callRow": 23743,
+        "resultRow": 23749
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24318:1",
+      "time": "2026-12-27T22:56:53.619000+00:00",
+      "role": "developer",
+      "version": "0.39.0",
+      "scope": "ordinary_work",
+      "transport": "npm",
+      "command": "npm run check -- 49",
+      "args": "",
+      "summary": "npm run check -- 49",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 24318,
+        "resultRow": 24356
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24377:1",
+      "time": "2026-12-27T22:57:24.054000+00:00",
+      "role": "developer",
+      "version": "0.39.0",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "--version",
+      "args": "",
+      "summary": "--version",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 24377,
+        "resultRow": 24383
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24377:2",
+      "time": "2026-12-27T22:57:24.054000+00:00",
+      "role": "developer",
+      "version": "0.39.0",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--arcs arc-000037 arc-000038 arc-000039 arc-000040 arc-000041 arc-000042 arc-000043 arc-000046 --revision e39e47c --json",
+      "summary": "--arcs arc-000037 arc-000038 arc-000039 arc-000040 arc-000041 arc-000042 arc-000043 arc-000046 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 24377,
+        "resultRow": 24383
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24454:1",
+      "time": "2026-12-27T22:58:07.008000+00:00",
+      "role": "developer",
+      "version": "0.39.0",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "--version",
+      "args": "",
+      "summary": "--version",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 24454,
+        "resultRow": 24541
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24454:2",
+      "time": "2026-12-27T22:58:07.008000+00:00",
+      "role": "developer",
+      "version": "0.39.0",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--arcs arc-000039 --revision e39e47c --json",
+      "summary": "--arcs arc-000039 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 24454,
+        "resultRow": 24541
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24454:3",
+      "time": "2026-12-27T22:58:07.008000+00:00",
+      "role": "developer",
+      "version": "0.36.4",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "arc list",
+      "args": "--json",
+      "summary": "--json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 24454,
+        "resultRow": 24541
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24551:1",
+      "time": "2026-12-27T22:59:10.219000+00:00",
+      "role": "developer",
+      "version": "0.39.0",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc assign",
+      "args": "arc-000049 --target",
+      "summary": "arc-000049 --target",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 24551,
+        "resultRow": 24557
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24551:2",
+      "time": "2026-12-27T22:59:10.219000+00:00",
+      "role": "developer",
+      "version": "0.39.0",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc assign",
+      "args": "arc-000049 --target",
+      "summary": "arc-000049 --target",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 24551,
+        "resultRow": 24557
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24649:1",
+      "time": "2026-12-27T23:00:00.217000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "RAT-A",
+      "transport": "CLI",
+      "command": "--help",
+      "args": "",
+      "summary": "--help",
+      "outcome": "help",
+      "signal": null,
+      "evidence": {
+        "callRow": 24649,
+        "resultRow": 24651
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24657:1",
+      "time": "2026-12-27T23:00:02.864000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "RAT-A",
+      "transport": "CLI",
+      "command": "vision --help",
+      "args": "",
+      "summary": "vision --help",
+      "outcome": "help",
+      "signal": null,
+      "evidence": {
+        "callRow": 24657,
+        "resultRow": 24663
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24665:1",
+      "time": "2026-12-27T23:00:04.881000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "RAT-A",
+      "transport": "CLI",
+      "command": "vision show",
+      "args": "--help",
+      "summary": "--help",
+      "outcome": "help",
+      "signal": null,
+      "evidence": {
+        "callRow": 24665,
+        "resultRow": 24667
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24665:2",
+      "time": "2026-12-27T23:00:04.881000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "RAT-A",
+      "transport": "CLI",
+      "command": "vision compare",
+      "args": "--help",
+      "summary": "--help",
+      "outcome": "help",
+      "signal": null,
+      "evidence": {
+        "callRow": 24665,
+        "resultRow": 24667
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24665:3",
+      "time": "2026-12-27T23:00:04.881000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "RAT-A",
+      "transport": "CLI",
+      "command": "arc --help",
+      "args": "",
+      "summary": "arc --help",
+      "outcome": "help",
+      "signal": null,
+      "evidence": {
+        "callRow": 24665,
+        "resultRow": 24667
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24677:1",
+      "time": "2026-12-27T23:00:07.791000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "RAT-A",
+      "transport": "CLI",
+      "command": "vision show",
+      "args": "vision-000004 --json",
+      "summary": "vision-000004 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 24677,
+        "resultRow": 24679
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24677:2",
+      "time": "2026-12-27T23:00:07.791000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "RAT-A",
+      "transport": "CLI",
+      "command": "vision show",
+      "args": "vision-000005 --json",
+      "summary": "vision-000005 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 24677,
+        "resultRow": 24679
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24709:1",
+      "time": "2026-12-27T23:00:28.235000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "RAT-A",
+      "transport": "CLI",
+      "command": "vision show",
+      "args": "vision-000004 --schema --json",
+      "summary": "vision-000004 --schema --json",
+      "outcome": "schema",
+      "signal": null,
+      "evidence": {
+        "callRow": 24709,
+        "resultRow": 24711
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24733:1",
+      "time": "2026-12-27T23:00:40.973000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "RAT-A",
+      "transport": "CLI",
+      "command": "vision show",
+      "args": "vision-000030 --json",
+      "summary": "vision-000030 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 24733,
+        "resultRow": 24739
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24733:2",
+      "time": "2026-12-27T23:00:40.973000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "RAT-A",
+      "transport": "CLI",
+      "command": "vision show",
+      "args": "vision-000031 --json",
+      "summary": "vision-000031 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 24733,
+        "resultRow": 24739
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24869:1",
+      "time": "2026-12-27T23:02:28.995000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "RAT-A",
+      "transport": "CLI",
+      "command": "vision compare",
+      "args": "arc-000043 --json",
+      "summary": "arc-000043 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 24869,
+        "resultRow": 24871
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24903:1",
+      "time": "2026-12-27T23:03:02.640000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "RAT-A",
+      "transport": "CLI",
+      "command": "arc show",
+      "args": "arc-000040 --json",
+      "summary": "arc-000040 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 24903,
+        "resultRow": 24905
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24903:2",
+      "time": "2026-12-27T23:03:02.640000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "RAT-A",
+      "transport": "CLI",
+      "command": "arc show",
+      "args": "arc-000046 --json",
+      "summary": "arc-000046 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 24903,
+        "resultRow": 24905
+      },
+      "count": 1
+    },
+    {
+      "id": "49:24983:1",
+      "time": "2026-12-27T23:03:44.432000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "RAT-A",
+      "transport": "CLI",
+      "command": "prepare",
+      "args": "--json",
+      "summary": "--json",
+      "outcome": "returned",
+      "signal": "5 available, 0 displayed; momentTools not_requested",
+      "evidence": {
+        "callRow": 24983,
+        "resultRow": 24987
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25009:1",
+      "time": "2026-12-27T23:04:02.512000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "RAT-A",
+      "transport": "CLI",
+      "command": "prepare",
+      "args": "--all-tools --json",
+      "summary": "--all-tools --json",
+      "outcome": "returned",
+      "signal": "5 ready: 2 guide/2 sensor/1 gate; actual runtime release-evidence0.2.2, isa-quality0.1.0",
+      "evidence": {
+        "callRow": 25009,
+        "resultRow": 25011
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25085:1",
+      "time": "2026-12-27T23:04:56.183000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "tampered_control",
+      "transport": "CLI",
+      "command": "arc show",
+      "args": "arc-000038 --json",
+      "summary": "arc-000038 --json",
+      "outcome": "refused",
+      "signal": "ENOENT",
+      "evidence": {
+        "callRow": 25085,
+        "resultRow": 25095
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25085:2",
+      "time": "2026-12-27T23:04:56.183000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "tampered_control",
+      "transport": "CLI",
+      "command": "arc show",
+      "args": "arc-000040 --json",
+      "summary": "arc-000040 --json",
+      "outcome": "refused",
+      "signal": "RESULT_MISMATCH",
+      "evidence": {
+        "callRow": 25085,
+        "resultRow": 25095
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25085:3",
+      "time": "2026-12-27T23:04:56.183000+00:00",
+      "role": "reviewer",
+      "version": "0.36.4",
+      "scope": "tampered_control",
+      "transport": "CLI",
+      "command": "arc show",
+      "args": "arc-000041 --json",
+      "summary": "arc-000041 --json",
+      "outcome": "refused",
+      "signal": "RESULT_MISMATCH",
+      "evidence": {
+        "callRow": 25085,
+        "resultRow": 25095
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25152:1",
+      "time": "2026-12-27T23:05:28.886000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history --help",
+      "args": "",
+      "summary": "history --help",
+      "outcome": "help",
+      "signal": null,
+      "evidence": {
+        "callRow": 25152,
+        "resultRow": 25154
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25158:1",
+      "time": "2026-12-27T23:05:50.838000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history vision",
+      "args": "--help",
+      "summary": "--help",
+      "outcome": "help",
+      "signal": null,
+      "evidence": {
+        "callRow": 25158,
+        "resultRow": 25160
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25158:2",
+      "time": "2026-12-27T23:05:50.838000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--help",
+      "summary": "--help",
+      "outcome": "help",
+      "signal": null,
+      "evidence": {
+        "callRow": 25158,
+        "resultRow": 25160
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25158:3",
+      "time": "2026-12-27T23:05:50.838000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history compare",
+      "args": "--help",
+      "summary": "--help",
+      "outcome": "help",
+      "signal": null,
+      "evidence": {
+        "callRow": 25158,
+        "resultRow": 25160
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25158:4",
+      "time": "2026-12-27T23:05:50.838000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history case",
+      "args": "--help",
+      "summary": "--help",
+      "outcome": "help",
+      "signal": null,
+      "evidence": {
+        "callRow": 25158,
+        "resultRow": 25160
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25164:1",
+      "time": "2026-12-27T23:05:56.781000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history vision",
+      "args": "vision-000004 vision-000005 --revision e39e47c --json",
+      "summary": "vision-000004 vision-000005 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 25164,
+        "resultRow": 25166
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25164:2",
+      "time": "2026-12-27T23:05:56.781000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history vision",
+      "args": "vision-000030 vision-000031 --revision e39e47c --json",
+      "summary": "vision-000030 vision-000031 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 25164,
+        "resultRow": 25166
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25200:1",
+      "time": "2026-12-27T23:06:19.386000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--revision e39e47c --json",
+      "summary": "--revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 25200,
+        "resultRow": 25202
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25224:1",
+      "time": "2026-12-27T23:06:33.298000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--revision e39e47c --arcs arc-000037 arc-000038 arc-000039 arc-000040 arc-000041 arc-000042 arc-000043 arc-000046 --json",
+      "summary": "--revision e39e47c --arcs arc-000037 arc-000038 arc-000039 arc-000040 arc-000041 arc-000042 arc-000043 arc-000046 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 25224,
+        "resultRow": 25226
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25236:1",
+      "time": "2026-12-27T23:06:38.957000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history compare",
+      "args": "--before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "summary": "--before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 25236,
+        "resultRow": 25238
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25262:1",
+      "time": "2026-12-27T23:06:47.891000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history case",
+      "args": "arc-000039 --revision e39e47c --json",
+      "summary": "arc-000039 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 25262,
+        "resultRow": 25264
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25356:1",
+      "time": "2026-12-27T23:07:10.965000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--arcs arc-000039 --revision e39e47c --json",
+      "summary": "--arcs arc-000039 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 25356,
+        "resultRow": 25366
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25356:2",
+      "time": "2026-12-27T23:07:10.965000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history compare",
+      "args": "--before arc-000039 --after arc-000039 --revision e39e47c --json",
+      "summary": "--before arc-000039 --after arc-000039 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 25356,
+        "resultRow": 25366
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25384:1",
+      "time": "2026-12-27T23:07:22.048000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history case",
+      "args": "arc-000043 --revision e39e47c --json",
+      "summary": "arc-000043 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 25384,
+        "resultRow": 25392
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25411:1",
+      "time": "2026-12-27T23:07:30.130000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history case",
+      "args": "arc-000040 --revision e39e47c --json",
+      "summary": "arc-000040 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 25411,
+        "resultRow": 25429
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25411:2",
+      "time": "2026-12-27T23:07:30.130000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history case",
+      "args": "arc-000046 --revision e39e47c --json",
+      "summary": "arc-000046 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 25411,
+        "resultRow": 25429
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25451:1",
+      "time": "2026-12-27T23:07:43.736000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "tampered_control",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--json",
+      "summary": "--json",
+      "outcome": "returned",
+      "signal": "raw 96/349, verified 93/339; 3 inconsistent; exit 0",
+      "evidence": {
+        "callRow": 25451,
+        "resultRow": 25453
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25488:1",
+      "time": "2026-12-27T23:07:58.802000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--revision e39e47c --json",
+      "summary": "--revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 25488,
+        "resultRow": 25491
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25488:2",
+      "time": "2026-12-27T23:07:58.802000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history vision",
+      "args": "vision-000004 vision-000005 --revision e39e47c --json",
+      "summary": "vision-000004 vision-000005 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 25488,
+        "resultRow": 25491
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25488:3",
+      "time": "2026-12-27T23:07:58.802000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history case",
+      "args": "arc-000043 --revision e39e47c --json",
+      "summary": "arc-000043 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 25488,
+        "resultRow": 25491
+      },
+      "count": 1
+    },
+    {
+      "id": "49:25488:4",
+      "time": "2026-12-27T23:07:58.802000+00:00",
+      "role": "reviewer",
+      "version": "0.39.0",
+      "scope": "RAT-B",
+      "transport": "CLI",
+      "command": "history compare",
+      "args": "--before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "summary": "--before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 25488,
+        "resultRow": 25491
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26379:1",
+      "time": "2026-12-27T23:15:50.278000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "npm",
+      "command": "npm run check -- 49",
+      "args": "",
+      "summary": "npm run check -- 49",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26379,
+        "resultRow": 26425
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26379:2",
+      "time": "2026-12-27T23:15:50.278000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "--version",
+      "args": "",
+      "summary": "--version",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26379,
+        "resultRow": 26425
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26379:3",
+      "time": "2026-12-27T23:15:50.278000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "history case",
+      "args": "arc-000043 --revision e39e47c --json",
+      "summary": "arc-000043 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26379,
+        "resultRow": 26425
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26541:1",
+      "time": "2026-12-27T23:17:09.322000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc assign",
+      "args": "arc-000049 --target",
+      "summary": "arc-000049 --target",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26541,
+        "resultRow": 26555
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26541:2",
+      "time": "2026-12-27T23:17:09.322000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc assign",
+      "args": "arc-000049 --target",
+      "summary": "arc-000049 --target",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26541,
+        "resultRow": 26555
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26651:1",
+      "time": "2026-12-27T23:17:55.240000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "history vision",
+      "args": "vision-000004 vision-000005 --revision e39e47c --json",
+      "summary": "vision-000004 vision-000005 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26651,
+        "resultRow": 26721
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26651:2",
+      "time": "2026-12-27T23:17:55.240000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "history vision",
+      "args": "vision-000030 vision-000031 --revision e39e47c --json",
+      "summary": "vision-000030 vision-000031 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26651,
+        "resultRow": 26721
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26651:3",
+      "time": "2026-12-27T23:17:55.240000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--revision e39e47c --json",
+      "summary": "--revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26651,
+        "resultRow": 26721
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26651:4",
+      "time": "2026-12-27T23:17:55.240000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "history compare",
+      "args": "--before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "summary": "--before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26651,
+        "resultRow": 26721
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26651:5",
+      "time": "2026-12-27T23:17:55.240000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "history case",
+      "args": "arc-000043 --revision e39e47c --json",
+      "summary": "arc-000043 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26651,
+        "resultRow": 26721
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26651:6",
+      "time": "2026-12-27T23:17:55.240000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "candidate_or_baseline_smoke",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--json",
+      "summary": "--json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26651,
+        "resultRow": 26721
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26758:1",
+      "time": "2026-12-27T23:18:38.738000+00:00",
+      "role": "developer",
+      "version": "unknown-current-main",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc observe",
+      "args": "arc-000049/loop-000001/turn-000001/run-000001",
+      "summary": "arc-000049/loop-000001/turn-000001/run-000001",
+      "outcome": "refused",
+      "signal": "INSTRUMENT_MISMATCH (readback row 26787)",
+      "evidence": {
+        "callRow": 26758,
+        "resultRow": 26766
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26829:1",
+      "time": "2026-12-27T23:19:27.967000+00:00",
+      "role": "developer",
+      "version": "0.39.0",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc observe",
+      "args": "arc-000049 --address arc-000049 loop-000001 turn-000001 run-000001 --facts",
+      "summary": "arc-000049 --address arc-000049 loop-000001 turn-000001 run-000001 --facts",
+      "outcome": "returned",
+      "signal": "SATISFIED 5/5, original address",
+      "evidence": {
+        "callRow": 26829,
+        "resultRow": 26841
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26829:2",
+      "time": "2026-12-27T23:19:27.967000+00:00",
+      "role": "developer",
+      "version": "0.39.0",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc observe",
+      "args": "arc-000049 --address arc-000049 loop-000001 turn-000001 run-000002 --facts",
+      "summary": "arc-000049 --address arc-000049 loop-000001 turn-000001 run-000002 --facts",
+      "outcome": "returned",
+      "signal": "SATISFIED 5/5, original address",
+      "evidence": {
+        "callRow": 26829,
+        "resultRow": 26841
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26829:3",
+      "time": "2026-12-27T23:19:27.967000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc observe",
+      "args": "arc-000049 --address arc-000049 loop-000001 turn-000001 run-000004 --facts",
+      "summary": "arc-000049 --address arc-000049 loop-000001 turn-000001 run-000004 --facts",
+      "outcome": "returned",
+      "signal": "SATISFIED 5/5, original address",
+      "evidence": {
+        "callRow": 26829,
+        "resultRow": 26841
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26892:1",
+      "time": "2026-12-27T23:20:12.695000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "--version",
+      "args": "",
+      "summary": "--version",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26892,
+        "resultRow": 26896
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26978:1",
+      "time": "2026-12-27T23:21:35.775000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "--version",
+      "args": "",
+      "summary": "--version",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26978,
+        "resultRow": 26986
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26978:2",
+      "time": "2026-12-27T23:21:35.775000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history vision",
+      "args": "vision-000004 vision-000005 --revision e39e47c --json",
+      "summary": "vision-000004 vision-000005 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26978,
+        "resultRow": 26986
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26978:3",
+      "time": "2026-12-27T23:21:35.775000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history vision",
+      "args": "vision-000030 vision-000031 --revision e39e47c --json",
+      "summary": "vision-000030 vision-000031 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26978,
+        "resultRow": 26986
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26978:4",
+      "time": "2026-12-27T23:21:35.775000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--revision e39e47c --json",
+      "summary": "--revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26978,
+        "resultRow": 26986
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26978:5",
+      "time": "2026-12-27T23:21:35.775000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--revision e39e47c --arcs arc-000037 arc-000038 arc-000039 arc-000040 arc-000041 arc-000042 arc-000043 arc-000046 --json",
+      "summary": "--revision e39e47c --arcs arc-000037 arc-000038 arc-000039 arc-000040 arc-000041 arc-000042 arc-000043 arc-000046 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26978,
+        "resultRow": 26986
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26978:6",
+      "time": "2026-12-27T23:21:35.775000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history compare",
+      "args": "--before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "summary": "--before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26978,
+        "resultRow": 26986
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26978:7",
+      "time": "2026-12-27T23:21:35.775000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history case",
+      "args": "arc-000039 --revision e39e47c --json",
+      "summary": "arc-000039 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26978,
+        "resultRow": 26986
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26978:8",
+      "time": "2026-12-27T23:21:35.775000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history case",
+      "args": "arc-000040 --revision e39e47c --json",
+      "summary": "arc-000040 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26978,
+        "resultRow": 26986
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26978:9",
+      "time": "2026-12-27T23:21:35.775000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history case",
+      "args": "arc-000043 --revision e39e47c --json",
+      "summary": "arc-000043 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26978,
+        "resultRow": 26986
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26978:10",
+      "time": "2026-12-27T23:21:35.775000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history case",
+      "args": "arc-000046 --revision e39e47c --json",
+      "summary": "arc-000046 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26978,
+        "resultRow": 26986
+      },
+      "count": 1
+    },
+    {
+      "id": "49:26978:11",
+      "time": "2026-12-27T23:21:35.775000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--json",
+      "summary": "--json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 26978,
+        "resultRow": 26986
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27018:1",
+      "time": "2026-12-27T23:22:42Z",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "MCP",
+      "command": "tools/list",
+      "args": "",
+      "summary": "tools/list",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "evidence": {
+        "callRow": 27018,
+        "resultRow": 27040
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27018:2",
+      "time": "2026-12-27T23:22:42Z",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "MCP",
+      "command": "history_vision",
+      "args": "",
+      "summary": "history_vision",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "evidence": {
+        "callRow": 27018,
+        "resultRow": 27040
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27018:3",
+      "time": "2026-12-27T23:22:42Z",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "MCP",
+      "command": "history_vision",
+      "args": "",
+      "summary": "history_vision",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "evidence": {
+        "callRow": 27018,
+        "resultRow": 27040
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27018:4",
+      "time": "2026-12-27T23:22:42Z",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "MCP",
+      "command": "history_runs",
+      "args": "",
+      "summary": "history_runs",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "evidence": {
+        "callRow": 27018,
+        "resultRow": 27040
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27018:5",
+      "time": "2026-12-27T23:22:42Z",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "MCP",
+      "command": "history_runs",
+      "args": "",
+      "summary": "history_runs",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "evidence": {
+        "callRow": 27018,
+        "resultRow": 27040
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27018:6",
+      "time": "2026-12-27T23:22:42Z",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "MCP",
+      "command": "history_compare",
+      "args": "",
+      "summary": "history_compare",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "evidence": {
+        "callRow": 27018,
+        "resultRow": 27040
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27018:7",
+      "time": "2026-12-27T23:22:42Z",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "MCP",
+      "command": "history_case",
+      "args": "",
+      "summary": "history_case",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "evidence": {
+        "callRow": 27018,
+        "resultRow": 27040
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27018:8",
+      "time": "2026-12-27T23:22:42Z",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "MCP",
+      "command": "history_case",
+      "args": "",
+      "summary": "history_case",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "evidence": {
+        "callRow": 27018,
+        "resultRow": 27040
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27018:9",
+      "time": "2026-12-27T23:22:42Z",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "MCP",
+      "command": "history_case",
+      "args": "",
+      "summary": "history_case",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "evidence": {
+        "callRow": 27018,
+        "resultRow": 27040
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27018:10",
+      "time": "2026-12-27T23:22:42Z",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "MCP",
+      "command": "history_case",
+      "args": "",
+      "summary": "history_case",
+      "outcome": "returned",
+      "signal": "9/9 exact JSON parity; list history names (not Guide/Sensor/Gate invocation)",
+      "evidence": {
+        "callRow": 27018,
+        "resultRow": 27040
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27076:1",
+      "time": "2026-12-27T23:23:29.318000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--revision no-such-revision --json",
+      "summary": "--revision no-such-revision --json",
+      "outcome": "refused",
+      "signal": "UNKNOWN_REVISION",
+      "evidence": {
+        "callRow": 27076,
+        "resultRow": 27078
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27076:2",
+      "time": "2026-12-27T23:23:29.318000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--revision e39e47c --arcs arc-1 --json",
+      "summary": "--revision e39e47c --arcs arc-1 --json",
+      "outcome": "refused",
+      "signal": "INVALID_ARC_ID",
+      "evidence": {
+        "callRow": 27076,
+        "resultRow": 27078
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27076:3",
+      "time": "2026-12-27T23:23:29.318000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--revision e39e47c --arcs --json",
+      "summary": "--revision e39e47c --arcs --json",
+      "outcome": "refused",
+      "signal": "EMPTY_ARC_SELECTION",
+      "evidence": {
+        "callRow": 27076,
+        "resultRow": 27078
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27076:4",
+      "time": "2026-12-27T23:23:29.318000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history case",
+      "args": "--revision e39e47c --json",
+      "summary": "--revision e39e47c --json",
+      "outcome": "refused",
+      "signal": "INVALID_ID",
+      "evidence": {
+        "callRow": 27076,
+        "resultRow": 27078
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27076:5",
+      "time": "2026-12-27T23:23:29.318000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history compare",
+      "args": "--before arc-000041 --after arc-000099 --revision e39e47c --json",
+      "summary": "--before arc-000041 --after arc-000099 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": "MISSING_ARC; insufficient or empty selection (not success of task)",
+      "evidence": {
+        "callRow": 27076,
+        "resultRow": 27078
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27076:6",
+      "time": "2026-12-27T23:23:29.318000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--revision e39e47c --arcs arc-000099 --json",
+      "summary": "--revision e39e47c --arcs arc-000099 --json",
+      "outcome": "returned",
+      "signal": "MISSING_ARC; insufficient or empty selection (not success of task)",
+      "evidence": {
+        "callRow": 27076,
+        "resultRow": 27078
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27097:1",
+      "time": "2026-12-27T23:23:44.982000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history vision",
+      "args": "vision-000004 vision-000005 --revision e39e47c --json",
+      "summary": "vision-000004 vision-000005 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 27097,
+        "resultRow": 27099
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27097:2",
+      "time": "2026-12-27T23:23:44.982000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history vision",
+      "args": "vision-000030 vision-000031 --revision e39e47c --json",
+      "summary": "vision-000030 vision-000031 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 27097,
+        "resultRow": 27099
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27097:3",
+      "time": "2026-12-27T23:23:44.982000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--revision e39e47c --json",
+      "summary": "--revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 27097,
+        "resultRow": 27099
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27097:4",
+      "time": "2026-12-27T23:23:44.982000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--revision e39e47c --arcs arc-000037 arc-000038 arc-000039 arc-000040 arc-000041 arc-000042 arc-000043 arc-000046 --json",
+      "summary": "--revision e39e47c --arcs arc-000037 arc-000038 arc-000039 arc-000040 arc-000041 arc-000042 arc-000043 arc-000046 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 27097,
+        "resultRow": 27099
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27097:5",
+      "time": "2026-12-27T23:23:44.982000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history compare",
+      "args": "--before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "summary": "--before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 27097,
+        "resultRow": 27099
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27097:6",
+      "time": "2026-12-27T23:23:44.982000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history case",
+      "args": "arc-000043 --revision e39e47c --json",
+      "summary": "arc-000043 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 27097,
+        "resultRow": 27099
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27097:7",
+      "time": "2026-12-27T23:23:44.982000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--revision e39e47c --json",
+      "summary": "--revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 27097,
+        "resultRow": 27099
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27097:8",
+      "time": "2026-12-27T23:23:44.982000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history vision",
+      "args": "vision-000004 vision-000005 --revision e39e47c --json",
+      "summary": "vision-000004 vision-000005 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 27097,
+        "resultRow": 27099
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27097:9",
+      "time": "2026-12-27T23:23:44.982000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history compare",
+      "args": "--before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "summary": "--before arc-000041 --after arc-000043 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 27097,
+        "resultRow": 27099
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27097:10",
+      "time": "2026-12-27T23:23:44.982000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history case",
+      "args": "arc-000043 --revision e39e47c --json",
+      "summary": "arc-000043 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 27097,
+        "resultRow": 27099
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27261:1",
+      "time": "2026-12-27T23:28:08.867000+00:00",
+      "role": "reviewer",
+      "version": "0.39.1",
+      "scope": "independent_review",
+      "transport": "CLI",
+      "command": "history runs",
+      "args": "--arcs arc-000039 --revision e39e47c --json",
+      "summary": "--arcs arc-000039 --revision e39e47c --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 27261,
+        "resultRow": 27263
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27383:1",
+      "time": "2026-12-27T23:30:51.661000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc observe",
+      "args": "arc-000049 --address arc-000049 loop-000001 turn-000001 run-000003 --facts",
+      "summary": "arc-000049 --address arc-000049 loop-000001 turn-000001 run-000003 --facts",
+      "outcome": "returned",
+      "signal": "SATISFIED 5/5",
+      "evidence": {
+        "callRow": 27383,
+        "resultRow": 27391
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27419:1",
+      "time": "2026-12-27T23:31:19.825000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc assess",
+      "args": "arc-000049 --judgement",
+      "summary": "arc-000049 --judgement",
+      "outcome": "returned",
+      "signal": "reached decision-000001, 20 evidence links",
+      "evidence": {
+        "callRow": 27419,
+        "resultRow": 27429
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27431:1",
+      "time": "2026-12-27T23:31:34.643000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc show",
+      "args": "arc-000049 --json",
+      "summary": "arc-000049 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 27431,
+        "resultRow": 27439
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27431:2",
+      "time": "2026-12-27T23:31:34.643000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "vision compare",
+      "args": "arc-000049 --json",
+      "summary": "arc-000049 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 27431,
+        "resultRow": 27439
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27431:3",
+      "time": "2026-12-27T23:31:34.643000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "vision show",
+      "args": "--json",
+      "summary": "--json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 27431,
+        "resultRow": 27439
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27443:1",
+      "time": "2026-12-27T23:31:49.645000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "vision review",
+      "args": "arc-000049 --payload",
+      "summary": "arc-000049 --payload",
+      "outcome": "returned",
+      "signal": "ISC-57 confirm review-106542; pending ISC-58",
+      "evidence": {
+        "callRow": 27443,
+        "resultRow": 27451
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27453:1",
+      "time": "2026-12-27T23:32:15.273000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "vision review",
+      "args": "arc-000049 --payload",
+      "summary": "arc-000049 --payload",
+      "outcome": "returned",
+      "signal": "ISC-58 confirm review-737790; pending=[] allConcluded",
+      "evidence": {
+        "callRow": 27453,
+        "resultRow": 27469
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27471:1",
+      "time": "2026-12-27T23:32:39.577000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc show",
+      "args": "arc-000049 --json",
+      "summary": "arc-000049 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 27471,
+        "resultRow": 27477
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27471:2",
+      "time": "2026-12-27T23:32:39.577000+00:00",
+      "role": "developer",
+      "version": "0.39.1",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "vision compare",
+      "args": "arc-000049 --json",
+      "summary": "arc-000049 --json",
+      "outcome": "returned",
+      "signal": null,
+      "evidence": {
+        "callRow": 27471,
+        "resultRow": 27477
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27497:1",
+      "time": "2026-12-27T23:33:22.331000+00:00",
+      "role": "developer",
+      "version": "0.39.2",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "arc show",
+      "args": "arc-000049 --json",
+      "summary": "arc-000049 --json",
+      "outcome": "returned",
+      "signal": "reached; 2 confirm; check source 0.39.2",
+      "evidence": {
+        "callRow": 27497,
+        "resultRow": 27503
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27497:2",
+      "time": "2026-12-27T23:33:22.331000+00:00",
+      "role": "developer",
+      "version": "0.39.2",
+      "scope": "ordinary_work",
+      "transport": "CLI",
+      "command": "vision compare",
+      "args": "arc-000049 --json",
+      "summary": "arc-000049 --json",
+      "outcome": "returned",
+      "signal": "reached; 2 confirm; check source 0.39.2",
+      "evidence": {
+        "callRow": 27497,
+        "resultRow": 27503
+      },
+      "count": 1
+    },
+    {
+      "id": "49:27497:3",
+      "time": "2026-12-27T23:33:22.331000+00:00",
+      "role": "developer",
+      "version": "0.39.2",
+      "scope": "ordinary_work",
+      "transport": "npm",
+      "command": "npm run check -- 49",
+      "args": "",
+      "summary": "npm run check -- 49",
+      "outcome": "returned",
+      "signal": "reached; 2 confirm; check source 0.39.2",
+      "evidence": {
+        "callRow": 27497,
+        "resultRow": 27503
+      },
+      "count": 1
+    }
+  ],
+  "rat": {
+    "baseline": "0.36.4 e39e47c",
+    "candidate": "0.39.0 7855881",
+    "manualJoins": {
+      "before": 18,
+      "after": 4,
+      "method": "reader self-count"
+    },
+    "primaryFiles": {
+      "before": 27,
+      "after": 0,
+      "method": "reader self-count outside automated aggregation"
+    },
+    "matchedWrappers": {
+      "before": 58,
+      "after": 24,
+      "method": "includes setup, not equal tasks"
+    },
+    "tasks": [
+      {
+        "question": "Q1/Q2",
+        "baseline": "2 vision show per comparison; manual diff criteria and primary review→assessment→Run→observations",
+        "candidate": "history vision per comparison",
+        "baselineEvidence": [
+          "49:24677:1",
+          "49:24677:2",
+          "49:24733:1",
+          "49:24733:2"
+        ],
+        "candidateEvidence": [
+          "49:25164:1",
+          "49:25164:2"
+        ],
+        "manualAfter": "read archived separately; evidence not new verify"
+      },
+      {
+        "question": "Q3",
+        "baseline": "find and custom Node aggregation over 96 Run/result/observations and 49 assessments",
+        "candidate": "history runs --revision",
+        "baselineEvidence": [
+          24761,
+          24777,
+          24785,
+          24795,
+          24813,
+          24817
+        ],
+        "candidateEvidence": [
+          "49:25200:1"
+        ],
+        "manualAfter": "output read/interpret; no raw primary joins required in tested route"
+      },
+      {
+        "question": "Q4",
+        "baseline": "manual scope filtering",
+        "candidate": "history runs --arcs + compare full/subset output",
+        "baselineEvidence": [
+          24813,
+          24817
+        ],
+        "candidateEvidence": [
+          "49:25200:1",
+          "49:25224:1"
+        ],
+        "manualAfter": "1 cross-output join counted"
+      },
+      {
+        "question": "Q5",
+        "baseline": "Git assignment/observation ordering + separate audit handoff",
+        "candidate": "history compare + separate audit",
+        "baselineEvidence": [
+          24833,
+          24837,
+          24841
+        ],
+        "candidateEvidence": [
+          "49:25236:1"
+        ],
+        "manualAfter": "1 cross-source join counted; handoff remains unknown native"
+      },
+      {
+        "question": "Q6",
+        "baseline": "arc39 source records, plan/assessment/results plus Git order",
+        "candidate": "history case + runs + compare-self",
+        "baselineEvidence": [
+          24857,
+          24873
+        ],
+        "candidateEvidence": [
+          "49:25262:1",
+          "49:25356:1",
+          "49:25356:2"
+        ],
+        "manualAfter": "2 joins counted; compare-self no longer needed for ordering after 0.39.1, full RAT not repeated"
+      },
+      {
+        "question": "Q7/Q8",
+        "baseline": "vision compare, arc show, records 40/43/46, prepare + manifests",
+        "candidate": "history case each, snapshot distribution (not historical availability)",
+        "baselineEvidence": [
+          "49:24869:1",
+          "49:24903:1",
+          "49:24903:2",
+          "49:24983:1",
+          "49:25009:1"
+        ],
+        "candidateEvidence": [
+          "49:25384:1",
+          "49:25411:1",
+          "49:25411:2"
+        ],
+        "manualAfter": "7 manifest files separately read for availability mismatch, not counted as primary"
+      },
+      {
+        "question": "Q9",
+        "baseline": "diff+hash+3 arc show refused",
+        "candidate": "history runs on tampered copy",
+        "baselineEvidence": [
+          "49:25085:1",
+          "49:25085:2",
+          "49:25085:3"
+        ],
+        "candidateEvidence": [
+          "49:25451:1"
+        ],
+        "manualAfter": "raw count vs verified warning initially ambiguous; fixed 0.39.1"
+      },
+      {
+        "question": "Q10",
+        "baseline": "manual read-only checks",
+        "candidate": "4 repeat projections and byte cmp",
+        "baselineEvidence": [
+          25120,
+          25130
+        ],
+        "candidateEvidence": [
+          "49:25488:1",
+          "49:25488:2",
+          "49:25488:3",
+          "49:25488:4"
+        ],
+        "manualAfter": "repeat read-only tests remain appropriate, not wasted operations"
+      }
+    ],
+    "boundary": "A first, B second; same one reader, common questionnaire; exact full RAT not repeated at 0.39.1. Manual counts not machine-audited exact metric; trace independently establishes concrete operations."
+  }
+}
