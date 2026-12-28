@@ -1,0 +1,27 @@
+{
+  "alternative": "The rejected phrase appears unflagged or approved, or the care row is dropped or misrepresented.",
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Rejected-list phrases in active sections are flagged on the sheet rather than presented as approved (D-2), and an active section missing from one variant is kept with a missing marker for that variant (D-1).",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-comparison-flags",
+        "fingerprint": "f51f11e265ef7625ce30d867c584d18af3b97a14d676c6e80a64c8f662107e40",
+        "tool": {
+          "id": "comparison-flags-sensor",
+          "package": "field-notes-editorial"
+        }
+      }
+    }
+  ],
+  "falsifier": "Variant B features phrase is not flagged, the care row is absent, or variant B care is not marked missing; the sensor reports FAIL.",
+  "goal": "The editor sees rejected wording flagged rather than approved and sees a missing variant section explicitly instead of losing the row.",
+  "hypothesis": "Checking active section variants against decisions.rejectedPhrases and section presence flags the features phrase and marks care B missing while keeping every active row.",
+  "intervention": "Generate editor/comparison-sheet.md with the field-notes-editorial guide using decisions/editorial-decisions.json, then measure the written sheet with the comparison-flags-sensor contract.",
+  "loopId": "loop-000003",
+  "loopSha256": "f4f6bd2e99ebe0ff7a8127f723e41a027c33198bf10ec1a94f75fb4588c4176a",
+  "observation": "The features row shows variant B phrase revolutionize your workflow with a rejected-phrase flag under a rejected decision; the care row stays and variant B shows a missing marker.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -181,40 +181,48 @@ export function repeatedWorkGuide(input = {}) {
   const fields = Object.entries(JUSTIFICATION_QUESTIONS).map(([field, question]) => ({
     field, provided: present(proposed?.[field]), question
   }));
-  const missing = fields.filter(field => !field.provided).map(field => field.field);
+  const missingCost = [];
+  if (!(Number.isSafeInteger(cost?.occurrences) && cost.occurrences >= 1)) missingCost.push("cost.occurrences");
+  if (!(Number.isSafeInteger(cost?.manualSteps) && cost.manualSteps >= 1)) missingCost.push("cost.manualSteps");
+  const costComplete = missingCost.length === 0;
+  const missing = [...fields.filter(field => !field.provided).map(field => field.field), ...missingCost];
   const oneOff = rep === "one-off";
   const repeated = rep === "repeated";
-  const ready = means.readyAnalog === "exists";
-  const readyNone = means.readyAnalog === "none";
+  const commandReady = means.productCommand === "available";
+  const ready = commandReady || means.readyAnalog === "exists";
+  const readyNone = !ready && means.readyAnalog === "none";
   const hasTool = means.projectTools === "matching";
   const meansChecked = means.productCommand !== "not-checked" && means.projectTools !== "not-checked";
   const fit = {
     "use-ready": ready ? "consistent" : means.readyAnalog === "none" ? "not-indicated" : "undetermined",
     "create-local": oneOff || ready || hasTool
       ? "not-indicated"
-      : repeated && readyNone && meansChecked && boundary.complete ? "consistent" : "undetermined",
+      : repeated && readyNone && meansChecked && costComplete && boundary.complete ? "consistent" : "undetermined",
     "change-local": oneOff || ready || means.projectTools === "none"
       ? "not-indicated"
-      : hasTool ? (repeated && meansChecked && boundary.complete ? "consistent" : "undetermined")
+      : hasTool ? (repeated && meansChecked && costComplete && boundary.complete ? "consistent" : "undetermined")
         : means.projectTools === "not-checked" ? "undetermined" : "not-indicated",
     "leave-alone": oneOff || !present(proposed?.authority) ? "consistent" : ready ? "not-indicated" : "undetermined"
   };
   const review = [];
   if (action === "create-local" || action === "change-local") {
     if (oneOff) review.push("A one-off task does not justify a reusable tool; complete it directly and leave the environment unchanged.");
-    if (ready) review.push("A ready analog exists: use it instead of building or changing a local tool.");
+    if (ready) review.push("A checked product command or ready analog exists: use it instead of building or changing a local tool.");
     if (!meansChecked) review.push("Check the product's standard command and attached project tools before building or changing a local tool.");
+    if (!costComplete) review.push("Measure the repeated cost (occurrences and manual steps) before creating or changing a local tool; a general impression is not enough.");
     if (!boundary.complete) review.push("Name the accepted product decision and this product's exclusion that the material must carry; a generic universal report is not enough.");
     if (action === "create-local" && hasTool) review.push("An attached project tool already matches: change or narrow it instead of creating a duplicate.");
     if (action === "change-local" && !hasTool) review.push("Changing a local tool fits when an existing project tool is the one to change; facts do not show that yet.");
   }
-  if (action === "use-ready" && !ready) review.push("Using a ready analog fits when one exists and was checked; name it.");
+  if (action === "use-ready" && !ready) review.push("Using a ready analog fits when a checked product command or ready analog exists; name it.");
   if (action === "leave-alone" && repeated && readyNone && meansChecked)
     review.push("Repeated work with no ready analog may justify a local tool within authority; name why no change is needed.");
   if (!present(proposed?.authority))
     review.push("Authority is not named: do not change project tools or add a local tool without the owner's authority.");
-  if (action !== "undecided" && missing.length)
-    review.push("Name every required justification field before changing the harness: " + missing.join(", "));
+  if (!costComplete)
+    review.push("Name the repeated cost before deciding: " + missingCost.join(", ") + ".");
+  if (action !== "undecided" && missing.filter(field => !field.startsWith("cost.")).length)
+    review.push("Name every required justification field before changing the harness: " + missing.filter(field => !field.startsWith("cost.")).join(", "));
   if (action === "undecided")
     review.push("Choose or reject an action before changing the harness; an undecided guide call changes nothing.");
 
@@ -232,7 +240,6 @@ export function repeatedWorkGuide(input = {}) {
       when: "A one-off task, no useful correction, or missing authority: do the work directly, or return the fork to the owner.",
       caution: "Repeated work with no ready analog and named authority is not automatically a leave-alone case." }
   ];
-  const missingCost = !Number.isSafeInteger(cost?.occurrences) || !Number.isSafeInteger(cost?.manualSteps);
   return {
     scope: "guide-questions-not-decision",
     case: { operation: clean(operation), subject: clean(subject), evidence: clean(evidence), repetition: rep },
@@ -246,13 +253,13 @@ export function repeatedWorkGuide(input = {}) {
     productBoundary: boundary,
     options,
     requiredJustification: {
-      action, complete: action !== "undecided" && missing.length === 0, fields, missing,
+      action, complete: action !== "undecided" && missing.length === 0, fields, cost: { complete: costComplete, missing: missingCost }, missing,
       localToolBoundary: "A local tool owned by this product may stay in the project and need not become a shared package. A second arc, separate journal or second completion status is not required.",
       review
     },
     questions: [
       "What exact manual preparation repeats, how often and at what measured cost (occurrences and manual steps)?",
-      ...(missingCost ? ["Quantify occurrences and manual steps instead of relying on a general impression of repetition."] : []),
+      ...(!costComplete ? ["Quantify occurrences and manual steps instead of relying on a general impression of repetition."] : []),
       "Which standard product command, attached project tool or ready analog was checked, and what did each return?",
       "What accepted product decision and exclusion must the material carry, and how will a generic universal report be rejected?",
       "How will the useful material and the recipient's result be verified separately, and what costs for creation, discovery, use and support will be recorded?",

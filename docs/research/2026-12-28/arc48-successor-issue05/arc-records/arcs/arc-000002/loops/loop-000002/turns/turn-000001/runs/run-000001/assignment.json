@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000002",
+  "checks": [
+    {
+      "criterion": "Every active-section row attaches its editorial decision status and source reference from decisions/editorial-decisions.json, and a section with no feedback is shown as unknown rather than approved.",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-comparison-decisions",
+        "fingerprint": "c4458a55073b1078cd7f8413e6d3b390647f79f150d8a381b357368a2f074376",
+        "tool": {
+          "id": "comparison-decisions-sensor",
+          "package": "field-notes-editorial"
+        }
+      }
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "b7b8ab865bb0046554d38d5bb8f6ce58d1ad630fb11f82b26b528de314a66acf"
+  },
+  "localCheck": "check-0001",
+  "loopId": "loop-000002",
+  "planSha256": "7647912c0dbd6e1fd57561fa88eb50d97b49e316d9b3ac26a9e1654391f7deea",
+  "revision": "a93fdfa477fda4912ad9f18d72ef9636df217fa6b53b2ab595a045bb9807e45b",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "editor/comparison-sheet.md",
+  "turnId": "turn-000001"
+}

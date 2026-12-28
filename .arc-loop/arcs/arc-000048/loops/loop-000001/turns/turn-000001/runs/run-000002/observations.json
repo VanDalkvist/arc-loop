@@ -1,0 +1,42 @@
+{
+  "arcId": "arc-000048",
+  "assignmentSha256": "abf14619c5990070f4705666028cb362a2cfcde1583b1d2d3b79038367a29549",
+  "checks": [
+    {
+      "id": "check-0001",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона."
+    },
+    {
+      "id": "check-0002",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона."
+    },
+    {
+      "id": "check-0003",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона."
+    },
+    {
+      "id": "check-0004",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона."
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-successor-issue04/successor-report.md; docs/research/2026-12-28/arc48-successor-issue04/arc-records/arcs/arc-000002",
+      "id": "check-0005",
+      "observed": "Свежий successor-48-max в копии с локальным средством сам нашёл field-notes-editorial через lesson-000001/arc-000001/каталог и применил его к issue 04 без указания имени средства: лист sha256 a93fdfa477fda4912ad9f18d72ef9636df217fa6b53b2ab595a045bb9807e45b, Q1-Q6=6/6, arc-000002 reached; изменённое условие и вывод средства проверены отдельным run-000003.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-successor-issue04/editor/comparison-sheet.md; docs/research/2026-12-28/arc48-author-verification.md",
+      "id": "check-0006",
+      "observed": "На входе issue 04 средство дало лист Q1-Q6=6/6 одним guide-вызовом; равный ручной baseline, общая работа до проверенного результата и отдельное прочтение получателя измеряются в новом витке после исправлений.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

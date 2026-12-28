@@ -1,0 +1,41 @@
+{
+  "arcId": "arc-000048",
+  "assignmentSha256": "e16f28c5681cb577d6d4683c65575c6050a2d8694f0285edf282c288d709b4fd",
+  "checks": [
+    {
+      "id": "check-0001",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона."
+    },
+    {
+      "id": "check-0002",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона."
+    },
+    {
+      "id": "check-0003",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона."
+    },
+    {
+      "id": "check-0004",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона."
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-successor-issue05/successor-report.md; docs/research/2026-12-28/arc48-successor-issue05/arc-loop.tools.json",
+      "id": "check-0005",
+      "observed": "При изменённом условии issue 05 (single-approved-variant) successor-48-max не применил старый comparison-инструмент: архивировал 5 его подключений с причиной, архивировал lesson-000001, создал field-notes-notice и получил editor/issue-05-notice.md sha256 4c482fad84700c06078bd67c62b147779ca49f3c2ab9566f2cbd2bd845db2f66, arc-000003 reached; старые arc-000001/arc-000002 остались reached.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "id": "check-0006",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона."
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000003",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

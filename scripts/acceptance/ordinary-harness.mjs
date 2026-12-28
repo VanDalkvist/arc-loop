@@ -128,13 +128,25 @@ const ready = call(projectA, ["tools", "call", "repeated-work-guide", "--payload
   proposed: { ...baseRepeat.proposed, action: "create-local" } })]).result;
 assert.equal(ready.options.find(x => x.action === "use-ready").fit, "consistent");
 assert.equal(ready.options.find(x => x.action === "create-local").fit, "not-indicated");
-assert.match(ready.requiredJustification.review.join(" "), /ready analog exists: use it/);
+assert.match(ready.requiredJustification.review.join(" "), /product command or ready analog exists|ready analog exists: use it/i);
 const oneOff = call(projectA, ["tools", "call", "repeated-work-guide", "--payload", JSON.stringify({ ...baseRepeat,
   repetition: "one-off", existingMeans: { productCommand: "absent", projectTools: "none", readyAnalog: "none" },
   proposed: { ...baseRepeat.proposed, action: "create-local" } })]).result;
 assert.equal(oneOff.options.find(x => x.action === "leave-alone").fit, "consistent");
 assert.equal(oneOff.options.find(x => x.action === "create-local").fit, "not-indicated");
 assert.match(oneOff.requiredJustification.review.join(" "), /one-off task does not justify/);
+const commandReady = call(projectA, ["tools", "call", "repeated-work-guide", "--payload", JSON.stringify({ ...baseRepeat,
+  existingMeans: { productCommand: "available", projectTools: "none", readyAnalog: "none" },
+  proposed: { ...baseRepeat.proposed, action: "create-local" } })]).result;
+assert.equal(commandReady.options.find(x => x.action === "use-ready").fit, "consistent");
+assert.equal(commandReady.options.find(x => x.action === "create-local").fit, "not-indicated");
+assert.match(commandReady.requiredJustification.review.join(" "), /product command or ready analog exists/);
+const noCost = call(projectA, ["tools", "call", "repeated-work-guide", "--payload", JSON.stringify({ ...baseRepeat,
+  cost: {}, existingMeans: { productCommand: "absent", projectTools: "none", readyAnalog: "none" },
+  proposed: { ...baseRepeat.proposed, action: "create-local" } })]).result;
+assert.equal(noCost.options.find(x => x.action === "create-local").fit, "undetermined");
+assert.equal(noCost.requiredJustification.complete, false);
+assert.match(noCost.requiredJustification.review.join(" "), /Measure the repeated cost/);
 const incomplete = call(projectA, ["tools", "call", "repeated-work-guide", "--payload", JSON.stringify({ ...baseRepeat,
   existingMeans: { productCommand: "absent", projectTools: "not-checked", readyAnalog: "none" },
   productBoundary: { acceptedDecision: "Show both variants side by side." },

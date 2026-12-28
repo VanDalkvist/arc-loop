@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000001",
+  "arcSha256": "738da07a42a837dcff8fd5f6085c219705073c5133f728d2ff74b192938f1efb",
+  "loopId": "loop-000003",
+  "question": "Does editor/comparison-sheet.md flag variant B rejected phrase in features and show variant B missing care section as missing while keeping the care row?",
+  "schemaVersion": 2
+}

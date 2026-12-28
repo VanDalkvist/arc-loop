@@ -1,6 +1,6 @@
 {
   "name": "@arc-loop/harness-improvement",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "type": "module",
   "description": "Opt-in guides and sensor for improving a project harness: loss mechanisms, repetition comparison and repeated work in ordinary arcs.",

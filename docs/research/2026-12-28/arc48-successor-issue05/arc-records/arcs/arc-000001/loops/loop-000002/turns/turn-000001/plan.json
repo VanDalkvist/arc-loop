@@ -1,0 +1,27 @@
+{
+  "alternative": "A status or reference is missing, copied incorrectly, or pricing is shown as accepted or approved.",
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Every active-section row attaches its editorial decision status and source reference from decisions/editorial-decisions.json, and a section with no feedback is shown as unknown rather than approved.",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-comparison-decisions",
+        "fingerprint": "c4458a55073b1078cd7f8413e6d3b390647f79f150d8a381b357368a2f074376",
+        "tool": {
+          "id": "comparison-decisions-sensor",
+          "package": "field-notes-editorial"
+        }
+      }
+    }
+  ],
+  "falsifier": "Any active row lacks its status, any decisionRef, the source file or section; pricing shows accepted or approved instead of no-feedback - unknown; the sensor reports FAIL.",
+  "goal": "Each comparison row tells the editor the section editorial decision status and its source, without turning missing feedback into approval.",
+  "hypothesis": "Taking statuses and references directly from decisions/editorial-decisions.json produces truthful decision cells and leaves no-feedback as unknown.",
+  "intervention": "Generate the sheet decision cells from decisions/editorial-decisions.json through the field-notes-editorial guide, write editor/comparison-sheet.md, and measure it with the comparison-decisions-sensor contract.",
+  "loopId": "loop-000002",
+  "loopSha256": "6f3e232f338a6ec846d96a84c83b2d79cb505df65203cd3464443e3b3133abbd",
+  "observation": "Every active-section decision cell carries the section status, decision references and decisions/editorial-decisions.json source; pricing shows no-feedback and unknown.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

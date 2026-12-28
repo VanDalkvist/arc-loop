@@ -1,0 +1,46 @@
+{
+  "arcId": "arc-000048",
+  "assignmentSha256": "60b1938619eb968c2c0c9f9c8ddb0db92072f6fa75c9687bba81ad5a3dac6d2f",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-28/arc48-review-0.40.0.md; docs/research/2026-12-28/arc48-author-verification.md",
+      "id": "check-0001",
+      "observed": "Ревьюер подтвердил основные артефакты и контроли, но нашёл два Major-дефекта repeated-work-guide 0.2.0: productCommand=available не считается готовым средством (use-ready not-indicated, create-local consistent), отсутствие cost не мешает create-local consistent/complete=true/missing=[] и review=[]; Minor: цена/проверка средств не попали в arc-записи, контроли не свежим исполнителем.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-review-0.40.0.md",
+      "id": "check-0002",
+      "observed": "ISC-2 подтверждается: пакет 5 файлов/599 строк, лист issue03 воспроизведён с sha256 bd4f9148…80a1a, Q1-Q6=6/6, негативные мутации отклоняются сенсорами (удаление care, pricing: accepted, снятие флага, launch-promo, отсутствие exclusion-отчёта, пустая ячейка).",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-review-0.40.0.md",
+      "id": "check-0003",
+      "observed": "ISC-3 подтверждается с ограничениями: arc-000001 содержит ideal, 4 плана, 4 PASS VERIFIED/SATISFIED, reached с пометкой self-review; второй арки/журнала нет; подмены приёмки нет; Minor — цена/вывод guide не в записях, прочтение редактора не наблюдалось.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-review-0.40.0.md",
+      "id": "check-0004",
+      "observed": "ISC-4 подтверждается: два проекта на одном ядре с разными правилами, add/archive/disable, ядро не меняется, stale MCP TOOL_NOT_ACTIVE/CLI COMMAND_NOT_FOUND, архив сохраняет reason/revision, issue05 архивирует 5 подключений с причиной, старые арки читаются; старый guide показывает пробел, расширение ролей не понадобилось. Minor: acceptance использует синтетический пакет.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-review-0.40.0.md",
+      "id": "check-0005",
+      "observed": "ISC-5 подтверждается с ограничениями: issue04 лист воспроизведён sha256 a93fdfa4…7e45b Q1-Q6=6/6, arc-000002 reached; issue05 notice sha256 4c482fad…2f66, arc-000003 reached, старый инструмент не применён слепо, архив/урок сохранены; ограничения — поиск шёл через lesson-000001, старые арки issue05 опубликованы не полностью.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-review-0.40.0.md",
+      "id": "check-0006",
+      "observed": "Блокер ISC-6: на равных входах оба листа Q1-Q6=6/6, раздельные затраты видны, но предзарегистрированная мера №2 (число действий/шагов до проверенного результата) не подсчитана и не уменьшена: ~56 действий successor против 12 шагов авторской трассы baseline, время 199.8с против мгновенного скрипта; отдельное прочтение редактора не наблюдалось; Q3-формулировка/16 vs 12 — Minor расхождения.",
+      "outcome": "FAIL"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000007",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

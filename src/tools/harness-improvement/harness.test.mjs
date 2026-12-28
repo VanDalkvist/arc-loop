@@ -199,7 +199,7 @@ test("repeated-work guide separates ready analog, one-off, local tool and change
   });
   assert.equal(ready.options.find(item => item.action === "use-ready").fit, "consistent");
   assert.equal(ready.options.find(item => item.action === "create-local").fit, "not-indicated");
-  assert.match(ready.requiredJustification.review.join(" "), /ready analog exists: use it/);
+  assert.match(ready.requiredJustification.review.join(" "), /ready analog exists: use it|product command or ready analog exists/i);
 
   const oneOff = repeatedWorkGuide({ ...base, repetition: "one-off", existingMeans: { productCommand: "absent", projectTools: "none", readyAnalog: "none" },
     productBoundary: { acceptedDecision: "Keep sections side by side", exclusion: "Exclude retired promo section" },
@@ -235,6 +235,7 @@ test("repeated-work guide separates ready analog, one-off, local tool and change
   assert.equal("verdict" in create, false);
 
   const change = repeatedWorkGuide({ ...base, repetition: "repeated",
+    cost: { occurrences: 6, manualSteps: 12 },
     existingMeans: { productCommand: "absent", projectTools: "matching", readyAnalog: "none" },
     productBoundary: { acceptedDecision: "Keep sections side by side", exclusion: "Exclude retired promo section" },
     proposed: { action: "change-local", owner: "editorial owner", place: "tools/compare-sheet", authority: "current arc", reconsiderWhen: "rule changes again" }
@@ -250,4 +251,29 @@ test("repeated-work guide separates ready analog, one-off, local tool and change
   assert.match(duplicate.requiredJustification.review.join(" "), /already matches: change or narrow it/);
 
   assert.throws(() => repeatedWorkGuide({ ...base, operation: " " }), /INVALID_TOOL_INPUT/);
+});
+
+test("repeated-work guide treats an available product command as ready and requires measured cost for completion", () => {
+  const base = {
+    operation: "Pair every section of both variants with its adjacent text and decision link.",
+    subject: "editorial comparison sheet",
+    evidence: "fixture:variants/issue-04",
+    repetition: "repeated",
+    cost: { occurrences: 2, manualSteps: 9 },
+    productBoundary: { acceptedDecision: "Keep sections side by side", exclusion: "Exclude retired promo section" },
+    proposed: { action: "create-local", owner: "editorial owner", place: "tools/", authority: "current arc", reconsiderWhen: "comparison stops recurring" }
+  };
+  const commandReady = repeatedWorkGuide({ ...base,
+    existingMeans: { productCommand: "available", projectTools: "none", readyAnalog: "none" }
+  });
+  assert.equal(commandReady.options.find(item => item.action === "use-ready").fit, "consistent");
+  assert.equal(commandReady.options.find(item => item.action === "create-local").fit, "not-indicated");
+  assert.match(commandReady.requiredJustification.review.join(" "), /product command or ready analog exists/);
+  const noCost = repeatedWorkGuide({ ...base, cost: {},
+    existingMeans: { productCommand: "absent", projectTools: "none", readyAnalog: "none" }
+  });
+  assert.equal(noCost.options.find(item => item.action === "create-local").fit, "undetermined");
+  assert.equal(noCost.requiredJustification.complete, false);
+  assert.deepEqual(noCost.requiredJustification.cost.missing, ["cost.occurrences", "cost.manualSteps"]);
+  assert.match(noCost.requiredJustification.review.join(" "), /Measure the repeated cost/);
 });

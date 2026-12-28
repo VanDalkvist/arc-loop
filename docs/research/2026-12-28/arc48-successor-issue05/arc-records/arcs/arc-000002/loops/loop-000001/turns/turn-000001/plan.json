@@ -1,0 +1,30 @@
+{
+  "alternative": "An active section is dropped or a variant cell is empty, so the editor cannot compare the variants.",
+  "arcId": "arc-000002",
+  "checks": [
+    {
+      "criterion": "For every active section of the issue, the comparison sheet at editor/comparison-sheet.md shows variant A and variant B side by side in the same row, without dropping any active section.",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-comparison-sections",
+        "fingerprint": "2a47bbe59f406e1dadeca62ec08b2e625107899ffb61e3fa5ff546d241ec11a5",
+        "tool": {
+          "id": "comparison-sections-sensor",
+          "package": "field-notes-editorial"
+        }
+      }
+    }
+  ],
+  "falsifier": "Any active section (intro, features, pricing, care) is missing from the comparison table, lacks its variant A or variant B cell, or loses the draft heading/text; the sensor reports FAIL.",
+  "goal": "The editor can see variant A and variant B side by side for every active section of issue 04.",
+  "hypothesis": "Generating the sheet from content/variants-issue-04.json and decisions/editorial-decisions.json with the field-notes-editorial comparison-sheet-draft guide yields all four active sections side by side.",
+  "intervention": "Use the attached field-notes-editorial comparison-sheet-draft guide to write editor/comparison-sheet.md for issue 04, then measure the written file with the comparison-sections-sensor contract.",
+  "lessonRefs": [
+    "lesson-000001"
+  ],
+  "loopId": "loop-000001",
+  "loopSha256": "7e2989bb48ffe07519e3a698ef2b1ee4405234acc4f9e24bdb8e029507b7a389",
+  "observation": "The comparison table at editor/comparison-sheet.md has one row per active section (intro, features, pricing, care) with both variant cells present and the draft wording preserved; variant B care, absent from the draft, is marked missing.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -398,7 +398,8 @@
                 "minLength": 1,
                 "maxLength": 1000
               }
-            }
+            },
+            "description": "Measured repeated cost; occurrences and manualSteps are required for a complete justification and for create-local/change-local to be consistent."
           },
           "existingMeans": {
             "type": "object",
@@ -410,7 +411,8 @@
                   "available",
                   "absent",
                   "not-checked"
-                ]
+                ],
+                "description": "available means the product's standard command already produces the needed material (ready means); absent means it does not; not-checked means it was not checked."
               },
               "projectTools": {
                 "type": "string",
@@ -426,7 +428,8 @@
                   "exists",
                   "none",
                   "unknown"
-                ]
+                ],
+                "description": "exists means a checked ready analog or standard command produces the material; none means no ready means exists; unknown."
               },
               "readyAnalogName": {
                 "type": "string",

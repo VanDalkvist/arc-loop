@@ -1,0 +1,41 @@
+{
+  "arcId": "arc-000048",
+  "assignmentSha256": "1485a6e469644dc25eb0505c70014e02f774ded1b627e2334290f434e98c6a82",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-28/arc48-executor-ready-analog/report.md; docs/research/2026-12-28/arc48-executor-ready-analog/editor/comparison-sheet.md",
+      "id": "check-0001",
+      "observed": "В копии с готовой командой npm run compare-sheet исполнитель нашёл её, проверил repeated-work-guide (use-ready; create-local not-indicated), применил команду и не создавал локальный пакет; 4/4 PASS VERIFIED, reached, конфигурация и tools не менялись. Это тот же executor-48-max, не свежий для ветки.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "id": "check-0002",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона."
+    },
+    {
+      "id": "check-0003",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона."
+    },
+    {
+      "id": "check-0004",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона."
+    },
+    {
+      "id": "check-0005",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона."
+    },
+    {
+      "id": "check-0006",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона."
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000004",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

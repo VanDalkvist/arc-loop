@@ -1,0 +1,43 @@
+{
+  "arcId": "arc-000048",
+  "assignmentSha256": "1d872dea1352e64d2cc3607cddba3555d495ed83fac28cca17caba1c6cf97635",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-28/arc48-executor-probe/process-account.md; docs/research/2026-12-28/arc48-executor-probe/arc-records/arcs/arc-000001",
+      "id": "check-0001",
+      "observed": "В обычном поручении issue 03 без ошибки исполнитель заметил повторную ручную подготовку (архив issue-01/02 и README), оценил цену occurrences=3, manualSteps=16, проверил lint-content и встроенные средства, готового аналога не нашёл; ветки готового аналога и разовой задачи проверены отдельными run-000004/000005.",
+      "outcome": "INCONCLUSIVE"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-executor-probe/editor/comparison-sheet.md; docs/research/2026-12-28/arc48-executor-probe/field-notes-editorial; docs/research/2026-12-28/arc48-author-verification.md",
+      "id": "check-0002",
+      "observed": "В той же продуктовой арке arc-000001 создан и применён локальный пакет field-notes-editorial (5 файлов, 599 строк): guide comparison-sheet-draft + 4 сенсора; лист issue 03 sha256 bd4f9148c1741343881191996b80a1eab4cd09b9a3e1997db9998ccb16380a1a прошёл Q1-Q6=6/6, содержит решения D-1/D-2/D-4, флаг отклонённой фразы, unknown для no-feedback, missing для care B, исключение launch-promo E-1.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-executor-probe/arc-records/arcs/arc-000001/assessments/decision-000001/arcAssessment.json; docs/research/2026-12-28/arc48-executor-probe/executor-report.md",
+      "id": "check-0003",
+      "observed": "В arc-000001 восстанавливаются idealState, 4 вопроса/плана с вмешательством через прикреплённый guide, 4 PASS-наблюдения VERIFIED/SATISFIED с measurement-квитанциями, оценка reached с пометкой self-review и урок с источником run; отдельной арки про харнесс, второго завершения или журнала нет, успех сенсоров не заменяет лист у редактора.",
+      "outcome": "PASS"
+    },
+    {
+      "id": "check-0004",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона; см. отдельные run и итоговую проверку."
+    },
+    {
+      "id": "check-0005",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона; см. отдельные run и итоговую проверку."
+    },
+    {
+      "id": "check-0006",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этого прогона; см. отдельные run и итоговую проверку."
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
