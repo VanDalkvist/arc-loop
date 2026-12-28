@@ -1,0 +1,288 @@
+{
+  "vision": {
+    "status": "absent",
+    "code": "NO_VISION",
+    "source": {
+      "cli": "arc-loop vision show",
+      "mcp": {
+        "name": "vision_show",
+        "arguments": {}
+      }
+    }
+  },
+  "arcs": {
+    "status": "empty",
+    "total": 0,
+    "matched": 0,
+    "shown": 0,
+    "offset": 0,
+    "remaining": 0,
+    "nextOffset": null,
+    "items": [],
+    "fullIndex": {
+      "cli": "arc-loop arc list",
+      "mcp": {
+        "name": "arc_list",
+        "arguments": {}
+      }
+    }
+  },
+  "lessons": {
+    "status": "empty",
+    "total": 0,
+    "matched": 0,
+    "shown": 0,
+    "offset": 0,
+    "remaining": 0,
+    "nextOffset": null,
+    "items": [],
+    "scope": {
+      "archived": false,
+      "query": null,
+      "moment": "planning"
+    },
+    "omissions": {
+      "otherArchiveScope": 0,
+      "moment": 0,
+      "query": 0
+    },
+    "reading": "Complete compact index: heading and conditions for every matched lesson, with no page cutoff. Open one with memory show for its original statement, source and reconsideration condition.",
+    "detail": {
+      "cli": "arc-loop memory show <lesson-id>",
+      "mcp": {
+        "name": "memory_show",
+        "arguments": {
+          "lesson": "<lesson-id>"
+        }
+      }
+    },
+    "fullList": {
+      "cli": "arc-loop memory list --full",
+      "mcp": {
+        "name": "memory_list",
+        "arguments": {
+          "full": true
+        }
+      }
+    },
+    "source": {
+      "cli": "arc-loop memory list",
+      "mcp": {
+        "name": "memory_list",
+        "arguments": {}
+      }
+    }
+  },
+  "tools": {
+    "status": "ready",
+    "total": 5,
+    "matched": 5,
+    "shown": 5,
+    "offset": 0,
+    "remaining": 0,
+    "nextOffset": null,
+    "items": [
+      {
+        "id": "semver-change-guide",
+        "package": "@arc-loop/release-evidence",
+        "version": "0.2.2",
+        "revision": "194503865c768568ebc0ecfc3bfe2da8a7a463a1ebf08e83f3a9c13958fccc24",
+        "role": "guide",
+        "execution": "inferential",
+        "purpose": "Decide whether a completed change set warrants a bump, what contract actually changed, or why this is not a release. The caller interprets the change, not the commit label. Does not publish.",
+        "reason": {
+          "kind": "explicit_catalog"
+        },
+        "judgement": "Agent interprets the returned help; not acceptance or authorization.",
+        "input": {
+          "cli": "arc-loop tools call semver-change-guide --schema",
+          "mcp": {
+            "status": "registered",
+            "method": "tools/list",
+            "toolName": "tools_call_semver-change-guide"
+          }
+        },
+        "availableOnlyAtRead": true
+      },
+      {
+        "id": "git-release-observation",
+        "package": "@arc-loop/release-evidence",
+        "version": "0.2.2",
+        "revision": "428c0eeab3cd2773aa51de9c84635b2b37818bcfe510699c912b2b4e97efe5c1",
+        "role": "sensor",
+        "execution": "computational",
+        "purpose": "Read independent, time-bounded remote Git source-release facts for one intended version: exact tag and commit, manifest and ancestry from the actually fetched release branch. Does not publish or accept work.",
+        "reason": {
+          "kind": "explicit_catalog"
+        },
+        "judgement": "Interpret the measured fact and its coverage; not acceptance or authorization.",
+        "input": {
+          "cli": "arc-loop tools call git-release-observation --schema",
+          "mcp": {
+            "status": "registered",
+            "method": "tools/list",
+            "toolName": "tools_call_git-release-observation"
+          }
+        },
+        "availableOnlyAtRead": true
+      },
+      {
+        "id": "git-release-claim",
+        "package": "@arc-loop/release-evidence",
+        "version": "0.2.2",
+        "revision": "428c0eeab3cd2773aa51de9c84635b2b37818bcfe510699c912b2b4e97efe5c1",
+        "role": "gate",
+        "execution": "computational",
+        "purpose": "Decide whether an assertion that a particular Git source release was published is supported by a fresh bounded Git snapshot and exact tag re-read. Does not promise the branch has not advanced; never authorizes an arc outcome, installation or registry publication.",
+        "reason": {
+          "kind": "explicit_catalog"
+        },
+        "judgement": "Only the provider's declared claim is checked; never authorizes other work.",
+        "input": {
+          "cli": "arc-loop tools call git-release-claim --schema",
+          "mcp": {
+            "status": "registered",
+            "method": "tools/list",
+            "toolName": "tools_call_git-release-claim"
+          }
+        },
+        "availableOnlyAtRead": true
+      },
+      {
+        "id": "isa-draft-guide",
+        "package": "@arc-loop/isa-quality",
+        "version": "0.1.0",
+        "revision": "5c8d138e5502404c141119a9928e2c58561196c9033d4e3b70c3f2854b9b419e",
+        "role": "guide",
+        "execution": "inferential",
+        "purpose": "Frame an observable micro-ISA before opening an arc: independent criteria, named probes, and honest fog. Returns questions and a worked example, not acceptance.",
+        "reason": {
+          "kind": "explicit_catalog"
+        },
+        "judgement": "Agent interprets the returned help; not acceptance or authorization.",
+        "input": {
+          "cli": "arc-loop tools call isa-draft-guide --schema",
+          "mcp": {
+            "status": "registered",
+            "method": "tools/list",
+            "toolName": "tools_call_isa-draft-guide"
+          }
+        },
+        "availableOnlyAtRead": true
+      },
+      {
+        "id": "isa-draft-review",
+        "package": "@arc-loop/isa-quality",
+        "version": "0.1.0",
+        "revision": "5c8d138e5502404c141119a9928e2c58561196c9033d4e3b70c3f2854b9b419e",
+        "role": "sensor",
+        "execution": "inferential",
+        "purpose": "Review a proposed micro-ISA by asking criterion-specific questions about atomicity, falsifiability, evidence and coverage, and surfacing explicit draft gaps. Requires the agent's semantic judgement; never declares the arc acceptable.",
+        "reason": {
+          "kind": "explicit_catalog"
+        },
+        "judgement": "Agent interprets the returned help; not acceptance or authorization.",
+        "input": {
+          "cli": "arc-loop tools call isa-draft-review --schema",
+          "mcp": {
+            "status": "registered",
+            "method": "tools/list",
+            "toolName": "tools_call_isa-draft-review"
+          }
+        },
+        "availableOnlyAtRead": true
+      }
+    ],
+    "fullIndex": {
+      "cli": "arc-loop prepare --all-tools",
+      "mcp": {
+        "name": "prepare",
+        "arguments": {
+          "allTools": true
+        }
+      }
+    },
+    "roles": {
+      "guide": 2,
+      "sensor": 2,
+      "gate": 1
+    },
+    "issues": [],
+    "disabled": 0,
+    "source": {
+      "cli": "arc-loop --llms",
+      "mcp": {
+        "method": "tools/list"
+      }
+    },
+    "discover": [
+      {
+        "description": "Before an action, find guidance by purpose.",
+        "cli": "arc-loop prepare --tool-role guide --query <keyword>",
+        "mcp": {
+          "name": "prepare",
+          "arguments": {
+            "toolRole": "guide"
+          }
+        }
+      },
+      {
+        "description": "After an action, find observations by purpose.",
+        "cli": "arc-loop prepare --tool-role sensor --query <keyword>",
+        "mcp": {
+          "name": "prepare",
+          "arguments": {
+            "toolRole": "sensor"
+          }
+        }
+      },
+      {
+        "description": "For a decision, find applicable gates.",
+        "cli": "arc-loop prepare --tool-role gate --query <keyword>",
+        "mcp": {
+          "name": "prepare",
+          "arguments": {
+            "toolRole": "gate"
+          }
+        }
+      },
+      {
+        "description": "Reveal the complete catalog if the scope is uncertain.",
+        "cli": "arc-loop prepare --all-tools",
+        "mcp": {
+          "name": "prepare",
+          "arguments": {
+            "allTools": true
+          }
+        }
+      }
+    ]
+  },
+  "momentTools": {
+    "status": "no_match",
+    "total": 5,
+    "matched": 0,
+    "shown": 0,
+    "offset": 0,
+    "remaining": 0,
+    "nextOffset": null,
+    "items": [],
+    "fullIndex": {
+      "cli": "arc-loop prepare",
+      "mcp": {
+        "name": "prepare",
+        "arguments": {}
+      }
+    },
+    "source": {
+      "cli": "arc-loop prepare --moment planning",
+      "mcp": {
+        "name": "prepare",
+        "arguments": {
+          "moment": "planning"
+        }
+      }
+    },
+    "reading": "Active project tools that declared this decision moment. Call one with tools call <id> --payload <JSON> (MCP tools_call_<id>); inspect its input with the listed schema command. Declaring a moment runs nothing and grants no authority."
+  }
+}

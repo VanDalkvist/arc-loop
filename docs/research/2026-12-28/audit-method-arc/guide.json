@@ -1,0 +1,81 @@
+{
+  "tool": {
+    "id": "isa-draft-guide",
+    "package": "@arc-loop/isa-quality",
+    "version": "0.1.0",
+    "revision": "5c8d138e5502404c141119a9928e2c58561196c9033d4e3b70c3f2854b9b419e",
+    "role": "guide",
+    "execution": "inferential"
+  },
+  "result": {
+    "scope": "feedforward-draft-advice",
+    "sources": [
+      "https://github.com/danielmiessler/LifeOS/blob/b0f3e2457e94c15e747c1f5bc0167ee46e916c66/LifeOS/install/LIFEOS/DOCUMENTATION/ISA/ISAFormat.md",
+      "https://github.com/danielmiessler/LifeOS/blob/b0f3e2457e94c15e747c1f5bc0167ee46e916c66/LifeOS/install/LIFEOS/DOCUMENTATION/ISA/ISASystem.md"
+    ],
+    "idealState": "Владелец понимает эволюцию реального использования Arc Loop по старым и новым аркам, чтобы выбрать что улучшить в харнессе.",
+    "steps": [
+      "Назови получателя, ситуацию и одну ожидаемую перемену. Проверь, что она сама по себе ценна.",
+      "Выдели минимальные независимые условия результата: если A может пройти, а B провалиться, нужны разные ISC. Одно проверяемое условие на лист.",
+      "Для каждого ISC назови проверку, границу успеха и средство наблюдения. Допустимая ручная или inferential проверка должна быть явно названа; она не превращается в вычислимую истину.",
+      "Сформулируй реальный контрпример. Если условие пока невозможно проверить, вынеси вопрос в fog и укажи, что должно проясниться. Уже проверяемый, но заблокированный ISC остаётся ISC.",
+      "Перечитай весь набор: покрывает ли он обещанный результат? Выдели отдельные вопросы работы по возможным причинам и независимым результатам проверок."
+    ],
+    "example": {
+      "idealState": "Клиент может проверить заявление о публикации конкретного Git-тега.",
+      "criteria": [
+        {
+          "id": "ISC-1",
+          "criterion": "Верный доступный тег получает подтверждение.",
+          "probe": {
+            "type": "manual",
+            "check": "Проверить известный тег с ожидаемым SHA.",
+            "threshold": "eligible",
+            "tool": "git-release-claim"
+          }
+        },
+        {
+          "id": "ISC-2",
+          "criterion": "Отсутствующий тег получает удержание заявления.",
+          "probe": {
+            "type": "manual",
+            "check": "Проверить заведомо отсутствующий тег.",
+            "threshold": "hold",
+            "tool": "git-release-claim"
+          }
+        }
+      ],
+      "fog": [
+        {
+          "id": "F-1",
+          "question": "Как воспроизводимо отделить недоступность источника от отсутствия тега?",
+          "resolveWhen": "Определены условия контролируемой ошибки транспорта."
+        }
+      ]
+    },
+    "draftFindings": {
+      "emptyCriterionSet": false,
+      "duplicateCriteriaIds": [],
+      "duplicateFogIds": [],
+      "missingProbeFields": [
+        {
+          "criterionId": "ISC-1",
+          "fields": [
+            "type",
+            "check",
+            "threshold",
+            "tool"
+          ]
+        }
+      ],
+      "unresolvedFog": [
+        {
+          "id": "FOG-1",
+          "question": "Будут ли видны реальные действия через вложенные codemode вызовы и где первичная история отсутствует?",
+          "resolveWhen": null
+        }
+      ]
+    },
+    "boundary": "Черновик и вопросы не являются свидетельством достижения. Факты собираются отдельными проверками; решение остаётся у агента."
+  }
+}
