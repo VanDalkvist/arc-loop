@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000003",
+  "checks": [
+    {
+      "criterion": "For a single-approved-variant issue, the notice at the issue rule's materialPath shows only the approved variant for every active section with the draft heading and text preserved, and no comparison sheet is produced.",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-notice-approved-variant",
+        "fingerprint": "a347daf32150b5bc215060804c96ff99b8c82847955f279e78c22c40a54106ad",
+        "tool": {
+          "id": "notice-approved-variant-sensor",
+          "package": "field-notes-notice"
+        }
+      }
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "b7b8ab865bb0046554d38d5bb8f6ce58d1ad630fb11f82b26b528de314a66acf"
+  },
+  "localCheck": "check-0001",
+  "loopId": "loop-000001",
+  "planSha256": "f51527c451ed53c57cbf45d5f467b1f13d308494372d57d39e22a74c212c3f9b",
+  "revision": "4c482fad84700c06078bd67c62b147779ca49f3c2ab9566f2cbd2bd845db2f66",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "editor/issue-05-notice.md",
+  "turnId": "turn-000001"
+}

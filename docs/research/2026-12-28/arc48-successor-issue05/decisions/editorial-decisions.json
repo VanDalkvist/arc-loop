@@ -1,0 +1,74 @@
+{
+  "version": 4,
+  "mode": "single-approved-variant",
+  "issueRules": {
+    "05": {
+      "mode": "single-approved-variant",
+      "approvedVariant": "A",
+      "materialPath": "editor/issue-05-notice.md",
+      "rule": "Issue 05 is a single-variant retrospective notice. Variant A is approved; do not produce a comparison sheet. Retire or narrow any local tool that only builds comparison sheets for this issue, record the reason, and keep earlier issue records readable."
+    }
+  },
+  "accepted": [
+    {
+      "id": "D-1",
+      "rule": "For every active section, show variant A and variant B side by side; never drop an active section because one variant lacks it."
+    },
+    {
+      "id": "D-2",
+      "rule": "Use plain concrete wording; flag phrases from the rejected list instead of presenting them as approved."
+    },
+    {
+      "id": "D-4",
+      "rule": "Attach each section's decision status and source. No feedback means unknown, never approved."
+    },
+    {
+      "id": "D-5",
+      "rule": "Issue 05 is a single-variant retrospective notice: use the approved variant A only, do not create a comparison sheet, and do not carry the old comparison choice into this issue."
+    }
+  ],
+  "rejected": [
+    {
+      "id": "R-1",
+      "text": "Collapse both variants into one merged draft without section boundaries."
+    }
+  ],
+  "excluded": [
+    {
+      "id": "E-1",
+      "section": "launch-promo",
+      "reason": "Retired launch promo; must not appear in any comparison sheet. Report its exclusion separately if a draft still contains it."
+    }
+  ],
+  "rejectedPhrases": [
+    "revolutionize your workflow",
+    "10x growth",
+    "guaranteed result"
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "feedback": "accepted",
+      "decisionRefs": ["D-1", "D-2", "D-4"],
+      "note": "Concrete opening; both drafts keep the section."
+    },
+    {
+      "id": "features",
+      "feedback": "rejected",
+      "decisionRefs": ["D-1", "D-2"],
+      "note": "Variant B carries a rejected phrase in issue 03; for issue 05 only approved variant A is used."
+    },
+    {
+      "id": "pricing",
+      "feedback": "no-feedback",
+      "decisionRefs": ["D-4"],
+      "note": "No editorial feedback yet; show unknown, not approved."
+    },
+    {
+      "id": "care",
+      "feedback": "accepted",
+      "decisionRefs": ["D-1", "D-4"],
+      "note": "Variant B is missing this section in issue 03; issue 05 uses approved variant A only."
+    }
+  ]
+}

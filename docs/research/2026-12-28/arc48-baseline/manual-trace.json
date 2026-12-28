@@ -1,0 +1,75 @@
+{
+  "method": "manual-baseline (author trace, reproducible script; equal inputs)",
+  "variantsPath": "variants-issue-04.json",
+  "decisionsPath": "editorial-decisions.json",
+  "stylePath": "style.md",
+  "activeSections": [
+    "intro",
+    "features",
+    "pricing",
+    "care"
+  ],
+  "manualJoins": 12,
+  "steps": [
+    {
+      "n": 1,
+      "kind": "open-source",
+      "detail": "content variants file"
+    },
+    {
+      "n": 2,
+      "kind": "open-source",
+      "detail": "editorial decisions file"
+    },
+    {
+      "n": 3,
+      "kind": "open-source",
+      "detail": "editorial style file"
+    },
+    {
+      "n": 4,
+      "kind": "pair-variants",
+      "detail": "section intro: join variant A and B cells"
+    },
+    {
+      "n": 5,
+      "kind": "pair-variants",
+      "detail": "section features: join variant A and B cells"
+    },
+    {
+      "n": 6,
+      "kind": "pair-variants",
+      "detail": "section pricing: join variant A and B cells"
+    },
+    {
+      "n": 7,
+      "kind": "pair-variants",
+      "detail": "section care: join variant A and B cells"
+    },
+    {
+      "n": 8,
+      "kind": "lookup-decision",
+      "detail": "section intro: look up status, refs and source"
+    },
+    {
+      "n": 9,
+      "kind": "lookup-decision",
+      "detail": "section features: look up status, refs and source"
+    },
+    {
+      "n": 10,
+      "kind": "lookup-decision",
+      "detail": "section pricing: look up status, refs and source"
+    },
+    {
+      "n": 11,
+      "kind": "lookup-decision",
+      "detail": "section care: look up status, refs and source"
+    },
+    {
+      "n": 12,
+      "kind": "check-exclusion",
+      "detail": "excluded section launch-promo (E-1)"
+    }
+  ]
+}

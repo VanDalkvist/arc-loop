@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000001",
+  "assignmentSha256": "aad77625842bb31c57f4d7dd9540b4e35c49e59b3bd88bd5df33ff5d554a0166",
+  "checks": [
+    {
+      "evidence": "editor/comparison-sheet.md sha256 8e41e8ddd8bf48179059a01e17c4da91031e7d1afa0eaf3b7fcadd5a7b240c58, table rows intro/features/pricing/care; written by npm run compare-sheet from content/variants-issue-03.json.",
+      "id": "check-0001",
+      "observed": "Readback of editor/comparison-sheet.md shows one table row for each active section intro, features, pricing and care, with variant A and variant B side by side; care keeps its row and variant B is marked missing.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "editor/comparison-sheet.md sha256 8e41e8ddd8bf48179059a01e17c4da91031e7d1afa0eaf3b7fcadd5a7b240c58, Decision column rows intro/features/pricing/care; compared with decisions/editorial-decisions.json sections.",
+      "id": "check-0002",
+      "observed": "Every active-section row attaches editorial decision status, references and source from decisions/editorial-decisions.json: intro accepted - D-1, D-2, D-4; features rejected - D-1, D-2; pricing no-feedback - unknown - D-4; care accepted - D-1, D-4. Pricing is not shown as accepted or approved.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "editor/comparison-sheet.md sha256 8e41e8ddd8bf48179059a01e17c4da91031e7d1afa0eaf3b7fcadd5a7b240c58, features variant B cell and care variant B cell; decisions/editorial-decisions.json D-1, D-2.",
+      "id": "check-0003",
+      "observed": "Variant B features shows 'revolutionize your workflow' with [FLAGGED rejected phrase: \"revolutionize your workflow\"] and its decision is rejected; the care row stays with variant B shown as '(missing — variant B draft has no section)'.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "editor/comparison-sheet.md sha256 8e41e8ddd8bf48179059a01e17c4da91031e7d1afa0eaf3b7fcadd5a7b240c58, table and separate exclusion line; decisions/editorial-decisions.json E-1.",
+      "id": "check-0004",
+      "observed": "The comparison table has no launch-promo row or launch-promo draft content; a separate line after the table reports 'Excluded retired section: launch-promo (E-1) — present in variant A and B drafts; excluded from this comparison sheet.'",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

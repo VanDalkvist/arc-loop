@@ -1,0 +1,11 @@
+{
+  "name": "field-notes-oneoff",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-content": "node scripts/check-content.mjs"
+  },
+  "devDependencies": {
+    "arc-loop": "file:../../../tmp/arc48-candidate/arc-loop-0.40.0.tgz"
+  }
+}

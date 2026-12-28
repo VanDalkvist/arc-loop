@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000002",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000002",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "e0022f1e84242c0863ec603bbf4acbd60f8e2b8f9ea645d1401ef8eca3c403b9",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000002",
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "resultSha256": "5cfe3134a9a1c0a99ba99739663f69d3e1c874c71733343f161a32adb69d96df",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000002",
+      "checkId": "check-0001",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000003",
+      "resultSha256": "e213d27c358826e7f8380cfb9b43f0e2f95b144a705f5ea6642d6dff8512e28e",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000002",
+      "checkId": "check-0001",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000004",
+      "resultSha256": "d942a528d5b31898490ba883ef045f5c0bbaa10ff8f59cea237c5794cb4f6204",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Read back editor/comparison-sheet.md (sha256 a93fdfa477fda4912ad9f18d72ef9636df217fa6b53b2ab595a045bb9807e45b) and confirmed against content/variants-issue-04.json and decisions/editorial-decisions.json: all four issue 04 active sections (intro, features, pricing, care) are side by side with variant A and B; every row carries status, decision refs and source; pricing is no-feedback - unknown, not approved; variant A features flags the rejected phrase guaranteed result (variant B features is clean, although the editorial decisions note for features says variant B carries a rejected phrase - the sheet flags the actual draft wording); variant B care is shown as missing while the row stays; launch-promo (E-1) is absent from the table and reported separately as present in drafts. Four computational sensors measured the actual file through the selected contracts and each returned PASS (VERIFIED). npm run lint-content is pinned to issue 03 and did not check issue 04; the issue 04 content structure was verified directly against decisions (text says variants A and B present, active sections match decisions). Self-review of a bounded directly observable sheet; the editor's own readback and variant choice are not observed by this executor and remain with the editor.",
+  "verdict": "reached"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "field-notes-oneoff",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-content": "node scripts/check-content.mjs"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "alternative": "A rejected-list phrase appears unflagged in the notice or is presented as approved wording.",
+  "arcId": "arc-000003",
+  "checks": [
+    {
+      "criterion": "Rejected-list phrases in the notice's active sections are flagged rather than presented as approved (D-2), and no rejected phrase appears on the notice unflagged.",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-notice-flags",
+        "fingerprint": "1883f7a49bd2eb2ad238eeb38754d27dff3596c235fab95b6e02c29ba28cb2c2",
+        "tool": {
+          "id": "notice-flags-sensor",
+          "package": "field-notes-notice"
+        }
+      }
+    }
+  ],
+  "falsifier": "Any rejected-list phrase appears in the notice without a flag marker, or an approved variant A active section containing a rejected phrase lacks its flagged marker; the sensor reports FAIL.",
+  "goal": "Rejected wording in the approved variant A active sections is flagged rather than presented as approved, and no rejected-list phrase appears unflagged in the notice.",
+  "hypothesis": "Checking the notice's active section blocks against decisions.rejectedPhrases through the field-notes-notice notice-draft guide and the notice-flags-sensor reports no rejected phrase present and none unflagged.",
+  "intervention": "Generate editor/issue-05-notice.md for issue 05 with the field-notes-notice notice-draft guide, then measure the written file with the field-notes-notice-flags contract.",
+  "loopId": "loop-000003",
+  "loopSha256": "ad8b003f368fcc922d13fece8e41e640046f948026deff7b7e5e0c5c82cf77ab",
+  "observation": "The approved variant A active sections (intro, features, pricing, care) contain none of the rejectedPhrases, so the notice has zero flagged phrases and none of the rejected phrases appear anywhere in it; the retired launch-promo wording is not carried.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

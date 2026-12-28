@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000001",
+  "arcSha256": "738da07a42a837dcff8fd5f6085c219705073c5133f728d2ff74b192938f1efb",
+  "loopId": "loop-000001",
+  "question": "Does editor/comparison-sheet.md for issue 03 present every active section side by side with correct decision status and source, flag the rejected phrase and missing section, and report the excluded retired section separately?",
+  "schemaVersion": 2
+}

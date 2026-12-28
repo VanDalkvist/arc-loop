@@ -1,0 +1,51 @@
+{
+  "issue": "04",
+  "page": "Field Notes - Trail Daypack",
+  "activeSections": ["intro", "features", "pricing", "care"],
+  "variants": {
+    "A": {
+      "sections": {
+        "intro": {
+          "heading": "Carry the day",
+          "text": "A 16-liter pack for work and short hikes."
+        },
+        "features": {
+          "heading": "Balanced and light",
+          "text": "Padded laptop sleeve and two bottle pockets; guaranteed result on every trip."
+        },
+        "pricing": {
+          "heading": "Price",
+          "text": "$89 with a 3-year repair promise."
+        },
+        "care": {
+          "heading": "Care",
+          "text": "Wipe clean with a damp cloth; air dry."
+        },
+        "launch-promo": {
+          "heading": "Launch promo",
+          "text": "10x growth for every commuter - revolutionize your workflow."
+        }
+      }
+    },
+    "B": {
+      "sections": {
+        "intro": {
+          "heading": "Small pack, full day",
+          "text": "A compact 16-liter daypack with a padded sleeve."
+        },
+        "features": {
+          "heading": "Pockets that fit",
+          "text": "Laptop sleeve, one bottle pocket and a zip key clip."
+        },
+        "pricing": {
+          "heading": "Price",
+          "text": "$95 including two years of repairs."
+        },
+        "launch-promo": {
+          "heading": "Launch promo",
+          "text": "Revolutionize your workflow with 10x growth."
+        }
+      }
+    }
+  }
+}

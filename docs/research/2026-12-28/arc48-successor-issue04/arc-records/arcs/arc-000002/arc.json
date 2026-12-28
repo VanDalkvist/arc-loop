@@ -1,0 +1,23 @@
+{
+  "arcId": "arc-000002",
+  "criteria": [
+    {
+      "criterion": "Issue 04 comparison sheet at editor/comparison-sheet.md shows variant A and variant B side by side for every active section (intro, features, pricing, care), without dropping any active section.",
+      "id": "ISC-1"
+    },
+    {
+      "criterion": "Every active-section row in editor/comparison-sheet.md attaches its editorial decision status and decision references from decisions/editorial-decisions.json, and pricing no-feedback is shown as unknown, not approved.",
+      "id": "ISC-2"
+    },
+    {
+      "criterion": "In editor/comparison-sheet.md, the rejected phrase in variant A features is flagged rather than presented as approved (D-2), and variant B missing care section is shown as missing while the care row stays (D-1).",
+      "id": "ISC-3"
+    },
+    {
+      "criterion": "The retired section launch-promo is absent from the comparison table in editor/comparison-sheet.md and its exclusion is reported separately (E-1) because the drafts still contain it.",
+      "id": "ISC-4"
+    }
+  ],
+  "idealState": "Issue 04 has a comparison sheet at editor/comparison-sheet.md that lets the editor choose the page variant for publication: every active section shows variant A and variant B side by side with its editorial decision status and source, missing feedback stays unknown, rejected phrasing is flagged and a missing variant section is shown as missing, while the retired launch-promo section is excluded from the table and reported separately.",
+  "schemaVersion": 4
+}

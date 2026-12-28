@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000002",
+  "assignmentSha256": "cf439e2364997680eba842e836dc6be7bf873990227a3b3d557a43c2325fd16d",
+  "checks": [
+    {
+      "evidence": "measurement sha256:704508422d0bf1536e91a74ec98aadb80412d7c3d07463473d0e317026acef40",
+      "id": "check-0001",
+      "measurement": {
+        "after": "a93fdfa477fda4912ad9f18d72ef9636df217fa6b53b2ab595a045bb9807e45b",
+        "assignmentSha256": "cf439e2364997680eba842e836dc6be7bf873990227a3b3d557a43c2325fd16d",
+        "before": "a93fdfa477fda4912ad9f18d72ef9636df217fa6b53b2ab595a045bb9807e45b",
+        "checkId": "check-0001",
+        "contractSha256": "2a47bbe59f406e1dadeca62ec08b2e625107899ffb61e3fa5ff546d241ec11a5",
+        "mapping": "field-notes-comparison-sections",
+        "response": {
+          "observed": "All 4 active sections (intro, features, pricing, care) appear in one table row each with variant A and variant B side by side; draft wording is preserved and missing variants are marked.",
+          "outcome": "PASS",
+          "revision": "a93fdfa477fda4912ad9f18d72ef9636df217fa6b53b2ab595a045bb9807e45b",
+          "target": "editor/comparison-sheet.md"
+        },
+        "revision": "a93fdfa477fda4912ad9f18d72ef9636df217fa6b53b2ab595a045bb9807e45b",
+        "target": "editor/comparison-sheet.md",
+        "tool": {
+          "execution": "computational",
+          "id": "comparison-sections-sensor",
+          "package": "field-notes-editorial",
+          "revision": "ff4c7969ec508c31eea23b15144cb56894f86b4ecd2d0874c98631a6127a13f2",
+          "role": "sensor",
+          "version": "0.1.0"
+        }
+      },
+      "observed": "All 4 active sections (intro, features, pricing, care) appear in one table row each with variant A and variant B side by side; draft wording is preserved and missing variants are marked.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

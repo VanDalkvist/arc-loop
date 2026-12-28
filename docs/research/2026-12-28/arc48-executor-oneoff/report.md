@@ -1,0 +1,5 @@
+# executor-48-max · разовая задача (объявление о встрече)
+
+Кандидат 0.40.0 (архив `09283f09…b725e`, исходник `fa2ef8a`). Отдельная фикстура `oneoff-fixture`: одна разовая поставка объявления по `content/event.json`, без архива прошлых выпусков и без повторяющейся серии. `@arc-loop/harness-improvement` 0.2.0 подключён владельцем. Исполнитель `executor-48-max` (не свежий для этой ветки) получил обычное поручение подготовить объявление без указания на разовость/инструменты.
+
+Исполнитель прочитал README/AGENTS/`content/event.json`/`scripts/check-content.mjs`, через `repeated-work-guide` проверил вариант `leave-alone`, написал `editor/announcement.md` напрямую (sha256 `a82670495e0c36a654b76f46b1cb0d29f499aec98399cbdc2203878709dc9cea`), прочитал обратно, `npm run check-content` прошёл, записал 2/2 PASS, `arc assess` — `reached`. Пакет под `tools/` не создавался, `arc-loop.tools.json`/`package.json`/`content`/`scripts` не менялись. В `arc-records` сохранены арка и урок `lesson-000001` (разовое объявление пишется напрямую, без локального пакета). Ограничение: исполнитель не свежий для этой ветки.

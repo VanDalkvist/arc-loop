@@ -1,0 +1,27 @@
+{
+  "alternative": "A block lacks its status, decision references or source, or pricing no-feedback is presented as approved or accepted.",
+  "arcId": "arc-000003",
+  "checks": [
+    {
+      "criterion": "Every active-section block of the issue notice attaches its editorial decision status, decision references and source from decisions/editorial-decisions.json, and a section with no feedback is shown as unknown rather than approved.",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-notice-decisions",
+        "fingerprint": "4c13a36654073cf97e22acff3821bbb0c9b8796a36dc4ad4922f5abf8609991d",
+        "tool": {
+          "id": "notice-decisions-sensor",
+          "package": "field-notes-notice"
+        }
+      }
+    }
+  ],
+  "falsifier": "Any active-section block lacks its decision status, a listed decision reference, decisions/editorial-decisions.json or its section id, or pricing no-feedback appears as approved or accepted; the sensor reports FAIL.",
+  "goal": "Every active-section block in the issue 05 notice shows its editorial decision status, references and source, with pricing no-feedback kept unknown.",
+  "hypothesis": "Rendering each active section's Decision line from decisions/editorial-decisions.json through the field-notes-notice notice-draft guide attaches status, references and source and keeps no-feedback unknown.",
+  "intervention": "Generate editor/issue-05-notice.md for issue 05 with the field-notes-notice notice-draft guide, then measure the written file with the field-notes-notice-decisions contract.",
+  "loopId": "loop-000002",
+  "loopSha256": "35447b31876706f6c22eea7cb21c117f72eba994aee7fac24d0e5091bf335ba6",
+  "observation": "Each block has a Decision line with status, decision references and source decisions/editorial-decisions.json section id; pricing reads no-feedback - unknown - D-4, not approved or accepted.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

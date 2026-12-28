@@ -1,0 +1,12 @@
+{
+  "arc": "arc-000048",
+  "version": "0.40.0",
+  "archiveSha256": "09283f09c37028f08d8979f630b7ef843d84f09810d1ca39fd0bda2aefdb725e",
+  "node": "v26.13.1",
+  "checks": {
+    "repeated-work-guide": "opt-in package exposes repeated-work-guide at planning/tool-choice/assessment; create/create-ready/one-off/incomplete inputs produce consistent/not-indicated/undetermined with explicit review; calls write no config or records",
+    "ISC-4": "two projects on one core use different local rules via existing project-tool contract; archive preserves reason and old records, disabled/archived action returns TOOL_NOT_ACTIVE and its handler does not run; core bytes unchanged and no SDK role extension used"
+  },
+  "coreFiles": 131,
+  "projects": "temporary disposable projects (paths removed)"
+}

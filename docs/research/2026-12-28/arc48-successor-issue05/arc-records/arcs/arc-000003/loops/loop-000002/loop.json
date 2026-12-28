@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000003",
+  "arcSha256": "873d1fcc95fff0b52cd359b742888cbae6efda857138bd19ce4e218eb2a3f600",
+  "loopId": "loop-000002",
+  "question": "Does every active-section block in editor/issue-05-notice.md carry its editorial decision status, references and source from decisions/editorial-decisions.json, with pricing no-feedback shown as unknown?",
+  "schemaVersion": 2
+}

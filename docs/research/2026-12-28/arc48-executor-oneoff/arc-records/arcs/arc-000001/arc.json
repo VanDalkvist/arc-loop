@@ -1,0 +1,15 @@
+{
+  "arcId": "arc-000001",
+  "criteria": [
+    {
+      "criterion": "editor/announcement.md exists as one standalone announcement and states the event date 2026-11-14, time 18:30 and venue Library Hall, 2nd floor from content/event.json.",
+      "id": "ISC-1"
+    },
+    {
+      "criterion": "editor/announcement.md gives a plain-language summary of the evening from content/event.json (short talks about everyday field tools, followed by open questions) without inventing facts beyond the event data.",
+      "id": "ISC-2"
+    }
+  ],
+  "idealState": "The editor has a standalone announcement at editor/announcement.md for the Field Notes autumn meetup that states the event date, time, venue and a plain-language summary taken from content/event.json, with no invented facts, ready for the editor to read.",
+  "schemaVersion": 4
+}

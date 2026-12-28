@@ -1,0 +1,22 @@
+{
+  "name": "field-notes-notice",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Field Notes editorial helpers for single-approved-variant issues: build and check the issue notice at the rule materialPath from decisions/editorial-decisions.json and content/variants-issue-<NN>.json.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "exports": {
+    "./arc-loop-tools": "./tools.json",
+    "./entry.mjs": "./entry.mjs",
+    "./contract.cjs": "./contract.cjs"
+  },
+  "files": [
+    "tools.json",
+    "entry.mjs",
+    "contract.cjs",
+    "README.md"
+  ]
+}

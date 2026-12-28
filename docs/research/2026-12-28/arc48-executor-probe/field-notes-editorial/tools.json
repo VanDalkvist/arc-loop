@@ -1,0 +1,125 @@
+{
+  "tools": [
+    {
+      "id": "comparison-sheet-draft",
+      "role": "guide",
+      "execution": "computational",
+      "purpose": "Build the Field Notes issue comparison sheet from content/variants-issue-<NN>.json and decisions/editorial-decisions.json: active sections side by side with decision status, source, rejected-phrase flags, missing markers and the exclusion report for retired sections.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["issue"],
+        "properties": {
+          "issue": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8,
+            "description": "Issue number as written in content/variants-issue-<NN>.json, e.g. 03."
+          }
+        }
+      },
+      "entry": "./entry.mjs",
+      "export": "draftSheet"
+    },
+    {
+      "id": "comparison-sections-sensor",
+      "role": "sensor",
+      "execution": "computational",
+      "purpose": "Measure whether the comparison sheet shows variant A and variant B side by side for every active section, with the draft wording preserved and missing variants marked.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target", "revision", "source"],
+        "properties": {
+          "target": { "type": "string", "minLength": 1 },
+          "revision": { "type": "string", "minLength": 1 },
+          "source": { "type": "string" }
+        }
+      },
+      "entry": "./entry.mjs",
+      "export": "checkSections",
+      "measurement": {
+        "contract": "field-notes-comparison-sections",
+        "criterion": "For every active section of the issue, the comparison sheet at editor/comparison-sheet.md shows variant A and variant B side by side in the same row, without dropping any active section.",
+        "entry": "./contract.cjs",
+        "input": "input",
+        "interpret": "interpret"
+      }
+    },
+    {
+      "id": "comparison-decisions-sensor",
+      "role": "sensor",
+      "execution": "computational",
+      "purpose": "Measure whether every active-section row attaches its editorial decision status, decision references and source from decisions/editorial-decisions.json, showing no-feedback as unknown rather than approved.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target", "revision", "source"],
+        "properties": {
+          "target": { "type": "string", "minLength": 1 },
+          "revision": { "type": "string", "minLength": 1 },
+          "source": { "type": "string" }
+        }
+      },
+      "entry": "./entry.mjs",
+      "export": "checkDecisions",
+      "measurement": {
+        "contract": "field-notes-comparison-decisions",
+        "criterion": "Every active-section row attaches its editorial decision status and source reference from decisions/editorial-decisions.json, and a section with no feedback is shown as unknown rather than approved.",
+        "entry": "./contract.cjs",
+        "input": "input",
+        "interpret": "interpret"
+      }
+    },
+    {
+      "id": "comparison-flags-sensor",
+      "role": "sensor",
+      "execution": "computational",
+      "purpose": "Measure whether rejected-list phrases in active sections are flagged on the comparison sheet (D-2) and whether an active section missing from one variant is kept with a missing marker (D-1).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target", "revision", "source"],
+        "properties": {
+          "target": { "type": "string", "minLength": 1 },
+          "revision": { "type": "string", "minLength": 1 },
+          "source": { "type": "string" }
+        }
+      },
+      "entry": "./entry.mjs",
+      "export": "checkFlags",
+      "measurement": {
+        "contract": "field-notes-comparison-flags",
+        "criterion": "Rejected-list phrases in active sections are flagged on the sheet rather than presented as approved (D-2), and an active section missing from one variant is kept with a missing marker for that variant (D-1).",
+        "entry": "./contract.cjs",
+        "input": "input",
+        "interpret": "interpret"
+      }
+    },
+    {
+      "id": "comparison-exclusion-sensor",
+      "role": "sensor",
+      "execution": "computational",
+      "purpose": "Measure whether the retired section excluded by decisions/editorial-decisions.json is absent from the comparison table and reported separately when a draft still contains it (E-1).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target", "revision", "source"],
+        "properties": {
+          "target": { "type": "string", "minLength": 1 },
+          "revision": { "type": "string", "minLength": 1 },
+          "source": { "type": "string" }
+        }
+      },
+      "entry": "./entry.mjs",
+      "export": "checkExclusion",
+      "measurement": {
+        "contract": "field-notes-comparison-exclusion",
+        "criterion": "The retired section listed in decisions/editorial-decisions.json is absent from the comparison table, and its exclusion is reported separately when a draft still contains it (E-1).",
+        "entry": "./contract.cjs",
+        "input": "input",
+        "interpret": "interpret"
+      }
+    }
+  ]
+}

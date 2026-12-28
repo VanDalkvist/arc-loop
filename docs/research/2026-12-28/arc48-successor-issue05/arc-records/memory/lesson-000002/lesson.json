@@ -1,0 +1,21 @@
+{
+  "appliesWhen": "Preparing or checking a Field Notes issue notice under decisions/editorial-decisions.json mode single-approved-variant / issueRules while tools/field-notes-notice is installed and attached.",
+  "lessonId": "lesson-000002",
+  "moments": [
+    "planning",
+    "tool-choice",
+    "assessment"
+  ],
+  "reconsiderWhen": "decisions/editorial-decisions.json changes its mode, issueRules or rule shape, the field-notes-notice package is replaced or archived, or an issue draft no longer fits the catalog entries.",
+  "schemaVersion": 3,
+  "source": {
+    "arcId": "arc-000003",
+    "kind": "run",
+    "loopId": "loop-000001",
+    "resultSha256": "1f8911c8f0d70fa51becad53e13cd2ee2736cb0eb93f13c947ad217978944af4",
+    "runId": "run-000001",
+    "turnId": "turn-000001"
+  },
+  "statement": "For Field Notes issues whose decisions/editorial-decisions.json issueRules entry has mode single-approved-variant (issue 05), build the material at the rule materialPath (editor/issue-05-notice.md) with the attached field-notes-notice notice-draft guide using only the approved variant active sections, and measure the written file with its notice sensors (approved variant, decisions, flags, exclusion) plus the tooling sensor on arc-loop.tools.json; keep the field-notes-editorial comparison connections archived with the recorded reason and earlier issue records readable.",
+  "title": "Field Notes single-approved-variant issues use notice tooling, not comparison sheets"
+}

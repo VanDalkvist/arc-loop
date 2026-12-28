@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000002",
+  "assignmentSha256": "3504f509df01a494ef0045b974fbd916da72e2a45d6fa0e3b268ffa8d6a8aa4f",
+  "checks": [
+    {
+      "evidence": "measurement sha256:25d2e50a981cda4bf588e27ad84b3df5a6f9e135a71eeb09755ac670b1c13db0",
+      "id": "check-0001",
+      "measurement": {
+        "after": "a93fdfa477fda4912ad9f18d72ef9636df217fa6b53b2ab595a045bb9807e45b",
+        "assignmentSha256": "3504f509df01a494ef0045b974fbd916da72e2a45d6fa0e3b268ffa8d6a8aa4f",
+        "before": "a93fdfa477fda4912ad9f18d72ef9636df217fa6b53b2ab595a045bb9807e45b",
+        "checkId": "check-0001",
+        "contractSha256": "285484cc1aa039787dd4f9db467c8f94aa7d695c5818b844118cae793dcc8ffb",
+        "mapping": "field-notes-comparison-exclusion",
+        "response": {
+          "observed": "Retired section(s) launch-promo (E-1) are absent from the comparison table and reported separately as present in drafts; excluded draft content is not shown.",
+          "outcome": "PASS",
+          "revision": "a93fdfa477fda4912ad9f18d72ef9636df217fa6b53b2ab595a045bb9807e45b",
+          "target": "editor/comparison-sheet.md"
+        },
+        "revision": "a93fdfa477fda4912ad9f18d72ef9636df217fa6b53b2ab595a045bb9807e45b",
+        "target": "editor/comparison-sheet.md",
+        "tool": {
+          "execution": "computational",
+          "id": "comparison-exclusion-sensor",
+          "package": "field-notes-editorial",
+          "revision": "ff4c7969ec508c31eea23b15144cb56894f86b4ecd2d0874c98631a6127a13f2",
+          "role": "sensor",
+          "version": "0.1.0"
+        }
+      },
+      "observed": "Retired section(s) launch-promo (E-1) are absent from the comparison table and reported separately as present in drafts; excluded draft content is not shown.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000004",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

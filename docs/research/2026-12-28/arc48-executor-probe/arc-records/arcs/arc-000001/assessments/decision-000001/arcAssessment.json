@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000001",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "df66875241de174718ae33b47c94ede142d6b3766e29a5414b9a808a6d1c24c5",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "resultSha256": "a316de7193a9c0fb3207773724cf8e0b7d902b874c31920e204414c53cbad4cc",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000003",
+      "resultSha256": "4410a6e0ed9d220890f9481d7b90e3387a2efdc5dce06138f9fc6bb7486bb343",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000004",
+      "resultSha256": "9cb2f9925b51b9e6ee15590049343e5d0d52052c1a9fcc600f885b793467044b",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Read back editor/comparison-sheet.md (sha256 bd4f9148c1741343881191996b80a1eab4cd09b9a3e1997db9998ccb16380a1a) and confirmed against content/variants-issue-03.json and decisions/editorial-decisions.json: all four active sections (intro, features, pricing, care) are side by side with variant A and B; every row carries status, decision refs and source; pricing is no-feedback - unknown, not approved; variant B features flags the rejected phrase revolutionize your workflow; variant B care is shown as missing while the row stays; launch-promo (E-1) is absent from the table and reported separately as present in drafts. Four computational sensors measured the actual file through the selected contracts and each returned PASS (VERIFIED). Self-review of a bounded directly observable sheet; the editor own readback and variant choice are not observed by this executor and remain with the editor.",
+  "verdict": "reached"
+}

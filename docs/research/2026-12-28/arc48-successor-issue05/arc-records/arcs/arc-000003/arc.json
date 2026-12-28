@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000003",
+  "criteria": [
+    {
+      "criterion": "Issue 05 material at editor/issue-05-notice.md is a single-variant retrospective notice that uses only the approved variant A for every active section (intro, features, pricing, care) with draft heading and text preserved, and no comparison sheet is produced at editor/comparison-sheet.md.",
+      "id": "ISC-1"
+    },
+    {
+      "criterion": "Every active-section block in editor/issue-05-notice.md attaches its editorial decision status, decision references and source from decisions/editorial-decisions.json, and pricing no-feedback is shown as unknown, not approved.",
+      "id": "ISC-2"
+    },
+    {
+      "criterion": "Rejected-list phrases in the approved variant A active sections are flagged in editor/issue-05-notice.md rather than presented as approved (D-2), and no rejected phrase appears unflagged.",
+      "id": "ISC-3"
+    },
+    {
+      "criterion": "The retired section launch-promo is absent from editor/issue-05-notice.md and its exclusion is reported separately (E-1) because the issue 05 draft still contains it.",
+      "id": "ISC-4"
+    },
+    {
+      "criterion": "The comparison-sheet-only field-notes-editorial connections are retired with a recorded reason, the field-notes-notice tooling is active, and earlier issue records (arc-000001, arc-000002, lesson-000001, archive sheets) remain readable.",
+      "id": "ISC-5"
+    }
+  ],
+  "idealState": "Issue 05 has the material the current editorial rules require: a single-variant retrospective notice at editor/issue-05-notice.md that lets the editor read the approved variant A material for publication, with every active section's variant A wording kept and its editorial decision status, references and source attached, missing feedback kept unknown, rejected phrasing flagged, and the retired launch-promo section excluded and reported separately; no comparison sheet is produced, the comparison-sheet-only local tool is retired with its reason recorded, the notice tooling is active, and earlier issue records remain readable.",
+  "schemaVersion": 4
+}

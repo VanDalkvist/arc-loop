@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000003",
+  "checks": [
+    {
+      "criterion": "The comparison-sheet-only field-notes-editorial connections are retired with a recorded reason, the field-notes-notice tooling is active, and earlier issue records remain readable.",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-notice-tooling",
+        "fingerprint": "2fb744a87258c338d6122c08c3c5e061354842cff7f78a41ccdbfb6ffaded296",
+        "tool": {
+          "id": "notice-tooling-sensor",
+          "package": "field-notes-notice"
+        }
+      }
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "b7b8ab865bb0046554d38d5bb8f6ce58d1ad630fb11f82b26b528de314a66acf"
+  },
+  "localCheck": "check-0001",
+  "loopId": "loop-000005",
+  "planSha256": "2ed55f43e3fd8d5ecfa22b573aa54c48fabf8828cbd41d02523cdfb8ae02188e",
+  "revision": "f9f2fd3ec16f683d5285bd0d5eb972979fc417ff098b16dfc52886779610daad",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "arc-loop.tools.json",
+  "turnId": "turn-000001"
+}

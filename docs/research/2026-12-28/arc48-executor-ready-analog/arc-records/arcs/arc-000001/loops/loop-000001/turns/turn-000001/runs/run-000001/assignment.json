@@ -1,0 +1,31 @@
+{
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Issue 03 comparison sheet at editor/comparison-sheet.md shows variant A and variant B side by side for every active section (intro, features, pricing, care), without dropping any active section.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Every active-section row in editor/comparison-sheet.md attaches its editorial decision status and decision references from decisions/editorial-decisions.json, and pricing no-feedback is shown as unknown, not approved.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "In editor/comparison-sheet.md, variant B rejected phrase in features is flagged rather than presented as approved (D-2), and variant B missing care section is shown as missing while the care row stays (D-1).",
+      "id": "check-0003"
+    },
+    {
+      "criterion": "The retired section launch-promo is absent from the comparison table in editor/comparison-sheet.md and its exclusion is reported separately (E-1) because the drafts still contain it.",
+      "id": "check-0004"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "b7b8ab865bb0046554d38d5bb8f6ce58d1ad630fb11f82b26b528de314a66acf"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "6c896132d067a8fe49f4ac1c93b7ed9f3e1fa39a65e3c1dbbffb27da1bb1268c",
+  "revision": "8e41e8ddd8bf48179059a01e17c4da91031e7d1afa0eaf3b7fcadd5a7b240c58",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "editor/comparison-sheet.md",
+  "turnId": "turn-000001"
+}

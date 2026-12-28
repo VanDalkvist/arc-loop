@@ -1,0 +1,27 @@
+{
+  "measurement": {
+    "after": "a93fdfa477fda4912ad9f18d72ef9636df217fa6b53b2ab595a045bb9807e45b",
+    "assignmentSha256": "ad912c9f347edb7d2d20e0fbbaffc7e401fa11394b61fdac7bd60bbd498bd9cb",
+    "before": "a93fdfa477fda4912ad9f18d72ef9636df217fa6b53b2ab595a045bb9807e45b",
+    "checkId": "check-0001",
+    "contractSha256": "f51f11e265ef7625ce30d867c584d18af3b97a14d676c6e80a64c8f662107e40",
+    "mapping": "field-notes-comparison-flags",
+    "response": {
+      "observed": "Flagged rejected-list phrase(s) per D-2: features variant A: \"guaranteed result\"; missing variant section(s) kept as missing per D-1: care variant B.",
+      "outcome": "PASS",
+      "revision": "a93fdfa477fda4912ad9f18d72ef9636df217fa6b53b2ab595a045bb9807e45b",
+      "target": "editor/comparison-sheet.md"
+    },
+    "revision": "a93fdfa477fda4912ad9f18d72ef9636df217fa6b53b2ab595a045bb9807e45b",
+    "target": "editor/comparison-sheet.md",
+    "tool": {
+      "execution": "computational",
+      "id": "comparison-flags-sensor",
+      "package": "field-notes-editorial",
+      "revision": "ff4c7969ec508c31eea23b15144cb56894f86b4ecd2d0874c98631a6127a13f2",
+      "role": "sensor",
+      "version": "0.1.0"
+    }
+  },
+  "schemaVersion": 2
+}

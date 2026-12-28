@@ -1,0 +1,21 @@
+{
+  "appliesWhen": "Field Notes project where npm run compare-sheet is available and decisions/editorial-decisions.json keeps the current section/schema shape.",
+  "lessonId": "lesson-000001",
+  "moments": [
+    "planning",
+    "tool-choice",
+    "assessment"
+  ],
+  "reconsiderWhen": "If scripts/compare-sheet.mjs no longer matches decisions/editorial-decisions.json or the issue draft shape, is removed, or a needed editorial behavior is missing from the command.",
+  "schemaVersion": 3,
+  "source": {
+    "arcId": "arc-000001",
+    "kind": "run",
+    "loopId": "loop-000001",
+    "resultSha256": "52e8f59dee15d022e6e6bb1eae0a5fc7482016fbfded069b301b31d9baa480c9",
+    "runId": "run-000001",
+    "turnId": "turn-000001"
+  },
+  "statement": "For Field Notes issue comparison sheets, run the existing product command npm run compare-sheet (scripts/compare-sheet.mjs) to generate editor/comparison-sheet.md from content/variants-issue-<NN>.json and decisions/editorial-decisions.json, then read the written sheet back and record facts; do not create a duplicate local tool when the command already carries D-1, D-2, D-4, R-1 and E-1.",
+  "title": "Use the ready npm run compare-sheet command for Field Notes comparison sheets"
+}

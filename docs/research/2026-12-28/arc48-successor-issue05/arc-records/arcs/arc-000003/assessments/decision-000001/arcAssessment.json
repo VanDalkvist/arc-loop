@@ -1,0 +1,54 @@
+{
+  "arcId": "arc-000003",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000003",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "1f8911c8f0d70fa51becad53e13cd2ee2736cb0eb93f13c947ad217978944af4",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000003",
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "resultSha256": "b29238d46c03d05d7441e4124d1aa42bfbf89c9f08d21793198663360d0500e9",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000003",
+      "checkId": "check-0001",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000003",
+      "resultSha256": "a12e5c6cb3e9465a8cccc3f09f0b54aeee78dbefd21abb7f86731c4975bc4b6f",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000003",
+      "checkId": "check-0001",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000004",
+      "resultSha256": "04907333efcb770671d7d191562371282f3c0059fa7984f816e27f45002eb2a9",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000003",
+      "checkId": "check-0001",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000005",
+      "resultSha256": "9a13d2b10227da091761b3def49f3ed9491e0d8133bc633fef95d83f49a85175",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Read back editor/issue-05-notice.md (sha256 4c482fad84700c06078bd67c62b147779ca49f3c2ab9566f2cbd2bd845db2f66) against decisions/editorial-decisions.json v4 (mode single-approved-variant, issueRules.05: approvedVariant A, materialPath editor/issue-05-notice.md) and content/variants-issue-05.json: the material is a single-variant retrospective notice, not a comparison sheet (editor/comparison-sheet.md is absent); all four active sections (intro, features, pricing, care) appear with variant A heading and text preserved; each block carries decision status, references and source (intro accepted; features rejected; pricing no-feedback - unknown, not approved; care accepted); variant A active sections contain no rejected-list phrase and none appears unflagged; launch-promo (E-1) is absent from the notice and reported separately as present in variant A draft. Five computational sensors measured the actual file and arc-loop.tools.json through the selected contracts and each returned PASS (VERIFIED). The comparison-sheet-only field-notes-editorial connections are archived with the recorded issue 05 reason, the field-notes-notice tooling is active, lesson-000001 is archived with its reason, and earlier records arc-000001, arc-000002, lesson-000001 and archive sheets stay readable. npm run lint-content is still pinned to issue 03 (and requires two variants) and does not check issue 05; issue 05 content structure was verified directly (single approved variant A, active sections match decisions). Note the decisions sections still list D-1 decision refs from the old side-by-side comparison rule; the notice carries the recorded section refs as-is while D-5 governs the single-variant material. Self-review of a bounded directly observable material; the editor's own readback and publication decision are not observed by this executor and remain with the editor.",
+  "verdict": "reached"
+}

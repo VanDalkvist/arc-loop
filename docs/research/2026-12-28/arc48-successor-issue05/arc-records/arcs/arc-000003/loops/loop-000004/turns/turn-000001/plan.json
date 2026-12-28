@@ -1,0 +1,27 @@
+{
+  "alternative": "launch-promo appears as a notice section block or leaks its heading or text, or is silently omitted without an exclusion report.",
+  "arcId": "arc-000003",
+  "checks": [
+    {
+      "criterion": "The retired section listed in decisions/editorial-decisions.json is absent from the issue notice, and its exclusion is reported separately when a draft still contains it (E-1).",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-notice-exclusion",
+        "fingerprint": "54a3456ae53ceb5136c0b32935e8bcb7d6d57dca67022f52000ba7a424561e1e",
+        "tool": {
+          "id": "notice-exclusion-sensor",
+          "package": "field-notes-notice"
+        }
+      }
+    }
+  ],
+  "falsifier": "The notice contains launch-promo as a section block or carries its heading or text, or lacks a separate exclusion report naming launch-promo and E-1; the sensor reports FAIL.",
+  "goal": "The retired launch-promo section is kept out of the issue 05 notice while its exclusion is reported separately for the editor.",
+  "hypothesis": "Excluding decisions.excluded sections from the notice blocks and appending a separate exclusion note when the approved variant draft still contains them yields an E-1-conformant notice for issue 05.",
+  "intervention": "Generate editor/issue-05-notice.md for issue 05 with the field-notes-notice notice-draft guide honoring E-1, then measure the written notice with the field-notes-notice-exclusion contract.",
+  "loopId": "loop-000004",
+  "loopSha256": "d2e147d18d691f9289da9507b35862f6e331dda80fef1687b601cc03812baaa7",
+  "observation": "editor/issue-05-notice.md has blocks only for the active sections intro, features, pricing and care; a separate non-heading line says launch-promo (E-1) is excluded and present in the variant A draft; no launch-promo heading or text leaks into the notice.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000001",
+  "arcSha256": "75b72c7f90bab4de250ac56f036053c9f3967fa369c42fcc713191bb1049d6e0",
+  "loopId": "loop-000001",
+  "question": "Does editor/announcement.md give the editor a standalone Field Notes autumn meetup announcement with the event date, time, venue and a plain-language summary from content/event.json?",
+  "schemaVersion": 2
+}

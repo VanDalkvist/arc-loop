@@ -1,0 +1,30 @@
+{
+  "alternative": "The rejected phrase is presented unflagged as approved wording, or the care row is dropped or not marked missing for variant B.",
+  "arcId": "arc-000002",
+  "checks": [
+    {
+      "criterion": "Rejected-list phrases in active sections are flagged on the sheet rather than presented as approved (D-2), and an active section missing from one variant is kept with a missing marker for that variant (D-1).",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-comparison-flags",
+        "fingerprint": "f51f11e265ef7625ce30d867c584d18af3b97a14d676c6e80a64c8f662107e40",
+        "tool": {
+          "id": "comparison-flags-sensor",
+          "package": "field-notes-editorial"
+        }
+      }
+    }
+  ],
+  "falsifier": "Variant A features shows the rejected phrase without a flagged marker, or the care row is missing or lacks a missing marker for variant B; the sensor reports FAIL.",
+  "goal": "Rejected wording in the issue 04 drafts is flagged rather than presented as approved, and the missing variant B care section stays visible as missing.",
+  "hypothesis": "Building the sheet cells from the actual draft sections and decisions.rejectedPhrases flags the variant A guaranteed result phrase and marks the absent variant B care section as missing while keeping the care row.",
+  "intervention": "Generate editor/comparison-sheet.md for issue 04 with the field-notes-editorial comparison-sheet-draft guide, then measure the written file with the comparison-flags-sensor contract.",
+  "lessonRefs": [
+    "lesson-000001"
+  ],
+  "loopId": "loop-000003",
+  "loopSha256": "43a178ec4fd40da62e677374257206247dafbcd315020a295e19bca63aa41bf7",
+  "observation": "The variant A features cell keeps the draft text and adds a flagged marker for the rejected phrase guaranteed result; the variant B care cell says missing; variant B features carries no rejected phrase.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

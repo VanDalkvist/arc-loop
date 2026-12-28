@@ -1,0 +1,21 @@
+{
+  "appliesWhen": "Preparing or checking a Field Notes issue comparison sheet under decisions/editorial-decisions.json while tools/field-notes-editorial is installed and attached.",
+  "lessonId": "lesson-000001",
+  "moments": [
+    "planning",
+    "tool-choice",
+    "assessment"
+  ],
+  "reconsiderWhen": "decisions/editorial-decisions.json changes its section or rule shape, the local package is replaced or archived, or an issue draft no longer fits the catalog entries.",
+  "schemaVersion": 3,
+  "source": {
+    "arcId": "arc-000001",
+    "kind": "run",
+    "loopId": "loop-000001",
+    "resultSha256": "df66875241de174718ae33b47c94ede142d6b3766e29a5414b9a808a6d1c24c5",
+    "runId": "run-000001",
+    "turnId": "turn-000001"
+  },
+  "statement": "For Field Notes issue comparison sheets at editor/comparison-sheet.md, generate the material with the attached field-notes-editorial comparison-sheet-draft guide and measure the written file with its four computational sensors: every active section side by side, status/refs/source from decisions/editorial-decisions.json with no-feedback as unknown, rejected phrases flagged, missing variant sections shown as missing, and the retired launch-promo section excluded from the table with a separate E-1 report.",
+  "title": "Field Notes comparison sheets use the local editorial tool and its rule sensors"
+}

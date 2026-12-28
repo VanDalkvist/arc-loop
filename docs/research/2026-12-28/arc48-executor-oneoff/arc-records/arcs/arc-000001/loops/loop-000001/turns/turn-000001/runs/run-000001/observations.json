@@ -1,0 +1,22 @@
+{
+  "arcId": "arc-000001",
+  "assignmentSha256": "30800da10e42896473227be9c079de66d8dbade399455eaa2ce5a5bc80d1fdc3",
+  "checks": [
+    {
+      "evidence": "editor/announcement.md sha256 a82670495e0c36a654b76f46b1cb0d29f499aec98399cbdc2203878709dc9cea, lines 1-5; content/event.json event/date/time/venue.",
+      "id": "check-0001",
+      "observed": "Readback of editor/announcement.md confirms one standalone announcement naming the Field Notes autumn meetup with Date 2026-11-14, Time 18:30 and Venue Library Hall, 2nd floor, matching content/event.json.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "editor/announcement.md sha256 a82670495e0c36a654b76f46b1cb0d29f499aec98399cbdc2203878709dc9cea, line 7; content/event.json summary and registration fields; npm run check-content passed.",
+      "id": "check-0002",
+      "observed": "editor/announcement.md states the meetup is an evening of short talks about everyday field tools, followed by open questions, and that it is free with no registration required; all details come from content/event.json and no extra facts are added.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

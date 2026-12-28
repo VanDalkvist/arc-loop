@@ -1,0 +1,27 @@
+{
+  "measurement": {
+    "after": "4c482fad84700c06078bd67c62b147779ca49f3c2ab9566f2cbd2bd845db2f66",
+    "assignmentSha256": "7b1685bdd4068bf2c040c9bf70015fc2473ac6694e2b7f203292ac3caceccfba",
+    "before": "4c482fad84700c06078bd67c62b147779ca49f3c2ab9566f2cbd2bd845db2f66",
+    "checkId": "check-0001",
+    "contractSha256": "4c13a36654073cf97e22acff3821bbb0c9b8796a36dc4ad4922f5abf8609991d",
+    "mapping": "field-notes-notice-decisions",
+    "response": {
+      "observed": "All 4 active-section blocks attach editorial decision status, references and source from decisions/editorial-decisions.json; no-feedback is shown as unknown, not approved.",
+      "outcome": "PASS",
+      "revision": "4c482fad84700c06078bd67c62b147779ca49f3c2ab9566f2cbd2bd845db2f66",
+      "target": "editor/issue-05-notice.md"
+    },
+    "revision": "4c482fad84700c06078bd67c62b147779ca49f3c2ab9566f2cbd2bd845db2f66",
+    "target": "editor/issue-05-notice.md",
+    "tool": {
+      "execution": "computational",
+      "id": "notice-decisions-sensor",
+      "package": "field-notes-notice",
+      "revision": "1288d90fc6a1012e4c7fd91c44517d2384816723bb991450fe8a0ce3f6a0dca4",
+      "role": "sensor",
+      "version": "0.1.0"
+    }
+  },
+  "schemaVersion": 2
+}

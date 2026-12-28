@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000002",
+  "arcSha256": "e1012e2b25542eaa0e15156696d71e5c6f90320fadcb43e90de52ec0a875289b",
+  "loopId": "loop-000001",
+  "question": "Does editor/comparison-sheet.md show variant A and variant B side by side for every active section of issue 04?",
+  "schemaVersion": 2
+}

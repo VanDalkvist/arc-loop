@@ -1,0 +1,27 @@
+{
+  "alternative": "launch-promo appears as a table row or is silently omitted without an exclusion report.",
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "The retired section listed in decisions/editorial-decisions.json is absent from the comparison table, and its exclusion is reported separately when a draft still contains it (E-1).",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-comparison-exclusion",
+        "fingerprint": "285484cc1aa039787dd4f9db467c8f94aa7d695c5818b844118cae793dcc8ffb",
+        "tool": {
+          "id": "comparison-exclusion-sensor",
+          "package": "field-notes-editorial"
+        }
+      }
+    }
+  ],
+  "falsifier": "The comparison table contains launch-promo or its content, or the sheet lacks a separate exclusion report naming launch-promo and E-1; the sensor reports FAIL.",
+  "goal": "The retired launch-promo section is kept out of the comparison table while its exclusion is reported separately for the editor.",
+  "hypothesis": "Excluding decisions.excluded sections from the generated table and appending a separate exclusion note when a draft still contains them produces an E-1-conformant sheet.",
+  "intervention": "Generate editor/comparison-sheet.md with the field-notes-editorial guide honoring E-1, then measure the written sheet with the comparison-exclusion-sensor contract.",
+  "loopId": "loop-000004",
+  "loopSha256": "50d1953030d3ff5125a5c6136cb84b2b2edea43bf56e2da99e7a9a8618cfdc28",
+  "observation": "The table has rows only for intro, features, pricing and care; a separate line outside the table says launch-promo (E-1) is excluded and present in the drafts; no launch-promo heading or text leaks into the sheet.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

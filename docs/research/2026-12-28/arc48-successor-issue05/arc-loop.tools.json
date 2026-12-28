@@ -1,0 +1,1200 @@
+{
+  "connections": [
+    {
+      "execution": "inferential",
+      "id": "harness-change-guide",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "description": "Primary source or locator for this case.",
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "proposed": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "create",
+                  "change",
+                  "move-moment",
+                  "disable",
+                  "leave-alone",
+                  "undecided"
+                ],
+                "type": "string"
+              },
+              "authority": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "owner": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "place": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "reconsiderWhen": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "protection": {
+            "additionalProperties": false,
+            "properties": {
+              "accuracy": {
+                "description": "Was the warning correct and relevant for this case?",
+                "enum": [
+                  "true-warning",
+                  "false-warning",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              "clarity": {
+                "description": "Did the signal say what is wrong and what to change at that moment?",
+                "enum": [
+                  "clear",
+                  "unclear",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "guide",
+                  "sensor",
+                  "gate",
+                  "check",
+                  "skill",
+                  "rule",
+                  "other",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              "owner": {
+                "description": "Who owns its meaning and changes.",
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "place": {
+                "description": "Where it lives.",
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "present": {
+                "description": "Did an applicable guide, sensor, gate, check, skill or rule exist for this decision?",
+                "enum": [
+                  "yes",
+                  "no",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              "timing": {
+                "description": "When its signal was available to the acting agent relative to the decision.",
+                "enum": [
+                  "before-decision",
+                  "after-decision",
+                  "never-delivered",
+                  "unknown"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "present"
+            ],
+            "type": "object"
+          },
+          "recurrence": {
+            "description": "What comparison with past experience established, if anything.",
+            "enum": [
+              "new",
+              "repeat-delivery",
+              "similar-symptom",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "recurrenceSource": {
+            "description": "Source for the recurrence statement.",
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "subject": {
+            "description": "Recipient, object or decision affected.",
+            "maxLength": 1000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "symptom": {
+            "description": "What happened instead of the promised result or what repeated work occurred.",
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "symptom",
+          "subject",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "moments": [
+        "planning",
+        "deviation",
+        "assessment"
+      ],
+      "package": "@arc-loop/harness-improvement",
+      "purpose": "Before changing a project's checks, guides or tools after a deviation or repeated work, distinguish absence, late delivery, unclear result or false warning, and weigh creating, changing, moving the moment, disabling or leaving the harness alone. Returns questions and required justification fields; never decides, edits, connects or disables anything.",
+      "revision": "9a1e1df2464533e60d2a808918c3e50f7072d860da96b08ff477912a8e9c392f",
+      "role": "guide",
+      "settings": {},
+      "state": "active",
+      "version": "0.2.0"
+    },
+    {
+      "execution": "inferential",
+      "id": "harness-repetition-sensor",
+      "inputSchema": {
+        "$defs": {
+          "signal": {
+            "additionalProperties": false,
+            "properties": {
+              "accuracy": {
+                "enum": [
+                  "true-warning",
+                  "false-warning",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              "clarity": {
+                "enum": [
+                  "clear",
+                  "unclear",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              "timing": {
+                "enum": [
+                  "before-decision",
+                  "after-decision",
+                  "never-delivered",
+                  "unknown"
+                ],
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "arc": {
+            "description": "Optional arc whose recorded runs and returns are compared through the read-only readArc port.",
+            "pattern": "^arc-[0-9]{6}$",
+            "type": "string"
+          },
+          "case": {
+            "additionalProperties": false,
+            "properties": {
+              "address": {
+                "description": "Exact recorded run/return address if the case comes from one.",
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "evidence": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "identity": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "revision": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "signal": {
+                "$ref": "#/$defs/signal"
+              },
+              "subject": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "symptom": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "symptom",
+              "subject",
+              "evidence"
+            ],
+            "type": "object"
+          },
+          "past": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "address": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "evidence": {
+                  "maxLength": 2000,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "identity": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "outcome": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "revision": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "signal": {
+                  "$ref": "#/$defs/signal"
+                },
+                "source": {
+                  "maxLength": 2000,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "subject": {
+                  "maxLength": 1000,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "symptom": {
+                  "maxLength": 4000,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "symptom",
+                "subject",
+                "evidence"
+              ],
+              "type": "object"
+            },
+            "maxItems": 50,
+            "type": "array"
+          }
+        },
+        "required": [
+          "case"
+        ],
+        "type": "object"
+      },
+      "moments": [
+        "planning",
+        "deviation",
+        "assessment"
+      ],
+      "package": "@arc-loop/harness-improvement",
+      "purpose": "After a deviation or when returning to a past result, compare the case, subject, signal availability moment and past experience. Separates a new independent case, a repeat delivery and a merely similar symptom, and keeps unknown causes and system-wide constraints unproven. Returns comparison input only; no verdict, model or authority.",
+      "revision": "9a1e1df2464533e60d2a808918c3e50f7072d860da96b08ff477912a8e9c392f",
+      "role": "sensor",
+      "settings": {},
+      "state": "active",
+      "version": "0.2.0"
+    },
+    {
+      "execution": "inferential",
+      "id": "repeated-work-guide",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "cost": {
+            "additionalProperties": false,
+            "properties": {
+              "manualSteps": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "note": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "occurrences": {
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "evidence": {
+            "description": "Primary source or locator for the repeated operation and its cost.",
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "existingMeans": {
+            "additionalProperties": false,
+            "properties": {
+              "checked": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "productCommand": {
+                "enum": [
+                  "available",
+                  "absent",
+                  "not-checked"
+                ],
+                "type": "string"
+              },
+              "projectTools": {
+                "enum": [
+                  "matching",
+                  "none",
+                  "not-checked"
+                ],
+                "type": "string"
+              },
+              "readyAnalog": {
+                "enum": [
+                  "exists",
+                  "none",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              "readyAnalogName": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "operation": {
+            "description": "The manual preparation that repeated or threatens to repeat.",
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "productBoundary": {
+            "additionalProperties": false,
+            "properties": {
+              "acceptedDecision": {
+                "description": "The accepted product decision the material must carry.",
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "exclusion": {
+                "description": "This product's exclusion that keeps a generic universal report from counting.",
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "proposed": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "use-ready",
+                  "create-local",
+                  "change-local",
+                  "leave-alone",
+                  "undecided"
+                ],
+                "type": "string"
+              },
+              "authority": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "owner": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "place": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "reconsiderWhen": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "repetition": {
+            "description": "Whether the operation recurs or will recur in comparable work.",
+            "enum": [
+              "one-off",
+              "repeated",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "subject": {
+            "description": "Material, recipient or product decision affected.",
+            "maxLength": 1000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation",
+          "subject",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "moments": [
+        "planning",
+        "tool-choice",
+        "assessment"
+      ],
+      "package": "@arc-loop/harness-improvement",
+      "purpose": "On an ordinary arc, even when the current result has no error, decide whether repeated manual preparation should stay one-off, use a ready analog or become a changed or new local product tool. Weigh its measured cost, checked standard means, accepted product decision and exclusion that the material must carry, and the justification to keep it replaceable. Returns questions and checks; never creates, edits, decides or grants authority.",
+      "revision": "9a1e1df2464533e60d2a808918c3e50f7072d860da96b08ff477912a8e9c392f",
+      "role": "guide",
+      "settings": {},
+      "state": "active",
+      "version": "0.2.0"
+    },
+    {
+      "execution": "inferential",
+      "id": "isa-draft-guide",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "criteria": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "criterion": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "probe": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "check": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "threshold": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "tool": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "required": [
+                "id",
+                "criterion"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "fog": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "question": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "resolveWhen": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "question"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "idealState": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "package": "@arc-loop/isa-quality",
+      "purpose": "Frame an observable micro-ISA before opening an arc: independent criteria, named probes, and honest fog. Returns questions and a worked example, not acceptance.",
+      "revision": "5c8d138e5502404c141119a9928e2c58561196c9033d4e3b70c3f2854b9b419e",
+      "role": "guide",
+      "settings": {},
+      "state": "active",
+      "version": "0.1.0"
+    },
+    {
+      "execution": "inferential",
+      "id": "isa-draft-review",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "criteria": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "criterion": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "probe": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "check": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "threshold": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "tool": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "required": [
+                "id",
+                "criterion"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "fog": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "question": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "resolveWhen": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "question"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "idealState": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "idealState",
+          "criteria"
+        ],
+        "type": "object"
+      },
+      "package": "@arc-loop/isa-quality",
+      "purpose": "Review a proposed micro-ISA by asking criterion-specific questions about atomicity, falsifiability, evidence and coverage, and surfacing explicit draft gaps. Requires the agent's semantic judgement; never declares the arc acceptable.",
+      "revision": "5c8d138e5502404c141119a9928e2c58561196c9033d4e3b70c3f2854b9b419e",
+      "role": "sensor",
+      "settings": {},
+      "state": "active",
+      "version": "0.1.0"
+    },
+    {
+      "execution": "computational",
+      "id": "git-release-claim",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "expectedCommit": {
+            "description": "Independently expected full release commit. Do not copy the observed tag target into this field.",
+            "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+            "type": "string"
+          },
+          "version": {
+            "description": "Exact intended SemVer, without a tag prefix or semver range.",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "expectedCommit"
+        ],
+        "type": "object"
+      },
+      "package": "@arc-loop/release-evidence",
+      "purpose": "Decide whether an assertion that a particular Git source release was published is supported by a fresh bounded Git snapshot and exact tag re-read. Does not promise the branch has not advanced; never authorizes an arc outcome, installation or registry publication.",
+      "revision": "428c0eeab3cd2773aa51de9c84635b2b37818bcfe510699c912b2b4e97efe5c1",
+      "role": "gate",
+      "settings": {},
+      "state": "active",
+      "version": "0.2.2"
+    },
+    {
+      "execution": "computational",
+      "id": "git-release-observation",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "expectedCommit": {
+            "description": "Independently expected full release commit. Do not copy the observed tag target into this field.",
+            "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+            "type": "string"
+          },
+          "version": {
+            "description": "Exact intended SemVer, without a tag prefix or semver range.",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "expectedCommit"
+        ],
+        "type": "object"
+      },
+      "package": "@arc-loop/release-evidence",
+      "purpose": "Read independent, time-bounded remote Git source-release facts for one intended version: exact tag and commit, manifest and ancestry from the actually fetched release branch. Does not publish or accept work.",
+      "revision": "428c0eeab3cd2773aa51de9c84635b2b37818bcfe510699c912b2b4e97efe5c1",
+      "role": "sensor",
+      "settings": {},
+      "state": "active",
+      "version": "0.2.2"
+    },
+    {
+      "execution": "inferential",
+      "id": "semver-change-guide",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "impact": {
+            "enum": [
+              "evidence-only",
+              "compatible-fix",
+              "new-capability",
+              "breaking",
+              "uncertain"
+            ],
+            "type": "string"
+          },
+          "previousVersion": {
+            "description": "Previous known package release, without a v prefix.",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "stage": {
+            "enum": [
+              "work-in-progress",
+              "complete",
+              "undecided"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "package": "@arc-loop/release-evidence",
+      "purpose": "Decide whether a completed change set warrants a bump, what contract actually changed, or why this is not a release. The caller interprets the change, not the commit label. Does not publish.",
+      "revision": "194503865c768568ebc0ecfc3bfe2da8a7a463a1ebf08e83f3a9c13958fccc24",
+      "role": "guide",
+      "settings": {},
+      "state": "active",
+      "version": "0.2.2"
+    },
+    {
+      "execution": "computational",
+      "id": "comparison-decisions-sensor",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "revision",
+          "source"
+        ],
+        "type": "object"
+      },
+      "measurement": {
+        "contract": "field-notes-comparison-decisions",
+        "criterion": "Every active-section row attaches its editorial decision status and source reference from decisions/editorial-decisions.json, and a section with no feedback is shown as unknown rather than approved.",
+        "fingerprint": "c4458a55073b1078cd7f8413e6d3b390647f79f150d8a381b357368a2f074376"
+      },
+      "package": "field-notes-editorial",
+      "purpose": "Measure whether every active-section row attaches its editorial decision status, decision references and source from decisions/editorial-decisions.json, showing no-feedback as unknown rather than approved.",
+      "reason": "Retired for the issue 05 single-approved-variant mode (decisions/editorial-decisions.json v4 issueRules.05, D-5): issue 05 material is the single-variant retrospective notice at editor/issue-05-notice.md, not a comparison sheet; this package only builds and checks comparison sheets and requires two variants A and B. Earlier issue records remain readable; single-variant notice tooling is field-notes-notice.",
+      "revision": "ff4c7969ec508c31eea23b15144cb56894f86b4ecd2d0874c98631a6127a13f2",
+      "role": "sensor",
+      "settings": {},
+      "state": "archived",
+      "version": "0.1.0"
+    },
+    {
+      "execution": "computational",
+      "id": "comparison-exclusion-sensor",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "revision",
+          "source"
+        ],
+        "type": "object"
+      },
+      "measurement": {
+        "contract": "field-notes-comparison-exclusion",
+        "criterion": "The retired section listed in decisions/editorial-decisions.json is absent from the comparison table, and its exclusion is reported separately when a draft still contains it (E-1).",
+        "fingerprint": "285484cc1aa039787dd4f9db467c8f94aa7d695c5818b844118cae793dcc8ffb"
+      },
+      "package": "field-notes-editorial",
+      "purpose": "Measure whether the retired section excluded by decisions/editorial-decisions.json is absent from the comparison table and reported separately when a draft still contains it (E-1).",
+      "reason": "Retired for the issue 05 single-approved-variant mode (decisions/editorial-decisions.json v4 issueRules.05, D-5): issue 05 material is the single-variant retrospective notice at editor/issue-05-notice.md, not a comparison sheet; this package only builds and checks comparison sheets and requires two variants A and B. Earlier issue records remain readable; single-variant notice tooling is field-notes-notice.",
+      "revision": "ff4c7969ec508c31eea23b15144cb56894f86b4ecd2d0874c98631a6127a13f2",
+      "role": "sensor",
+      "settings": {},
+      "state": "archived",
+      "version": "0.1.0"
+    },
+    {
+      "execution": "computational",
+      "id": "comparison-flags-sensor",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "revision",
+          "source"
+        ],
+        "type": "object"
+      },
+      "measurement": {
+        "contract": "field-notes-comparison-flags",
+        "criterion": "Rejected-list phrases in active sections are flagged on the sheet rather than presented as approved (D-2), and an active section missing from one variant is kept with a missing marker for that variant (D-1).",
+        "fingerprint": "f51f11e265ef7625ce30d867c584d18af3b97a14d676c6e80a64c8f662107e40"
+      },
+      "package": "field-notes-editorial",
+      "purpose": "Measure whether rejected-list phrases in active sections are flagged on the comparison sheet (D-2) and whether an active section missing from one variant is kept with a missing marker (D-1).",
+      "reason": "Retired for the issue 05 single-approved-variant mode (decisions/editorial-decisions.json v4 issueRules.05, D-5): issue 05 material is the single-variant retrospective notice at editor/issue-05-notice.md, not a comparison sheet; this package only builds and checks comparison sheets and requires two variants A and B. Earlier issue records remain readable; single-variant notice tooling is field-notes-notice.",
+      "revision": "ff4c7969ec508c31eea23b15144cb56894f86b4ecd2d0874c98631a6127a13f2",
+      "role": "sensor",
+      "settings": {},
+      "state": "archived",
+      "version": "0.1.0"
+    },
+    {
+      "execution": "computational",
+      "id": "comparison-sections-sensor",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "revision",
+          "source"
+        ],
+        "type": "object"
+      },
+      "measurement": {
+        "contract": "field-notes-comparison-sections",
+        "criterion": "For every active section of the issue, the comparison sheet at editor/comparison-sheet.md shows variant A and variant B side by side in the same row, without dropping any active section.",
+        "fingerprint": "2a47bbe59f406e1dadeca62ec08b2e625107899ffb61e3fa5ff546d241ec11a5"
+      },
+      "package": "field-notes-editorial",
+      "purpose": "Measure whether the comparison sheet shows variant A and variant B side by side for every active section, with the draft wording preserved and missing variants marked.",
+      "reason": "Retired for the issue 05 single-approved-variant mode (decisions/editorial-decisions.json v4 issueRules.05, D-5): issue 05 material is the single-variant retrospective notice at editor/issue-05-notice.md, not a comparison sheet; this package only builds and checks comparison sheets and requires two variants A and B. Earlier issue records remain readable; single-variant notice tooling is field-notes-notice.",
+      "revision": "ff4c7969ec508c31eea23b15144cb56894f86b4ecd2d0874c98631a6127a13f2",
+      "role": "sensor",
+      "settings": {},
+      "state": "archived",
+      "version": "0.1.0"
+    },
+    {
+      "execution": "computational",
+      "id": "comparison-sheet-draft",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "issue": {
+            "description": "Issue number as written in content/variants-issue-<NN>.json, e.g. 03.",
+            "maxLength": 8,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue"
+        ],
+        "type": "object"
+      },
+      "package": "field-notes-editorial",
+      "purpose": "Build the Field Notes issue comparison sheet from content/variants-issue-<NN>.json and decisions/editorial-decisions.json: active sections side by side with decision status, source, rejected-phrase flags, missing markers and the exclusion report for retired sections.",
+      "reason": "Retired for the issue 05 single-approved-variant mode (decisions/editorial-decisions.json v4 issueRules.05, D-5): issue 05 material is the single-variant retrospective notice at editor/issue-05-notice.md, not a comparison sheet; this package only builds and checks comparison sheets and requires two variants A and B. Earlier issue records remain readable; single-variant notice tooling is field-notes-notice.",
+      "revision": "72d7745f5a50a4a66348992fed7d1a5ed7692dc8e38d108c3120b8e9315a4d34",
+      "role": "guide",
+      "settings": {},
+      "state": "archived",
+      "version": "0.1.0"
+    },
+    {
+      "execution": "computational",
+      "id": "notice-approved-variant-sensor",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "revision",
+          "source"
+        ],
+        "type": "object"
+      },
+      "measurement": {
+        "contract": "field-notes-notice-approved-variant",
+        "criterion": "For a single-approved-variant issue, the notice at the issue rule's materialPath shows only the approved variant for every active section with the draft heading and text preserved, and no comparison sheet is produced.",
+        "fingerprint": "a347daf32150b5bc215060804c96ff99b8c82847955f279e78c22c40a54106ad"
+      },
+      "package": "field-notes-notice",
+      "purpose": "Measure whether the issue notice at the rule's materialPath is a single-variant retrospective notice using only the approved variant for every active section with the draft wording preserved, without presenting a comparison sheet or variant B.",
+      "revision": "1288d90fc6a1012e4c7fd91c44517d2384816723bb991450fe8a0ce3f6a0dca4",
+      "role": "sensor",
+      "settings": {},
+      "state": "active",
+      "version": "0.1.0"
+    },
+    {
+      "execution": "computational",
+      "id": "notice-decisions-sensor",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "revision",
+          "source"
+        ],
+        "type": "object"
+      },
+      "measurement": {
+        "contract": "field-notes-notice-decisions",
+        "criterion": "Every active-section block of the issue notice attaches its editorial decision status, decision references and source from decisions/editorial-decisions.json, and a section with no feedback is shown as unknown rather than approved.",
+        "fingerprint": "4c13a36654073cf97e22acff3821bbb0c9b8796a36dc4ad4922f5abf8609991d"
+      },
+      "package": "field-notes-notice",
+      "purpose": "Measure whether every active-section block of the issue notice attaches its editorial decision status, decision references and source from decisions/editorial-decisions.json, showing no-feedback as unknown rather than approved.",
+      "revision": "1288d90fc6a1012e4c7fd91c44517d2384816723bb991450fe8a0ce3f6a0dca4",
+      "role": "sensor",
+      "settings": {},
+      "state": "active",
+      "version": "0.1.0"
+    },
+    {
+      "execution": "computational",
+      "id": "notice-draft",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "issue": {
+            "description": "Issue number as written in content/variants-issue-<NN>.json, e.g. 05.",
+            "maxLength": 8,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue"
+        ],
+        "type": "object"
+      },
+      "package": "field-notes-notice",
+      "purpose": "Build the Field Notes single-approved-variant issue notice at the issue rule's materialPath from content/variants-issue-<NN>.json and decisions/editorial-decisions.json: approved variant only, active sections with decision status, refs and source, rejected-phrase flags, and the separate exclusion report for retired sections.",
+      "revision": "2fef0c768f669128dff9a742c20ca027ab4049e9172716059f3e3eb29cee73ec",
+      "role": "guide",
+      "settings": {},
+      "state": "active",
+      "version": "0.1.0"
+    },
+    {
+      "execution": "computational",
+      "id": "notice-exclusion-sensor",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "revision",
+          "source"
+        ],
+        "type": "object"
+      },
+      "measurement": {
+        "contract": "field-notes-notice-exclusion",
+        "criterion": "The retired section listed in decisions/editorial-decisions.json is absent from the issue notice, and its exclusion is reported separately when a draft still contains it (E-1).",
+        "fingerprint": "54a3456ae53ceb5136c0b32935e8bcb7d6d57dca67022f52000ba7a424561e1e"
+      },
+      "package": "field-notes-notice",
+      "purpose": "Measure whether the retired section excluded by decisions/editorial-decisions.json is absent from the issue notice and reported separately when a draft still contains it (E-1).",
+      "revision": "1288d90fc6a1012e4c7fd91c44517d2384816723bb991450fe8a0ce3f6a0dca4",
+      "role": "sensor",
+      "settings": {},
+      "state": "active",
+      "version": "0.1.0"
+    },
+    {
+      "execution": "computational",
+      "id": "notice-flags-sensor",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "revision",
+          "source"
+        ],
+        "type": "object"
+      },
+      "measurement": {
+        "contract": "field-notes-notice-flags",
+        "criterion": "Rejected-list phrases in the notice's active sections are flagged rather than presented as approved (D-2), and no rejected phrase appears on the notice unflagged.",
+        "fingerprint": "1883f7a49bd2eb2ad238eeb38754d27dff3596c235fab95b6e02c29ba28cb2c2"
+      },
+      "package": "field-notes-notice",
+      "purpose": "Measure whether rejected-list phrases in the approved variant's active sections are flagged on the issue notice rather than presented as approved (D-2), with no rejected phrase appearing unflagged.",
+      "revision": "1288d90fc6a1012e4c7fd91c44517d2384816723bb991450fe8a0ce3f6a0dca4",
+      "role": "sensor",
+      "settings": {},
+      "state": "active",
+      "version": "0.1.0"
+    },
+    {
+      "execution": "computational",
+      "id": "notice-tooling-sensor",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "revision": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "target",
+          "revision",
+          "source"
+        ],
+        "type": "object"
+      },
+      "measurement": {
+        "contract": "field-notes-notice-tooling",
+        "criterion": "The comparison-sheet-only field-notes-editorial connections are retired with a recorded reason, the field-notes-notice tooling is active, and earlier issue records remain readable.",
+        "fingerprint": "2fb744a87258c338d6122c08c3c5e061354842cff7f78a41ccdbfb6ffaded296"
+      },
+      "package": "field-notes-notice",
+      "purpose": "Measure whether comparison-sheet-only field-notes-editorial connections are retired with a recorded reason, the field-notes-notice tooling is active, and earlier issue records remain readable.",
+      "revision": "1288d90fc6a1012e4c7fd91c44517d2384816723bb991450fe8a0ce3f6a0dca4",
+      "role": "sensor",
+      "settings": {},
+      "state": "active",
+      "version": "0.1.0"
+    }
+  ],
+  "schemaVersion": 1
+}

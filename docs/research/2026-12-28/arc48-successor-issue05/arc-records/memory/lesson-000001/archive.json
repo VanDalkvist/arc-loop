@@ -1,0 +1,6 @@
+{
+  "lessonId": "lesson-000001",
+  "lessonSha256": "7fec8f8069ac7843632f6426b803e06f0e5a4d164486e0ab716ab4dd0ba65299",
+  "reason": "Superseded for issue 05: decisions/editorial-decisions.json v4 changed the rule shape to mode single-approved-variant with issueRules.05 and D-5 (no comparison sheet; issue 05 material is the single-variant retrospective notice at editor/issue-05-notice.md using approved variant A only). The field-notes-editorial comparison tool connections were retired (archived) and the issue 05 draft no longer fits the two-variant comparison-sheet catalog entries. Kept archived for historical references; the single-variant notice workflow for issue 05 is recorded with arc-000003 and tools/field-notes-notice.",
+  "schemaVersion": 3
+}

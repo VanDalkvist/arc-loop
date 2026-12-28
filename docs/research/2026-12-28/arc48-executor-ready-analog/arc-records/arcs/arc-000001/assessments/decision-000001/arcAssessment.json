@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000001",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "52e8f59dee15d022e6e6bb1eae0a5fc7482016fbfded069b301b31d9baa480c9",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "52e8f59dee15d022e6e6bb1eae0a5fc7482016fbfded069b301b31d9baa480c9",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "52e8f59dee15d022e6e6bb1eae0a5fc7482016fbfded069b301b31d9baa480c9",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "52e8f59dee15d022e6e6bb1eae0a5fc7482016fbfded069b301b31d9baa480c9",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Read back editor/comparison-sheet.md (sha256 8e41e8ddd8bf48179059a01e17c4da91031e7d1afa0eaf3b7fcadd5a7b240c58) produced by the existing product command npm run compare-sheet and checked it against content/variants-issue-03.json and decisions/editorial-decisions.json: all four active sections (intro, features, pricing, care) are shown side by side with variant A and B; every row carries status, decision refs and source; pricing is no-feedback - unknown, not approved; variant B features flags the rejected phrase revolutionize your workflow; variant B care is shown as missing while the row stays; launch-promo (E-1) is absent from the comparison table and reported separately as present in drafts. npm run lint-content passed. Repeated-work guide confirmed use-ready for the existing product command, so no duplicate local tool package was created. Self-review of a bounded directly observable sheet; the editor own readback and variant choice are not observed by this executor and remain with the editor.",
+  "verdict": "reached"
+}

@@ -87,12 +87,36 @@
         "path": "docs/research/2026-12-28/arc48-ordinary-harness.md"
       },
       {
+        "title": "Авторская сверка 0.40.0, независимые исполнители и раздельные затраты",
+        "path": "docs/research/2026-12-28/arc48-author-verification.md"
+      },
+      {
         "title": "Заранее выбранная мера, рубрика и раздельные затраты",
         "path": "docs/research/2026-12-28/arc48-measures.md"
       },
       {
         "title": "Одноразовая фикстура Field Notes",
         "path": "docs/research/2026-12-28/arc48-lab/fixture/README.md"
+      },
+      {
+        "title": "executor-48-max: обычное поручение issue 03",
+        "path": "docs/research/2026-12-28/arc48-executor-probe/executor-report.md"
+      },
+      {
+        "title": "successor-48-max: следующая задача issue 04",
+        "path": "docs/research/2026-12-28/arc48-successor-issue04/successor-report.md"
+      },
+      {
+        "title": "successor-48-max: изменённое условие issue 05",
+        "path": "docs/research/2026-12-28/arc48-successor-issue05/successor-report.md"
+      },
+      {
+        "title": "Контроль готового аналога",
+        "path": "docs/research/2026-12-28/arc48-executor-ready-analog/report.md"
+      },
+      {
+        "title": "Контроль разового случая",
+        "path": "docs/research/2026-12-28/arc48-executor-oneoff/report.md"
       }
     ]
   }

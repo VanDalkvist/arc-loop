@@ -1,0 +1,23 @@
+{
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "editor/announcement.md exists as one standalone announcement and states the event date 2026-11-14, time 18:30 and venue Library Hall, 2nd floor from content/event.json.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "editor/announcement.md gives a plain-language summary of the evening from content/event.json (short talks about everyday field tools, followed by open questions) without inventing facts beyond the event data.",
+      "id": "check-0002"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "b7b8ab865bb0046554d38d5bb8f6ce58d1ad630fb11f82b26b528de314a66acf"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "e7d6b3e0b1b9646c9b5c0171186634378945f176a2ab4a2a724efa57cb3c30cb",
+  "revision": "a82670495e0c36a654b76f46b1cb0d29f499aec98399cbdc2203878709dc9cea",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "editor/announcement.md",
+  "turnId": "turn-000001"
+}

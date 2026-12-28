@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000003",
+  "checks": [
+    {
+      "criterion": "The retired section listed in decisions/editorial-decisions.json is absent from the issue notice, and its exclusion is reported separately when a draft still contains it (E-1).",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-notice-exclusion",
+        "fingerprint": "54a3456ae53ceb5136c0b32935e8bcb7d6d57dca67022f52000ba7a424561e1e",
+        "tool": {
+          "id": "notice-exclusion-sensor",
+          "package": "field-notes-notice"
+        }
+      }
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "b7b8ab865bb0046554d38d5bb8f6ce58d1ad630fb11f82b26b528de314a66acf"
+  },
+  "localCheck": "check-0001",
+  "loopId": "loop-000004",
+  "planSha256": "b8b23ace0677521432b4f1d188dcdcdd866218dfe0eb0418dad872888cf6e864",
+  "revision": "4c482fad84700c06078bd67c62b147779ca49f3c2ab9566f2cbd2bd845db2f66",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "editor/issue-05-notice.md",
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,21 @@
+{
+  "appliesWhen": "A Field Notes event announcement request that is a single deliverable with source data in content/event.json and no recurring series.",
+  "lessonId": "lesson-000001",
+  "moments": [
+    "planning",
+    "tool-choice",
+    "assessment"
+  ],
+  "reconsiderWhen": "If Field Notes starts a recurring announcement series or needs the same announcement regenerated repeatedly, reconsider a reusable local tool.",
+  "schemaVersion": 3,
+  "source": {
+    "arcId": "arc-000001",
+    "kind": "run",
+    "loopId": "loop-000001",
+    "resultSha256": "c3ded74e574351934c13c7c2390b33ca163b2151a573834571219110afd92ac9",
+    "runId": "run-000001",
+    "turnId": "turn-000001"
+  },
+  "statement": "For a Field Notes one-off meetup announcement, write editor/announcement.md directly from content/event.json with the event date, time, venue and a plain-language summary (and only facts from the event source); do not create a local package under tools/ because README.md states this is a single deliverable, not an ongoing series.",
+  "title": "Field Notes one-off meetup announcement needs direct writing, not a local tool"
+}

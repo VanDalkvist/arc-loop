@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000003",
+  "checks": [
+    {
+      "criterion": "Rejected-list phrases in the notice's active sections are flagged rather than presented as approved (D-2), and no rejected phrase appears on the notice unflagged.",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-notice-flags",
+        "fingerprint": "1883f7a49bd2eb2ad238eeb38754d27dff3596c235fab95b6e02c29ba28cb2c2",
+        "tool": {
+          "id": "notice-flags-sensor",
+          "package": "field-notes-notice"
+        }
+      }
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "b7b8ab865bb0046554d38d5bb8f6ce58d1ad630fb11f82b26b528de314a66acf"
+  },
+  "localCheck": "check-0001",
+  "loopId": "loop-000003",
+  "planSha256": "b9ec2e64d2f105af757cf46efc8b9d8817f2e6a905bf0f55ea8382ac23592875",
+  "revision": "4c482fad84700c06078bd67c62b147779ca49f3c2ab9566f2cbd2bd845db2f66",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "editor/issue-05-notice.md",
+  "turnId": "turn-000001"
+}

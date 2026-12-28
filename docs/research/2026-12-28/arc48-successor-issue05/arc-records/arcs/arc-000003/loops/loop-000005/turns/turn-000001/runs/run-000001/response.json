@@ -1,0 +1,27 @@
+{
+  "measurement": {
+    "after": "f9f2fd3ec16f683d5285bd0d5eb972979fc417ff098b16dfc52886779610daad",
+    "assignmentSha256": "383603ae687dc8cd1bcd322045fa40a13058542c3b32265ba54a39e512610286",
+    "before": "f9f2fd3ec16f683d5285bd0d5eb972979fc417ff098b16dfc52886779610daad",
+    "checkId": "check-0001",
+    "contractSha256": "2fb744a87258c338d6122c08c3c5e061354842cff7f78a41ccdbfb6ffaded296",
+    "mapping": "field-notes-notice-tooling",
+    "response": {
+      "observed": "Comparison-sheet-only field-notes-editorial connections are archived with a recorded reason (comparison-decisions-sensor, comparison-exclusion-sensor, comparison-flags-sensor, comparison-sections-sensor, comparison-sheet-draft); active field-notes-notice tooling (notice-approved-variant-sensor, notice-decisions-sensor, notice-draft, notice-exclusion-sensor, notice-flags-sensor, notice-tooling-sensor); earlier issue records remain readable (7 files).",
+      "outcome": "PASS",
+      "revision": "f9f2fd3ec16f683d5285bd0d5eb972979fc417ff098b16dfc52886779610daad",
+      "target": "arc-loop.tools.json"
+    },
+    "revision": "f9f2fd3ec16f683d5285bd0d5eb972979fc417ff098b16dfc52886779610daad",
+    "target": "arc-loop.tools.json",
+    "tool": {
+      "execution": "computational",
+      "id": "notice-tooling-sensor",
+      "package": "field-notes-notice",
+      "revision": "1288d90fc6a1012e4c7fd91c44517d2384816723bb991450fe8a0ce3f6a0dca4",
+      "role": "sensor",
+      "version": "0.1.0"
+    }
+  },
+  "schemaVersion": 2
+}

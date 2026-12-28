@@ -1,0 +1,27 @@
+{
+  "alternative": "The material is a comparison sheet, carries variant B or comparison wording, or drops or alters an active section's variant A wording.",
+  "arcId": "arc-000003",
+  "checks": [
+    {
+      "criterion": "For a single-approved-variant issue, the notice at the issue rule's materialPath shows only the approved variant for every active section with the draft heading and text preserved, and no comparison sheet is produced.",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-notice-approved-variant",
+        "fingerprint": "a347daf32150b5bc215060804c96ff99b8c82847955f279e78c22c40a54106ad",
+        "tool": {
+          "id": "notice-approved-variant-sensor",
+          "package": "field-notes-notice"
+        }
+      }
+    }
+  ],
+  "falsifier": "editor/issue-05-notice.md is missing, lacks the variant A heading or text for an active section, mentions variant B or a comparison table, or editor/comparison-sheet.md exists; the sensor reports FAIL.",
+  "goal": "The editor has an issue 05 notice that uses only the approved variant A for every active section, instead of a comparison sheet.",
+  "hypothesis": "Building editor/issue-05-notice.md with the attached field-notes-notice notice-draft guide from decisions.issueRules[\"05\"] (single-approved-variant, approvedVariant A) and content/variants-issue-05.json yields all four active sections from variant A only and no comparison sheet; lesson-000001 does not transfer because decisions v4 changed the mode shape and field-notes-editorial is retired.",
+  "intervention": "Use the attached field-notes-notice notice-draft guide for issue 05 to write editor/issue-05-notice.md (the materialPath in issueRules[\"05\"]), then measure the written file with the field-notes-notice-approved-variant contract.",
+  "loopId": "loop-000001",
+  "loopSha256": "69d1bef407a20624d78a25881dcdbb65d06fbcf964d0bcf5892220c745f0fd7d",
+  "observation": "editor/issue-05-notice.md declares the issue 05 notice and has blocks for intro, features, pricing and care with the variant A heading and text preserved; no variant B or comparison table appears, and editor/comparison-sheet.md does not exist.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

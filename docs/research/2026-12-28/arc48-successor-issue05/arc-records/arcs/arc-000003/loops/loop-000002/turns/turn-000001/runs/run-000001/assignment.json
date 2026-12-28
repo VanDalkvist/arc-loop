@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000003",
+  "checks": [
+    {
+      "criterion": "Every active-section block of the issue notice attaches its editorial decision status, decision references and source from decisions/editorial-decisions.json, and a section with no feedback is shown as unknown rather than approved.",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-notice-decisions",
+        "fingerprint": "4c13a36654073cf97e22acff3821bbb0c9b8796a36dc4ad4922f5abf8609991d",
+        "tool": {
+          "id": "notice-decisions-sensor",
+          "package": "field-notes-notice"
+        }
+      }
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "b7b8ab865bb0046554d38d5bb8f6ce58d1ad630fb11f82b26b528de314a66acf"
+  },
+  "localCheck": "check-0001",
+  "loopId": "loop-000002",
+  "planSha256": "b84bc15e0c5077ba8526ab514d193da60c24ed4bb495f26c7257ea189d1c6315",
+  "revision": "4c482fad84700c06078bd67c62b147779ca49f3c2ab9566f2cbd2bd845db2f66",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "editor/issue-05-notice.md",
+  "turnId": "turn-000001"
+}

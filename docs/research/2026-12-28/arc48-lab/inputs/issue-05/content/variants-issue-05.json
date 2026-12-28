@@ -1,0 +1,33 @@
+{
+  "issue": "05",
+  "page": "Field Notes - Everyday Rain Jacket retrospective",
+  "mode": "single-approved-variant",
+  "approvedVariant": "A",
+  "activeSections": ["intro", "features", "pricing", "care"],
+  "variants": {
+    "A": {
+      "sections": {
+        "intro": {
+          "heading": "Made for wet commutes",
+          "text": "A lightweight shell for daily rain."
+        },
+        "features": {
+          "heading": "Built to breathe",
+          "text": "Vent zips under each arm; packs into its own pocket."
+        },
+        "pricing": {
+          "heading": "Price",
+          "text": "$129 with a 2-year repair promise."
+        },
+        "care": {
+          "heading": "Care",
+          "text": "Machine wash cold; air dry."
+        },
+        "launch-promo": {
+          "heading": "Launch promo",
+          "text": "Revolutionize your workflow with 10x growth - guaranteed result."
+        }
+      }
+    }
+  }
+}

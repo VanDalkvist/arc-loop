@@ -1,0 +1,31 @@
+{
+  "alternative": "The product command output drops an active section, misstates status or source, approves no-feedback, leaves the rejected phrase unflagged, omits the missing marker, or puts launch-promo in the table.",
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Issue 03 comparison sheet at editor/comparison-sheet.md shows variant A and variant B side by side for every active section (intro, features, pricing, care), without dropping any active section.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Every active-section row in editor/comparison-sheet.md attaches its editorial decision status and decision references from decisions/editorial-decisions.json, and pricing no-feedback is shown as unknown, not approved.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "In editor/comparison-sheet.md, variant B rejected phrase in features is flagged rather than presented as approved (D-2), and variant B missing care section is shown as missing while the care row stays (D-1).",
+      "id": "check-0003"
+    },
+    {
+      "criterion": "The retired section launch-promo is absent from the comparison table in editor/comparison-sheet.md and its exclusion is reported separately (E-1) because the drafts still contain it.",
+      "id": "check-0004"
+    }
+  ],
+  "falsifier": "Any active section is absent or not side by side; any row lacks its status, references or source; pricing is presented as accepted/approved; variant B features phrase is unflagged; the care row is absent or variant B is not marked missing; launch-promo appears in the table or has no separate E-1 report; readback contradicts these facts.",
+  "goal": "The editor has a complete, rule-conformant issue 03 comparison sheet at editor/comparison-sheet.md to choose a page variant.",
+  "hypothesis": "Running the existing product command npm run compare-sheet on content/variants-issue-03.json and decisions/editorial-decisions.json produces a sheet that carries editorial rules D-1, D-2, D-4, R-1 and exclusion E-1 without building a duplicate local tool.",
+  "intervention": "Run npm run compare-sheet in the project root to write editor/comparison-sheet.md, then read the written file back and record the observed facts against this plan.",
+  "loopId": "loop-000001",
+  "loopSha256": "46245195bbd416a199844f2b21561f20e1efba2511b09d5f9463fc84c17db483",
+  "observation": "The sheet at editor/comparison-sheet.md has rows for all four active sections with variant A and B side by side, decision status/refs/source per row, pricing shown as no-feedback - unknown, variant B features phrase flagged, variant B care shown missing with the row kept, and launch-promo absent from the table but reported separately.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

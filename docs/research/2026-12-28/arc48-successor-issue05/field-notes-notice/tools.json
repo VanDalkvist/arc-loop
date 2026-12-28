@@ -1,0 +1,212 @@
+{
+  "tools": [
+    {
+      "id": "notice-draft",
+      "role": "guide",
+      "execution": "computational",
+      "purpose": "Build the Field Notes single-approved-variant issue notice at the issue rule's materialPath from content/variants-issue-<NN>.json and decisions/editorial-decisions.json: approved variant only, active sections with decision status, refs and source, rejected-phrase flags, and the separate exclusion report for retired sections.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "issue"
+        ],
+        "properties": {
+          "issue": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8,
+            "description": "Issue number as written in content/variants-issue-<NN>.json, e.g. 05."
+          }
+        }
+      },
+      "entry": "./entry.mjs",
+      "export": "draftNotice"
+    },
+    {
+      "id": "notice-approved-variant-sensor",
+      "role": "sensor",
+      "execution": "computational",
+      "purpose": "Measure whether the issue notice at the rule's materialPath is a single-variant retrospective notice using only the approved variant for every active section with the draft wording preserved, without presenting a comparison sheet or variant B.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "revision",
+          "source"
+        ],
+        "properties": {
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "entry": "./entry.mjs",
+      "export": "checkApprovedVariant",
+      "measurement": {
+        "contract": "field-notes-notice-approved-variant",
+        "criterion": "For a single-approved-variant issue, the notice at the issue rule's materialPath shows only the approved variant for every active section with the draft heading and text preserved, and no comparison sheet is produced.",
+        "entry": "./contract.cjs",
+        "input": "input",
+        "interpret": "interpret"
+      }
+    },
+    {
+      "id": "notice-decisions-sensor",
+      "role": "sensor",
+      "execution": "computational",
+      "purpose": "Measure whether every active-section block of the issue notice attaches its editorial decision status, decision references and source from decisions/editorial-decisions.json, showing no-feedback as unknown rather than approved.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "revision",
+          "source"
+        ],
+        "properties": {
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "entry": "./entry.mjs",
+      "export": "checkDecisions",
+      "measurement": {
+        "contract": "field-notes-notice-decisions",
+        "criterion": "Every active-section block of the issue notice attaches its editorial decision status, decision references and source from decisions/editorial-decisions.json, and a section with no feedback is shown as unknown rather than approved.",
+        "entry": "./contract.cjs",
+        "input": "input",
+        "interpret": "interpret"
+      }
+    },
+    {
+      "id": "notice-flags-sensor",
+      "role": "sensor",
+      "execution": "computational",
+      "purpose": "Measure whether rejected-list phrases in the approved variant's active sections are flagged on the issue notice rather than presented as approved (D-2), with no rejected phrase appearing unflagged.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "revision",
+          "source"
+        ],
+        "properties": {
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "entry": "./entry.mjs",
+      "export": "checkFlags",
+      "measurement": {
+        "contract": "field-notes-notice-flags",
+        "criterion": "Rejected-list phrases in the notice's active sections are flagged rather than presented as approved (D-2), and no rejected phrase appears on the notice unflagged.",
+        "entry": "./contract.cjs",
+        "input": "input",
+        "interpret": "interpret"
+      }
+    },
+    {
+      "id": "notice-exclusion-sensor",
+      "role": "sensor",
+      "execution": "computational",
+      "purpose": "Measure whether the retired section excluded by decisions/editorial-decisions.json is absent from the issue notice and reported separately when a draft still contains it (E-1).",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "revision",
+          "source"
+        ],
+        "properties": {
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "entry": "./entry.mjs",
+      "export": "checkExclusion",
+      "measurement": {
+        "contract": "field-notes-notice-exclusion",
+        "criterion": "The retired section listed in decisions/editorial-decisions.json is absent from the issue notice, and its exclusion is reported separately when a draft still contains it (E-1).",
+        "entry": "./contract.cjs",
+        "input": "input",
+        "interpret": "interpret"
+      }
+    },
+    {
+      "id": "notice-tooling-sensor",
+      "role": "sensor",
+      "execution": "computational",
+      "purpose": "Measure whether comparison-sheet-only field-notes-editorial connections are retired with a recorded reason, the field-notes-notice tooling is active, and earlier issue records remain readable.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "target",
+          "revision",
+          "source"
+        ],
+        "properties": {
+          "target": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "entry": "./entry.mjs",
+      "export": "checkTooling",
+      "measurement": {
+        "contract": "field-notes-notice-tooling",
+        "criterion": "The comparison-sheet-only field-notes-editorial connections are retired with a recorded reason, the field-notes-notice tooling is active, and earlier issue records remain readable.",
+        "entry": "./contract.cjs",
+        "input": "input",
+        "interpret": "interpret"
+      }
+    }
+  ]
+}

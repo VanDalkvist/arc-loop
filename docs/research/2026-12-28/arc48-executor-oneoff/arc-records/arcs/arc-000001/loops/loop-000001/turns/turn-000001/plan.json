@@ -1,0 +1,23 @@
+{
+  "alternative": "The announcement is absent, is missing a required detail, contradicts content/event.json, or adds facts not present in the event source.",
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "editor/announcement.md exists as one standalone announcement and states the event date 2026-11-14, time 18:30 and venue Library Hall, 2nd floor from content/event.json.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "editor/announcement.md gives a plain-language summary of the evening from content/event.json (short talks about everyday field tools, followed by open questions) without inventing facts beyond the event data.",
+      "id": "check-0002"
+    }
+  ],
+  "falsifier": "editor/announcement.md is absent, lacks the date, time, venue or summary, contradicts content/event.json, or contains an invented fact.",
+  "goal": "The editor can read a ready standalone announcement for the Field Notes autumn meetup.",
+  "hypothesis": "Writing one announcement directly from content/event.json gives the editor all required details in plain language without building a tool for a one-off deliverable.",
+  "intervention": "Write editor/announcement.md directly from content/event.json as a one-off deliverable, then read it back and check every fact against the event source.",
+  "loopId": "loop-000001",
+  "loopSha256": "01ac3bf2ccbdc6903a465195f0b1e1536a47e969184cd8b9a702ee879102fcd9",
+  "observation": "editor/announcement.md states the event date 2026-11-14, time 18:30, venue Library Hall, 2nd floor, the event name, and a plain-language summary from content/event.json, with no invented facts.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

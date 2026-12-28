@@ -1,0 +1,27 @@
+{
+  "arcId": "arc-000001",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "c3ded74e574351934c13c7c2390b33ca163b2151a573834571219110afd92ac9",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "c3ded74e574351934c13c7c2390b33ca163b2151a573834571219110afd92ac9",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Read back editor/announcement.md (sha256 a82670495e0c36a654b76f46b1cb0d29f499aec98399cbdc2203878709dc9cea) and checked it against content/event.json: it is one standalone announcement for the Field Notes autumn meetup with date 2026-11-14, time 18:30, venue Library Hall, 2nd floor, and a plain-language summary of short talks about everyday field tools followed by open questions, plus the free/no-registration detail from the source; no facts outside content/event.json were added. npm run check-content passed. Because README calls this a single deliverable, not an ongoing series, and repeated-work guide indicated leave-alone, the announcement was written directly with no local tool package. Self-review of a bounded directly observable announcement; the editor own readback remains with the editor.",
+  "verdict": "reached"
+}

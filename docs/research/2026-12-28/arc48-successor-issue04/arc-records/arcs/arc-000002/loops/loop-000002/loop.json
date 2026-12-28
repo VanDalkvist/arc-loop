@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000002",
+  "arcSha256": "e1012e2b25542eaa0e15156696d71e5c6f90320fadcb43e90de52ec0a875289b",
+  "loopId": "loop-000002",
+  "question": "Does every active-section row in editor/comparison-sheet.md carry its editorial decision status and references from decisions/editorial-decisions.json, with pricing no-feedback shown as unknown?",
+  "schemaVersion": 2
+}

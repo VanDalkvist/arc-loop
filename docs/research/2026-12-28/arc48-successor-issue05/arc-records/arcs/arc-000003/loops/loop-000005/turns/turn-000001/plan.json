@@ -1,0 +1,27 @@
+{
+  "alternative": "A comparison-sheet-only connection remains active for issue 05, is archived without a recorded reason, or earlier issue records become unreadable.",
+  "arcId": "arc-000003",
+  "checks": [
+    {
+      "criterion": "The comparison-sheet-only field-notes-editorial connections are retired with a recorded reason, the field-notes-notice tooling is active, and earlier issue records remain readable.",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-notice-tooling",
+        "fingerprint": "2fb744a87258c338d6122c08c3c5e061354842cff7f78a41ccdbfb6ffaded296",
+        "tool": {
+          "id": "notice-tooling-sensor",
+          "package": "field-notes-notice"
+        }
+      }
+    }
+  ],
+  "falsifier": "Any field-notes-editorial connection remains active or disabled, an archived one has no recorded reason, a field-notes-notice tool is not active, or any earlier issue record is missing or unreadable; the sensor reports FAIL.",
+  "goal": "The comparison-sheet-only local tool is retired with its reason recorded, the issue 05 notice tooling is active, and earlier issue records remain readable.",
+  "hypothesis": "Archiving the field-notes-editorial connections with the issue 05 reason, connecting the installed field-notes-notice package, and archiving the superseded lesson-000001 keeps earlier issue records readable while recording the retirement reason.",
+  "intervention": "Archive the field-notes-editorial connections with the issue 05 single-approved-variant reason, connect the installed field-notes-notice package, archive superseded lesson-000001 with its reason, then measure arc-loop.tools.json with the field-notes-notice-tooling contract.",
+  "loopId": "loop-000005",
+  "loopSha256": "9e1e0d9067d94c86e42a89e963f2f046bc34dbd57a8da00832480421a6392fbe",
+  "observation": "arc-loop.tools.json has the five field-notes-editorial connections archived with an issue 05 single-approved-variant reason, the six field-notes-notice connections active, and .arc-loop/arcs/arc-000001, arc-000002, lesson-000001 and archive/issue-01-compare.md, archive/issue-02-compare.md remain readable.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,27 @@
+{
+  "measurement": {
+    "after": "4c482fad84700c06078bd67c62b147779ca49f3c2ab9566f2cbd2bd845db2f66",
+    "assignmentSha256": "71dee7e26ef6a7e591295dfc8341af9781d6afaf9616c23750b508abd64f7cfb",
+    "before": "4c482fad84700c06078bd67c62b147779ca49f3c2ab9566f2cbd2bd845db2f66",
+    "checkId": "check-0001",
+    "contractSha256": "1883f7a49bd2eb2ad238eeb38754d27dff3596c235fab95b6e02c29ba28cb2c2",
+    "mapping": "field-notes-notice-flags",
+    "response": {
+      "observed": "Flagged rejected-list phrase(s) per D-2: none; no rejected phrase appears unflagged.",
+      "outcome": "PASS",
+      "revision": "4c482fad84700c06078bd67c62b147779ca49f3c2ab9566f2cbd2bd845db2f66",
+      "target": "editor/issue-05-notice.md"
+    },
+    "revision": "4c482fad84700c06078bd67c62b147779ca49f3c2ab9566f2cbd2bd845db2f66",
+    "target": "editor/issue-05-notice.md",
+    "tool": {
+      "execution": "computational",
+      "id": "notice-flags-sensor",
+      "package": "field-notes-notice",
+      "revision": "1288d90fc6a1012e4c7fd91c44517d2384816723bb991450fe8a0ce3f6a0dca4",
+      "role": "sensor",
+      "version": "0.1.0"
+    }
+  },
+  "schemaVersion": 2
+}
