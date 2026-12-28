@@ -39,19 +39,25 @@ test("roadmap projects actual decisions, excludes fixtures, and does not infer a
   assert.deepEqual(first.map(e=>[e.arc.arcId,e.status,e.started]),[
     [arcId,"unknown",true],["arc-000002","unknown",false],
   ]);
-  assert.match(renderRoadmap(first),/В работе или открыто \(1\)/u);
-  assert.doesNotMatch(renderRoadmap(first),/Nested fixture/u);
+  assert.match(renderRoadmap(first),/🟡 В работе или открыто · 1/u);
+  const initial = renderRoadmap(first);
+  assert.doesNotMatch(initial,/Nested fixture/u);
+  assert.match(initial,/\*\*0 из 2 арок достигнуто\*\*/u);
+  const headings = [...initial.matchAll(/^## (.+)$/gmu)].map(m=>m[1]);
+  assert.deepEqual(headings,["🟡 В работе или открыто · 1","⚪ Запланировано · 1","🔴 Не достигнуто · 0","🟢 Достигнуто · 0"]);
+  assert.match(initial,/\[Арка 1\]\(\.arc-loop\/arcs\/arc-000001\/arc.json\).*A subscriber sees the report\./u);
+  assert.match(initial,/\[Арка 2\].*A later promise\./u);
   const evidence = [{...run, checkId, criterionId:"ISC-1", resultSha256:digest(result)}];
   const base = {schemaVersion:3,arcId,summary:"Report read-back observed.",evidence};
   outcome.assess({...base,decisionId:"decision-000001",verdict:"reached"});
   const reached = renderRoadmap(readRoadmap(root));
-  assert.match(reached,/Достигнуто \(1\)/u);
+  assert.match(reached,/🟢 Достигнуто · 1/u);
   assert.match(reached,/decision-000001\/arcAssessment.json/u);
   assert.equal(reached, renderRoadmap(readRoadmap(root)));
   outcome.assess({...base,decisionId:"decision-000002",verdict:"not_reached",summary:"Later decision changes recorded outcome."});
   const latest = renderRoadmap(readRoadmap(root));
-  assert.match(latest,/Достигнуто \(0\)/u);
-  assert.match(latest,/Не достигнуто \(1\)/u);
+  assert.match(latest,/🟢 Достигнуто · 0/u);
+  assert.match(latest,/🔴 Не достигнуто · 1/u);
   assert.match(latest,/decision-000002\/arcAssessment.json/u);
   assert.doesNotMatch(latest,/decision-000001\/arcAssessment.json/u);
   // Remove original factual integrity, not a new domain verdict.

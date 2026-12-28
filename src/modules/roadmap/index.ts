@@ -46,39 +46,53 @@ export function renderRoadmap(entries: readonly RoadmapEntry[]): string {
   const open = ordered.filter(e => e.status === "open" || (e.status === "unknown" && e.started));
   const planned = ordered.filter(e => e.status === "unknown" && !e.started);
   const negative = ordered.filter(e => e.status === "not_reached");
+  // One shared template drives the summary, section headings and order.
+  const groups = [
+    { icon: "🟡", label: "В работе или открыто", rows: open,
+      help: "Есть начатый вопрос или открытая оценка." },
+    { icon: "⚪", label: "Запланировано", rows: planned,
+      help: "Обещание записано, работа ещё не начата." },
+    { icon: "🔴", label: "Не достигнуто", rows: negative,
+      help: "Последняя оценка отрицательная. Прежние решения сохранены в истории." },
+    { icon: "🟢", label: "Достигнуто", rows: reached,
+      help: "Оценка подтверждает результат самой арки. По ссылкам — исходное обещание и основания решения." },
+  ];
   const output = [
-    "# Roadmap Arc Loop",
+    "# Arc Loop / Дорожная карта",
     "",
-    "Готовые возможности и следующие обещания продукта. Каждая строка — исходный желаемый результат одной арки, а не список реализованных деталей.",
+    "Что уже умеет Arc Loop и какую часть работы ещё предстоит сделать.",
     "",
-    `**${reached.length} достигнуто · ${open.length} в работе или открыто · ${planned.length} сформулировано · ${negative.length} не достигнуто**`,
+    `**${reached.length} из ${ordered.length} арок достигнуто**`,
     "",
-    "Обновление: `npm run roadmap` (`npm run roadmap -- --check` проверяет актуальность). Файл создаётся из записей в `.arc-loop/arcs/`; править его вручную не нужно.",
-    "",
-    "Статус — последняя опубликованная локальная оценка арки, не подтверждение действующего Vision и не повторное измерение. Номера отражают порядок записи, без обещаний сроков или приоритета.",
+    "| " + groups.map(g => `${g.icon} ${g.label}`).join(" | ") + " |",
+    "|" + groups.map(() => ":---:").join("|") + "|",
+    "| " + groups.map(g => `**${g.rows.length}**`).join(" | ") + " |",
     "",
   ];
-  const section = (heading: string, rows: RoadmapEntry[], lead: string) => {
-    output.push(`## ${heading} (${rows.length})`, "", lead, "");
+  for (const {icon, label, rows, help} of groups) {
+    output.push(`## ${icon} ${label} · ${rows.length}`, "", help, "");
     if (!rows.length) output.push("Пока нет.", "");
     for (const {arc, status, decisionId} of rows) {
       const root = ".arc-loop/arcs/" + arc.arcId;
-      const link = `[${arc.arcId}](${root}/arc.json)`;
+      const link = `[Арка ${Number(arc.arcId.slice(4))}](${root}/arc.json)`;
       const assessment = decisionId
-        ? `[оценка](${root}/assessments/${decisionId}/arcAssessment.json)`
-        : "оценки пока нет";
+        ? `[Решение ${Number(decisionId.slice(9))}](${root}/assessments/${decisionId}/arcAssessment.json)`
+        : "Оценки пока нет";
       const linked = arc.schemaVersion === 4 && arc.vision
-        ? `; [Vision ${arc.vision.version}](.arc-loop/vision/versions/${arc.vision.version}/vision.json): ${[...new Set(arc.vision.contributions.map(c=>c.visionCriterionId))].join(", ")}`
+        ? ` · [Vision: ${[...new Set(arc.vision.contributions.map(c=>c.visionCriterionId))].join(", ")}](.arc-loop/vision/versions/${arc.vision.version}/vision.json)`
         : "";
-      const local = status === "open" ? "открыта" : "";
+      const local = status === "open" ? "Открыта · " : "";
       output.push(`- **${link}** — ${inline(arc.idealState)}  `,
-        `  ${local ? local + " · " : ""}${assessment}${linked}.`);
+        `  ${local}${assessment}${linked}`);
     }
     output.push("");
-  };
-  section("Достигнуто", reached, "Есть записанная оценка reached. По ссылке — её основания и ограничения.");
-  section("В работе или открыто", open, "Арка имеет открытое решение или начатый вопрос, но достижение пока не установлено.");
-  section("Сформулировано", planned, "Обещание записано, вопросы и оценка пока отсутствуют.");
-  section("Не достигнуто", negative, "Последний вывод отрицательный. Предыдущие решения остаются в истории.");
+  }
+  output.push(
+    "---", "",
+    "Источник: \`.arc-loop/arcs/\`. Номера отражают порядок записи арок, без сроков и приоритета. Достижение арки само по себе не подтверждает текущий Vision.",
+    "",
+    "Обновление карты: \`npm run roadmap\` · Проверка актуальности: \`npm run roadmap -- --check\`.",
+    "",
+  );
   return output.join("\n");
 }
