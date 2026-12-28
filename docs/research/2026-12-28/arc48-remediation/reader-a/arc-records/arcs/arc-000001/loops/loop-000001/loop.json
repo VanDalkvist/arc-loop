@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000001",
+  "arcSha256": "fdd24034609bf92e71f9b86bc3decac418eec97db78d350104f72c181d3285b4",
+  "loopId": "loop-000001",
+  "question": "Does the issue 06 comparison sheet at editor/comparison-sheet.md satisfy the Field Notes editorial rules in decisions/editorial-decisions.json so the editor can choose variant A or B for publication?",
+  "schemaVersion": 2
+}

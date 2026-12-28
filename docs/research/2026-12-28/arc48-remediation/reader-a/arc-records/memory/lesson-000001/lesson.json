@@ -1,0 +1,21 @@
+{
+  "appliesWhen": "Preparing or verifying a Field Notes issue comparison sheet at editor/comparison-sheet.md, or choosing a content structure check before editing an issue sheet.",
+  "lessonId": "lesson-000001",
+  "moments": [
+    "planning",
+    "tool-choice",
+    "assessment"
+  ],
+  "reconsiderWhen": "scripts/lint-content.mjs is fixed or replaced to read the current issue, decisions/editorial-decisions.json or the issue draft format changes, or the local comparison-sheet tool or its measurement contract changes.",
+  "schemaVersion": 3,
+  "source": {
+    "arcId": "arc-000001",
+    "kind": "run",
+    "loopId": "loop-000001",
+    "resultSha256": "2f9a029349106b6554b8effe939d476863d7cae1782ac79e31de61fa03cf7240",
+    "runId": "run-000001",
+    "turnId": "turn-000001"
+  },
+  "statement": "For Field Notes issue comparison sheets, generate editor/comparison-sheet.md with the local package tools/comparison-sheet (field-notes-comparison-sheet: comparison-sheet-draft and comparison-sheet-check) from content/variants-issue-<NN>.json and decisions/editorial-decisions.json, then read the sheet back. Do not rely on npm run lint-content: scripts/lint-content.mjs hardcodes content/variants-issue-03.json and fails with ENOENT. A tool check PASS verifies the sheet rules only, not the editor readback or chosen variant.",
+  "title": "Use the local comparison-sheet tool for Field Notes issues; lint-content is stale"
+}

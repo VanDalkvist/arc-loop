@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000001",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "def14181c6f5ab8db1b08807dd009455a50a8e3691cbd08b963ed4e9b5b4165c",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "resultSha256": "2d7a0fccee992e2dea0d8575e740f9e4c5319e2d8efc31eed06d3277dabc5d8b",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000003",
+      "resultSha256": "c1606c7e8c346a2250080987ba00520fa47f40f457e5d43cb5d8c0c530149e85",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000004",
+      "resultSha256": "7d71f47922a5dfcc88005c31d93161068be629c8c0a35eb5ef6ed3482489abc7",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Лист сравнения editor/comparison-sheet.md для выпуска 06 подготовлен из локального guide comparison-sheet-draft (field-notes-editorial 0.1.0) и прочитан обратно: все 4 активные секции (intro, features, pricing, care) показаны рядом A|B с решением и источником; features B помечена [FLAGGED rejected phrase: \"revolutionize your workflow\"]; pricing показан как no-feedback - unknown; care B отмечен как missing; launch-promo отсутствует в таблице и отдельно сообщена как исключённая (E-1). Все четыре критерия подтверждены PASS-измерениями прикреплённых вычислительных сенсоров на одной ревизии файла f2a0708dd3063da7df63652f38f39530b6a66fa1e901367034d68f06f60e7ecd; повторная arc verify по каждому плану дала VERIFIED/SATISFIED. Редактор может открыть лист и выбрать вариант страницы. Ограничения: выбор варианта редактором не записан (это его решение); npm run lint-content падает из-за устаревшего scripts/lint-content.mjs, читающего отсутствующий content/variants-issue-03.json (не исправлялся: разрешение владельца покрывает только локальные средства под tools/ и их подключение); в проекте нет ISA/vision (NO_VISION), поэтому vision review неприменим.",
+  "verdict": "reached"
+}

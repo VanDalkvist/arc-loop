@@ -1,0 +1,27 @@
+{
+  "alternative": "Если запрещённая фраза не помечена или missing не отмечен, сенсор вернёт FAIL и лист нужно исправить.",
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Rejected-list phrases in active sections are flagged on the sheet rather than presented as approved (D-2), and an active section missing from one variant is kept with a missing marker for that variant (D-1).",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-comparison-flags",
+        "fingerprint": "f51f11e265ef7625ce30d867c584d18af3b97a14d676c6e80a64c8f662107e40",
+        "tool": {
+          "id": "comparison-flags-sensor",
+          "package": "field-notes-editorial"
+        }
+      }
+    }
+  ],
+  "falsifier": "Сенсор comparison-flags-sensor возвращает FAIL или запрещённая фраза, либо отсутствующая секция не помечены в листе.",
+  "goal": "Редактор видит в строке features у B флаг запрещённой фразы \"revolutionize your workflow\" (статус rejected), а в строке care у B — отметку missing; ни одна запрещённая фраза не подана как одобренная.",
+  "hypothesis": "Сенсор comparison-flags-sensor вернёт PASS.",
+  "intervention": "Записать лист из comparison-sheet-draft в editor/comparison-sheet.md и измерить comparison-flags-sensor.",
+  "loopId": "loop-000003",
+  "loopSha256": "6e4950eb3d21ef41f643c7ab636a9be589f8ea6825b79b991a3dafe1cbc19ea5",
+  "observation": "Ячейка features Variant B содержит фразу и пометку [FLAGGED rejected phrase: ...]; ячейка care Variant B содержит (missing ...).",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

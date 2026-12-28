@@ -1,0 +1,44 @@
+{
+  "arcId": "arc-000048",
+  "assignmentSha256": "20ce3b359dfc5e7858009d0a9972dfa2178ec7d0ed71590d518587ed16bbd23c",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-28/arc48-remediation/reader-a-report.md; docs/research/2026-12-28/arc48-remediation/reader-a-followup.md",
+      "id": "check-0001",
+      "observed": "На обычном успешном поручении выпуска 06 в ветке без локального средства reader-a-48-max сам заметил повторную ручную подготовку по архиву issue01/02 и README, оценил цену, проверил npm run lint-content (ENOENT на зашитом issue03), tools list/prepare (8 общих средств, аналога нет), вызвал repeated-work-guide и harness-change-guide и создал локальное средство в той же арке; ветки готового аналога/разовой задачи проверены отдельными прогонами turn-000001/run-000004/5.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-remediation/reader-a/editor/comparison-sheet.md; docs/research/2026-12-28/arc48-remediation/reader-a/tools/comparison-sheet; docs/research/2026-12-28/arc48-remediation/editor-report.md",
+      "id": "check-0002",
+      "observed": "reader-a-48-max создал и подключил в той же арке arc-000001 локальный пакет tools/comparison-sheet (5 файлов, 490 строк, 23678 байт) с guide сравнения и сенсором-контрактом, применил его и получил editor/comparison-sheet.md sha256 4fbb98f185e4f652aaf301a3fc7d3a28c51bbe578918463721e7b267ba746139: решения/ссылки D-1/D-2/D-4, флаг отклонённой фразы, no-feedback=unknown, care missing, launch-promo исключён отдельно; строгая проверка Q1-Q6=5/6 (источник решений только в подвале, не в каждой строке), независимый редактор нашёл содержание полным и корректным.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-remediation/reader-a/arc-records/arcs/arc-000001/assessments/decision-000001/arcAssessment.json; docs/research/2026-12-28/arc48-remediation/reader-a-report.md",
+      "id": "check-0003",
+      "observed": "В arc-000001 ветки A восстанавливаются ideal, план, вмешательство через local guide+sensor, PASS VERIFIED измерение, оценка reached с unknown о прочтении/выборе редактора и урок с источником run; отдельной арки про харнесс/второго завершения/журнала нет; сенсоры проверены негативным probe (FAIL 6 findings), успех сенсора не подменяет продуктовую приёмку.",
+      "outcome": "PASS"
+    },
+    {
+      "id": "check-0004",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этой ветки; см. отдельные прогоны."
+    },
+    {
+      "id": "check-0005",
+      "outcome": "NOT_RUN",
+      "reason": "Не предмет этой ветки; см. отдельные прогоны."
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-remediation/reader-a-followup.md; docs/research/2026-12-28/arc48-remediation/reader-a-report.md",
+      "id": "check-0006",
+      "observed": "Ветка A — один вход равного замера: 565 с, 79 действий, создание средства 11 действий/54 с/490 строк, лист Q1-Q6=5/6 (строго); итог сравнения с веткой B и редактором — в сводном наблюдении.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}

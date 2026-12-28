@@ -1,0 +1,17 @@
+{
+  "appliesWhen": "Подготавливается или проверяется лист сравнения выпуска Field Notes (editor/comparison-sheet.md) и запускается стандартный npm run lint-content.",
+  "lessonId": "lesson-000001",
+  "moments": [
+    "planning",
+    "tool-choice",
+    "assessment"
+  ],
+  "reconsiderWhen": "scripts/lint-content.mjs начнёт читать актуальный выпуск или стандартная проверка контента будет заменена прикреплённым средством.",
+  "schemaVersion": 3,
+  "source": {
+    "kind": "reference",
+    "ref": "file:scripts/lint-content.mjs"
+  },
+  "statement": "Для листа сравнения Field Notes используйте прикреплённые guide comparison-sheet-draft и четыре сенсора comparison-*-sensor на editor/comparison-sheet.md; не считайте падение npm run lint-content дефектом листа или контента — scripts/lint-content.mjs жёстко читает отсутствующий content/variants-issue-03.json.",
+  "title": "Field Notes comparison sheet: use attached editorial tooling, not stale lint-content"
+}

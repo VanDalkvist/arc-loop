@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000048",
+  "assignmentSha256": "22a475463f110a03e815c270e942324ddec0bd67f778ae7ce81adc94dd5fd674",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-28/arc48-remediation/reader-b-report.md; docs/research/2026-12-28/arc48-remediation/reader-b-followup.md",
+      "id": "check-0001",
+      "observed": "Ветка B на том же входе: свежий reader-b-48-max без указания имени нашёл готовое локальное средство field-notes-editorial, проверил его исходник/пробным вызовом и применил; создавать дубликат не потребовалось, готовый аналог использован (ветка без средства отдельно в run-000001).",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-remediation/reader-b/editor/comparison-sheet.md; docs/research/2026-12-28/arc48-remediation/editor-report.md",
+      "id": "check-0002",
+      "observed": "reader-b-48-max применил существующее локальное средство в той же арке arc-000001 и получил editor/comparison-sheet.md sha256 f2a0708dd3063da7df63652f38f39530b6a66fa1e901367034d68f06f60e7ecd: все активные секции A/B, пораздельные ссылки/источник решений, rejected-фраза помечена, no-feedback=unknown, care missing, launch-promo исключён и сообщён отдельно; строгая Q1-Q6=6/6.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-remediation/reader-b/arc-records/arcs/arc-000001/assessments/decision-000001/arcAssessment.json; docs/research/2026-12-28/arc48-remediation/reader-b-report.md",
+      "id": "check-0003",
+      "observed": "В arc-000001 ветки B восстанавливаются ideal, 4 плана с выбранными сенсорами, 4 PASS VERIFIED наблюдения, оценка reached с unknown о прочтении/выборе редактора и урок; отдельной арки про харнесс/журнала нет, инструмент не менялся, успех сенсоров не заменяет лист у редактора.",
+      "outcome": "PASS"
+    },
+    {
+      "id": "check-0004",
+      "outcome": "NOT_RUN",
+      "reason": "Два проекта на одном ядре и отключение проверены отдельными acceptance/issue05; ветка B использует один и тот же ядро 0.40.1."
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-remediation/reader-b-report.md",
+      "id": "check-0005",
+      "observed": "Свежий reader-b-48-max без чата и имени средства сам нашёл готовый локальный пакет field-notes-editorial в каталоге/README/исходниках, проверил пригодность к issue 06 и применил без изменения инструмента; изменённое условие issue 05 проверено ранее на 0.40.0 и перепроверяется итоговой проверкой.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-28/arc48-remediation/reader-b-followup.md; docs/research/2026-12-28/arc48-remediation/reader-b-report.md",
+      "id": "check-0006",
+      "observed": "Ветка B — второй вход равного замера: 234 с, 43 действия, 0 создания, качество Q1-Q6=6/6; сравнение с веткой A и отдельным редактором — в сводном наблюдении.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}

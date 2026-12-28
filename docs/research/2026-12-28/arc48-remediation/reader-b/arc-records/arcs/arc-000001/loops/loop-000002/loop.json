@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000001",
+  "arcSha256": "14c6ddf004af1f570ad954897cad493544dea3883434c1e37832199398fbf64e",
+  "loopId": "loop-000002",
+  "question": "Содержит ли каждая строка активной секции в editor/comparison-sheet.md статус решения, ссылки и источник из decisions/editorial-decisions.json, и показана ли pricing без отзыва как unknown, а не approved?",
+  "schemaVersion": 2
+}

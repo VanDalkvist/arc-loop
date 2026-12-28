@@ -1,0 +1,27 @@
+{
+  "measurement": {
+    "after": "f2a0708dd3063da7df63652f38f39530b6a66fa1e901367034d68f06f60e7ecd",
+    "assignmentSha256": "657f9f2a47e04f56f5fafcad7df66e084b58c42e8f57cf1c9436f4ecb96837c1",
+    "before": "f2a0708dd3063da7df63652f38f39530b6a66fa1e901367034d68f06f60e7ecd",
+    "checkId": "check-0001",
+    "contractSha256": "f51f11e265ef7625ce30d867c584d18af3b97a14d676c6e80a64c8f662107e40",
+    "mapping": "field-notes-comparison-flags",
+    "response": {
+      "observed": "Flagged rejected-list phrase(s) per D-2: features variant B: \"revolutionize your workflow\"; missing variant section(s) kept as missing per D-1: care variant B.",
+      "outcome": "PASS",
+      "revision": "f2a0708dd3063da7df63652f38f39530b6a66fa1e901367034d68f06f60e7ecd",
+      "target": "editor/comparison-sheet.md"
+    },
+    "revision": "f2a0708dd3063da7df63652f38f39530b6a66fa1e901367034d68f06f60e7ecd",
+    "target": "editor/comparison-sheet.md",
+    "tool": {
+      "execution": "computational",
+      "id": "comparison-flags-sensor",
+      "package": "field-notes-editorial",
+      "revision": "ff4c7969ec508c31eea23b15144cb56894f86b4ecd2d0874c98631a6127a13f2",
+      "role": "sensor",
+      "version": "0.1.0"
+    }
+  },
+  "schemaVersion": 2
+}

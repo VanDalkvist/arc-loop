@@ -1,0 +1,20 @@
+{
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "The current issue's comparison sheet at the assigned target satisfies the editorial rules in decisions/editorial-decisions.json: every active section is shown with variant A and variant B side by side and its decision status and references, no-feedback is shown as unknown, rejected phrases are flagged as rejected, missing variant text is shown as missing, and the retired launch-promo section (E-1) is excluded from the table and reported separately.",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "5cbc65894689240ee0a201d3a01b6f31c3ac43023bfb24be76a2f3a0b9607349"
+  },
+  "localCheck": "check-0001",
+  "loopId": "loop-000001",
+  "planSha256": "f634b495e904cc49c8f8e44ff4da22a51b0fdfda293d0abdb99680213acdbcae",
+  "revision": "4fbb98f185e4f652aaf301a3fc7d3a28c51bbe578918463721e7b267ba746139",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "editor/comparison-sheet.md",
+  "turnId": "turn-000001"
+}

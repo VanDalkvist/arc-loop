@@ -1,0 +1,27 @@
+{
+  "alternative": "Если launch-promo попала в таблицу или лист, либо отдельное сообщение отсутствует, сенсор вернёт FAIL и лист нужно исправить.",
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "The retired section listed in decisions/editorial-decisions.json is absent from the comparison table, and its exclusion is reported separately when a draft still contains it (E-1).",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-comparison-exclusion",
+        "fingerprint": "285484cc1aa039787dd4f9db467c8f94aa7d695c5818b844118cae793dcc8ffb",
+        "tool": {
+          "id": "comparison-exclusion-sensor",
+          "package": "field-notes-editorial"
+        }
+      }
+    }
+  ],
+  "falsifier": "Сенсор comparison-exclusion-sensor возвращает FAIL или launch-promo либо её черновой текст присутствует в таблице, либо нет отдельного сообщения об исключении.",
+  "goal": "Редактор не видит launch-promo в таблице сравнения, но видит отдельное сообщение об исключении E-1; содержимое отложенной секции в лист не попало.",
+  "hypothesis": "Сенсор comparison-exclusion-sensor вернёт PASS.",
+  "intervention": "Записать лист из comparison-sheet-draft в editor/comparison-sheet.md и измерить comparison-exclusion-sensor.",
+  "loopId": "loop-000004",
+  "loopSha256": "b0a889daa3b3dac8982275964bc2e04a22ba9f5455d648b95bc41a4916261241",
+  "observation": "В editor/comparison-sheet.md нет строки launch-promo и текстов её черновиков, а вне таблицы есть строка Excluded retired section: launch-promo (E-1) ... present in variant A and B drafts.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

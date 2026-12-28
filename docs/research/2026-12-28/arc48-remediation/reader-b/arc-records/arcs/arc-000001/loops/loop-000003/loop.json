@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000001",
+  "arcSha256": "14c6ddf004af1f570ad954897cad493544dea3883434c1e37832199398fbf64e",
+  "loopId": "loop-000003",
+  "question": "Помечены ли запрещённые фразы в активных секциях editor/comparison-sheet.md флагом (D-2), а отсутствующая у варианта B секция care — отметкой missing (D-1)?",
+  "schemaVersion": 2
+}

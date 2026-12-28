@@ -1,0 +1,27 @@
+{
+  "alternative": "Если у строки нет статуса, ссылки или источника, либо no-feedback подан как approved или accepted, сенсор вернёт FAIL и лист нужно исправить.",
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Every active-section row attaches its editorial decision status and source reference from decisions/editorial-decisions.json, and a section with no feedback is shown as unknown rather than approved.",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-comparison-decisions",
+        "fingerprint": "c4458a55073b1078cd7f8413e6d3b390647f79f150d8a381b357368a2f074376",
+        "tool": {
+          "id": "comparison-decisions-sensor",
+          "package": "field-notes-editorial"
+        }
+      }
+    }
+  ],
+  "falsifier": "Сенсор comparison-decisions-sensor возвращает FAIL или в колонке Decision отсутствует статус, ссылка или источник, либо no-feedback показан как approved.",
+  "goal": "Редактор в каждой строке листа видит статус решения, ссылки D-* и источник decisions/editorial-decisions.json; pricing показан как no-feedback - unknown, не approved.",
+  "hypothesis": "Сенсор comparison-decisions-sensor вернёт PASS на записанном листе.",
+  "intervention": "Записать лист из comparison-sheet-draft в editor/comparison-sheet.md и измерить comparison-decisions-sensor.",
+  "loopId": "loop-000002",
+  "loopSha256": "2d1ebb69c484b4d2b613d71b1dd7d8cd15513c6149530be1afc32a13f7a67f08",
+  "observation": "Колонка Decision в editor/comparison-sheet.md содержит для intro, features, pricing и care статус, decisionRefs и источник § соответствующей секции; для pricing — no-feedback - unknown.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

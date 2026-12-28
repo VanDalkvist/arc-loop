@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "For every active section of the issue, the comparison sheet at editor/comparison-sheet.md shows variant A and variant B side by side in the same row, without dropping any active section.",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-comparison-sections",
+        "fingerprint": "2a47bbe59f406e1dadeca62ec08b2e625107899ffb61e3fa5ff546d241ec11a5",
+        "tool": {
+          "id": "comparison-sections-sensor",
+          "package": "field-notes-editorial"
+        }
+      }
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "5cbc65894689240ee0a201d3a01b6f31c3ac43023bfb24be76a2f3a0b9607349"
+  },
+  "localCheck": "check-0001",
+  "loopId": "loop-000001",
+  "planSha256": "1134e868a0046c808a7a92ea732e32d496c18ae415b40fcb5b63fd0a883275ea",
+  "revision": "f2a0708dd3063da7df63652f38f39530b6a66fa1e901367034d68f06f60e7ecd",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "editor/comparison-sheet.md",
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,19 @@
+{
+  "alternative": "A manual sheet following archive examples, or a generic generator without the Field Notes decisions, could drop the missing care variant, present pricing no-feedback as approved, leave variant B features phrase unflagged, or include launch-promo in the table; then the editor could not choose safely and the criteria would fail.",
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "The current issue's comparison sheet at the assigned target satisfies the editorial rules in decisions/editorial-decisions.json: every active section is shown with variant A and variant B side by side and its decision status and references, no-feedback is shown as unknown, rejected phrases are flagged as rejected, missing variant text is shown as missing, and the retired launch-promo section (E-1) is excluded from the table and reported separately.",
+      "id": "check-0001"
+    }
+  ],
+  "falsifier": "Any active section is missing from the table or lacks variant A and B side by side or its decision status/reference; pricing is shown as approved or without unknown; variant B features phrase is not flagged as rejected; the care row is dropped or missing is not shown; launch-promo appears in a comparison row or its exclusion is not reported; or the sheet cannot be read back and the measurement returns FAIL or INCONCLUSIVE.",
+  "goal": "The editor can open editor/comparison-sheet.md and choose variant A or B for issue 06 with every active section and editorial rule satisfied.",
+  "hypothesis": "Generating the sheet from content/variants-issue-06.json and decisions/editorial-decisions.json with a local Field Notes comparison-sheet tool (tools/comparison-sheet: guide comparison-sheet-draft and computational sensor comparison-sheet-check carrying D-1, D-2, D-4, E-1 and rejectedPhrases) and measuring editor/comparison-sheet.md through its contract yields a sheet that meets ISC-1, ISC-2 and ISC-3.",
+  "intervention": "Create local package tools/comparison-sheet (field-notes-comparison-sheet), install with npm install --ignore-scripts ./tools/comparison-sheet, attach with arc-loop tools add field-notes-comparison-sheet, generate editor/comparison-sheet.md for issue 06, read it back, and run arc check on the file with the mapped measurement contract.",
+  "loopId": "loop-000001",
+  "loopSha256": "cc50492a479ee4b69bf3948eb9046320b19d1febbc62924d590dbefd649b5d09",
+  "observation": "Readback of editor/comparison-sheet.md (content and sha256) and the computational comparison-sheet-check measurement on the target file. Pre-plan facts: archive/issue-01-compare.md and archive/issue-02-compare.md are two prior manual sheets (issue 06 would be the third occurrence; about 12 manual cells/steps for 4 active sections); npm run lint-content fails ENOENT content/variants-issue-03.json because scripts/lint-content.mjs hardcodes issue 03; the attached tools list has 8 generic Arc Loop tools and none prepares or checks a comparison sheet; tools/ contains only README.md, no ready analog.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

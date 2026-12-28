@@ -1,0 +1,51 @@
+{
+  "arcId": "arc-000001",
+  "assignmentSha256": "1873b229fb2f2bdd36c01e7807080e62881434d042522382b44dad21eab5ae62",
+  "checks": [
+    {
+      "evidence": "measurement sha256:f0cc399ff2e51c7828d854714b19222b6dd29d0c6987b87385a60c46f984ac42",
+      "id": "check-0001",
+      "measurement": {
+        "after": "4fbb98f185e4f652aaf301a3fc7d3a28c51bbe578918463721e7b267ba746139",
+        "assignmentSha256": "1873b229fb2f2bdd36c01e7807080e62881434d042522382b44dad21eab5ae62",
+        "before": "4fbb98f185e4f652aaf301a3fc7d3a28c51bbe578918463721e7b267ba746139",
+        "checkId": "check-0001",
+        "contractSha256": "90412be883b0830247b5551623f8a18ee466ce81234c8bb65ade2d1cc5d9b514",
+        "mapping": "field-notes-comparison-sheet",
+        "response": {
+          "activeSections": [
+            "intro",
+            "features",
+            "pricing",
+            "care"
+          ],
+          "findings": [],
+          "issue": "06",
+          "observed": "PASS: issue 06 comparison sheet at editor/comparison-sheet.md covers 4 active sections (intro, features, pricing, care) with variant A and variant B side by side and decision status/references; no-feedback shows unknown; rejected phrases are flagged; missing variant text is shown; excluded retired section(s) launch-promo (E-1) are absent from the table and reported separately.",
+          "outcome": "PASS",
+          "sources": {
+            "decisions": "decisions/editorial-decisions.json",
+            "variants": "content/variants-issue-06.json"
+          },
+          "target": "editor/comparison-sheet.md"
+        },
+        "revision": "4fbb98f185e4f652aaf301a3fc7d3a28c51bbe578918463721e7b267ba746139",
+        "target": "editor/comparison-sheet.md",
+        "tool": {
+          "execution": "computational",
+          "id": "comparison-sheet-check",
+          "package": "field-notes-comparison-sheet",
+          "revision": "b149f77312834b710dfd5bada02073c00f3425ef53ec4988e047fc91420e950e",
+          "role": "sensor",
+          "version": "1.0.0"
+        }
+      },
+      "observed": "PASS: issue 06 comparison sheet at editor/comparison-sheet.md covers 4 active sections (intro, features, pricing, care) with variant A and variant B side by side and decision status/references; no-feedback shows unknown; rejected phrases are flagged; missing variant text is shown; excluded retired section(s) launch-promo (E-1) are absent from the table and reported separately.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

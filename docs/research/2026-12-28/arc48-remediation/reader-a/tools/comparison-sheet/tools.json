@@ -1,0 +1,69 @@
+{
+  "tools": [
+    {
+      "id": "comparison-sheet-draft",
+      "role": "guide",
+      "execution": "computational",
+      "purpose": "Build the Field Notes issue comparison sheet markdown from content/variants-issue-<NN>.json and decisions/editorial-decisions.json: every active section shows variant A and variant B side by side with decision status and references (D-1, D-4), no-feedback as unknown, rejected phrases flagged as rejected (D-2), missing variant text as (missing), and the retired launch-promo section (E-1) excluded from the table and reported separately. Returns material only; writes no files and does not approve variants.",
+      "moments": [
+        "planning",
+        "tool-choice"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "issue": {
+            "type": "string",
+            "pattern": "^[0-9]{2,4}$",
+            "description": "Issue number matching content/variants-issue-<NN>.json, for example 06."
+          }
+        },
+        "required": [
+          "issue"
+        ],
+        "additionalProperties": false
+      },
+      "entry": "./index.js",
+      "export": "comparisonSheetDraft"
+    },
+    {
+      "id": "comparison-sheet-check",
+      "role": "sensor",
+      "execution": "computational",
+      "purpose": "Check an existing Field Notes comparison sheet at a project-relative target against its issue draft and decisions/editorial-decisions.json: active sections A/B side by side with decision status and references, no-feedback as unknown (never approved), rejected phrases flagged as rejected, missing variant text shown as (missing), retired launch-promo (E-1) absent from the table and reported separately. Computational feedback only; does not accept the sheet or choose a variant.",
+      "moments": [
+        "tool-choice",
+        "deviation",
+        "assessment"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Project-relative path of the comparison sheet to check, for example editor/comparison-sheet.md."
+          },
+          "issue": {
+            "type": "string",
+            "pattern": "^[0-9]{2,4}$",
+            "description": "Optional issue number; inferred from the unique draft file or sheet heading when omitted."
+          }
+        },
+        "required": [
+          "target"
+        ],
+        "additionalProperties": false
+      },
+      "entry": "./index.js",
+      "export": "comparisonSheetCheck",
+      "measurement": {
+        "contract": "field-notes-comparison-sheet",
+        "criterion": "The current issue's comparison sheet at the assigned target satisfies the editorial rules in decisions/editorial-decisions.json: every active section is shown with variant A and variant B side by side and its decision status and references, no-feedback is shown as unknown, rejected phrases are flagged as rejected, missing variant text is shown as missing, and the retired launch-promo section (E-1) is excluded from the table and reported separately.",
+        "entry": "./contract.cjs",
+        "input": "input",
+        "interpret": "interpret"
+      }
+    }
+  ]
+}

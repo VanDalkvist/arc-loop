@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "The retired section listed in decisions/editorial-decisions.json is absent from the comparison table, and its exclusion is reported separately when a draft still contains it (E-1).",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-comparison-exclusion",
+        "fingerprint": "285484cc1aa039787dd4f9db467c8f94aa7d695c5818b844118cae793dcc8ffb",
+        "tool": {
+          "id": "comparison-exclusion-sensor",
+          "package": "field-notes-editorial"
+        }
+      }
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "5cbc65894689240ee0a201d3a01b6f31c3ac43023bfb24be76a2f3a0b9607349"
+  },
+  "localCheck": "check-0001",
+  "loopId": "loop-000004",
+  "planSha256": "20d954038812f0a83041d7d6eb13c63d7fc0617f0946b16a722036c01d71e3e7",
+  "revision": "f2a0708dd3063da7df63652f38f39530b6a66fa1e901367034d68f06f60e7ecd",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "editor/comparison-sheet.md",
+  "turnId": "turn-000001"
+}

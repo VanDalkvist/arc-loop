@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Rejected-list phrases in active sections are flagged on the sheet rather than presented as approved (D-2), and an active section missing from one variant is kept with a missing marker for that variant (D-1).",
+      "id": "check-0001",
+      "measurementContract": {
+        "contract": "field-notes-comparison-flags",
+        "fingerprint": "f51f11e265ef7625ce30d867c584d18af3b97a14d676c6e80a64c8f662107e40",
+        "tool": {
+          "id": "comparison-flags-sensor",
+          "package": "field-notes-editorial"
+        }
+      }
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "5cbc65894689240ee0a201d3a01b6f31c3ac43023bfb24be76a2f3a0b9607349"
+  },
+  "localCheck": "check-0001",
+  "loopId": "loop-000003",
+  "planSha256": "a59ec37e527b1df18178c4bcfacf1e1a3719f64d678a865903e542c27efd14ce",
+  "revision": "f2a0708dd3063da7df63652f38f39530b6a66fa1e901367034d68f06f60e7ecd",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "editor/comparison-sheet.md",
+  "turnId": "turn-000001"
+}

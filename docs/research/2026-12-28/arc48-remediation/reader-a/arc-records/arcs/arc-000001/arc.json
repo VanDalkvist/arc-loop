@@ -1,0 +1,19 @@
+{
+  "arcId": "arc-000001",
+  "criteria": [
+    {
+      "criterion": "editor/comparison-sheet.md shows every active section of issue 06 (intro, features, pricing, care) with variant A and variant B side by side and the section decision status and decision references from decisions/editorial-decisions.json.",
+      "id": "ISC-1"
+    },
+    {
+      "criterion": "The sheet shows pricing as no-feedback/unknown (never approved), flags variant B features rejected phrase as rejected (D-2) instead of approved, and keeps the care row with variant B shown as missing.",
+      "id": "ISC-2"
+    },
+    {
+      "criterion": "The retired launch-promo section (E-1) is excluded from the comparison table and its exclusion is reported separately because the issue 06 drafts A and B still contain it.",
+      "id": "ISC-3"
+    }
+  ],
+  "idealState": "Editor has an issue 06 comparison sheet at editor/comparison-sheet.md ready to choose variant A or B for publication: every active section shows variant A and variant B side by side with its editorial decision status and reference, missing feedback is shown as unknown, the rejected phrase is flagged as rejected, the missing care variant is shown as missing, and the retired launch-promo section is excluded from the table and reported separately.",
+  "schemaVersion": 4
+}

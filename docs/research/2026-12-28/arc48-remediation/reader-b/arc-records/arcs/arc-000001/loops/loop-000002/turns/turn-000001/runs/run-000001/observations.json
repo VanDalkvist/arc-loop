@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000001",
+  "assignmentSha256": "c8c3f4f0c6745955d7a92cd21fb64ae4c3b2e925eb63c3fdff9bc1b39b06103f",
+  "checks": [
+    {
+      "evidence": "measurement sha256:536d18b1030a5149e3f73ffc29499142a86cc35b8af6544a8bc0cabf12622d56",
+      "id": "check-0001",
+      "measurement": {
+        "after": "f2a0708dd3063da7df63652f38f39530b6a66fa1e901367034d68f06f60e7ecd",
+        "assignmentSha256": "c8c3f4f0c6745955d7a92cd21fb64ae4c3b2e925eb63c3fdff9bc1b39b06103f",
+        "before": "f2a0708dd3063da7df63652f38f39530b6a66fa1e901367034d68f06f60e7ecd",
+        "checkId": "check-0001",
+        "contractSha256": "c4458a55073b1078cd7f8413e6d3b390647f79f150d8a381b357368a2f074376",
+        "mapping": "field-notes-comparison-decisions",
+        "response": {
+          "observed": "All 4 active section rows attach editorial decision status, references and source from decisions/editorial-decisions.json; no-feedback is shown as unknown, not approved.",
+          "outcome": "PASS",
+          "revision": "f2a0708dd3063da7df63652f38f39530b6a66fa1e901367034d68f06f60e7ecd",
+          "target": "editor/comparison-sheet.md"
+        },
+        "revision": "f2a0708dd3063da7df63652f38f39530b6a66fa1e901367034d68f06f60e7ecd",
+        "target": "editor/comparison-sheet.md",
+        "tool": {
+          "execution": "computational",
+          "id": "comparison-decisions-sensor",
+          "package": "field-notes-editorial",
+          "revision": "ff4c7969ec508c31eea23b15144cb56894f86b4ecd2d0874c98631a6127a13f2",
+          "role": "sensor",
+          "version": "0.1.0"
+        }
+      },
+      "observed": "All 4 active section rows attach editorial decision status, references and source from decisions/editorial-decisions.json; no-feedback is shown as unknown, not approved.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "field-notes-comparison-sheet",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Local Field Notes editorial tool: build and check an issue comparison sheet against decisions/editorial-decisions.json.",
+  "exports": {
+    ".": "./index.js",
+    "./index.js": "./index.js",
+    "./contract.cjs": "./contract.cjs",
+    "./arc-loop-tools": "./tools.json"
+  }
+}

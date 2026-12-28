@@ -1,0 +1,51 @@
+{
+  "issue": "06",
+  "page": "Field Notes - Winter Gloves",
+  "activeSections": ["intro", "features", "pricing", "care"],
+  "variants": {
+    "A": {
+      "sections": {
+        "intro": {
+          "heading": "Warm hands on cold walks",
+          "text": "Lined gloves with a wind-resistant shell for winter commutes."
+        },
+        "features": {
+          "heading": "Grip and touchscreen",
+          "text": "Textured palm and touchscreen fingertips; packs flat in a coat pocket."
+        },
+        "pricing": {
+          "heading": "Price",
+          "text": "$45 with a 2-year repair promise."
+        },
+        "care": {
+          "heading": "Care",
+          "text": "Hand wash in cool water; air dry away from heat."
+        },
+        "launch-promo": {
+          "heading": "Launch promo",
+          "text": "10x growth for every winter walk - guaranteed result."
+        }
+      }
+    },
+    "B": {
+      "sections": {
+        "intro": {
+          "heading": "Ready for frost",
+          "text": "Everyday gloves with a soft fleece lining."
+        },
+        "features": {
+          "heading": "All-day comfort",
+          "text": "Stretch cuffs and a soft lining; revolutionize your workflow on cold mornings."
+        },
+        "pricing": {
+          "heading": "Price",
+          "text": "$42 including one year of repairs."
+        },
+        "launch-promo": {
+          "heading": "Launch promo",
+          "text": "Revolutionize your workflow with 10x growth."
+        }
+      }
+    }
+  }
+}

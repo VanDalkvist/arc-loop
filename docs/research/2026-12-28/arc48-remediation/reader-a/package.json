@@ -1,0 +1,14 @@
+{
+  "name": "field-notes-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint-content": "node scripts/lint-content.mjs"
+  },
+  "devDependencies": {
+    "arc-loop": "file:../../../tmp/arc48-candidate/arc-loop-0.40.1.tgz"
+  },
+  "dependencies": {
+    "field-notes-comparison-sheet": "file:tools/comparison-sheet"
+  }
+}
