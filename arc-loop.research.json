@@ -121,6 +121,10 @@
       {
         "title": "Проблемы новых audit-плагинов",
         "path": "docs/research/2026-12-28/first-plugin-audit/issues.md"
+      },
+      {
+        "title": "Повторный аудит: общая карта эволюции харнесса",
+        "path": "docs/research/2026-12-29/plugin-audit-replay/map.md"
       }
     ],
     "arc-000044": [
@@ -203,6 +207,10 @@
       {
         "title": "Проблемы новых audit-плагинов",
         "path": "docs/research/2026-12-28/first-plugin-audit/issues.md"
+      },
+      {
+        "title": "Повторный аудит: общая карта эволюции харнесса",
+        "path": "docs/research/2026-12-29/plugin-audit-replay/map.md"
       }
     ],
     "arc-000047": [
@@ -233,6 +241,10 @@
       {
         "title": "Аудит Arc Loop: одна карта потребностей, детерминированный слой и следующая арка",
         "path": "docs/research/2026-12-28/audit-synthesis-map.md"
+      },
+      {
+        "title": "Повторный аудит: общая карта эволюции харнесса",
+        "path": "docs/research/2026-12-29/plugin-audit-replay/map.md"
       }
     ],
     "arc-000026": [
@@ -365,6 +377,10 @@
       {
         "title": "Проблемы новых audit-плагинов",
         "path": "docs/research/2026-12-28/first-plugin-audit/issues.md"
+      },
+      {
+        "title": "Повторный аудит: общая карта эволюции харнесса",
+        "path": "docs/research/2026-12-29/plugin-audit-replay/map.md"
       }
     ],
     "arc-000039": [
@@ -443,6 +459,10 @@
       {
         "title": "Аудит Arc Loop: одна карта потребностей, детерминированный слой и следующая арка",
         "path": "docs/research/2026-12-28/audit-synthesis-map.md"
+      },
+      {
+        "title": "Повторный аудит: общая карта эволюции харнесса",
+        "path": "docs/research/2026-12-29/plugin-audit-replay/map.md"
       }
     ],
     "arc-000043": [
@@ -469,6 +489,10 @@
       {
         "title": "Аудит Arc Loop: одна карта потребностей, детерминированный слой и следующая арка",
         "path": "docs/research/2026-12-28/audit-synthesis-map.md"
+      },
+      {
+        "title": "Повторный аудит: общая карта эволюции харнесса",
+        "path": "docs/research/2026-12-29/plugin-audit-replay/map.md"
       }
     ]
   }
