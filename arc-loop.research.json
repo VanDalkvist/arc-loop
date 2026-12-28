@@ -81,6 +81,10 @@
       {
         "title": "Команды, сигналы, действия, ручная работа",
         "path": "docs/research/2026-12-28/arc-49-harness-usage.json"
+      },
+      {
+        "title": "Карта применения команд и инструментов: восемь арок и аудит",
+        "path": "docs/research/2026-12-28/arc-loop-harness-map.md"
       }
     ],
     "arc-000044": [
@@ -123,6 +127,10 @@
       {
         "title": "Команды, сигналы, действия, ручная работа",
         "path": "docs/research/2026-12-28/arc-44-harness-usage.json"
+      },
+      {
+        "title": "Карта применения команд и инструментов: восемь арок и аудит",
+        "path": "docs/research/2026-12-28/arc-loop-harness-map.md"
       }
     ],
     "arc-000047": [
@@ -145,6 +153,10 @@
       {
         "title": "Команды, сигналы, действия, ручная работа",
         "path": "docs/research/2026-12-28/arc-loop-harness-behavior-baseline.json"
+      },
+      {
+        "title": "Карта применения команд и инструментов: восемь арок и аудит",
+        "path": "docs/research/2026-12-28/arc-loop-harness-map.md"
       }
     ],
     "arc-000026": [
@@ -237,6 +249,10 @@
       {
         "title": "Команды, сигналы, действия, ручная работа",
         "path": "docs/research/2026-12-28/arc-48-harness-usage.json"
+      },
+      {
+        "title": "Карта применения команд и инструментов: восемь арок и аудит",
+        "path": "docs/research/2026-12-28/arc-loop-harness-map.md"
       }
     ],
     "arc-000039": [
@@ -255,6 +271,10 @@
       {
         "title": "Команды, сигналы, действия, ручная работа",
         "path": "docs/research/2026-12-28/arc-loop-harness-behavior-baseline.json"
+      },
+      {
+        "title": "Карта применения команд и инструментов: восемь арок и аудит",
+        "path": "docs/research/2026-12-28/arc-loop-harness-map.md"
       }
     ],
     "arc-000040": [
@@ -273,6 +293,10 @@
       {
         "title": "Команды, сигналы, действия, ручная работа",
         "path": "docs/research/2026-12-28/arc-loop-harness-behavior-baseline.json"
+      },
+      {
+        "title": "Карта применения команд и инструментов: восемь арок и аудит",
+        "path": "docs/research/2026-12-28/arc-loop-harness-map.md"
       }
     ],
     "arc-000041": [
@@ -291,6 +315,10 @@
       {
         "title": "Команды, сигналы, действия, ручная работа",
         "path": "docs/research/2026-12-28/arc-loop-harness-behavior-baseline.json"
+      },
+      {
+        "title": "Карта применения команд и инструментов: восемь арок и аудит",
+        "path": "docs/research/2026-12-28/arc-loop-harness-map.md"
       }
     ],
     "arc-000043": [
@@ -309,6 +337,10 @@
       {
         "title": "Команды, сигналы, действия, ручная работа",
         "path": "docs/research/2026-12-28/arc-loop-harness-behavior-baseline.json"
+      },
+      {
+        "title": "Карта применения команд и инструментов: восемь арок и аудит",
+        "path": "docs/research/2026-12-28/arc-loop-harness-map.md"
       }
     ]
   }

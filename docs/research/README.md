@@ -5,6 +5,8 @@
 
 ## Реальное использование харнесса: 39–48
 
+[Единая карта 39, 40, 41, 43, 47, 44, 49, 48 и аудита · PNG](2026-12-28/arc-loop-harness-map.png) · [Таблица, источники и границы](2026-12-28/arc-loop-harness-map.md)
+
 [Сквозное исследование](2026-12-28/arc-loop-harness-behavior-evolution.md) · [машинная матрица](2026-12-28/arc-loop-harness-behavior-evolution.json) · [история поставки и подключения](2026-12-28/arc-loop-harness-capability-history.md) · [исходные данные доступности](2026-12-28/arc-loop-harness-capability-history.json) · [старая базовая линия](2026-12-28/arc-loop-harness-behavior-baseline.md) · [машинная база](2026-12-28/arc-loop-harness-behavior-baseline.json).
 
 Команды, сигналы и действия отдельно: [44](2026-12-28/arc-44-harness-usage.json) · [49](2026-12-28/arc-49-harness-usage.json) · [48](2026-12-28/arc-48-harness-usage.json). [Контрольная арка аудита](2026-12-28/audit-method-arc/)
