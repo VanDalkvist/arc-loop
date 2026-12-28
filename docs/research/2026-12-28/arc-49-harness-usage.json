@@ -13,7 +13,7 @@
       "explicitCommandEvents": 143
     },
     "method": "SQLite immutable/read-only, pair by toolCallId, inspect actual shell strings/loops/RPC + replies; count explicit top-level and explicit nested calls incl tests, separately scope and transport. No internal spawned calls inside test runner or library implementation expanded. Returned means matched response/evidence not universally exit 0; some wrappers use pipes/redirects. errorCount is verified lower bound. No raw arguments; sanitize to public IDs/flags. Dynamic interrupted set -e: only actual command invoked counted.",
-    "limitations": "No raw source published; private row identifiers retained, event IDs reference original supplied export; not evidence of unseen calls. OriginArc null when not verified. Candidate manifest declaration only, not runtime discovery. No causality inferred from temporal edges."
+    "limitations": "No raw source published; private row identifiers retained, event IDs reference original supplied export; not evidence of unseen calls. OriginArc null when not verified. Candidate manifest declaration only, not runtime discovery. No causality inferred from temporal edges. Runtime catalogue only actually observed on baseline, by package/role/version, not per named handler. Snapshot rows carry distributionState + exact manifest evidence and unknown runtime availability. RAT groups map ten numbered questions to eight operation-family rows."
   },
   "commandInventory": [
     {
@@ -1005,406 +1005,1981 @@
       "capability": "semver-change-guide",
       "originArc": null,
       "version": "e39e47c/release-evidence@0.2.1",
-      "availability": "available",
-      "discovery": "observed",
+      "availability": "unknown",
+      "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
       "evidence": [
-        "49:24983:1",
-        "49:25009:1"
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "c819c4183002ee5fc0f376132619a2ff4bba2357",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/tools.json"
+        }
       ],
-      "boundary": "Runtime catalog was read, but symlink resolves release-evidence 0.2.2 (snapshot 0.2.1); exact names verified from snapshot manifests; role/package/version rows not named in truncated prepare output. No handler invocation in either conversation."
+      "boundary": "Git distribution only; separate runtime catalogue below is package-role evidence; release-evidence symlink resolves 0.2.2, not this pinned 0.2.1. Exact named snapshot runtime availability not established.",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "c819c4183002ee5fc0f376132619a2ff4bba2357",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/e39e47cc114756ab3b618062271d262373e365bf"
+      }
     },
     {
       "capability": "git-release-observation",
       "originArc": null,
       "version": "e39e47c/release-evidence@0.2.1",
-      "availability": "available",
-      "discovery": "observed",
+      "availability": "unknown",
+      "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
       "evidence": [
-        "49:24983:1",
-        "49:25009:1"
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "c819c4183002ee5fc0f376132619a2ff4bba2357",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/tools.json"
+        }
       ],
-      "boundary": "Runtime catalog was read, but symlink resolves release-evidence 0.2.2 (snapshot 0.2.1); exact names verified from snapshot manifests; role/package/version rows not named in truncated prepare output. No handler invocation in either conversation."
+      "boundary": "Git distribution only; separate runtime catalogue below is package-role evidence; release-evidence symlink resolves 0.2.2, not this pinned 0.2.1. Exact named snapshot runtime availability not established.",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "c819c4183002ee5fc0f376132619a2ff4bba2357",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/e39e47cc114756ab3b618062271d262373e365bf"
+      }
     },
     {
       "capability": "git-release-claim",
       "originArc": null,
       "version": "e39e47c/release-evidence@0.2.1",
-      "availability": "available",
-      "discovery": "observed",
+      "availability": "unknown",
+      "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
       "evidence": [
-        "49:24983:1",
-        "49:25009:1"
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "c819c4183002ee5fc0f376132619a2ff4bba2357",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/tools.json"
+        }
       ],
-      "boundary": "Runtime catalog was read, but symlink resolves release-evidence 0.2.2 (snapshot 0.2.1); exact names verified from snapshot manifests; role/package/version rows not named in truncated prepare output. No handler invocation in either conversation."
+      "boundary": "Git distribution only; separate runtime catalogue below is package-role evidence; release-evidence symlink resolves 0.2.2, not this pinned 0.2.1. Exact named snapshot runtime availability not established.",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "c819c4183002ee5fc0f376132619a2ff4bba2357",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/e39e47cc114756ab3b618062271d262373e365bf"
+      }
     },
     {
       "capability": "isa-draft-guide",
       "originArc": null,
       "version": "e39e47c/isa-quality@0.1.0",
-      "availability": "available",
-      "discovery": "observed",
+      "availability": "unknown",
+      "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
       "evidence": [
-        "49:24983:1",
-        "49:25009:1"
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/isa-quality/tools.json"
+        }
       ],
-      "boundary": "Runtime catalog was read, but symlink resolves release-evidence 0.2.2 (snapshot 0.2.1); exact names verified from snapshot manifests; role/package/version rows not named in truncated prepare output. No handler invocation in either conversation."
+      "boundary": "Git distribution only; separate runtime catalogue below is package-role evidence; release-evidence symlink resolves 0.2.2, not this pinned 0.2.1. Exact named snapshot runtime availability not established.",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/isa-quality/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/e39e47cc114756ab3b618062271d262373e365bf"
+      }
     },
     {
       "capability": "isa-draft-review",
       "originArc": null,
       "version": "e39e47c/isa-quality@0.1.0",
-      "availability": "available",
-      "discovery": "observed",
+      "availability": "unknown",
+      "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
       "evidence": [
-        "49:24983:1",
-        "49:25009:1"
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/isa-quality/tools.json"
+        }
       ],
-      "boundary": "Runtime catalog was read, but symlink resolves release-evidence 0.2.2 (snapshot 0.2.1); exact names verified from snapshot manifests; role/package/version rows not named in truncated prepare output. No handler invocation in either conversation."
+      "boundary": "Git distribution only; separate runtime catalogue below is package-role evidence; release-evidence symlink resolves 0.2.2, not this pinned 0.2.1. Exact named snapshot runtime availability not established.",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/isa-quality/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/e39e47cc114756ab3b618062271d262373e365bf"
+      }
     },
     {
       "capability": "effect-file-diagnostics",
       "originArc": null,
       "version": "e39e47c/effect-quality@0.2.2",
-      "availability": "unavailable",
-      "discovery": "not_observed",
+      "availability": "unknown",
+      "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/effect-quality/package.json",
+          "blobSha": "14a6569b98420835c1dfff06d1880204cf3baf33",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/effect-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/effect-quality/tools.json",
+          "blobSha": "3570504e5351224a596b29925a64296f35d06e44",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/effect-quality/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; separate runtime catalogue below is package-role evidence; release-evidence symlink resolves 0.2.2, not this pinned 0.2.1. Exact named snapshot runtime availability not established.",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/effect-quality/package.json",
+          "blobSha": "14a6569b98420835c1dfff06d1880204cf3baf33",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/effect-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/effect-quality/tools.json",
+          "blobSha": "3570504e5351224a596b29925a64296f35d06e44",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/effect-quality/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/e39e47cc114756ab3b618062271d262373e365bf"
+      }
     },
     {
       "capability": "outcome-review",
       "originArc": null,
       "version": "e39e47c/outcome-review@0.1.0",
-      "availability": "unavailable",
-      "discovery": "not_observed",
+      "availability": "unknown",
+      "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/outcome-review/package.json",
+          "blobSha": "b801d41fa7ed96e8e61ebc1c9cd10074e46ab467",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/outcome-review/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/outcome-review/tools.json",
+          "blobSha": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/outcome-review/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; separate runtime catalogue below is package-role evidence; release-evidence symlink resolves 0.2.2, not this pinned 0.2.1. Exact named snapshot runtime availability not established.",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/outcome-review/package.json",
+          "blobSha": "b801d41fa7ed96e8e61ebc1c9cd10074e46ab467",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/outcome-review/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/outcome-review/tools.json",
+          "blobSha": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/outcome-review/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/e39e47cc114756ab3b618062271d262373e365bf"
+      }
     },
     {
       "capability": "experience-guide",
       "originArc": null,
       "version": "e39e47c/experience-guide@0.1.0",
-      "availability": "unavailable",
-      "discovery": "not_observed",
+      "availability": "unknown",
+      "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/experience-guide/package.json",
+          "blobSha": "9de400b07cd1852bfe91d15ebc31e94ec80a14b0",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/experience-guide/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/experience-guide/tools.json",
+          "blobSha": "5a572896a404432283f0e00847e0902d3d071d09",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/experience-guide/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; separate runtime catalogue below is package-role evidence; release-evidence symlink resolves 0.2.2, not this pinned 0.2.1. Exact named snapshot runtime availability not established.",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/experience-guide/package.json",
+          "blobSha": "9de400b07cd1852bfe91d15ebc31e94ec80a14b0",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/experience-guide/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/experience-guide/tools.json",
+          "blobSha": "5a572896a404432283f0e00847e0902d3d071d09",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/experience-guide/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/e39e47cc114756ab3b618062271d262373e365bf"
+      }
     },
     {
       "capability": "harness-change-guide",
       "originArc": null,
       "version": "e39e47c/harness-improvement@0.1.1",
-      "availability": "unavailable",
-      "discovery": "observed",
+      "availability": "unknown",
+      "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "90cabea56f5223d4bce874dbf94c7799a7d4187a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/harness-improvement/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; separate runtime catalogue below is package-role evidence; release-evidence symlink resolves 0.2.2, not this pinned 0.2.1. Exact named snapshot runtime availability not established.",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "90cabea56f5223d4bce874dbf94c7799a7d4187a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/harness-improvement/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/e39e47cc114756ab3b618062271d262373e365bf"
+      }
     },
     {
       "capability": "harness-repetition-sensor",
       "originArc": null,
       "version": "e39e47c/harness-improvement@0.1.1",
-      "availability": "unavailable",
-      "discovery": "observed",
+      "availability": "unknown",
+      "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "90cabea56f5223d4bce874dbf94c7799a7d4187a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/harness-improvement/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; separate runtime catalogue below is package-role evidence; release-evidence symlink resolves 0.2.2, not this pinned 0.2.1. Exact named snapshot runtime availability not established.",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "90cabea56f5223d4bce874dbf94c7799a7d4187a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/harness-improvement/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/e39e47cc114756ab3b618062271d262373e365bf"
+      }
     },
     {
       "capability": "semver-change-guide",
       "originArc": null,
       "version": "7855881/release-evidence@0.2.2",
-      "availability": "available",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/785588183bf1b7854ae98fc8ba9001bae2098afd"
+      }
     },
     {
       "capability": "git-release-observation",
       "originArc": null,
       "version": "7855881/release-evidence@0.2.2",
-      "availability": "available",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/785588183bf1b7854ae98fc8ba9001bae2098afd"
+      }
     },
     {
       "capability": "git-release-claim",
       "originArc": null,
       "version": "7855881/release-evidence@0.2.2",
-      "availability": "available",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/785588183bf1b7854ae98fc8ba9001bae2098afd"
+      }
     },
     {
       "capability": "isa-draft-guide",
       "originArc": null,
       "version": "7855881/isa-quality@0.1.0",
-      "availability": "available",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/isa-quality/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/isa-quality/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/785588183bf1b7854ae98fc8ba9001bae2098afd"
+      }
     },
     {
       "capability": "isa-draft-review",
       "originArc": null,
       "version": "7855881/isa-quality@0.1.0",
-      "availability": "available",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/isa-quality/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/isa-quality/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/785588183bf1b7854ae98fc8ba9001bae2098afd"
+      }
     },
     {
       "capability": "effect-file-diagnostics",
       "originArc": null,
       "version": "7855881/effect-quality@0.2.2",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/effect-quality/package.json",
+          "blobSha": "14a6569b98420835c1dfff06d1880204cf3baf33",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/effect-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/effect-quality/tools.json",
+          "blobSha": "3570504e5351224a596b29925a64296f35d06e44",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/effect-quality/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/effect-quality/package.json",
+          "blobSha": "14a6569b98420835c1dfff06d1880204cf3baf33",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/effect-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/effect-quality/tools.json",
+          "blobSha": "3570504e5351224a596b29925a64296f35d06e44",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/effect-quality/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/785588183bf1b7854ae98fc8ba9001bae2098afd"
+      }
     },
     {
       "capability": "outcome-review",
       "originArc": null,
       "version": "7855881/outcome-review@0.1.1",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/outcome-review/package.json",
+          "blobSha": "b874795dd802678b98450531c946a658300b5321",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/outcome-review/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/outcome-review/tools.json",
+          "blobSha": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/outcome-review/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/outcome-review/package.json",
+          "blobSha": "b874795dd802678b98450531c946a658300b5321",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/outcome-review/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/outcome-review/tools.json",
+          "blobSha": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/outcome-review/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/785588183bf1b7854ae98fc8ba9001bae2098afd"
+      }
     },
     {
       "capability": "experience-guide",
       "originArc": null,
       "version": "7855881/experience-guide@0.1.1",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/experience-guide/package.json",
+          "blobSha": "01e02c8863778667f36a672ed4054ef16ca9044f",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/experience-guide/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/experience-guide/tools.json",
+          "blobSha": "5a572896a404432283f0e00847e0902d3d071d09",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/experience-guide/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/experience-guide/package.json",
+          "blobSha": "01e02c8863778667f36a672ed4054ef16ca9044f",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/experience-guide/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/experience-guide/tools.json",
+          "blobSha": "5a572896a404432283f0e00847e0902d3d071d09",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/experience-guide/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/785588183bf1b7854ae98fc8ba9001bae2098afd"
+      }
     },
     {
       "capability": "harness-change-guide",
       "originArc": null,
       "version": "7855881/harness-improvement@0.1.2",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "548167bdaae7ffe5c83248af3f6a5e37ae14943e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/harness-improvement/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "548167bdaae7ffe5c83248af3f6a5e37ae14943e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/harness-improvement/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/785588183bf1b7854ae98fc8ba9001bae2098afd"
+      }
     },
     {
       "capability": "harness-repetition-sensor",
       "originArc": null,
       "version": "7855881/harness-improvement@0.1.2",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "548167bdaae7ffe5c83248af3f6a5e37ae14943e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/harness-improvement/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "548167bdaae7ffe5c83248af3f6a5e37ae14943e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/harness-improvement/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/785588183bf1b7854ae98fc8ba9001bae2098afd"
+      }
     },
     {
       "capability": "semver-change-guide",
       "originArc": null,
       "version": "cfe3db9/release-evidence@0.2.2",
-      "availability": "available",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/cfe3db97a9eb5435093d1f81ea302f683190c78e"
+      }
     },
     {
       "capability": "git-release-observation",
       "originArc": null,
       "version": "cfe3db9/release-evidence@0.2.2",
-      "availability": "available",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/cfe3db97a9eb5435093d1f81ea302f683190c78e"
+      }
     },
     {
       "capability": "git-release-claim",
       "originArc": null,
       "version": "cfe3db9/release-evidence@0.2.2",
-      "availability": "available",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/cfe3db97a9eb5435093d1f81ea302f683190c78e"
+      }
     },
     {
       "capability": "isa-draft-guide",
       "originArc": null,
       "version": "cfe3db9/isa-quality@0.1.0",
-      "availability": "available",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/isa-quality/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/isa-quality/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/cfe3db97a9eb5435093d1f81ea302f683190c78e"
+      }
     },
     {
       "capability": "isa-draft-review",
       "originArc": null,
       "version": "cfe3db9/isa-quality@0.1.0",
-      "availability": "available",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Default declared in pinned package.json, no direct candidate prepare catalog, install/package evidence not equal application."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/isa-quality/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/isa-quality/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/cfe3db97a9eb5435093d1f81ea302f683190c78e"
+      }
     },
     {
       "capability": "effect-file-diagnostics",
       "originArc": null,
       "version": "cfe3db9/effect-quality@0.2.2",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/effect-quality/package.json",
+          "blobSha": "14a6569b98420835c1dfff06d1880204cf3baf33",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/effect-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/effect-quality/tools.json",
+          "blobSha": "3570504e5351224a596b29925a64296f35d06e44",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/effect-quality/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/effect-quality/package.json",
+          "blobSha": "14a6569b98420835c1dfff06d1880204cf3baf33",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/effect-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/effect-quality/tools.json",
+          "blobSha": "3570504e5351224a596b29925a64296f35d06e44",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/effect-quality/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/cfe3db97a9eb5435093d1f81ea302f683190c78e"
+      }
     },
     {
       "capability": "outcome-review",
       "originArc": null,
       "version": "cfe3db9/outcome-review@0.1.1",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/outcome-review/package.json",
+          "blobSha": "b874795dd802678b98450531c946a658300b5321",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/outcome-review/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/outcome-review/tools.json",
+          "blobSha": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/outcome-review/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/outcome-review/package.json",
+          "blobSha": "b874795dd802678b98450531c946a658300b5321",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/outcome-review/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/outcome-review/tools.json",
+          "blobSha": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/outcome-review/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/cfe3db97a9eb5435093d1f81ea302f683190c78e"
+      }
     },
     {
       "capability": "experience-guide",
       "originArc": null,
       "version": "cfe3db9/experience-guide@0.1.1",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/experience-guide/package.json",
+          "blobSha": "01e02c8863778667f36a672ed4054ef16ca9044f",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/experience-guide/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/experience-guide/tools.json",
+          "blobSha": "5a572896a404432283f0e00847e0902d3d071d09",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/experience-guide/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/experience-guide/package.json",
+          "blobSha": "01e02c8863778667f36a672ed4054ef16ca9044f",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/experience-guide/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/experience-guide/tools.json",
+          "blobSha": "5a572896a404432283f0e00847e0902d3d071d09",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/experience-guide/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/cfe3db97a9eb5435093d1f81ea302f683190c78e"
+      }
     },
     {
       "capability": "harness-change-guide",
       "originArc": null,
       "version": "cfe3db9/harness-improvement@0.1.2",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "548167bdaae7ffe5c83248af3f6a5e37ae14943e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/harness-improvement/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "548167bdaae7ffe5c83248af3f6a5e37ae14943e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/harness-improvement/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/cfe3db97a9eb5435093d1f81ea302f683190c78e"
+      }
     },
     {
       "capability": "harness-repetition-sensor",
       "originArc": null,
       "version": "cfe3db9/harness-improvement@0.1.2",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
       "subsequentAction": null,
       "manualOperations": "unknown",
-      "evidence": [],
-      "boundary": "Bundled opt-in, absent project config at observed source/read; no attach/call observed. Origin arc not established by manifest; not claiming regression."
+      "evidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "548167bdaae7ffe5c83248af3f6a5e37ae14943e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/harness-improvement/tools.json"
+        }
+      ],
+      "boundary": "Git distribution only; runtime candidate catalogue not observed. Defaults/absent config in committed tree cannot prove actual runtime attachment, discovery, or handler invocation.",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "548167bdaae7ffe5c83248af3f6a5e37ae14943e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/harness-improvement/tools.json"
+        }
+      ],
+      "configEvidence": {
+        "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+        "path": "arc-loop.tools.json",
+        "state": "absent_from_git_tree",
+        "url": "https://github.com/VanDalkvist/arc-loop/tree/cfe3db97a9eb5435093d1f81ea302f683190c78e"
+      }
     },
     {
       "capability": "contextual-tool-discovery",
@@ -1426,7 +3001,7 @@
       "capability": "harness-change-guide",
       "originArc": "arc-000043",
       "version": "0.37.4 bundled @0.1.2",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "observed",
       "invocation": "not_observed",
       "signal": "Descriptor manifests and moments read; project config absent",
@@ -1442,13 +3017,15 @@
           "resultRow": 22966
         }
       ],
-      "boundary": "Opt-in source exists; negative observation only for scoped trace."
+      "boundary": "Opt-in descriptor read and source config absent; lack of active attachment inferred only from source default/absence, author runtime catalogue not queried. No handler invocation in recorded trace.",
+      "distributionState": "optional_not_enabled_in_observed_source",
+      "availabilityBasis": "descriptor_and_absent_config_not_runtime_catalogue"
     },
     {
       "capability": "harness-repetition-sensor",
       "originArc": "arc-000043",
       "version": "0.37.4 bundled @0.1.2",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "observed",
       "invocation": "not_observed",
       "signal": "Descriptor manifests and moments read; project config absent",
@@ -1468,7 +3045,9 @@
         "49:26829:2",
         "49:26829:3"
       ],
-      "boundary": "No evidence of active attachment."
+      "boundary": "Opt-in descriptor read and source config absent; lack of active attachment inferred only from source default/absence, author runtime catalogue not queried. No handler invocation in recorded trace.",
+      "distributionState": "optional_not_enabled_in_observed_source",
+      "availabilityBasis": "descriptor_and_absent_config_not_runtime_catalogue"
     },
     {
       "capability": "native-memory-and-plan",
@@ -1627,7 +3206,183 @@
         "49:27097:9",
         "49:27097:10"
       ],
-      "boundary": "RAT same reader A then B, first input explicitly tells command; one reader, self-count, no repeat full RAT 0.39.1; native projections not proof independent transfer."
+      "boundary": "RAT same reader A then B, first input explicitly tells command; one reader, self-count, no repeat full RAT 0.39.1; native projections not proof independent transfer.",
+      "availabilityByVersion": {
+        "0.36.4": "unavailable",
+        "0.39.0": "available",
+        "0.39.1": "available"
+      },
+      "availabilityBasis": "actual_invocations_on_candidates_and_baseline_pre_history"
+    },
+    {
+      "capability": "runtime-catalogue:release-evidence:guide",
+      "originArc": null,
+      "version": "0.36.4 baseline runtime / release-evidence@0.2.2",
+      "distributionState": "runtime_catalogue_observed",
+      "availability": "available",
+      "availabilityBasis": "runtime_prepare_all_tools_package_role",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "role": "guide",
+      "cardCount": 1,
+      "signal": "Catalog status ready; total=5 shown=5 disabled=0; observed package, role and resolved version",
+      "subsequentAction": "Reader checked exact Git package and lock versions against runtime symlink",
+      "manualOperations": "unknown",
+      "evidence": [
+        {
+          "callRow": 24983,
+          "resultRow": 24987
+        },
+        {
+          "callRow": 25009,
+          "resultRow": 25011
+        },
+        {
+          "callRow": 25280,
+          "resultRow": 25282
+        },
+        {
+          "callRow": 25294,
+          "resultRow": 25296
+        }
+      ],
+      "boundary": "Runtime response printed role/package/version (no individual card name in projection). Release-evidence resolved 0.2.2, snapshot declares 0.2.1. Does not prove named handler invocation."
+    },
+    {
+      "capability": "runtime-catalogue:release-evidence:sensor",
+      "originArc": null,
+      "version": "0.36.4 baseline runtime / release-evidence@0.2.2",
+      "distributionState": "runtime_catalogue_observed",
+      "availability": "available",
+      "availabilityBasis": "runtime_prepare_all_tools_package_role",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "role": "sensor",
+      "cardCount": 1,
+      "signal": "Catalog status ready; total=5 shown=5 disabled=0; observed package, role and resolved version",
+      "subsequentAction": "Reader checked exact Git package and lock versions against runtime symlink",
+      "manualOperations": "unknown",
+      "evidence": [
+        {
+          "callRow": 24983,
+          "resultRow": 24987
+        },
+        {
+          "callRow": 25009,
+          "resultRow": 25011
+        },
+        {
+          "callRow": 25280,
+          "resultRow": 25282
+        },
+        {
+          "callRow": 25294,
+          "resultRow": 25296
+        }
+      ],
+      "boundary": "Runtime response printed role/package/version (no individual card name in projection). Release-evidence resolved 0.2.2, snapshot declares 0.2.1. Does not prove named handler invocation."
+    },
+    {
+      "capability": "runtime-catalogue:release-evidence:gate",
+      "originArc": null,
+      "version": "0.36.4 baseline runtime / release-evidence@0.2.2",
+      "distributionState": "runtime_catalogue_observed",
+      "availability": "available",
+      "availabilityBasis": "runtime_prepare_all_tools_package_role",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "role": "gate",
+      "cardCount": 1,
+      "signal": "Catalog status ready; total=5 shown=5 disabled=0; observed package, role and resolved version",
+      "subsequentAction": "Reader checked exact Git package and lock versions against runtime symlink",
+      "manualOperations": "unknown",
+      "evidence": [
+        {
+          "callRow": 24983,
+          "resultRow": 24987
+        },
+        {
+          "callRow": 25009,
+          "resultRow": 25011
+        },
+        {
+          "callRow": 25280,
+          "resultRow": 25282
+        },
+        {
+          "callRow": 25294,
+          "resultRow": 25296
+        }
+      ],
+      "boundary": "Runtime response printed role/package/version (no individual card name in projection). Release-evidence resolved 0.2.2, snapshot declares 0.2.1. Does not prove named handler invocation."
+    },
+    {
+      "capability": "runtime-catalogue:isa-quality:guide",
+      "originArc": null,
+      "version": "0.36.4 baseline runtime / isa-quality@0.1.0",
+      "distributionState": "runtime_catalogue_observed",
+      "availability": "available",
+      "availabilityBasis": "runtime_prepare_all_tools_package_role",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "role": "guide",
+      "cardCount": 1,
+      "signal": "Catalog status ready; total=5 shown=5 disabled=0; observed package, role and resolved version",
+      "subsequentAction": "Reader checked exact Git package and lock versions against runtime symlink",
+      "manualOperations": "unknown",
+      "evidence": [
+        {
+          "callRow": 24983,
+          "resultRow": 24987
+        },
+        {
+          "callRow": 25009,
+          "resultRow": 25011
+        },
+        {
+          "callRow": 25280,
+          "resultRow": 25282
+        },
+        {
+          "callRow": 25294,
+          "resultRow": 25296
+        }
+      ],
+      "boundary": "Runtime response printed role/package/version (no individual card name in projection). Release-evidence resolved 0.2.2, snapshot declares 0.2.1. Does not prove named handler invocation."
+    },
+    {
+      "capability": "runtime-catalogue:isa-quality:sensor",
+      "originArc": null,
+      "version": "0.36.4 baseline runtime / isa-quality@0.1.0",
+      "distributionState": "runtime_catalogue_observed",
+      "availability": "available",
+      "availabilityBasis": "runtime_prepare_all_tools_package_role",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "role": "sensor",
+      "cardCount": 1,
+      "signal": "Catalog status ready; total=5 shown=5 disabled=0; observed package, role and resolved version",
+      "subsequentAction": "Reader checked exact Git package and lock versions against runtime symlink",
+      "manualOperations": "unknown",
+      "evidence": [
+        {
+          "callRow": 24983,
+          "resultRow": 24987
+        },
+        {
+          "callRow": 25009,
+          "resultRow": 25011
+        },
+        {
+          "callRow": 25280,
+          "resultRow": 25282
+        },
+        {
+          "callRow": 25294,
+          "resultRow": 25296
+        }
+      ],
+      "boundary": "Runtime response printed role/package/version (no individual card name in projection). Release-evidence resolved 0.2.2, snapshot declares 0.2.1. Does not prove named handler invocation."
     }
   ],
   "events": [
@@ -4350,6 +6105,9 @@
         "manualAfter": "repeat read-only tests remain appropriate, not wasted operations"
       }
     ],
-    "boundary": "A first, B second; same one reader, common questionnaire; exact full RAT not repeated at 0.39.1. Manual counts not machine-audited exact metric; trace independently establishes concrete operations."
+    "boundary": "A first, B second; same one reader, common questionnaire; exact full RAT not repeated at 0.39.1. Manual counts not machine-audited exact metric; trace independently establishes concrete operations.",
+    "questionCount": 10,
+    "taskGroupCount": 8,
+    "taskGrouping": "Ten numbered questions Q1–Q10 are described in eight grouped operation rows: Q1/Q2 and Q7/Q8 each share a row. Neither the denominator of questions nor reader self-count joins/files has changed."
   }
 }

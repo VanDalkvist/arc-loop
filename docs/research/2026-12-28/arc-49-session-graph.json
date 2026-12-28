@@ -2330,61 +2330,73 @@
       "label": "harness-change-guide",
       "originArc": null,
       "version": "e39e47c/harness-improvement@0.1.1",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "observed",
       "invocation": "not_observed",
       "signal": null,
-      "source": "arc-49-harness-usage.json capabilityMatrix"
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "distributionState": "optional_not_enabled_in_observed_source",
+      "availabilityBasis": "descriptor_and_absent_config_not_runtime_catalogue"
     },
     "capability:harness-repetition-sensor:e39e47c/harness-improvement@0.1.1": {
       "label": "harness-repetition-sensor",
       "originArc": null,
       "version": "e39e47c/harness-improvement@0.1.1",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "observed",
       "invocation": "not_observed",
       "signal": null,
-      "source": "arc-49-harness-usage.json capabilityMatrix"
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "distributionState": "optional_not_enabled_in_observed_source",
+      "availabilityBasis": "descriptor_and_absent_config_not_runtime_catalogue"
     },
     "capability:harness-change-guide:7855881/harness-improvement@0.1.2": {
       "label": "harness-change-guide",
       "originArc": null,
       "version": "7855881/harness-improvement@0.1.2",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
-      "source": "arc-49-harness-usage.json capabilityMatrix"
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "distributionState": "optional_not_enabled_in_observed_source",
+      "availabilityBasis": "descriptor_and_absent_config_not_runtime_catalogue"
     },
     "capability:harness-repetition-sensor:7855881/harness-improvement@0.1.2": {
       "label": "harness-repetition-sensor",
       "originArc": null,
       "version": "7855881/harness-improvement@0.1.2",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
-      "source": "arc-49-harness-usage.json capabilityMatrix"
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "distributionState": "optional_not_enabled_in_observed_source",
+      "availabilityBasis": "descriptor_and_absent_config_not_runtime_catalogue"
     },
     "capability:harness-change-guide:cfe3db9/harness-improvement@0.1.2": {
       "label": "harness-change-guide",
       "originArc": null,
       "version": "cfe3db9/harness-improvement@0.1.2",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
-      "source": "arc-49-harness-usage.json capabilityMatrix"
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "distributionState": "optional_not_enabled_in_observed_source",
+      "availabilityBasis": "descriptor_and_absent_config_not_runtime_catalogue"
     },
     "capability:harness-repetition-sensor:cfe3db9/harness-improvement@0.1.2": {
       "label": "harness-repetition-sensor",
       "originArc": null,
       "version": "cfe3db9/harness-improvement@0.1.2",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "unknown",
       "invocation": "not_observed",
       "signal": null,
-      "source": "arc-49-harness-usage.json capabilityMatrix"
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "distributionState": "optional_not_enabled_in_observed_source",
+      "availabilityBasis": "descriptor_and_absent_config_not_runtime_catalogue"
     },
     "capability:contextual-tool-discovery:0.36.4": {
       "label": "contextual-tool-discovery",
@@ -2400,21 +2412,25 @@
       "label": "harness-change-guide",
       "originArc": "arc-000043",
       "version": "0.37.4 bundled @0.1.2",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "observed",
       "invocation": "not_observed",
       "signal": "Descriptor manifests and moments read; project config absent",
-      "source": "arc-49-harness-usage.json capabilityMatrix"
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "distributionState": "optional_not_enabled_in_observed_source",
+      "availabilityBasis": "descriptor_and_absent_config_not_runtime_catalogue"
     },
     "capability:harness-repetition-sensor:0.37.4 bundled @0.1.2": {
       "label": "harness-repetition-sensor",
       "originArc": "arc-000043",
       "version": "0.37.4 bundled @0.1.2",
-      "availability": "unavailable",
+      "availability": "unknown",
       "discovery": "observed",
       "invocation": "not_observed",
       "signal": "Descriptor manifests and moments read; project config absent",
-      "source": "arc-49-harness-usage.json capabilityMatrix"
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "distributionState": "optional_not_enabled_in_observed_source",
+      "availabilityBasis": "descriptor_and_absent_config_not_runtime_catalogue"
     },
     "capability:native-memory-and-plan:0.32.0 then 0.37.4": {
       "label": "native-memory-and-plan",
@@ -2464,6 +2480,1071 @@
       "discovery": "observed",
       "invocation": "observed",
       "signal": "history vision/runs/compare/case actual CLI and MCP; 9 parity calls, missing evidence retained",
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "distribution:e39e47c/release-evidence@0.2.1:semver-change-guide": {
+      "label": "semver-change-guide",
+      "version": "e39e47c/release-evidence@0.2.1",
+      "availability": "unknown",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "c819c4183002ee5fc0f376132619a2ff4bba2357",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/tools.json"
+        }
+      ]
+    },
+    "distribution:e39e47c/release-evidence@0.2.1:git-release-observation": {
+      "label": "git-release-observation",
+      "version": "e39e47c/release-evidence@0.2.1",
+      "availability": "unknown",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "c819c4183002ee5fc0f376132619a2ff4bba2357",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/tools.json"
+        }
+      ]
+    },
+    "distribution:e39e47c/release-evidence@0.2.1:git-release-claim": {
+      "label": "git-release-claim",
+      "version": "e39e47c/release-evidence@0.2.1",
+      "availability": "unknown",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "c819c4183002ee5fc0f376132619a2ff4bba2357",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/release-evidence/tools.json"
+        }
+      ]
+    },
+    "distribution:e39e47c/isa-quality@0.1.0:isa-draft-guide": {
+      "label": "isa-draft-guide",
+      "version": "e39e47c/isa-quality@0.1.0",
+      "availability": "unknown",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/isa-quality/tools.json"
+        }
+      ]
+    },
+    "distribution:e39e47c/isa-quality@0.1.0:isa-draft-review": {
+      "label": "isa-draft-review",
+      "version": "e39e47c/isa-quality@0.1.0",
+      "availability": "unknown",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/isa-quality/tools.json"
+        }
+      ]
+    },
+    "distribution:e39e47c/effect-quality@0.2.2:effect-file-diagnostics": {
+      "label": "effect-file-diagnostics",
+      "version": "e39e47c/effect-quality@0.2.2",
+      "availability": "unknown",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/effect-quality/package.json",
+          "blobSha": "14a6569b98420835c1dfff06d1880204cf3baf33",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/effect-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/effect-quality/tools.json",
+          "blobSha": "3570504e5351224a596b29925a64296f35d06e44",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/effect-quality/tools.json"
+        }
+      ]
+    },
+    "distribution:e39e47c/outcome-review@0.1.0:outcome-review": {
+      "label": "outcome-review",
+      "version": "e39e47c/outcome-review@0.1.0",
+      "availability": "unknown",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/outcome-review/package.json",
+          "blobSha": "b801d41fa7ed96e8e61ebc1c9cd10074e46ab467",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/outcome-review/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/outcome-review/tools.json",
+          "blobSha": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/outcome-review/tools.json"
+        }
+      ]
+    },
+    "distribution:e39e47c/experience-guide@0.1.0:experience-guide": {
+      "label": "experience-guide",
+      "version": "e39e47c/experience-guide@0.1.0",
+      "availability": "unknown",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/experience-guide/package.json",
+          "blobSha": "9de400b07cd1852bfe91d15ebc31e94ec80a14b0",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/experience-guide/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/experience-guide/tools.json",
+          "blobSha": "5a572896a404432283f0e00847e0902d3d071d09",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/experience-guide/tools.json"
+        }
+      ]
+    },
+    "distribution:e39e47c/harness-improvement@0.1.1:harness-change-guide": {
+      "label": "harness-change-guide",
+      "version": "e39e47c/harness-improvement@0.1.1",
+      "availability": "unknown",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "90cabea56f5223d4bce874dbf94c7799a7d4187a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/harness-improvement/tools.json"
+        }
+      ]
+    },
+    "distribution:e39e47c/harness-improvement@0.1.1:harness-repetition-sensor": {
+      "label": "harness-repetition-sensor",
+      "version": "e39e47c/harness-improvement@0.1.1",
+      "availability": "unknown",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "package.json",
+          "blobSha": "a4a42ed3217720f26289cc62fe74beb4554550ba",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "90cabea56f5223d4bce874dbf94c7799a7d4187a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "e39e47cc114756ab3b618062271d262373e365bf",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/e39e47cc114756ab3b618062271d262373e365bf/src/tools/harness-improvement/tools.json"
+        }
+      ]
+    },
+    "distribution:7855881/release-evidence@0.2.2:semver-change-guide": {
+      "label": "semver-change-guide",
+      "version": "7855881/release-evidence@0.2.2",
+      "availability": "unknown",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/tools.json"
+        }
+      ]
+    },
+    "distribution:7855881/release-evidence@0.2.2:git-release-observation": {
+      "label": "git-release-observation",
+      "version": "7855881/release-evidence@0.2.2",
+      "availability": "unknown",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/tools.json"
+        }
+      ]
+    },
+    "distribution:7855881/release-evidence@0.2.2:git-release-claim": {
+      "label": "git-release-claim",
+      "version": "7855881/release-evidence@0.2.2",
+      "availability": "unknown",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/tools.json"
+        }
+      ]
+    },
+    "distribution:7855881/isa-quality@0.1.0:isa-draft-guide": {
+      "label": "isa-draft-guide",
+      "version": "7855881/isa-quality@0.1.0",
+      "availability": "unknown",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/isa-quality/tools.json"
+        }
+      ]
+    },
+    "distribution:7855881/isa-quality@0.1.0:isa-draft-review": {
+      "label": "isa-draft-review",
+      "version": "7855881/isa-quality@0.1.0",
+      "availability": "unknown",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/isa-quality/tools.json"
+        }
+      ]
+    },
+    "distribution:7855881/effect-quality@0.2.2:effect-file-diagnostics": {
+      "label": "effect-file-diagnostics",
+      "version": "7855881/effect-quality@0.2.2",
+      "availability": "unknown",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/effect-quality/package.json",
+          "blobSha": "14a6569b98420835c1dfff06d1880204cf3baf33",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/effect-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/effect-quality/tools.json",
+          "blobSha": "3570504e5351224a596b29925a64296f35d06e44",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/effect-quality/tools.json"
+        }
+      ]
+    },
+    "distribution:7855881/outcome-review@0.1.1:outcome-review": {
+      "label": "outcome-review",
+      "version": "7855881/outcome-review@0.1.1",
+      "availability": "unknown",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/outcome-review/package.json",
+          "blobSha": "b874795dd802678b98450531c946a658300b5321",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/outcome-review/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/outcome-review/tools.json",
+          "blobSha": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/outcome-review/tools.json"
+        }
+      ]
+    },
+    "distribution:7855881/experience-guide@0.1.1:experience-guide": {
+      "label": "experience-guide",
+      "version": "7855881/experience-guide@0.1.1",
+      "availability": "unknown",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/experience-guide/package.json",
+          "blobSha": "01e02c8863778667f36a672ed4054ef16ca9044f",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/experience-guide/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/experience-guide/tools.json",
+          "blobSha": "5a572896a404432283f0e00847e0902d3d071d09",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/experience-guide/tools.json"
+        }
+      ]
+    },
+    "distribution:7855881/harness-improvement@0.1.2:harness-change-guide": {
+      "label": "harness-change-guide",
+      "version": "7855881/harness-improvement@0.1.2",
+      "availability": "unknown",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "548167bdaae7ffe5c83248af3f6a5e37ae14943e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/harness-improvement/tools.json"
+        }
+      ]
+    },
+    "distribution:7855881/harness-improvement@0.1.2:harness-repetition-sensor": {
+      "label": "harness-repetition-sensor",
+      "version": "7855881/harness-improvement@0.1.2",
+      "availability": "unknown",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "package.json",
+          "blobSha": "7a3982e17dc97a19d11b75ec9e963320e6c4004a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "548167bdaae7ffe5c83248af3f6a5e37ae14943e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/harness-improvement/tools.json"
+        }
+      ]
+    },
+    "distribution:cfe3db9/release-evidence@0.2.2:semver-change-guide": {
+      "label": "semver-change-guide",
+      "version": "cfe3db9/release-evidence@0.2.2",
+      "availability": "unknown",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/tools.json"
+        }
+      ]
+    },
+    "distribution:cfe3db9/release-evidence@0.2.2:git-release-observation": {
+      "label": "git-release-observation",
+      "version": "cfe3db9/release-evidence@0.2.2",
+      "availability": "unknown",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/tools.json"
+        }
+      ]
+    },
+    "distribution:cfe3db9/release-evidence@0.2.2:git-release-claim": {
+      "label": "git-release-claim",
+      "version": "cfe3db9/release-evidence@0.2.2",
+      "availability": "unknown",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/package.json",
+          "blobSha": "ef1b3141b7fd947cbf3f54a98f32fe0288fa98fe",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/release-evidence/tools.json",
+          "blobSha": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/tools.json"
+        }
+      ]
+    },
+    "distribution:cfe3db9/isa-quality@0.1.0:isa-draft-guide": {
+      "label": "isa-draft-guide",
+      "version": "cfe3db9/isa-quality@0.1.0",
+      "availability": "unknown",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/isa-quality/tools.json"
+        }
+      ]
+    },
+    "distribution:cfe3db9/isa-quality@0.1.0:isa-draft-review": {
+      "label": "isa-draft-review",
+      "version": "cfe3db9/isa-quality@0.1.0",
+      "availability": "unknown",
+      "distributionState": "default_declared",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/isa-quality/package.json",
+          "blobSha": "9109c5cacbad790258327338960b9b681900431b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/isa-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/isa-quality/tools.json",
+          "blobSha": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/isa-quality/tools.json"
+        }
+      ]
+    },
+    "distribution:cfe3db9/effect-quality@0.2.2:effect-file-diagnostics": {
+      "label": "effect-file-diagnostics",
+      "version": "cfe3db9/effect-quality@0.2.2",
+      "availability": "unknown",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/effect-quality/package.json",
+          "blobSha": "14a6569b98420835c1dfff06d1880204cf3baf33",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/effect-quality/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/effect-quality/tools.json",
+          "blobSha": "3570504e5351224a596b29925a64296f35d06e44",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/effect-quality/tools.json"
+        }
+      ]
+    },
+    "distribution:cfe3db9/outcome-review@0.1.1:outcome-review": {
+      "label": "outcome-review",
+      "version": "cfe3db9/outcome-review@0.1.1",
+      "availability": "unknown",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/outcome-review/package.json",
+          "blobSha": "b874795dd802678b98450531c946a658300b5321",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/outcome-review/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/outcome-review/tools.json",
+          "blobSha": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/outcome-review/tools.json"
+        }
+      ]
+    },
+    "distribution:cfe3db9/experience-guide@0.1.1:experience-guide": {
+      "label": "experience-guide",
+      "version": "cfe3db9/experience-guide@0.1.1",
+      "availability": "unknown",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/experience-guide/package.json",
+          "blobSha": "01e02c8863778667f36a672ed4054ef16ca9044f",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/experience-guide/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/experience-guide/tools.json",
+          "blobSha": "5a572896a404432283f0e00847e0902d3d071d09",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/experience-guide/tools.json"
+        }
+      ]
+    },
+    "distribution:cfe3db9/harness-improvement@0.1.2:harness-change-guide": {
+      "label": "harness-change-guide",
+      "version": "cfe3db9/harness-improvement@0.1.2",
+      "availability": "unknown",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "548167bdaae7ffe5c83248af3f6a5e37ae14943e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/harness-improvement/tools.json"
+        }
+      ]
+    },
+    "distribution:cfe3db9/harness-improvement@0.1.2:harness-repetition-sensor": {
+      "label": "harness-repetition-sensor",
+      "version": "cfe3db9/harness-improvement@0.1.2",
+      "availability": "unknown",
+      "distributionState": "optional_not_enabled_in_snapshot",
+      "availabilityBasis": "snapshot_distribution_only",
+      "source": "arc-49-harness-usage.json capabilityMatrix",
+      "manifestEvidence": [
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "package.json",
+          "blobSha": "424fabf0f65ee2b8b631274f4415faa14882b69b",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/harness-improvement/package.json",
+          "blobSha": "548167bdaae7ffe5c83248af3f6a5e37ae14943e",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/harness-improvement/package.json"
+        },
+        {
+          "kind": "git_blob",
+          "revision": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+          "path": "src/tools/harness-improvement/tools.json",
+          "blobSha": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "url": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/harness-improvement/tools.json"
+        }
+      ]
+    },
+    "catalogue:runtime-catalogue:release-evidence:guide": {
+      "label": "runtime-catalogue:release-evidence:guide",
+      "version": "0.36.4 baseline runtime / release-evidence@0.2.2",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "distributionState": "runtime_catalogue_observed",
+      "traceRows": [
+        {
+          "callRow": 24983,
+          "resultRow": 24987
+        },
+        {
+          "callRow": 25009,
+          "resultRow": 25011
+        },
+        {
+          "callRow": 25280,
+          "resultRow": 25282
+        },
+        {
+          "callRow": 25294,
+          "resultRow": 25296
+        }
+      ],
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "catalogue:runtime-catalogue:release-evidence:sensor": {
+      "label": "runtime-catalogue:release-evidence:sensor",
+      "version": "0.36.4 baseline runtime / release-evidence@0.2.2",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "distributionState": "runtime_catalogue_observed",
+      "traceRows": [
+        {
+          "callRow": 24983,
+          "resultRow": 24987
+        },
+        {
+          "callRow": 25009,
+          "resultRow": 25011
+        },
+        {
+          "callRow": 25280,
+          "resultRow": 25282
+        },
+        {
+          "callRow": 25294,
+          "resultRow": 25296
+        }
+      ],
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "catalogue:runtime-catalogue:release-evidence:gate": {
+      "label": "runtime-catalogue:release-evidence:gate",
+      "version": "0.36.4 baseline runtime / release-evidence@0.2.2",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "distributionState": "runtime_catalogue_observed",
+      "traceRows": [
+        {
+          "callRow": 24983,
+          "resultRow": 24987
+        },
+        {
+          "callRow": 25009,
+          "resultRow": 25011
+        },
+        {
+          "callRow": 25280,
+          "resultRow": 25282
+        },
+        {
+          "callRow": 25294,
+          "resultRow": 25296
+        }
+      ],
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "catalogue:runtime-catalogue:isa-quality:guide": {
+      "label": "runtime-catalogue:isa-quality:guide",
+      "version": "0.36.4 baseline runtime / isa-quality@0.1.0",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "distributionState": "runtime_catalogue_observed",
+      "traceRows": [
+        {
+          "callRow": 24983,
+          "resultRow": 24987
+        },
+        {
+          "callRow": 25009,
+          "resultRow": 25011
+        },
+        {
+          "callRow": 25280,
+          "resultRow": 25282
+        },
+        {
+          "callRow": 25294,
+          "resultRow": 25296
+        }
+      ],
+      "source": "arc-49-harness-usage.json capabilityMatrix"
+    },
+    "catalogue:runtime-catalogue:isa-quality:sensor": {
+      "label": "runtime-catalogue:isa-quality:sensor",
+      "version": "0.36.4 baseline runtime / isa-quality@0.1.0",
+      "availability": "available",
+      "discovery": "observed",
+      "invocation": "not_observed",
+      "distributionState": "runtime_catalogue_observed",
+      "traceRows": [
+        {
+          "callRow": 24983,
+          "resultRow": 24987
+        },
+        {
+          "callRow": 25009,
+          "resultRow": 25011
+        },
+        {
+          "callRow": 25280,
+          "resultRow": 25282
+        },
+        {
+          "callRow": 25294,
+          "resultRow": 25296
+        }
+      ],
       "source": "arc-49-harness-usage.json capabilityMatrix"
     }
   },
@@ -4171,11 +5252,42 @@
       "end": "capability:history-read-only-projections:0.36.4→0.39.0→0.39.1",
       "relation": "evidence of scoped capability observation",
       "basis": "session evidence; distinction in matrix"
+    },
+    {
+      "start": "usage:49:25009:1",
+      "end": "catalogue:runtime-catalogue:release-evidence:guide",
+      "relation": "observed package-role card in runtime catalogue",
+      "basis": "runtime prepare response; not named handler invocation"
+    },
+    {
+      "start": "usage:49:25009:1",
+      "end": "catalogue:runtime-catalogue:release-evidence:sensor",
+      "relation": "observed package-role card in runtime catalogue",
+      "basis": "runtime prepare response; not named handler invocation"
+    },
+    {
+      "start": "usage:49:25009:1",
+      "end": "catalogue:runtime-catalogue:release-evidence:gate",
+      "relation": "observed package-role card in runtime catalogue",
+      "basis": "runtime prepare response; not named handler invocation"
+    },
+    {
+      "start": "usage:49:25009:1",
+      "end": "catalogue:runtime-catalogue:isa-quality:guide",
+      "relation": "observed package-role card in runtime catalogue",
+      "basis": "runtime prepare response; not named handler invocation"
+    },
+    {
+      "start": "usage:49:25009:1",
+      "end": "catalogue:runtime-catalogue:isa-quality:sensor",
+      "relation": "observed package-role card in runtime catalogue",
+      "basis": "runtime prepare response; not named handler invocation"
     }
   ],
   "harnessUsage": {
     "source": "arc-49-harness-usage.json",
     "commandEvents": 143,
-    "scope": "explicit invocations including fixture and MCP parity; no claim complete internal calls"
+    "scope": "explicit invocations including fixture and MCP parity; no claim complete internal calls",
+    "availabilityBoundary": "Snapshot distribution nodes are separate from observed runtime catalogue packages; no named candidate tool availability inferred from defaults."
   }
 }

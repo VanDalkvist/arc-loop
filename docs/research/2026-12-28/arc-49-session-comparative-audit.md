@@ -100,7 +100,7 @@
 
 ### 6.2. Что было в распоряжении агента, что он применил
 
-Проверены манифесты `package.json`, `src/tools/*/tools.json`, `src/tools/*/package.json` точных e39e47c, 7855881 и cfe3db9. Два пакета входят в defaultTools, остальные bundled opt-in. В живом author source 0.37.4 22:21:24 `arc-loop.tools.json` отсутствует (row 22529→22535). В 22:26:56 автор прочитал harness-improvement 0.1.2 и декларации planning/deviation/assessment (22960→22966). На маршруте A 23:03:44 `prepare --json` показал total=5, items=[], momentTools=not_requested; явный `prepare --all-tools` 23:04:02 вернул ready, 5/5, disabled=0 (2 guides, 2 sensors, 1 gate). Роль и пакет в runtime ответе видны, названия подтверждены точными source manifest; не выдаём усечённый вывод за отдельный осознанный выбор каждой карточки.
+Проверены манифесты `package.json`, `src/tools/*/tools.json`, `src/tools/*/package.json` точных e39e47c, 7855881 и cfe3db9. Два пакета входят в defaultTools, остальные bundled opt-in. В живом author source 0.37.4 22:21:24 `arc-loop.tools.json` отсутствует (row 22529→22535). В 22:26:56 автор прочитал harness-improvement 0.1.2 и декларации planning/deviation/assessment (22960→22966). На маршруте A 23:03:44 `prepare --json` показал total=5, items=[], momentTools=not_requested; явный `prepare --all-tools` 23:04:02 вернул ready, 5/5, disabled=0 (2 guides, 2 sensors, 1 gate). Роль, пакет и разрешившаяся версия в runtime ответе видны, а названия — только в source manifest. В JSON 30 строк распределения пакетов по трём снимкам имеют runtime availability `unknown`, отдельное поле `distributionState` (`default_declared` или `optional_not_enabled_in_snapshot`), точные commit/blob/path-ссылки на package.json и tool manifest, и факт отсутствия arc-loop.tools.json в Git-дереве. Отдельно сохранены пять наблюдавшихся runtime package-role карточек (release-evidence 0.2.2 × 3, isa-quality 0.1.0 × 2). Это не именованные вызовы обработчиков.
 
 | Guide / Sensor / Gate | На snapshot e39e47c (0.36.4) | На 7855881 / cfe3db9 | Наблюдавшийся вызов |
 |---|---|---|---|
@@ -111,7 +111,7 @@
 | experience-guide | bundled 0.1.0, opt-in | bundled 0.1.1 | нет |
 | harness-change-guide / harness-repetition-sensor (43) | bundled 0.1.1, opt-in | bundled 0.1.2 | нет; прочитан descriptor |
 
-В A найдено расхождение runtime и Git snapshot: symlink node_modules разрешался на текущее дерево и package version 0.2.2. Reader сопоставил это с package lock 0.2.1 в e39e47c (25280→25282, 25294→25296), чтобы не принять snapshot declaration за историческое применение. Для двух кандидатов наличие по manifests — только декларация, не новое наблюдение runtime каждого пакета. В scoped trace нет вызова обработчика любого из перечисленных инструментов или attach/disable. Это **не доказательство**, что они были не нужны или никогда не применяются; часть опциональна и не активна. Нет выводов об effect-quality skill acquisition, только обычные source/test операции. Нет отдельной оценки причин, почему активные инструменты не выбраны. Содержательное независимое ревью сделано прямым делегированием, не вызовом outcome-review sensor.
+В A найдено расхождение runtime и Git snapshot: symlink node_modules разрешался на текущее дерево и package version 0.2.2. Reader сопоставил это с package lock 0.2.1 в e39e47c (25280→25282, 25294→25296), чтобы не принять snapshot declaration за историческое применение. Для обоих кандидатов (20 строк распределения) наличие по manifests — только декларация, реальная runtime availability всех 20 строк unknown; отсутствие конфигурации в коммите не исключает локальные изменения или иную установку. Для базового снимка документ также не приравнивает имя в manifest к карточке runtime: в JSON пять фактически наблюдавшихся package-role карточек отдельно от десяти строк snapshot. В scoped trace нет вызова обработчика любого из перечисленных инструментов или attach/disable. Это **не доказательство**, что они были не нужны или никогда не применяются; часть опциональна и не активна. Нет выводов об effect-quality skill acquisition, только обычные source/test операции. Нет отдельной оценки причин, почему активные инструменты не выбраны. Содержательное независимое ревью сделано прямым делегированием, не вызовом outcome-review sensor.
 
 ### 6.3. Перенос предыдущих механизмов: наблюдаемая цепочка
 
@@ -125,6 +125,8 @@
 | History (49) | фактический reader B обнаружил 5 разрывов; tampered native signal | 0.39.1 fixes, независимый review 5/5 и 9 MCP/CLI parity | применение на предусмотренном RAT — да; перенос на независимую будущую задачу неизвестен |
 
 ### 6.4. RAT: какие ручные операции действительно заменены
+
+Десять пронумерованных вопросов Q1–Q10 представлены восемью группами операций в таблице: Q1–2 и Q7–8 объединены. Количество вопросов не уменьшилось; исходные измерения 18→4 и 27→0 не пересчитывались.
 
 | Задача | A (0.36.4) | B (0.39.0), что осталось |
 |---|---|---|
