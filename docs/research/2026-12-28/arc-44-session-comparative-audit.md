@@ -52,7 +52,7 @@ Boundaries: nonauthor had task/brief/plan; cold read not fully blind. Complete 1
 
 On actual 24/37/44, independent reader used native show/compare/prepare and source material to separate checked three intents from untested manual transfer, accepted arc grouping vs rename-only, late decision and need, lineage and explicitly null authors/motives. Product lookup and access does not prove reading; in this trace actual source reads exist. No positive case of new skill acquisition for 47; no recurrence of prior audit-scope gap for 26. [Existing narrow cross-arc analysis](arc-47-26-after-44-49.md) remains valid.
 
-23:50:13 local reached; 23:50:32 compare; 23:50:44 and 23:51:18 author reviews produced [ISC-44 confirm](../../../.arc-loop/vision/reviews/review-979052/criterionReview.json) (v40) and [ISC-27 confirm](../../../.arc-loop/vision/reviews/review-569832/criterionReview.json) (v41); final compare before report. Original contribution 3 local→2 distinct global conditions restored. This is actual confirmation after reached, with independent grounds and ordinary mandate, not same as automatic mutation. A later owner-authorized wording revision of ISC-27 appears in v42; v44 counts 32/50. No extra confirmation or revision made in this audit.
+23:50:13 local reached; 23:50:32 compare; 23:50:44 and 23:51:18 author reviews produced [ISC-44 confirm](../../../.arc-loop/vision/reviews/review-979052/criterionReview.json) (v40) and [ISC-27 initial confirm](../../../.arc-loop/vision/reviews/review-022096/criterionReview.json) (v41); at 23:51:49 [a third review](../../../.arc-loop/vision/reviews/review-569832/criterionReview.json) refined verification text on ISC-27 (v42; same confirmed condition). Final compare before report. Original contribution 3 local→2 distinct global conditions restored. This is actual confirmation after reached, with independent grounds and ordinary mandate, not same as automatic mutation. A later owner-authorized wording revision of ISC-27 appears in v42; v44 counts 32/50. No extra confirmation or revision made in this audit.
 
 ## 5. Достаточность аналитики 49-й именно на 44-й
 
@@ -68,3 +68,80 @@ Native history projection is useful for reproducible stock and audit linkage; no
 **Pareto:** retain direct addressed assignment and post-reached linked reviews; inspect opportunity to record/restore assignment before actual work and make exact instrument recovery cheaper. A separate history metric for reviewer findings versus PASS could be valuable if it can be computed without another manual reporting ritual; do not treat five wrapper errors as five product failures. Retain all negative and unknown facts. No evidence that raw tool count measures agent intelligence or cost per task.
 
 Method: context recovery, existing 41/43/47 comparative audits (applied exact handoff IDs, distinct author/independent chronology, role-bound comparison, noncausal use of time), native-first and read-only review of the pinned project. Project scope only; no new development arc, no ISA change.
+
+## 6. Поведение харнесса, а не только соблюдение протокола (дополнение аудита)
+
+**Результат:** Arc44 действительно использует накопленные механизмы Arc Loop, но не наблюдается применения независимых подключаемых Guide, Sensor или Gate в обычной работе. В этом случае агент самостоятельно проводит навигацию, формирует план, делегирует ревью, восстанавливает инструмент и подтверждает Vision. Есть реальные сигналы ядра; называть их вызовами подключённых средств нельзя.
+
+Полный [машиночитаемый инвентарь команд, матрица доступности и события](arc-44-harness-usage.json) содержит адреса строк SQLite (вход/ответ) и публичные версии исходников. [Карта](arc-44-session-graph.json) дополнена семантическими узлами применения, отсутствия вызова и связями с действиями. Источник тот же, что в §1. Состав команд извлечён из всех 401 пар, а не из финального отчёта. Команды просмотра, фактическое исполнение, синтетические проверки, вложенные программы, чтение исходника и упоминания не смешиваются.
+
+### 6.1. Версии и фактическая доступность средств
+
+* У автора стартовая `.agent-tools/node_modules/.bin/arc-loop --version` вернула **0.32.0**, тогда как `node src/composition/arc-loop.ts --version` — **0.37.4** (SQLite 22297→22305). До первого плана использовались обе точки входа. Присутствие нового исходника рядом не обновляет старую установленную команду.
+* Старый `--llms` рекламирует 5 leaf actions (21992→21995); на исходнике 0.37.4 `prepare --json` вернул `tools.status=not_requested,total=5, guide=2,sensor=2,gate=1,disabled=0, items=[]` (22391→22405). Это наличие каталога, не использование средств. `prepare --moment planning` затем вернул 15 уроков (22524→22537), а не результат guide/sensor.
+* Состав [v0.32.0](https://github.com/VanDalkvist/arc-loop/blob/v0.32.0/package.json), [v0.37.4](https://github.com/VanDalkvist/arc-loop/blob/v0.37.4/package.json), [v0.38.0](https://github.com/VanDalkvist/arc-loop/blob/v0.38.0/package.json), [v0.39.2](https://github.com/VanDalkvist/arc-loop/blob/v0.39.2/package.json) показывает: defaults остаются release-evidence и isa-quality; дополнительные пакеты поставляются, но не включаются самим фактом упаковки. В исходнике 0.37.4 фактический count согласуется с defaults; для каждого снимка ревьюра отдельная полная конфигурация не напечатана. Отсутствие команды подключения не доказывает невозможность подключения в других проектах.
+
+| Средство | 0.32.0 | 0.37.4 | 0.38.0 / 0.39.2 | Наблюдаемый вызов оператором |
+|---|---|---|---|---|
+| semver-change-guide (Guide) | рекламируется | default | default | нет |
+| git-release-observation (Sensor) | рекламируется | default | default | нет |
+| git-release-claim (Gate) | рекламируется | default | default | нет |
+| isa-draft-guide (Guide) | рекламируется | default | default | нет |
+| isa-draft-review (Sensor) | рекламируется | default | default | нет |
+| effect-file-diagnostics (Sensor) | поставляется отдельно | не default | не default | нет |
+| outcome-review (Sensor) | поставляется отдельно | не default | не default | нет |
+| experience-guide (Guide, арка 41) | не в дистрибутиве | не default | не default | нет |
+| harness-change-guide (Guide, арка 43) | не в дистрибутиве | не default | не default | нет |
+| harness-repetition-sensor (Sensor, арка 43) | не в дистрибутиве | не default | не default | нет |
+
+Файлы тестов и CHANGELOG содержат имена подключаемых средств; автор читал код `tools call experience-guide`, тесты вызова и отключения (SQLite 22940), но в записи нет операторского выполнения листового action. В полном тестовом наборе отдельные тесты могут реально вызывать leaf tools в disposable fixtures. Это проверка продукта, не применение средства в данной арке. Прямое ревью неавтором выполнялось через внешнюю оркестрацию, не через пакет outcome-review. Решение о Git release получено ручными командами git/pack, не сигналом git-release-claim.
+
+### 6.2. Инвентарь наблюдаемых команд
+
+В таблице **нижняя доказательная граница** явно видимых исполнений/попыток с ответом, в том числе help/schema, реальные снимки и непосредственные fixture-пробы. Смешанные скрипты не позволяют установить exit каждого дочернего процесса. Два неисполненных `arc show` из-за интерполяции codemode и одно неисполненное `arc observe` из-за Python encoding не входят в count. Счётчик «явные отказы» — только распознаваемые отдельные продуктовые отказы, не все ошибки тестов. Развёрнутые списки и версия/роль/область в JSON. Вклад тестовых вложенных вызовов отдельно, без двойного подсчёта wrapper как команды пользователя.
+
+| Команда | Автор | Ревьюер | Явные отказы |
+|---|---:|---:|---:|
+| `--llms` | 1 | 0 | 0 |
+| `--version` | 4 | 2 | 0 |
+| `acceptance script` | 3 | 3 | 0 |
+| `arc assess` | 1 | 2 | 0 |
+| `arc assign` | 5 | 2 | 0 |
+| `arc create` | 0 | 1 | 0 |
+| `arc list` | 1 | 2 | 0 |
+| `arc observe` | 6 | 2 | 1 |
+| `arc plan` | 3 | 0 | 0 |
+| `arc show` | 18 | 13 | 1 |
+| `memory list` | 2 | 1 | 0 |
+| `memory show` | 0 | 3 | 0 |
+| `npm check` | 7 | 3 | 0 |
+| `npm ready` | 2 | 0 | 0 |
+| `prepare` | 3 | 4 | 0 |
+| `vision compare` | 8 | 8 | 0 |
+| `vision record` | 0 | 2 | 0 |
+| `vision review` | 3 | 0 | 0 |
+| `vision show` | 9 | 27 | 2 |
+
+Всего 151 явная группа исполнения (76 автор, 75 ревьюер, с развёрнутыми петлями и отдельными вложенными прямыми вызовами, включая 6 запусков acceptance и 12 npm-проверок). **Не трактовать как число процессов, полное число команд или стоимость работы**: 6 успешных запусков installed acceptance отдельно развёрнуты в 262 дочерние CLI/MCP-команды по зафиксированному коду [0.38.0](https://github.com/VanDalkvist/arc-loop/blob/v0.38.0/scripts/acceptance/intent-transfer.mjs) и [0.39.2](https://github.com/VanDalkvist/arc-loop/blob/v0.39.2/scripts/acceptance/intent-transfer.mjs). Их область fixture / historical snapshot / MCP parity; это измерение покрытия теста, не перенос в новое рабочее дело. Полный `npm test` не предоставляет журнал отдельных вызовов из каждого теста: не включены неподтверждённые динамические обращения. Не объединять эти числа с 401 парами внешних toolCall/toolResult.
+
+### 6.3. Сквозные цепочки «сигнал → действие»
+
+| Возможность (источник) | Что фактически прочитал/вызвал | Следующее наблюдаемое действие | Граница |
+|---|---|---|---|
+| Контекстная подготовка (40) | `prepare --isc ISC-44`, `prepare`, `prepare --moment planning` (7 обращений суммарно, 3 автор, 4 ревьюер) | Чтение истории 24/37, plan с lessonRefs; в планировании ревьюера первый parser ошибочно искал lessonId вместо id, ответ давал 15 items; затем memory list/show. | Частично снимает поиск адресов; сырые файлы и Python-проекции остаются. Guide отдельно не вызван. |
+| Проектный опыт (41) | Автор читает lesson-000016 как raw JSON, затем индекс; ревьюер извлекает appliedLessons 16/3/17/11 в candidate и полный lesson. | Различает три уже проверенных намерения и *непроверенную* ручную передачу связей, возвращает это в выводе. | Реально восстановлено намерение; явного вызова experience-guide нет; перенос выбора к независимому новому делу не доказан. |
+| Сохранение инструмента и адреса Run | 23:27:55 `arc observe` exit 2 INSTRUMENT_MISMATCH (27253→27255) | 23:28:18 detached 9b7aa3c, 23:28:25 повтор того же адреса проходит (27277→27283). | Не потребовалось повторять внешний review; восстановление рабочей копии вручную осталось. Это guard ядра, не harness-repetition-sensor. |
+| Связанный Vision после reached (46) | 23:50:13 `arc assess` reached; compare, затем три `vision review` (27854/27862/27866). | Два новых подтверждения ISC44, ISC27; третья запись уточняет verification, не добавляет способность. allConcluded true. | В отличие от 43, не оставлена незакрытая связанная ISA; исходное поручение включало приёмку. Ни автоматической мутации, ни доказанного воздействия CTA в изоляции. |
+| Effect-native (47) | Читает установленную Schema.d.ts и применяет Record/Union в реальном модуле arc-research; effect-file-diagnostics как отдельный Sensor не вызван. | [Реальный код](https://github.com/VanDalkvist/arc-loop/blob/78bf88b/src/modules/arc-research/index.ts#L9-L22). | Использование готового API подтверждено; приобретение нового skill при независимом пробеле и экономия не доказаны. |
+| Сохранение достигнутого (50) | `vision show --isc ISC-42` и прежние подтверждения из 37; `arc show` и snapshots сравниваются. | Проверки сохраняют исторические записи и distinction между подтверждением и архивом. | Наблюдаемы чтения, не отдельное доказательство влияния Arc50 или проверки всех прежних обещаний. |
+| Intent Continuity (44, новое) | Реальный independent `arc show` с указателями, `vision show --isc/--decision`, compare; в первом кандидате дефект правдоподобного ответа на плохую историю. | D-1/D-2 → новый plan → явный отказ на inconsistent history; второй reviewer 3/3 и фактическая коррекция. | Реальная цепочка проверки кандидата; обычный независимый преемник следующего проекта пока не наблюдался. |
+| История прогонов (49, появилась во время 44) | 0.39.2 содержит history, reviewer видит history.test в результате полного suite (27649→27655). | Операторского history-вызова в этой сессии нет. | Наличие в релизе или тесте не равно использованию; измерение уменьшения join не получено. |
+
+### 6.4. Что уменьшилось, что осталось
+
+* **Виден конкретный избежанный повтор:** одна независимая проверка после отказа записи не была запущена ещё раз. В 41 терялось первоначальное назначение, а здесь 44 — тот же адрес; 43 и 47 уже демонстрировали сохранение. Сравнение границ, не доказательство причинной экономии.
+* **Предыдущая проблема 43 закрыта в сценарии 44:** три обычных вызова review завершили два связанные ISC без нового запроса владельца после reached. Это проверяемая демонстрация нового рабочего цикла 46. Ручные вызовы остаются, нет сравнимого измерения времени.
+* **Доступные подсказки не стали автоматическими:** пять активных default leaf actions в стартовом каталоге, ноль наблюдаемых операторских leaf-вызовов; optional experience/harness packages не default. Отсутствие необходимости, неосознанность или выбор вручную не различимы без явного ответа агента. Поэтому «перестали пользоваться» нельзя утверждать для всех старых инструментов; конкретный переход наблюдаемого пакета Arc43 → отсутствие вызова в Arc44 виден, но сменились задача и активность пакета.
+* **Новая функция Arc44 даёт адреса, но не отменяет чтение:** ревьюер пользовался и CLI, и raw Git файлами, сверял теги/архивы и сделал независимую проверку. Доказанного количественного исчезновения ручных join именно из-за этой функции нет. Показатель следующего исследования — одинаковый вопрос до/после, ручные чтения/joins и точность итогового ответа; никаких обязательных дополнительных действий на каждом Run.
+
+Достаточность аналитики: нативные записи позволяют видеть планы, Run, готовность, итоговые связи и факт review, но не версии реально запущенных entrypoint, чтение каталога, выбор/отказ от leaf tool, причинный путь сигнала и ручные действия. Легковесный слой уже имеющейся трассы и её проверенные адреса дополняют native JSON. Сравнивать только сопоставимые сценарии, сохранять `unknown`, не превращать понятия Guide/Sensor/Gate в число вызовов без контекста и не требовать от исполнителей вручную повторять факты из SQLite.

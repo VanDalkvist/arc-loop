@@ -1,6 +1,6 @@
 {
   "snapshot": "54d45bc3a3a3723af15d0a954efcca90fb34b08f",
-  "scope": "Arc44 scoped export and native Git only; UTC chronology is not causality. 26/26 native link verification.",
+  "scope": "Arc44 scoped export and native Git only; UTC chronology is not causality. 26/26 native link verification.; behavior addendum: explicit command inventory, versioned tool availability, observed signal/action; no inference of causal effects",
   "nodes": {
     "arc.json": {
       "path": ".arc-loop/arcs/arc-000044/arc.json",
@@ -193,13 +193,150 @@
     },
     "confirm27": {
       "time": "2026-12-27T23:51:18Z",
-      "label": "ISC27 confirm review-569832",
+      "label": "ISC27 initial confirm review-022096 (v41)",
       "source": "scoped session trace"
     },
     "report": {
       "time": "2026-12-27T23:53:32.015Z",
       "label": "first author final report",
       "source": "scoped session trace"
+    },
+    "confirm27Refine": {
+      "time": "2026-12-27T23:51:49Z",
+      "label": "ISC27 refinement review-569832 (v42)",
+      "source": "SQLite 27866→27868",
+      "kind": "vision_review"
+    },
+    "behavior:installed-stale": {
+      "kind": "version",
+      "label": "installed CLI 0.32.0 / source 0.37.4",
+      "time": "2026-12-27T22:19:50Z",
+      "source": "SQLite 22297→22305"
+    },
+    "behavior:tool-catalog": {
+      "kind": "catalog_discovery",
+      "label": "5 default leaf actions, Guide=2 Sensor=2 Gate=1; not_requested",
+      "source": "SQLite 22391→22405"
+    },
+    "behavior:guide-selection": {
+      "kind": "capability_absence",
+      "label": "Optional guide/sensor/gate handler: no ordinary tools call observed",
+      "source": "arc-44-harness-usage.json"
+    },
+    "behavior:raw-lesson": {
+      "kind": "discovery",
+      "label": "raw lesson-000016 + memory list",
+      "source": "SQLite 22325, 22856→22861"
+    },
+    "behavior:plan": {
+      "kind": "plan",
+      "label": "lessonRefs + plan prior to work",
+      "source": "SQLite 22968→22970"
+    },
+    "behavior:reviewer-prepare": {
+      "kind": "invocation",
+      "label": "prepare --moment planning; 15 indexed lessons; false parser result",
+      "source": "SQLite 25886→25949"
+    },
+    "behavior:reviewer-lesson": {
+      "kind": "invocation",
+      "label": "actual appliedLessons, memory show and primary sources",
+      "source": "SQLite 26926→26944; 27753→27759"
+    },
+    "behavior:reviewer-d1": {
+      "kind": "signal",
+      "label": "malformed history plausible on 0.38.0, D-1/D-2",
+      "source": "independent-review-0.38.0.md"
+    },
+    "behavior:repair-plan": {
+      "kind": "action",
+      "label": "Second native plan and explicit refusal repair",
+      "source": "SQLite 27305→27307"
+    },
+    "behavior:history": {
+      "kind": "capability_available",
+      "label": "history available in 0.39.2, suite tested, ordinary invocation not observed",
+      "source": "SQLite 27649→27655"
+    },
+    "tool:semver-change-guide": {
+      "kind": "guide",
+      "label": "semver-change-guide",
+      "availability": "available",
+      "discovery": "not_observed",
+      "invocation": "not_observed",
+      "source": "arc-44-harness-usage.json"
+    },
+    "tool:git-release-observation": {
+      "kind": "sensor",
+      "label": "git-release-observation",
+      "availability": "available",
+      "discovery": "not_observed",
+      "invocation": "not_observed",
+      "source": "arc-44-harness-usage.json"
+    },
+    "tool:git-release-claim": {
+      "kind": "gate",
+      "label": "git-release-claim",
+      "availability": "available",
+      "discovery": "not_observed",
+      "invocation": "not_observed",
+      "source": "arc-44-harness-usage.json"
+    },
+    "tool:isa-draft-guide": {
+      "kind": "guide",
+      "label": "isa-draft-guide",
+      "availability": "available",
+      "discovery": "not_observed",
+      "invocation": "not_observed",
+      "source": "arc-44-harness-usage.json"
+    },
+    "tool:isa-draft-review": {
+      "kind": "sensor",
+      "label": "isa-draft-review",
+      "availability": "available",
+      "discovery": "not_observed",
+      "invocation": "not_observed",
+      "source": "arc-44-harness-usage.json"
+    },
+    "tool:effect-file-diagnostics": {
+      "kind": "sensor",
+      "label": "effect-file-diagnostics",
+      "availability": "not_enabled_by_default",
+      "discovery": "not_observed",
+      "invocation": "not_observed",
+      "source": "arc-44-harness-usage.json"
+    },
+    "tool:outcome-review": {
+      "kind": "sensor",
+      "label": "outcome-review",
+      "availability": "not_enabled_by_default",
+      "discovery": "not_observed",
+      "invocation": "not_observed",
+      "source": "arc-44-harness-usage.json"
+    },
+    "tool:experience-guide": {
+      "kind": "guide",
+      "label": "experience-guide",
+      "availability": "not_enabled_by_default",
+      "discovery": "not_observed",
+      "invocation": "not_observed",
+      "source": "arc-44-harness-usage.json"
+    },
+    "tool:harness-change-guide": {
+      "kind": "guide",
+      "label": "harness-change-guide",
+      "availability": "not_enabled_by_default",
+      "discovery": "not_observed",
+      "invocation": "not_observed",
+      "source": "arc-44-harness-usage.json"
+    },
+    "tool:harness-repetition-sensor": {
+      "kind": "sensor",
+      "label": "harness-repetition-sensor",
+      "availability": "not_enabled_by_default",
+      "discovery": "not_observed",
+      "invocation": "not_observed",
+      "source": "arc-44-harness-usage.json"
     }
   },
   "edges": [
@@ -438,12 +575,6 @@
       "basis": "timestamp only; not causal"
     },
     {
-      "start": "confirm27",
-      "relation": "chronology",
-      "end": "report",
-      "basis": "timestamp only; not causal"
-    },
-    {
       "start": "loops:loop-000001:turns:turn-000001:runs:run-000002:assignment.json",
       "relation": "before handoff",
       "end": "review1",
@@ -478,6 +609,211 @@
       "relation": "ordinary linked review",
       "end": "confirm27",
       "basis": "criterionReview.json"
+    },
+    {
+      "start": "confirm27",
+      "relation": "same criterion verification refined",
+      "end": "confirm27Refine",
+      "basis": "native review/SQLite, no new confirmed condition"
+    },
+    {
+      "start": "confirm27Refine",
+      "relation": "chronology",
+      "end": "report",
+      "basis": "timestamp only"
+    },
+    {
+      "start": "behavior:tool-catalog",
+      "relation": "default available",
+      "end": "tool:semver-change-guide",
+      "basis": "version-pinned package and runtime total; not evidence of invocation"
+    },
+    {
+      "start": "tool:semver-change-guide",
+      "relation": "no ordinary invocation observed",
+      "end": "behavior:guide-selection",
+      "basis": "matched SQLite input/result scope"
+    },
+    {
+      "start": "behavior:tool-catalog",
+      "relation": "default available",
+      "end": "tool:git-release-observation",
+      "basis": "version-pinned package and runtime total; not evidence of invocation"
+    },
+    {
+      "start": "tool:git-release-observation",
+      "relation": "no ordinary invocation observed",
+      "end": "behavior:guide-selection",
+      "basis": "matched SQLite input/result scope"
+    },
+    {
+      "start": "behavior:tool-catalog",
+      "relation": "default available",
+      "end": "tool:git-release-claim",
+      "basis": "version-pinned package and runtime total; not evidence of invocation"
+    },
+    {
+      "start": "tool:git-release-claim",
+      "relation": "no ordinary invocation observed",
+      "end": "behavior:guide-selection",
+      "basis": "matched SQLite input/result scope"
+    },
+    {
+      "start": "behavior:tool-catalog",
+      "relation": "default available",
+      "end": "tool:isa-draft-guide",
+      "basis": "version-pinned package and runtime total; not evidence of invocation"
+    },
+    {
+      "start": "tool:isa-draft-guide",
+      "relation": "no ordinary invocation observed",
+      "end": "behavior:guide-selection",
+      "basis": "matched SQLite input/result scope"
+    },
+    {
+      "start": "behavior:tool-catalog",
+      "relation": "default available",
+      "end": "tool:isa-draft-review",
+      "basis": "version-pinned package and runtime total; not evidence of invocation"
+    },
+    {
+      "start": "tool:isa-draft-review",
+      "relation": "no ordinary invocation observed",
+      "end": "behavior:guide-selection",
+      "basis": "matched SQLite input/result scope"
+    },
+    {
+      "start": "behavior:tool-catalog",
+      "relation": "bundled not default",
+      "end": "tool:effect-file-diagnostics",
+      "basis": "version-pinned package and runtime total; not evidence of invocation"
+    },
+    {
+      "start": "tool:effect-file-diagnostics",
+      "relation": "no ordinary invocation observed",
+      "end": "behavior:guide-selection",
+      "basis": "matched SQLite input/result scope"
+    },
+    {
+      "start": "behavior:tool-catalog",
+      "relation": "bundled not default",
+      "end": "tool:outcome-review",
+      "basis": "version-pinned package and runtime total; not evidence of invocation"
+    },
+    {
+      "start": "tool:outcome-review",
+      "relation": "no ordinary invocation observed",
+      "end": "behavior:guide-selection",
+      "basis": "matched SQLite input/result scope"
+    },
+    {
+      "start": "behavior:tool-catalog",
+      "relation": "bundled not default",
+      "end": "tool:experience-guide",
+      "basis": "version-pinned package and runtime total; not evidence of invocation"
+    },
+    {
+      "start": "tool:experience-guide",
+      "relation": "no ordinary invocation observed",
+      "end": "behavior:guide-selection",
+      "basis": "matched SQLite input/result scope"
+    },
+    {
+      "start": "behavior:tool-catalog",
+      "relation": "bundled not default",
+      "end": "tool:harness-change-guide",
+      "basis": "version-pinned package and runtime total; not evidence of invocation"
+    },
+    {
+      "start": "tool:harness-change-guide",
+      "relation": "no ordinary invocation observed",
+      "end": "behavior:guide-selection",
+      "basis": "matched SQLite input/result scope"
+    },
+    {
+      "start": "behavior:tool-catalog",
+      "relation": "bundled not default",
+      "end": "tool:harness-repetition-sensor",
+      "basis": "version-pinned package and runtime total; not evidence of invocation"
+    },
+    {
+      "start": "tool:harness-repetition-sensor",
+      "relation": "no ordinary invocation observed",
+      "end": "behavior:guide-selection",
+      "basis": "matched SQLite input/result scope"
+    },
+    {
+      "start": "behavior:installed-stale",
+      "relation": "later source catalogue",
+      "end": "behavior:tool-catalog",
+      "basis": "version reported"
+    },
+    {
+      "start": "behavior:tool-catalog",
+      "relation": "later preparation",
+      "end": "prepare",
+      "basis": "session chronology"
+    },
+    {
+      "start": "prepare",
+      "relation": "lesson discovery",
+      "end": "behavior:raw-lesson",
+      "basis": "read/returned source, sequence not causal"
+    },
+    {
+      "start": "behavior:raw-lesson",
+      "relation": "lesson cited",
+      "end": "behavior:plan",
+      "basis": "lessonRefs in native plan"
+    },
+    {
+      "start": "behavior:plan",
+      "relation": "prospective plan",
+      "end": "candidate1",
+      "basis": "native plan and Git"
+    },
+    {
+      "start": "review1",
+      "relation": "actual command",
+      "end": "behavior:reviewer-prepare",
+      "basis": "SQLite"
+    },
+    {
+      "start": "behavior:reviewer-prepare",
+      "relation": "later direct read",
+      "end": "behavior:reviewer-lesson",
+      "basis": "corrected field and actual lesson content"
+    },
+    {
+      "start": "behavior:reviewer-lesson",
+      "relation": "independent judgement",
+      "end": "behavior:reviewer-d1",
+      "basis": "review returned D1/D2"
+    },
+    {
+      "start": "behavior:reviewer-d1",
+      "relation": "addresses finding",
+      "end": "behavior:repair-plan",
+      "basis": "native plan2"
+    },
+    {
+      "start": "behavior:repair-plan",
+      "relation": "new candidate reviewed",
+      "end": "review2",
+      "basis": "actual handoff"
+    },
+    {
+      "start": "behavior:history",
+      "relation": "not invoked as ordinary action",
+      "end": "behavior:guide-selection",
+      "basis": "availability not use"
+    },
+    {
+      "start": "mismatch",
+      "relation": "same-address restore",
+      "end": "restore",
+      "basis": "explicit exit and source revision"
     }
-  ]
+  ],
+  "behaviorInventory": "arc-44-harness-usage.json"
 }
