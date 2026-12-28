@@ -1,0 +1,46 @@
+{
+  "arcId": "arc-000001",
+  "assignmentSha256": "728b2fa54076441454e8d06be2817a1fd6c81c2b32d2aa3b332f83398bc85169",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f4780f8c38fd81cbb81536cca3253ce8cb7eeb04/docs/research/2026-12-28/audit-method-arc/first-candidate-check.md",
+      "id": "check-0001",
+      "observed": "24/24 адресных пары и wrapper counts подтверждены, но frozen candidate пропустил реальные 48:30023→30025 tools list и 31220→31222 vision show; 397 callsites неполны",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f4780f8c38fd81cbb81536cca3253ce8cb7eeb04/docs/research/2026-12-28/audit-method-arc/first-candidate-check.md",
+      "id": "check-0002",
+      "observed": "49 candidate snapshot rows availability available/unavailable при discovery unknown и evidence=[]; 48 active field-notes-editorial не гарантировал runtime, CONTRACT_UNAVAILABLE and dangling symlink",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f4780f8c38fd81cbb81536cca3253ce8cb7eeb04/docs/research/2026-12-28/audit-method-arc/first-candidate-check.md",
+      "id": "check-0003",
+      "observed": "Новые реальные цепи есть, но отсутствует 48 chain 30023→30025 active+CONTRACT_UNAVAILABLE; 30027→30029 missing code; 30031→30033 restore and 4/4 VERIFIED",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f4780f8c38fd81cbb81536cca3253ce8cb7eeb04/docs/research/2026-12-28/audit-method-arc/first-candidate-check.md",
+      "id": "check-0004",
+      "observed": "В frozen narrative заявлено 8 вопросов при десяти в RAT questions.md, обнаружено свежим читателем; численные измерения/границы сохранены",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/e93d3ac2ef06334532a1497a2fa368a90dfa8173/docs/research/2026-12-28/audit-method-arc/independent-reader.md",
+      "id": "check-0005",
+      "observed": "Свежий независимый читатель без raw, вопросы заморожены и назначение опубликовано до handoff; кандидат 6/6 с адресуемыми источниками, исходный 4/6, 18/17 files and ~92/61 s descriptive A-first only",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f4780f8c38fd81cbb81536cca3253ce8cb7eeb04/docs/research/2026-12-28/audit-method-arc/first-candidate-check.md",
+      "id": "check-0006",
+      "observed": "Изменено 34 research/index paths, 0 removals, core code/Vision/config unchanged. Все старые graph node IDs сохранены; 44 factual mislabel corrected, old revision available. Не опубликованы SQLite/raw журнал по проверенным путям и материалам.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,63 @@
+{
+  "arcId": "arc-000001",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "56ed28a72faf57f7203485e4096e8908c94c3edb7c020dd693c10b5462d8817b",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "56ed28a72faf57f7203485e4096e8908c94c3edb7c020dd693c10b5462d8817b",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "56ed28a72faf57f7203485e4096e8908c94c3edb7c020dd693c10b5462d8817b",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "56ed28a72faf57f7203485e4096e8908c94c3edb7c020dd693c10b5462d8817b",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000001",
+      "resultSha256": "56ed28a72faf57f7203485e4096e8908c94c3edb7c020dd693c10b5462d8817b",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000001",
+      "checkId": "check-0006",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000001",
+      "resultSha256": "56ed28a72faf57f7203485e4096e8908c94c3edb7c020dd693c10b5462d8817b",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Frozen first candidate 947c0efddbaa73daab6cc764bb1de86d4e463d1e: 2 PASS, 4 FAIL. Независимая читательская способность 6/6 и сохранность исходного контента доказаны в границах одной задачи. В сырой контрольной выборке найдены два пропуска 48, 49 runtime availability машинная метка неоднозначна, 48 active declaration vs unavailable execution chain не сохранён, RAT 8/10 неверно. Продолжить ранее замороженный Turn2 и уточнение чисел/статусов отдельным планом, не подтверждать текущую полноту и не менять core ISA.",
+  "verdict": "open"
+}
