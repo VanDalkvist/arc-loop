@@ -85,6 +85,30 @@
       {
         "title": "Карта применения команд и инструментов: восемь арок и аудит",
         "path": "docs/research/2026-12-28/arc-loop-harness-map.md"
+      },
+      {
+        "title": "Первичная телеметрия 11 тредов Pi Roam: детерминированные расчёты и требования к следующей арке",
+        "path": "docs/research/2026-12-28/audit-session-telemetry-max.md"
+      },
+      {
+        "title": "Машинные агрегаты первичной телеметрии 11 тредов",
+        "path": "docs/research/2026-12-28/audit-session-telemetry-max.json"
+      },
+      {
+        "title": "Pi Roam → Pi Durable → Chord → pi-ai: нативные инструменты и границы для аудита сессии",
+        "path": "docs/research/2026-12-28/audit-pi-native.md"
+      },
+      {
+        "title": "Готовые инструменты для аудита Pi Roam-сессий: формат, офлайн-чтение и наблюдаемость",
+        "path": "docs/research/2026-12-28/audit-existing-tools.md"
+      },
+      {
+        "title": "Референсы для проектирования следующей арки аудита Arc Loop",
+        "path": "docs/research/2026-12-28/audit-design-references.md"
+      },
+      {
+        "title": "Аудит Arc Loop: одна карта потребностей, детерминированный слой и следующая арка",
+        "path": "docs/research/2026-12-28/audit-synthesis-map.md"
       }
     ],
     "arc-000044": [
@@ -131,6 +155,30 @@
       {
         "title": "Карта применения команд и инструментов: восемь арок и аудит",
         "path": "docs/research/2026-12-28/arc-loop-harness-map.md"
+      },
+      {
+        "title": "Первичная телеметрия 11 тредов Pi Roam: детерминированные расчёты и требования к следующей арке",
+        "path": "docs/research/2026-12-28/audit-session-telemetry-max.md"
+      },
+      {
+        "title": "Машинные агрегаты первичной телеметрии 11 тредов",
+        "path": "docs/research/2026-12-28/audit-session-telemetry-max.json"
+      },
+      {
+        "title": "Pi Roam → Pi Durable → Chord → pi-ai: нативные инструменты и границы для аудита сессии",
+        "path": "docs/research/2026-12-28/audit-pi-native.md"
+      },
+      {
+        "title": "Готовые инструменты для аудита Pi Roam-сессий: формат, офлайн-чтение и наблюдаемость",
+        "path": "docs/research/2026-12-28/audit-existing-tools.md"
+      },
+      {
+        "title": "Референсы для проектирования следующей арки аудита Arc Loop",
+        "path": "docs/research/2026-12-28/audit-design-references.md"
+      },
+      {
+        "title": "Аудит Arc Loop: одна карта потребностей, детерминированный слой и следующая арка",
+        "path": "docs/research/2026-12-28/audit-synthesis-map.md"
       }
     ],
     "arc-000047": [
@@ -157,6 +205,10 @@
       {
         "title": "Карта применения команд и инструментов: восемь арок и аудит",
         "path": "docs/research/2026-12-28/arc-loop-harness-map.md"
+      },
+      {
+        "title": "Аудит Arc Loop: одна карта потребностей, детерминированный слой и следующая арка",
+        "path": "docs/research/2026-12-28/audit-synthesis-map.md"
       }
     ],
     "arc-000026": [
@@ -253,6 +305,30 @@
       {
         "title": "Карта применения команд и инструментов: восемь арок и аудит",
         "path": "docs/research/2026-12-28/arc-loop-harness-map.md"
+      },
+      {
+        "title": "Первичная телеметрия 11 тредов Pi Roam: детерминированные расчёты и требования к следующей арке",
+        "path": "docs/research/2026-12-28/audit-session-telemetry-max.md"
+      },
+      {
+        "title": "Машинные агрегаты первичной телеметрии 11 тредов",
+        "path": "docs/research/2026-12-28/audit-session-telemetry-max.json"
+      },
+      {
+        "title": "Pi Roam → Pi Durable → Chord → pi-ai: нативные инструменты и границы для аудита сессии",
+        "path": "docs/research/2026-12-28/audit-pi-native.md"
+      },
+      {
+        "title": "Готовые инструменты для аудита Pi Roam-сессий: формат, офлайн-чтение и наблюдаемость",
+        "path": "docs/research/2026-12-28/audit-existing-tools.md"
+      },
+      {
+        "title": "Референсы для проектирования следующей арки аудита Arc Loop",
+        "path": "docs/research/2026-12-28/audit-design-references.md"
+      },
+      {
+        "title": "Аудит Arc Loop: одна карта потребностей, детерминированный слой и следующая арка",
+        "path": "docs/research/2026-12-28/audit-synthesis-map.md"
       }
     ],
     "arc-000039": [
@@ -275,6 +351,10 @@
       {
         "title": "Карта применения команд и инструментов: восемь арок и аудит",
         "path": "docs/research/2026-12-28/arc-loop-harness-map.md"
+      },
+      {
+        "title": "Аудит Arc Loop: одна карта потребностей, детерминированный слой и следующая арка",
+        "path": "docs/research/2026-12-28/audit-synthesis-map.md"
       }
     ],
     "arc-000040": [
@@ -297,6 +377,10 @@
       {
         "title": "Карта применения команд и инструментов: восемь арок и аудит",
         "path": "docs/research/2026-12-28/arc-loop-harness-map.md"
+      },
+      {
+        "title": "Аудит Arc Loop: одна карта потребностей, детерминированный слой и следующая арка",
+        "path": "docs/research/2026-12-28/audit-synthesis-map.md"
       }
     ],
     "arc-000041": [
@@ -319,6 +403,10 @@
       {
         "title": "Карта применения команд и инструментов: восемь арок и аудит",
         "path": "docs/research/2026-12-28/arc-loop-harness-map.md"
+      },
+      {
+        "title": "Аудит Arc Loop: одна карта потребностей, детерминированный слой и следующая арка",
+        "path": "docs/research/2026-12-28/audit-synthesis-map.md"
       }
     ],
     "arc-000043": [
@@ -341,6 +429,10 @@
       {
         "title": "Карта применения команд и инструментов: восемь арок и аудит",
         "path": "docs/research/2026-12-28/arc-loop-harness-map.md"
+      },
+      {
+        "title": "Аудит Arc Loop: одна карта потребностей, детерминированный слой и следующая арка",
+        "path": "docs/research/2026-12-28/audit-synthesis-map.md"
       }
     ]
   }
