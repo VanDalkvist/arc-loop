@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { changeGuide, repetitionSensor } from "./entry.mjs";
+import { changeGuide, repetitionSensor, repeatedWorkGuide } from "./entry.mjs";
 
 const base = {
   symptom: "Recipient opened an empty weekly report.",
@@ -184,4 +184,70 @@ test("unknown signal accuracy leaves late-delivery and move-moment undetermined,
   const trueAccuracy = changeGuide({ ...base, protection: { present: "yes", timing: "after-decision", clarity: "clear", accuracy: "true-warning" } });
   assert.equal(trueAccuracy.mechanisms.find(item => item.id === "late-delivery").fit, "consistent");
   assert.equal(trueAccuracy.options.find(item => item.action === "move-moment").fit, "consistent");
+});
+
+test("repeated-work guide separates ready analog, one-off, local tool and changed local tool", () => {
+  const base = {
+    operation: "Pair every section of both variants with its adjacent text and decision link.",
+    subject: "editorial comparison sheet",
+    evidence: "fixture:variants+v1/decisions-v3"
+  };
+  const ready = repeatedWorkGuide({ ...base, repetition: "repeated",
+    existingMeans: { productCommand: "absent", projectTools: "none", readyAnalog: "exists", readyAnalogName: "npm run compare-sheet" },
+    productBoundary: { acceptedDecision: "Keep sections side by side", exclusion: "Exclude retired promo section" },
+    proposed: { action: "create-local", owner: "editorial owner", place: "tools/", authority: "current arc", reconsiderWhen: "comparison stops recurring" }
+  });
+  assert.equal(ready.options.find(item => item.action === "use-ready").fit, "consistent");
+  assert.equal(ready.options.find(item => item.action === "create-local").fit, "not-indicated");
+  assert.match(ready.requiredJustification.review.join(" "), /ready analog exists: use it/);
+
+  const oneOff = repeatedWorkGuide({ ...base, repetition: "one-off", existingMeans: { productCommand: "absent", projectTools: "none", readyAnalog: "none" },
+    productBoundary: { acceptedDecision: "Keep sections side by side", exclusion: "Exclude retired promo section" },
+    proposed: { action: "create-local", owner: "owner", place: "tools/", authority: "current arc", reconsiderWhen: "second request" }
+  });
+  assert.equal(oneOff.options.find(item => item.action === "leave-alone").fit, "consistent");
+  assert.equal(oneOff.options.find(item => item.action === "create-local").fit, "not-indicated");
+  assert.match(oneOff.requiredJustification.review.join(" "), /one-off task does not justify/);
+
+  const incomplete = repeatedWorkGuide({ ...base, repetition: "repeated",
+    existingMeans: { productCommand: "absent", projectTools: "not-checked", readyAnalog: "none" },
+    productBoundary: { acceptedDecision: "Keep sections side by side" },
+    proposed: { action: "create-local", owner: "owner", place: "tools/", authority: "current arc", reconsiderWhen: "comparison stops recurring" }
+  });
+  assert.equal(incomplete.options.find(item => item.action === "create-local").fit, "undetermined");
+  assert.match(incomplete.requiredJustification.review.join(" "), /Check the product's standard command/);
+  assert.match(incomplete.requiredJustification.review.join(" "), /accepted product decision and this product's exclusion/);
+  assert.equal(incomplete.productBoundary.complete, false);
+
+  const create = repeatedWorkGuide({ ...base, repetition: "repeated",
+    cost: { occurrences: 6, manualSteps: 12, note: "one pairing per section per variant" },
+    existingMeans: { productCommand: "absent", projectTools: "none", readyAnalog: "none", checked: "npm test and tools list checked" },
+    productBoundary: { acceptedDecision: "Keep sections side by side", exclusion: "Exclude retired promo section" },
+    proposed: { action: "create-local", owner: "editorial owner", place: "tools/compare-sheet", authority: "current arc", reconsiderWhen: "variants stop changing" }
+  });
+  assert.equal(create.options.find(item => item.action === "create-local").fit, "consistent");
+  assert.equal(create.requiredJustification.complete, true);
+  assert.deepEqual(create.requiredJustification.missing, []);
+  assert.equal(create.cost.occurrences, 6);
+  assert.equal(create.cost.manualSteps, 12);
+  assert.match(create.requiredJustification.localToolBoundary, /need not become a shared package/);
+  assert.match(create.boundary, /does not decide/);
+  assert.equal("verdict" in create, false);
+
+  const change = repeatedWorkGuide({ ...base, repetition: "repeated",
+    existingMeans: { productCommand: "absent", projectTools: "matching", readyAnalog: "none" },
+    productBoundary: { acceptedDecision: "Keep sections side by side", exclusion: "Exclude retired promo section" },
+    proposed: { action: "change-local", owner: "editorial owner", place: "tools/compare-sheet", authority: "current arc", reconsiderWhen: "rule changes again" }
+  });
+  assert.equal(change.options.find(item => item.action === "change-local").fit, "consistent");
+  assert.equal(change.options.find(item => item.action === "create-local").fit, "not-indicated");
+  const duplicate = repeatedWorkGuide({ ...base, repetition: "repeated",
+    existingMeans: { productCommand: "absent", projectTools: "matching", readyAnalog: "none" },
+    productBoundary: { acceptedDecision: "Keep sections side by side", exclusion: "Exclude retired promo section" },
+    proposed: { action: "create-local", owner: "editorial owner", place: "tools/compare-sheet", authority: "current arc", reconsiderWhen: "rule changes again" }
+  });
+  assert.equal(duplicate.options.find(item => item.action === "create-local").fit, "not-indicated");
+  assert.match(duplicate.requiredJustification.review.join(" "), /already matches: change or narrow it/);
+
+  assert.throws(() => repeatedWorkGuide({ ...base, operation: " " }), /INVALID_TOOL_INPUT/);
 });

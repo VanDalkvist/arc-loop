@@ -160,6 +160,116 @@ export function changeGuide(input = {}) {
   };
 }
 
+export function repeatedWorkGuide(input = {}) {
+  const { operation, subject, evidence, repetition = "unknown", cost = {}, existingMeans = {}, productBoundary = {}, proposed = {} } = input ?? {};
+  if (!present(operation) || !present(subject) || !present(evidence))
+    fail("INVALID_TOOL_INPUT", "INVALID_TOOL_INPUT: operation, subject and evidence must be non-blank");
+  const rep = ["one-off", "repeated", "unknown"].includes(repetition) ? repetition : "unknown";
+  const means = {
+    productCommand: ["available", "absent", "not-checked"].includes(existingMeans?.productCommand) ? existingMeans.productCommand : "not-checked",
+    projectTools: ["matching", "none", "not-checked"].includes(existingMeans?.projectTools) ? existingMeans.projectTools : "not-checked",
+    readyAnalog: ["exists", "none", "unknown"].includes(existingMeans?.readyAnalog) ? existingMeans.readyAnalog : "unknown",
+    readyAnalogName: clean(existingMeans?.readyAnalogName),
+    checked: clean(existingMeans?.checked)
+  };
+  const boundary = {
+    acceptedDecision: clean(productBoundary?.acceptedDecision),
+    exclusion: clean(productBoundary?.exclusion)
+  };
+  boundary.complete = present(boundary.acceptedDecision) && present(boundary.exclusion);
+  const action = proposed?.action ?? "undecided";
+  const fields = Object.entries(JUSTIFICATION_QUESTIONS).map(([field, question]) => ({
+    field, provided: present(proposed?.[field]), question
+  }));
+  const missing = fields.filter(field => !field.provided).map(field => field.field);
+  const oneOff = rep === "one-off";
+  const repeated = rep === "repeated";
+  const ready = means.readyAnalog === "exists";
+  const readyNone = means.readyAnalog === "none";
+  const hasTool = means.projectTools === "matching";
+  const meansChecked = means.productCommand !== "not-checked" && means.projectTools !== "not-checked";
+  const fit = {
+    "use-ready": ready ? "consistent" : means.readyAnalog === "none" ? "not-indicated" : "undetermined",
+    "create-local": oneOff || ready || hasTool
+      ? "not-indicated"
+      : repeated && readyNone && meansChecked && boundary.complete ? "consistent" : "undetermined",
+    "change-local": oneOff || ready || means.projectTools === "none"
+      ? "not-indicated"
+      : hasTool ? (repeated && meansChecked && boundary.complete ? "consistent" : "undetermined")
+        : means.projectTools === "not-checked" ? "undetermined" : "not-indicated",
+    "leave-alone": oneOff || !present(proposed?.authority) ? "consistent" : ready ? "not-indicated" : "undetermined"
+  };
+  const review = [];
+  if (action === "create-local" || action === "change-local") {
+    if (oneOff) review.push("A one-off task does not justify a reusable tool; complete it directly and leave the environment unchanged.");
+    if (ready) review.push("A ready analog exists: use it instead of building or changing a local tool.");
+    if (!meansChecked) review.push("Check the product's standard command and attached project tools before building or changing a local tool.");
+    if (!boundary.complete) review.push("Name the accepted product decision and this product's exclusion that the material must carry; a generic universal report is not enough.");
+    if (action === "create-local" && hasTool) review.push("An attached project tool already matches: change or narrow it instead of creating a duplicate.");
+    if (action === "change-local" && !hasTool) review.push("Changing a local tool fits when an existing project tool is the one to change; facts do not show that yet.");
+  }
+  if (action === "use-ready" && !ready) review.push("Using a ready analog fits when one exists and was checked; name it.");
+  if (action === "leave-alone" && repeated && readyNone && meansChecked)
+    review.push("Repeated work with no ready analog may justify a local tool within authority; name why no change is needed.");
+  if (!present(proposed?.authority))
+    review.push("Authority is not named: do not change project tools or add a local tool without the owner's authority.");
+  if (action !== "undecided" && missing.length)
+    review.push("Name every required justification field before changing the harness: " + missing.join(", "));
+  if (action === "undecided")
+    review.push("Choose or reject an action before changing the harness; an undecided guide call changes nothing.");
+
+  const options = [
+    { action: "use-ready", fit: fit["use-ready"],
+      when: "A checked product command, attached project tool or ready analog already produces the material; use it rather than duplicating it.",
+      caution: "Name the analog and verify it carries this product's accepted decision and exclusion, not only a generic report." },
+    { action: "create-local", fit: fit["create-local"],
+      when: "The same manual preparation recurs, standard means were checked, no ready analog or attached tool fits, and the material can carry the accepted decision and exclusion.",
+      caution: "Do not create for a one-off, when a ready analog exists, or when an attached tool already matches." },
+    { action: "change-local", fit: fit["change-local"],
+      when: "An attached local tool exists but its material no longer matches the accepted decision or exclusion; change or narrow it in the same product arc.",
+      caution: "Change the existing tool rather than duplicating it; preserve earlier facts and reasons." },
+    { action: "leave-alone", fit: fit["leave-alone"],
+      when: "A one-off task, no useful correction, or missing authority: do the work directly, or return the fork to the owner.",
+      caution: "Repeated work with no ready analog and named authority is not automatically a leave-alone case." }
+  ];
+  const missingCost = !Number.isSafeInteger(cost?.occurrences) || !Number.isSafeInteger(cost?.manualSteps);
+  return {
+    scope: "guide-questions-not-decision",
+    case: { operation: clean(operation), subject: clean(subject), evidence: clean(evidence), repetition: rep },
+    cost: {
+      occurrences: Number.isSafeInteger(cost?.occurrences) ? cost.occurrences : null,
+      manualSteps: Number.isSafeInteger(cost?.manualSteps) ? cost.manualSteps : null,
+      note: clean(cost?.note),
+      reminder: "Estimate the repeated cost before deciding; report creation, discovery, use and support costs separately and compare equal inputs without weakening quality."
+    },
+    existingMeans: means,
+    productBoundary: boundary,
+    options,
+    requiredJustification: {
+      action, complete: action !== "undecided" && missing.length === 0, fields, missing,
+      localToolBoundary: "A local tool owned by this product may stay in the project and need not become a shared package. A second arc, separate journal or second completion status is not required.",
+      review
+    },
+    questions: [
+      "What exact manual preparation repeats, how often and at what measured cost (occurrences and manual steps)?",
+      ...(missingCost ? ["Quantify occurrences and manual steps instead of relying on a general impression of repetition."] : []),
+      "Which standard product command, attached project tool or ready analog was checked, and what did each return?",
+      "What accepted product decision and exclusion must the material carry, and how will a generic universal report be rejected?",
+      "How will the useful material and the recipient's result be verified separately, and what costs for creation, discovery, use and support will be recorded?",
+      "If the condition changes or the tool becomes useless, how will the stale choice be narrowed or removed while preserving its reason?"
+    ],
+    checksBeforeBuilding: [
+      "Reproduce one real input manually and record its cost before changing anything.",
+      "Check standard means first: product command, attached project tools and a ready analog; use an existing fit instead of duplicating it.",
+      "Name the accepted decision and this product's exclusion the output must carry; reject a plain universal report.",
+      "Keep creation inside the same product arc; do not add a second arc, separate journal or second completion status.",
+      "Verify the material and the recipient result separately from tool success; compare equal inputs on a pre-selected measure without weakening quality.",
+      "Name owner, place, authority and reconsideration condition; if authority is missing, return the fork to the owner."
+    ],
+    boundary: "Returns questions and checks only: it does not decide, edit files, run a model, create or connect tools, or grant authority. A local tool must carry this product's accepted decision and exclusion, not a generic report; a one-off task and a ready analog do not justify a duplicate. No automatic harness change follows."
+  };
+}
+
 function signalOf(signal) {
   return {
     timing: signal?.timing ?? "unknown",

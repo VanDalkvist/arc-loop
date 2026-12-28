@@ -334,6 +334,170 @@
       },
       "entry": "./entry",
       "export": "repetitionSensor"
+    },
+    {
+      "id": "repeated-work-guide",
+      "role": "guide",
+      "execution": "inferential",
+      "moments": [
+        "planning",
+        "tool-choice",
+        "assessment"
+      ],
+      "purpose": "On an ordinary arc, even when the current result has no error, decide whether repeated manual preparation should stay one-off, use a ready analog or become a changed or new local product tool. Weigh its measured cost, checked standard means, accepted product decision and exclusion that the material must carry, and the justification to keep it replaceable. Returns questions and checks; never creates, edits, decides or grants authority.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation",
+          "subject",
+          "evidence"
+        ],
+        "properties": {
+          "operation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "description": "The manual preparation that repeated or threatens to repeat."
+          },
+          "subject": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "description": "Material, recipient or product decision affected."
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "description": "Primary source or locator for the repeated operation and its cost."
+          },
+          "repetition": {
+            "type": "string",
+            "enum": [
+              "one-off",
+              "repeated",
+              "unknown"
+            ],
+            "description": "Whether the operation recurs or will recur in comparable work."
+          },
+          "cost": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "occurrences": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "manualSteps": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            }
+          },
+          "existingMeans": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "productCommand": {
+                "type": "string",
+                "enum": [
+                  "available",
+                  "absent",
+                  "not-checked"
+                ]
+              },
+              "projectTools": {
+                "type": "string",
+                "enum": [
+                  "matching",
+                  "none",
+                  "not-checked"
+                ]
+              },
+              "readyAnalog": {
+                "type": "string",
+                "enum": [
+                  "exists",
+                  "none",
+                  "unknown"
+                ]
+              },
+              "readyAnalogName": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "checked": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            }
+          },
+          "productBoundary": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "acceptedDecision": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000,
+                "description": "The accepted product decision the material must carry."
+              },
+              "exclusion": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000,
+                "description": "This product's exclusion that keeps a generic universal report from counting."
+              }
+            }
+          },
+          "proposed": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "use-ready",
+                  "create-local",
+                  "change-local",
+                  "leave-alone",
+                  "undecided"
+                ]
+              },
+              "owner": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "place": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "authority": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "reconsiderWhen": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              }
+            }
+          }
+        }
+      },
+      "entry": "./entry",
+      "export": "repeatedWorkGuide"
     }
   ]
 }

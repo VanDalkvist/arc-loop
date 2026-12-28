@@ -80,6 +80,20 @@
         "title": "Что показали 44 и 49: штатный Effect и пределы переноса",
         "path": "docs/research/2026-12-28/arc-47-26-after-44-49.md"
       }
+    ],
+    "arc-000048": [
+      {
+        "title": "Реализация 0.40.0: skill, repeated-work-guide, мера и лаборатория",
+        "path": "docs/research/2026-12-28/arc48-ordinary-harness.md"
+      },
+      {
+        "title": "Заранее выбранная мера, рубрика и раздельные затраты",
+        "path": "docs/research/2026-12-28/arc48-measures.md"
+      },
+      {
+        "title": "Одноразовая фикстура Field Notes",
+        "path": "docs/research/2026-12-28/arc48-lab/fixture/README.md"
+      }
     ]
   }
 }

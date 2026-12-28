@@ -40,14 +40,19 @@ test("harness improvement tools are declared for planning, deviation and assessm
   assert.equal(call(root, ["prepare", "--moment", "planning"]).momentTools.status, "no_match");
   call(root, ["tools", "add", "@arc-loop/harness-improvement"]);
   assert.equal(call(root, ["tools", "list"]).filter((x: { id: string; state: string }) => x.state === "active" && x.id.startsWith("harness-")).length, 2);
+  const allThree = ["harness-change-guide", "harness-repetition-sensor", "repeated-work-guide"];
   for (const moment of ["planning", "deviation", "assessment"]) {
-    assert.deepEqual(momentIds(root, moment), ["harness-change-guide", "harness-repetition-sensor"], moment);
+    const expected = moment === "deviation" ? allThree.slice(0, 2) : allThree;
+    assert.deepEqual(momentIds(root, moment), expected, moment);
     const card = call(root, ["prepare", "--moment", moment]).momentTools.items.find((x: { id: string }) => x.id === "harness-change-guide");
     assert.deepEqual(card.moments, ["planning", "deviation", "assessment"]);
     assert.equal(card.reason.moment, moment);
     assert.match(card.input.cli, /tools call harness-change-guide --schema/);
     assert.equal(card.input.mcp.status, "registered");
   }
+  const repeatedCard = call(root, ["prepare", "--moment", "planning"]).momentTools.items.find((x: { id: string }) => x.id === "repeated-work-guide");
+  assert.deepEqual(repeatedCard.moments, ["planning", "tool-choice", "assessment"]);
+  assert.equal(repeatedCard.input.mcp.status, "registered");
   assert.equal(momentIds(root, "handover").length, 0);
   assert.equal(call(root, ["prepare", "--moment", "handover"]).momentTools.status, "no_match");
 
@@ -96,6 +101,18 @@ test("harness improvement tools are declared for planning, deviation and assessm
   assert.equal(guide.mechanisms.find((x: { id: string }) => x.id === "absence").fit, "consistent");
   assert.equal(guide.requiredJustification.complete, true);
   assert.match(guide.requiredJustification.localTestBoundary, /need not become a package/);
+  const repeatGuide = call(root, ["tools", "call", "repeated-work-guide", "--payload", JSON.stringify({
+    operation: "Pair every section of both variants by hand.", subject: "editorial comparison sheet",
+    evidence: "fixture:variants/rev-1", repetition: "repeated",
+    cost: { occurrences: 6, manualSteps: 12 },
+    existingMeans: { productCommand: "absent", projectTools: "none", readyAnalog: "none" },
+    productBoundary: { acceptedDecision: "Keep sections side by side", exclusion: "Exclude retired promo section" },
+    proposed: { action: "create-local", owner: "editorial owner", place: "tools/compare-sheet",
+      authority: "current arc", reconsiderWhen: "variants stop changing" }
+  })]).result;
+  assert.equal(repeatGuide.options.find((x: { action: string }) => x.action === "create-local").fit, "consistent");
+  assert.equal(repeatGuide.requiredJustification.complete, true);
+  assert.equal(repeatGuide.cost.occurrences, 6);
   assert.deepEqual(snapshot(root), before, "tool calls write nothing");
 
   // Return after PASS: a satisfying receipt gets the assessment moment and its tools.
@@ -108,7 +125,7 @@ test("harness improvement tools are declared for planning, deviation and assessm
       evidence: "fixture:report/rev-2" }])], 0, true);
   assert.equal(satisfied.data.result.status, "SATISFIED");
   assert.deepEqual(momentsOf(satisfied.meta.cta), ["assessment"]);
-  assert.deepEqual(momentIds(root, "assessment"), ["harness-change-guide", "harness-repetition-sensor"]);
+  assert.deepEqual(momentIds(root, "assessment"), allThree);
   const stale = call(root, ["arc", "observe", arc, "--address", first.address, "--facts",
     JSON.stringify([{ id: "check-0001", outcome: "FAIL", observed: "Recipient opened an empty body.", evidence: "fixture:report/rev-1" }])]);
   assert.equal(stale.result.status, "FAILED", "a replay of the earlier return is not a new independent case");
@@ -163,8 +180,8 @@ test("harness improvement tools are declared for planning, deviation and assessm
   assert.deepEqual(snapshot(root), history);
   assert.equal(call(root, ["arc", "show", arc]).position.verdict, "reached");
   call(root, ["tools", "enable", "@arc-loop/harness-improvement"]);
-  assert.equal(call(root, ["tools", "list"]).filter((x: { id: string; state: string }) => x.state === "active" && x.id.startsWith("harness-")).length, 2);
-  assert.deepEqual(momentIds(root, "assessment"), ["harness-change-guide", "harness-repetition-sensor"]);
+  assert.equal(call(root, ["tools", "list"]).filter((x: { id: string; state: string }) => x.state === "active" && (x.id.startsWith("harness-") || x.id === "repeated-work-guide")).length, 3);
+  assert.deepEqual(momentIds(root, "assessment"), allThree);
   child.stdin.end();
   await exited;
 

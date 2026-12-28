@@ -41,6 +41,18 @@ node scripts/acceptance/measurement-contracts.mjs "$pack/arc-loop-0.33.2.tgz" "$
 
 `measurement-contracts.mjs` checks both contracts through the same installed `arc check` path (Effect diagnostics and the separate AP-020 boundary contract), incomplete coverage, absence of provider branches in the installed core and skill while the AP-020 control still fires on the old source, a compatible packaging repack without rebuilding core, a changed contract and renamed package identity, and reading the original observation and decision after disabling and removing the provider without executing its replaced code. It prints the evidence directory and `report.json` path.
 
+# Arc 48 · ordinary-arc harness evolution
+
+Use Node 26, npm 12 and a trusted POSIX checkout after `npm run build`. The probe installs the packed archive into two independent disposable projects:
+
+```sh
+pack=$(mktemp -d)
+npm pack --silent --pack-destination "$pack"
+node scripts/acceptance/ordinary-harness.mjs "$pack/arc-loop-0.40.0.tgz"
+```
+
+`ordinary-harness.mjs` checks the installed skill carries the ordinary repeated-work guidance, the opt-in `@arc-loop/harness-improvement` 0.2.0 adds `repeated-work-guide` at planning/tool-choice/assessment while old actions keep their moments, its create/use-ready/one-off/incomplete inputs and warnings, two projects on one core with different local rules through the existing `tools add/archive/disable` contract (archived reason and old records preserved, disabled tool returns `TOOL_NOT_ACTIVE` without running, core bytes unchanged and no SDK role extension), and CLI/MCP discovery without writes. It prints the evidence directory and `report.json` path.
+
 # Arc 43 · harness improvement toolkit
 
 Use Node 26, npm 12 and a trusted POSIX checkout after `npm run build`. The probe installs the packed archive into two independent disposable projects:

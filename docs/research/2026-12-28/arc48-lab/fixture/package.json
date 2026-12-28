@@ -1,0 +1,8 @@
+{
+  "name": "field-notes-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint-content": "node scripts/lint-content.mjs"
+  }
+}

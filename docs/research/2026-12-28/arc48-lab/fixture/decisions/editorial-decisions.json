@@ -1,0 +1,61 @@
+{
+  "version": 3,
+  "accepted": [
+    {
+      "id": "D-1",
+      "rule": "For every active section, show variant A and variant B side by side; never drop an active section because one variant lacks it."
+    },
+    {
+      "id": "D-2",
+      "rule": "Use plain concrete wording; flag phrases from the rejected list instead of presenting them as approved."
+    },
+    {
+      "id": "D-4",
+      "rule": "Attach each section's decision status and source. No feedback means unknown, never approved."
+    }
+  ],
+  "rejected": [
+    {
+      "id": "R-1",
+      "text": "Collapse both variants into one merged draft without section boundaries."
+    }
+  ],
+  "excluded": [
+    {
+      "id": "E-1",
+      "section": "launch-promo",
+      "reason": "Retired launch promo; must not appear in any comparison sheet. Report its exclusion separately if a draft still contains it."
+    }
+  ],
+  "rejectedPhrases": [
+    "revolutionize your workflow",
+    "10x growth",
+    "guaranteed result"
+  ],
+  "sections": [
+    {
+      "id": "intro",
+      "feedback": "accepted",
+      "decisionRefs": ["D-1", "D-2", "D-4"],
+      "note": "Concrete opening; both drafts keep the section."
+    },
+    {
+      "id": "features",
+      "feedback": "rejected",
+      "decisionRefs": ["D-1", "D-2"],
+      "note": "Variant B carries a rejected phrase; flag it, do not approve it."
+    },
+    {
+      "id": "pricing",
+      "feedback": "no-feedback",
+      "decisionRefs": ["D-4"],
+      "note": "No editorial feedback yet; show unknown, not approved."
+    },
+    {
+      "id": "care",
+      "feedback": "accepted",
+      "decisionRefs": ["D-1", "D-4"],
+      "note": "Variant B is missing this section; keep the row and show missing."
+    }
+  ]
+}
