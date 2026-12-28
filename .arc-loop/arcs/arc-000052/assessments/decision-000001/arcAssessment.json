@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000052",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000052",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "a8b7eaf3fe026f5284b88fd1e3e6ba01aabca018f354653e6b7690d3e590e64d",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000052",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "a8b7eaf3fe026f5284b88fd1e3e6ba01aabca018f354653e6b7690d3e590e64d",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000052",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "a8b7eaf3fe026f5284b88fd1e3e6ba01aabca018f354653e6b7690d3e590e64d",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Авторская проверка опубликованного файла и отдельная нативная фикстура подтверждают обещание 3/3: карта соответствует текущим записям, регенерируется, различает отрицательные и неполные данные, ничего не пишет в историю. Это локальная карта документации, а не новое подтверждение ISA. Полный suite не запускали; проверены focused test и tsc/check. Автоматический CI-ритуал не добавлялся.",
+  "verdict": "reached"
+}

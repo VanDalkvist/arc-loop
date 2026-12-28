@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000052",
+  "assignmentSha256": "99dcd4d53aa7f67b49017cd3c61d56c829ad8ed3035f51f541407c645eeeb90d",
+  "checks": [
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa5fe6d796341b9cbce70d63449c0c62789a0789/ROADMAP.md",
+      "id": "check-0001",
+      "observed": "Самопроверка точного снимка fa5fe6d7: 42 собственные арки = 42 уникальные строки; 38 reached, 3 open/unknown начаты, 1 unknown без вопроса, 0 not_reached; 108/108 ссылок на файлы существуют, последние решения сверены напрямую с JSON. Вложенные fixtures отсутствуют.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa5fe6d796341b9cbce70d63449c0c62789a0789/src/modules/roadmap/roadmap.test.ts",
+      "id": "check-0002",
+      "observed": "Две повторные регенерации дали исходный SHA256 1961746051e330db232c5bd15616cc68ed7131d5832931e15bad95f8db8d01ce; --check exit 0. Native fixture test PASS: зелёный Run без решения остаётся unknown; reached затем not_reached меняет раздел и ссылку; вложенный проект и незавершённое резервирование исключены; порча receipt приводит к ошибке вместо reached. npm run check -- 52 PASS.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa5fe6d796341b9cbce70d63449c0c62789a0789/src/composition/roadmap.ts",
+      "id": "check-0003",
+      "observed": "README содержит ссылку; npm roadmap вызывает только отдельную композицию чтения и записи ROADMAP.md, не добавляет обязательного шага в ready/check, skill или core. SHA всех нативных файлов до/после двух генераций одинаков 1542402bbd5cb8d46ea4f9325f68c4b73546b9403451e0dced17e6940e6d7cee. Никаких внешних измерений, Vision не изменён.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
