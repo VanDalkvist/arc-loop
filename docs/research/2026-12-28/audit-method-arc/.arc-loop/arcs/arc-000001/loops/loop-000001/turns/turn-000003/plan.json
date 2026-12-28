@@ -1,0 +1,39 @@
+{
+  "alternative": "Retain ambiguous available/unavailable status from manifest or turn it into zero; change metric or invent question counts; claim reader 6/6 retroactively on corrected snapshot without checking changed content; or repeat costly entire audit despite only changed rows.",
+  "arcId": "arc-000001",
+  "checks": [
+    {
+      "criterion": "Для трёх новых полных SQLite-сессий 44/49/48 каждый обнаруженный кандидат команды Arc Loop отнесён к выполненному вызову, упоминанию/fixture или неизвестному случаю: у выполненного события есть роль, адрес входа и ответа/ошибки; вложенный codemode учтён. Повторный подсчёт на выборке по каждому источнику не расходится; старая история с неполным источником явно ограничена.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "Для каждой заявленной возможности и версии различены поставка, действующая конфигурация проекта, discovery и фактический вызов: положительная строка имеет адрес источника, отсутствие доказательства помечено unknown, необнаруженное в наблюдаемой сессии отделено от недоступного.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Для фактических применений и пропусков видны цепочки обнаружение→вызов→сигнал→последующее действие с временными адресами; ни одно только обнаружение или наличие пакета не объявлено применением, а совпадение порядка не выдано за причинность.",
+      "id": "check-0003"
+    },
+    {
+      "criterion": "Одна сравнительная матрица старых 39/40/41/43/47 и новых 44/49/48 показывает перенос, неиспользование, ручные операции и их измеренные границы. Неизвестные переходы и отрицательные прогоны сохранены; ни одной оценки выигрыша без сопоставимой единицы и источника.",
+      "id": "check-0004"
+    },
+    {
+      "criterion": "Свежий неавтор по фиксированным шести вопросам на замороженных публичных материалах без raw SQLite правильно отвечает на 6/6 с адресуемыми источниками и отличает неизвестность от нуля; оценивается и исходный комплект, фактическое число переходов и затраченное время не выдаются за общий эффект.",
+      "id": "check-0005"
+    },
+    {
+      "criterion": "Исходные исследования, отрицательные факты и старые идентификаторы графов сохранены, новая методика и источники опубликованы отдельными материалами в main; core Vision, продуктовый код и действующая конфигурация не изменены, raw SQLite и приватный текст не опубликованы.",
+      "id": "check-0006"
+    }
+  ],
+  "falsifier": "Any positive runtime availability from only package default, absence interpreted as zero, 10-vs-8 still conflated, old measured counts changed without primary evidence, missing old graph IDs or 48 negative/restore chain lost, or independent reader delta contradicted; unresolved source coverage remains explicit rather than counted PASS.",
+  "goal": "Владелец и следующий инженер могут по опубликованному аудиту восстановить, как изменялось фактическое использование Arc Loop между арками, различить доказанный эффект от неизвестности и выбрать следующее улучшение харнесса без реконструкции сырых сессий.",
+  "hypothesis": "Bounded corrections to 49 machine semantics and prose will preserve existing reader answers, mark shipped/default/optional vs actual runtime separately, and correct the denominator without modifying measured numbers. Reusing the first independent reader where exact content remains and targeted nonauthor check of changed evidence suffices; no extra full reconstruction.",
+  "intervention": "Before editing freeze this plan. Correct 49 7855881/cfe3db9 candidate rows: source-pinned manifest default_declared or optional_not_enabled_in_snapshot, actual runtime availability unknown without observed catalogue; add precise manifest/source references, keep actual baseline catalogue and all observed invocation records. Root synthesis says ten numbered RAT questions, eight grouped task descriptions not eight questions; no measurement recalculation. After integrated candidate freeze and publish native assignment, check 13 adjudicated rows (48 actual two and 11 source-only) and active-but-contract-unavailable chain, verify 49 schema states and exact source references, unchanged reader evidence plus targeted nonauthor deltas, all prior graph IDs and no core change. Do not infer proof of absence of all hidden descendants.",
+  "loopId": "loop-000001",
+  "loopSha256": "1f5049382c8f01c009fbe4276a2ae8b9d47071fde8aa0f708b18a74951e2b8f3",
+  "observation": "Frozen 947c0efddbaa73daab6cc764bb1de86d4e463d1e Run1 failed 4/6, reader correct 6/6. Turn2 corrected two 48 callsites and active-vs-executable chain, integrated on 07b73e48dbc3a992680108bcde40a1c1d16815f1; there is still 49 machine availability ambiguity for candidate snapshot 7855881/cfe3db9 and 8-vs-10 RAT narration mismatch identified at independent read. Native first negative is preserved.",
+  "schemaVersion": 2,
+  "turnId": "turn-000003"
+}
