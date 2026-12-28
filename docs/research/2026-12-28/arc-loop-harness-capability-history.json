@@ -1,0 +1,4222 @@
+{
+  "schemaVersion": 1,
+  "study": "historical_harness_availability",
+  "source": {
+    "pin": "255c1b233c258b5680a7094c3f8f7e1f69c71e56",
+    "coverage": "22 exact tagged Git trees and package manifests; snapshots not whole sessions; separate published fixture configs; no raw traces or reexecution",
+    "unknown": "Uncommitted config, actual installed binary, disabled/reconnected MCP session, live providers and call outcomes require event evidence."
+  },
+  "states": {
+    "default_connection_if_installed": "shipped plus selected by default only when project config absent/installed matches",
+    "bundled_not_connected_by_default": "shipped yet requires explicit active project connection",
+    "not_shipped_in_snapshot": "tool not in that snapshot distribution (external installation may exist)",
+    "unknown": "not established"
+  },
+  "toolDefinitions": [
+    {
+      "id": "semver-change-guide",
+      "role": "guide",
+      "execution": "inferential",
+      "originRelease": "0.12.0",
+      "originArc": null,
+      "earliestVerifiedSource": "https://github.com/VanDalkvist/arc-loop/blob/f5c7e4fce1db02ef2db590ff7a6a59f3c0a8dffe/src/tools/release-evidence/arc-loop-tools.json",
+      "originBoundary": "predates study; earlier originating arc not assigned",
+      "purpose": "Decide whether a completed change set warrants a bump, what contract actually changed, or why this is not a release. The caller interprets the change, not the commit label. Does not publish.",
+      "syntax": "tools call semver-change-guide --payload <JSON>",
+      "connection": "tools add @arc-loop/release-evidence [--tool semver-change-guide]",
+      "schemaDiscovery": "tools call semver-change-guide --schema",
+      "latestVersion": "0.2.2",
+      "latestMoments": [],
+      "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc"
+    },
+    {
+      "id": "git-release-observation",
+      "role": "sensor",
+      "execution": "computational",
+      "originRelease": "0.12.0",
+      "originArc": null,
+      "earliestVerifiedSource": "https://github.com/VanDalkvist/arc-loop/blob/f5c7e4fce1db02ef2db590ff7a6a59f3c0a8dffe/src/tools/release-evidence/arc-loop-tools.json",
+      "originBoundary": "predates study; earlier originating arc not assigned",
+      "purpose": "Read independent, time-bounded remote Git source-release facts for one intended version: exact tag and commit, manifest and ancestry from the actually fetched release branch. Does not publish or accept work.",
+      "syntax": "tools call git-release-observation --payload <JSON>",
+      "connection": "tools add @arc-loop/release-evidence [--tool git-release-observation]",
+      "schemaDiscovery": "tools call git-release-observation --schema",
+      "latestVersion": "0.2.2",
+      "latestMoments": [],
+      "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc"
+    },
+    {
+      "id": "git-release-claim",
+      "role": "gate",
+      "execution": "computational",
+      "originRelease": "0.12.0",
+      "originArc": null,
+      "earliestVerifiedSource": "https://github.com/VanDalkvist/arc-loop/blob/f5c7e4fce1db02ef2db590ff7a6a59f3c0a8dffe/src/tools/release-evidence/arc-loop-tools.json",
+      "originBoundary": "predates study; earlier originating arc not assigned",
+      "purpose": "Decide whether an assertion that a particular Git source release was published is supported by a fresh bounded Git snapshot and exact tag re-read. Does not promise the branch has not advanced; never authorizes an arc outcome, installation or registry publication.",
+      "syntax": "tools call git-release-claim --payload <JSON>",
+      "connection": "tools add @arc-loop/release-evidence [--tool git-release-claim]",
+      "schemaDiscovery": "tools call git-release-claim --schema",
+      "latestVersion": "0.2.2",
+      "latestMoments": [],
+      "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc"
+    },
+    {
+      "id": "isa-draft-guide",
+      "role": "guide",
+      "execution": "inferential",
+      "originRelease": "0.16.0",
+      "originArc": null,
+      "earliestVerifiedSource": "https://github.com/VanDalkvist/arc-loop/blob/210fc75166b1e340985d3e996ca3b97e4f977c9d/src/tools/isa-quality/tools.json",
+      "originBoundary": "predates study; earlier originating arc not assigned",
+      "purpose": "Frame an observable micro-ISA before opening an arc: independent criteria, named probes, and honest fog. Returns questions and a worked example, not acceptance.",
+      "syntax": "tools call isa-draft-guide --payload <JSON>",
+      "connection": "tools add @arc-loop/isa-quality [--tool isa-draft-guide]",
+      "schemaDiscovery": "tools call isa-draft-guide --schema",
+      "latestVersion": "0.1.0",
+      "latestMoments": [],
+      "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a"
+    },
+    {
+      "id": "isa-draft-review",
+      "role": "sensor",
+      "execution": "inferential",
+      "originRelease": "0.16.0",
+      "originArc": null,
+      "earliestVerifiedSource": "https://github.com/VanDalkvist/arc-loop/blob/210fc75166b1e340985d3e996ca3b97e4f977c9d/src/tools/isa-quality/tools.json",
+      "originBoundary": "predates study; earlier originating arc not assigned",
+      "purpose": "Review a proposed micro-ISA by asking criterion-specific questions about atomicity, falsifiability, evidence and coverage, and surfacing explicit draft gaps. Requires the agent's semantic judgement; never declares the arc acceptable.",
+      "syntax": "tools call isa-draft-review --payload <JSON>",
+      "connection": "tools add @arc-loop/isa-quality [--tool isa-draft-review]",
+      "schemaDiscovery": "tools call isa-draft-review --schema",
+      "latestVersion": "0.1.0",
+      "latestMoments": [],
+      "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a"
+    },
+    {
+      "id": "effect-file-diagnostics",
+      "role": "sensor",
+      "execution": "computational",
+      "originRelease": "0.18.0",
+      "originArc": null,
+      "earliestVerifiedSource": "https://github.com/VanDalkvist/arc-loop/blob/832a901ff8c0aed7234321b68d22a0b9b61f1982/src/tools/effect-quality/tools.json",
+      "originBoundary": "predates study; earlier originating arc not assigned",
+      "purpose": "Read the configured official Effect diagnostics for one local TypeScript file. Returns native rule, code, location, tool versions and coverage; an unavailable checker or unchecked file is not a clean result. Does not install, patch or fix anything.",
+      "syntax": "tools call effect-file-diagnostics --payload <JSON>",
+      "connection": "tools add @arc-loop/effect-quality [--tool effect-file-diagnostics]",
+      "schemaDiscovery": "tools call effect-file-diagnostics --schema",
+      "latestVersion": "0.2.2",
+      "latestMoments": [],
+      "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44"
+    },
+    {
+      "id": "outcome-review",
+      "role": "sensor",
+      "execution": "inferential",
+      "originRelease": "0.32.0",
+      "originArc": null,
+      "earliestVerifiedSource": "https://github.com/VanDalkvist/arc-loop/blob/d1d8eccdb0d5699df2ab7072b2ded94b3272d243/src/tools/outcome-review/tools.json",
+      "originBoundary": "predates study; earlier originating arc not assigned",
+      "purpose": "Before accepting a promise, inspect all attempts including failures against the original criteria. The reviewer applies the rubric; no model, dispatch, verdict or independence certification.",
+      "syntax": "tools call outcome-review --payload <JSON>",
+      "connection": "tools add @arc-loop/outcome-review [--tool outcome-review]",
+      "schemaDiscovery": "tools call outcome-review --schema",
+      "latestVersion": "0.1.1",
+      "latestMoments": [],
+      "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e"
+    },
+    {
+      "id": "experience-guide",
+      "role": "guide",
+      "execution": "inferential",
+      "originRelease": "0.35.0",
+      "originArc": 41,
+      "earliestVerifiedSource": "https://github.com/VanDalkvist/arc-loop/blob/1fb1f817260172f591b7db62ec24ea10b1baa7d3/src/tools/experience-guide/tools.json",
+      "originBoundary": "native arc promise and first material release",
+      "purpose": "Before a decision or after the task changes, find project lessons that may change this choice by decision moment and stated conditions. Returns candidate headings, conditions, omitted counts and applicability questions for the agent; does not apply a lesson, judge transfer or grant authority.",
+      "syntax": "tools call experience-guide --payload <JSON>",
+      "connection": "tools add @arc-loop/experience-guide [--tool experience-guide]",
+      "schemaDiscovery": "tools call experience-guide --schema",
+      "latestVersion": "0.1.1",
+      "latestMoments": [],
+      "manifestBlob": "5a572896a404432283f0e00847e0902d3d071d09"
+    },
+    {
+      "id": "harness-change-guide",
+      "role": "guide",
+      "execution": "inferential",
+      "originRelease": "0.36.0",
+      "originArc": 43,
+      "earliestVerifiedSource": "https://github.com/VanDalkvist/arc-loop/blob/dfc2e7a5cd6478a62667cbb7373565c188a74237/src/tools/harness-improvement/tools.json",
+      "originBoundary": "native arc promise and first material release",
+      "purpose": "Before changing a project's checks, guides or tools after a deviation or repeated work, distinguish absence, late delivery, unclear result or false warning, and weigh creating, changing, moving the moment, disabling or leaving the harness alone. Returns questions and required justification fields; never decides, edits, connects or disables anything.",
+      "syntax": "tools call harness-change-guide --payload <JSON>",
+      "connection": "tools add @arc-loop/harness-improvement [--tool harness-change-guide]",
+      "schemaDiscovery": "tools call harness-change-guide --schema",
+      "latestVersion": "0.2.1",
+      "latestMoments": [
+        "planning",
+        "deviation",
+        "assessment"
+      ],
+      "manifestBlob": "a28675ffe209e78da2cdb6ba38ea6d4e71e34ae6"
+    },
+    {
+      "id": "harness-repetition-sensor",
+      "role": "sensor",
+      "execution": "inferential",
+      "originRelease": "0.36.0",
+      "originArc": 43,
+      "earliestVerifiedSource": "https://github.com/VanDalkvist/arc-loop/blob/dfc2e7a5cd6478a62667cbb7373565c188a74237/src/tools/harness-improvement/tools.json",
+      "originBoundary": "native arc promise and first material release",
+      "purpose": "After a deviation or when returning to a past result, compare the case, subject, signal availability moment and past experience. Separates a new independent case, a repeat delivery and a merely similar symptom, and keeps unknown causes and system-wide constraints unproven. Returns comparison input only; no verdict, model or authority.",
+      "syntax": "tools call harness-repetition-sensor --payload <JSON>",
+      "connection": "tools add @arc-loop/harness-improvement [--tool harness-repetition-sensor]",
+      "schemaDiscovery": "tools call harness-repetition-sensor --schema",
+      "latestVersion": "0.2.1",
+      "latestMoments": [
+        "planning",
+        "deviation",
+        "assessment"
+      ],
+      "manifestBlob": "a28675ffe209e78da2cdb6ba38ea6d4e71e34ae6"
+    },
+    {
+      "id": "repeated-work-guide",
+      "role": "guide",
+      "execution": "inferential",
+      "originRelease": "0.40.0",
+      "originArc": 48,
+      "earliestVerifiedSource": "https://github.com/VanDalkvist/arc-loop/blob/fa2ef8a14b7e5a600f4ea21a20f0310a41d69add/src/tools/harness-improvement/tools.json",
+      "originBoundary": "native arc promise and first material release",
+      "purpose": "On an ordinary arc, even when the current result has no error, decide whether repeated manual preparation should stay one-off, use a ready analog or become a changed or new local product tool. Weigh its measured cost, checked standard means, accepted product decision and exclusion that the material must carry, and the justification to keep it replaceable. Returns questions and checks; never creates, edits, decides or grants authority.",
+      "syntax": "tools call repeated-work-guide --payload <JSON>",
+      "connection": "tools add @arc-loop/harness-improvement [--tool repeated-work-guide]",
+      "schemaDiscovery": "tools call repeated-work-guide --schema",
+      "latestVersion": "0.2.1",
+      "latestMoments": [
+        "planning",
+        "tool-choice",
+        "assessment"
+      ],
+      "manifestBlob": "a28675ffe209e78da2cdb6ba38ea6d4e71e34ae6"
+    }
+  ],
+  "snapshots": [
+    {
+      "version": "0.25.0",
+      "commit": "b09e2280b17b36f9045d6ef7e7dd0f249cdb046b",
+      "sourceDate": "2026-12-24T16:27:03Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "8f6e9b02d428bc2361df26b164a7a8148843766b",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/b09e2280b17b36f9045d6ef7e7dd0f249cdb046b/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/b09e2280b17b36f9045d6ef7e7dd0f249cdb046b/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/b09e2280b17b36f9045d6ef7e7dd0f249cdb046b/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/b09e2280b17b36f9045d6ef7e7dd0f249cdb046b/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/b09e2280b17b36f9045d6ef7e7dd0f249cdb046b/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/b09e2280b17b36f9045d6ef7e7dd0f249cdb046b/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 6,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/b09e2280b17b36f9045d6ef7e7dd0f249cdb046b/package.json"
+    },
+    {
+      "version": "0.29.0",
+      "commit": "3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2",
+      "sourceDate": "2026-12-24T23:16:43Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "8f6e9b02d428bc2361df26b164a7a8148843766b",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 6,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2/package.json"
+    },
+    {
+      "version": "0.30.0",
+      "commit": "adf65870b0cc97c5ce5bf26aab3a6ee93d9b062e",
+      "sourceDate": "2026-12-25T09:34:30Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "8f6e9b02d428bc2361df26b164a7a8148843766b",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/adf65870b0cc97c5ce5bf26aab3a6ee93d9b062e/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/adf65870b0cc97c5ce5bf26aab3a6ee93d9b062e/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/adf65870b0cc97c5ce5bf26aab3a6ee93d9b062e/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/adf65870b0cc97c5ce5bf26aab3a6ee93d9b062e/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/adf65870b0cc97c5ce5bf26aab3a6ee93d9b062e/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/adf65870b0cc97c5ce5bf26aab3a6ee93d9b062e/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 6,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/adf65870b0cc97c5ce5bf26aab3a6ee93d9b062e/package.json"
+    },
+    {
+      "version": "0.31.0",
+      "commit": "4515e78b2b8d0e2f755353cd39df8dcf7b70d4e7",
+      "sourceDate": "2026-12-25T12:04:11Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "8f6e9b02d428bc2361df26b164a7a8148843766b",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/4515e78b2b8d0e2f755353cd39df8dcf7b70d4e7/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/4515e78b2b8d0e2f755353cd39df8dcf7b70d4e7/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/4515e78b2b8d0e2f755353cd39df8dcf7b70d4e7/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/4515e78b2b8d0e2f755353cd39df8dcf7b70d4e7/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/4515e78b2b8d0e2f755353cd39df8dcf7b70d4e7/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/4515e78b2b8d0e2f755353cd39df8dcf7b70d4e7/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 6,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/4515e78b2b8d0e2f755353cd39df8dcf7b70d4e7/package.json"
+    },
+    {
+      "version": "0.32.0",
+      "commit": "d1d8eccdb0d5699df2ab7072b2ded94b3272d243",
+      "sourceDate": "2026-12-25T12:11:45Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "8f6e9b02d428bc2361df26b164a7a8148843766b",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/d1d8eccdb0d5699df2ab7072b2ded94b3272d243/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/d1d8eccdb0d5699df2ab7072b2ded94b3272d243/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/d1d8eccdb0d5699df2ab7072b2ded94b3272d243/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/d1d8eccdb0d5699df2ab7072b2ded94b3272d243/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/d1d8eccdb0d5699df2ab7072b2ded94b3272d243/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/d1d8eccdb0d5699df2ab7072b2ded94b3272d243/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/d1d8eccdb0d5699df2ab7072b2ded94b3272d243/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 7,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/d1d8eccdb0d5699df2ab7072b2ded94b3272d243/package.json"
+    },
+    {
+      "version": "0.33.0",
+      "commit": "8668e71f29ef9625035fd8775db0cdaa33b8133a",
+      "sourceDate": "2026-12-25T13:00:17Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.0",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/8668e71f29ef9625035fd8775db0cdaa33b8133a/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/8668e71f29ef9625035fd8775db0cdaa33b8133a/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/8668e71f29ef9625035fd8775db0cdaa33b8133a/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/8668e71f29ef9625035fd8775db0cdaa33b8133a/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/8668e71f29ef9625035fd8775db0cdaa33b8133a/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/8668e71f29ef9625035fd8775db0cdaa33b8133a/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/8668e71f29ef9625035fd8775db0cdaa33b8133a/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 7,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/8668e71f29ef9625035fd8775db0cdaa33b8133a/package.json"
+    },
+    {
+      "version": "0.33.2",
+      "commit": "781c9a9f29dfdf58bac76abc9f7d767a2572ac30",
+      "sourceDate": "2026-12-25T13:38:45Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/781c9a9f29dfdf58bac76abc9f7d767a2572ac30/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/781c9a9f29dfdf58bac76abc9f7d767a2572ac30/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/781c9a9f29dfdf58bac76abc9f7d767a2572ac30/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/781c9a9f29dfdf58bac76abc9f7d767a2572ac30/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/781c9a9f29dfdf58bac76abc9f7d767a2572ac30/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/781c9a9f29dfdf58bac76abc9f7d767a2572ac30/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/781c9a9f29dfdf58bac76abc9f7d767a2572ac30/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 7,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/781c9a9f29dfdf58bac76abc9f7d767a2572ac30/package.json"
+    },
+    {
+      "version": "0.34.0",
+      "commit": "1e32188eea4b461c22a75b5160d6d3b94098b293",
+      "sourceDate": "2026-12-25T16:50:03Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1e32188eea4b461c22a75b5160d6d3b94098b293/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1e32188eea4b461c22a75b5160d6d3b94098b293/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1e32188eea4b461c22a75b5160d6d3b94098b293/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1e32188eea4b461c22a75b5160d6d3b94098b293/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1e32188eea4b461c22a75b5160d6d3b94098b293/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1e32188eea4b461c22a75b5160d6d3b94098b293/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1e32188eea4b461c22a75b5160d6d3b94098b293/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 7,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/1e32188eea4b461c22a75b5160d6d3b94098b293/package.json"
+    },
+    {
+      "version": "0.34.1",
+      "commit": "1f6a6ea1acb96ae92470055530ebceaabeb6fbbe",
+      "sourceDate": "2026-12-25T17:14:22Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1f6a6ea1acb96ae92470055530ebceaabeb6fbbe/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1f6a6ea1acb96ae92470055530ebceaabeb6fbbe/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1f6a6ea1acb96ae92470055530ebceaabeb6fbbe/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1f6a6ea1acb96ae92470055530ebceaabeb6fbbe/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1f6a6ea1acb96ae92470055530ebceaabeb6fbbe/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1f6a6ea1acb96ae92470055530ebceaabeb6fbbe/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1f6a6ea1acb96ae92470055530ebceaabeb6fbbe/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 7,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/1f6a6ea1acb96ae92470055530ebceaabeb6fbbe/package.json"
+    },
+    {
+      "version": "0.35.0",
+      "commit": "1fb1f817260172f591b7db62ec24ea10b1baa7d3",
+      "sourceDate": "2026-12-25T21:45:34Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review",
+        "@arc-loop/experience-guide"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1fb1f817260172f591b7db62ec24ea10b1baa7d3/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "experience-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/experience-guide",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "5a572896a404432283f0e00847e0902d3d071d09",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1fb1f817260172f591b7db62ec24ea10b1baa7d3/src/tools/experience-guide/tools.json",
+          "originRelease": "0.35.0",
+          "originArc": 41
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1fb1f817260172f591b7db62ec24ea10b1baa7d3/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1fb1f817260172f591b7db62ec24ea10b1baa7d3/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1fb1f817260172f591b7db62ec24ea10b1baa7d3/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1fb1f817260172f591b7db62ec24ea10b1baa7d3/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1fb1f817260172f591b7db62ec24ea10b1baa7d3/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1fb1f817260172f591b7db62ec24ea10b1baa7d3/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 8,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/1fb1f817260172f591b7db62ec24ea10b1baa7d3/package.json"
+    },
+    {
+      "version": "0.35.2",
+      "commit": "7072671bf9bd0598829781603b7ebb68f7455f03",
+      "sourceDate": "2026-12-25T22:52:00Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review",
+        "@arc-loop/experience-guide"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/7072671bf9bd0598829781603b7ebb68f7455f03/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "experience-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/experience-guide",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "5a572896a404432283f0e00847e0902d3d071d09",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/7072671bf9bd0598829781603b7ebb68f7455f03/src/tools/experience-guide/tools.json",
+          "originRelease": "0.35.0",
+          "originArc": 41
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/7072671bf9bd0598829781603b7ebb68f7455f03/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/7072671bf9bd0598829781603b7ebb68f7455f03/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/7072671bf9bd0598829781603b7ebb68f7455f03/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/7072671bf9bd0598829781603b7ebb68f7455f03/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/7072671bf9bd0598829781603b7ebb68f7455f03/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/7072671bf9bd0598829781603b7ebb68f7455f03/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 8,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/7072671bf9bd0598829781603b7ebb68f7455f03/package.json"
+    },
+    {
+      "version": "0.36.0",
+      "commit": "dfc2e7a5cd6478a62667cbb7373565c188a74237",
+      "sourceDate": "2026-12-27T18:50:50Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review",
+        "@arc-loop/experience-guide",
+        "@arc-loop/harness-improvement"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/dfc2e7a5cd6478a62667cbb7373565c188a74237/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "experience-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/experience-guide",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "5a572896a404432283f0e00847e0902d3d071d09",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/dfc2e7a5cd6478a62667cbb7373565c188a74237/src/tools/experience-guide/tools.json",
+          "originRelease": "0.35.0",
+          "originArc": 41
+        },
+        {
+          "id": "harness-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/dfc2e7a5cd6478a62667cbb7373565c188a74237/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/dfc2e7a5cd6478a62667cbb7373565c188a74237/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/dfc2e7a5cd6478a62667cbb7373565c188a74237/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/dfc2e7a5cd6478a62667cbb7373565c188a74237/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/dfc2e7a5cd6478a62667cbb7373565c188a74237/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/dfc2e7a5cd6478a62667cbb7373565c188a74237/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/dfc2e7a5cd6478a62667cbb7373565c188a74237/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/dfc2e7a5cd6478a62667cbb7373565c188a74237/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 10,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/dfc2e7a5cd6478a62667cbb7373565c188a74237/package.json"
+    },
+    {
+      "version": "0.36.2",
+      "commit": "5ed782d8d8c1519153a658a7199467ce8b72018e",
+      "sourceDate": "2026-12-27T19:36:04Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review",
+        "@arc-loop/experience-guide",
+        "@arc-loop/harness-improvement"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/5ed782d8d8c1519153a658a7199467ce8b72018e/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "experience-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/experience-guide",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "5a572896a404432283f0e00847e0902d3d071d09",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/5ed782d8d8c1519153a658a7199467ce8b72018e/src/tools/experience-guide/tools.json",
+          "originRelease": "0.35.0",
+          "originArc": 41
+        },
+        {
+          "id": "harness-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/5ed782d8d8c1519153a658a7199467ce8b72018e/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/5ed782d8d8c1519153a658a7199467ce8b72018e/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/5ed782d8d8c1519153a658a7199467ce8b72018e/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/5ed782d8d8c1519153a658a7199467ce8b72018e/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/5ed782d8d8c1519153a658a7199467ce8b72018e/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/5ed782d8d8c1519153a658a7199467ce8b72018e/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/5ed782d8d8c1519153a658a7199467ce8b72018e/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/5ed782d8d8c1519153a658a7199467ce8b72018e/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 10,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/5ed782d8d8c1519153a658a7199467ce8b72018e/package.json"
+    },
+    {
+      "version": "0.36.4",
+      "commit": "c183dd2845f6997a5ab0a21bd8ac8e2960c358bb",
+      "sourceDate": "2026-12-27T20:22:52Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review",
+        "@arc-loop/experience-guide",
+        "@arc-loop/harness-improvement"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/c183dd2845f6997a5ab0a21bd8ac8e2960c358bb/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "experience-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/experience-guide",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "5a572896a404432283f0e00847e0902d3d071d09",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/c183dd2845f6997a5ab0a21bd8ac8e2960c358bb/src/tools/experience-guide/tools.json",
+          "originRelease": "0.35.0",
+          "originArc": 41
+        },
+        {
+          "id": "harness-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/c183dd2845f6997a5ab0a21bd8ac8e2960c358bb/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/c183dd2845f6997a5ab0a21bd8ac8e2960c358bb/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/c183dd2845f6997a5ab0a21bd8ac8e2960c358bb/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/c183dd2845f6997a5ab0a21bd8ac8e2960c358bb/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/c183dd2845f6997a5ab0a21bd8ac8e2960c358bb/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/c183dd2845f6997a5ab0a21bd8ac8e2960c358bb/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/c183dd2845f6997a5ab0a21bd8ac8e2960c358bb/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/c183dd2845f6997a5ab0a21bd8ac8e2960c358bb/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 10,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/c183dd2845f6997a5ab0a21bd8ac8e2960c358bb/package.json"
+    },
+    {
+      "version": "0.37.2",
+      "commit": "ee403fde43ad060a317a3e1245674675fbd6df36",
+      "sourceDate": "2026-12-27T21:40:41Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review",
+        "@arc-loop/experience-guide",
+        "@arc-loop/harness-improvement"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/ee403fde43ad060a317a3e1245674675fbd6df36/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "experience-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/experience-guide",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "5a572896a404432283f0e00847e0902d3d071d09",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/ee403fde43ad060a317a3e1245674675fbd6df36/src/tools/experience-guide/tools.json",
+          "originRelease": "0.35.0",
+          "originArc": 41
+        },
+        {
+          "id": "harness-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.2",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/ee403fde43ad060a317a3e1245674675fbd6df36/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.2",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/ee403fde43ad060a317a3e1245674675fbd6df36/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/ee403fde43ad060a317a3e1245674675fbd6df36/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/ee403fde43ad060a317a3e1245674675fbd6df36/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/ee403fde43ad060a317a3e1245674675fbd6df36/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/ee403fde43ad060a317a3e1245674675fbd6df36/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/ee403fde43ad060a317a3e1245674675fbd6df36/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/ee403fde43ad060a317a3e1245674675fbd6df36/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 10,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/ee403fde43ad060a317a3e1245674675fbd6df36/package.json"
+    },
+    {
+      "version": "0.37.4",
+      "commit": "fa10ef07be547bdbfc2450162e78c4fd582b8e68",
+      "sourceDate": "2026-12-27T22:12:53Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review",
+        "@arc-loop/experience-guide",
+        "@arc-loop/harness-improvement"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa10ef07be547bdbfc2450162e78c4fd582b8e68/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "experience-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/experience-guide",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "5a572896a404432283f0e00847e0902d3d071d09",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa10ef07be547bdbfc2450162e78c4fd582b8e68/src/tools/experience-guide/tools.json",
+          "originRelease": "0.35.0",
+          "originArc": 41
+        },
+        {
+          "id": "harness-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.2",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa10ef07be547bdbfc2450162e78c4fd582b8e68/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.2",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa10ef07be547bdbfc2450162e78c4fd582b8e68/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa10ef07be547bdbfc2450162e78c4fd582b8e68/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa10ef07be547bdbfc2450162e78c4fd582b8e68/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa10ef07be547bdbfc2450162e78c4fd582b8e68/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa10ef07be547bdbfc2450162e78c4fd582b8e68/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa10ef07be547bdbfc2450162e78c4fd582b8e68/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa10ef07be547bdbfc2450162e78c4fd582b8e68/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 10,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/fa10ef07be547bdbfc2450162e78c4fd582b8e68/package.json"
+    },
+    {
+      "version": "0.38.0",
+      "commit": "78bf88b0334cf32068c995fe363cc833a139c5da",
+      "sourceDate": "2026-12-27T22:47:14Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review",
+        "@arc-loop/experience-guide",
+        "@arc-loop/harness-improvement"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/78bf88b0334cf32068c995fe363cc833a139c5da/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "experience-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/experience-guide",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "5a572896a404432283f0e00847e0902d3d071d09",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/78bf88b0334cf32068c995fe363cc833a139c5da/src/tools/experience-guide/tools.json",
+          "originRelease": "0.35.0",
+          "originArc": 41
+        },
+        {
+          "id": "harness-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.2",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/78bf88b0334cf32068c995fe363cc833a139c5da/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.2",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/78bf88b0334cf32068c995fe363cc833a139c5da/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/78bf88b0334cf32068c995fe363cc833a139c5da/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/78bf88b0334cf32068c995fe363cc833a139c5da/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/78bf88b0334cf32068c995fe363cc833a139c5da/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/78bf88b0334cf32068c995fe363cc833a139c5da/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/78bf88b0334cf32068c995fe363cc833a139c5da/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/78bf88b0334cf32068c995fe363cc833a139c5da/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 10,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/78bf88b0334cf32068c995fe363cc833a139c5da/package.json"
+    },
+    {
+      "version": "0.39.0",
+      "commit": "785588183bf1b7854ae98fc8ba9001bae2098afd",
+      "sourceDate": "2026-12-27T22:57:46Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review",
+        "@arc-loop/experience-guide",
+        "@arc-loop/harness-improvement"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "experience-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/experience-guide",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "5a572896a404432283f0e00847e0902d3d071d09",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/experience-guide/tools.json",
+          "originRelease": "0.35.0",
+          "originArc": 41
+        },
+        {
+          "id": "harness-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.2",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.2",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 10,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/package.json"
+    },
+    {
+      "version": "0.39.1",
+      "commit": "cfe3db97a9eb5435093d1f81ea302f683190c78e",
+      "sourceDate": "2026-12-27T23:16:27Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review",
+        "@arc-loop/experience-guide",
+        "@arc-loop/harness-improvement"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "experience-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/experience-guide",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "5a572896a404432283f0e00847e0902d3d071d09",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/experience-guide/tools.json",
+          "originRelease": "0.35.0",
+          "originArc": 41
+        },
+        {
+          "id": "harness-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.2",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.2",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 10,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/cfe3db97a9eb5435093d1f81ea302f683190c78e/package.json"
+    },
+    {
+      "version": "0.39.2",
+      "commit": "1a5e98ab7a5a062b85e61e67e44b1d0bf8d9a8f8",
+      "sourceDate": "2026-12-27T23:33:05Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review",
+        "@arc-loop/experience-guide",
+        "@arc-loop/harness-improvement"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1a5e98ab7a5a062b85e61e67e44b1d0bf8d9a8f8/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "experience-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/experience-guide",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "5a572896a404432283f0e00847e0902d3d071d09",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1a5e98ab7a5a062b85e61e67e44b1d0bf8d9a8f8/src/tools/experience-guide/tools.json",
+          "originRelease": "0.35.0",
+          "originArc": 41
+        },
+        {
+          "id": "harness-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.2",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1a5e98ab7a5a062b85e61e67e44b1d0bf8d9a8f8/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.1.2",
+          "manifestBlob": "c2f6bc4c3627e80b019af89c4ce68054958b0a06",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1a5e98ab7a5a062b85e61e67e44b1d0bf8d9a8f8/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1a5e98ab7a5a062b85e61e67e44b1d0bf8d9a8f8/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1a5e98ab7a5a062b85e61e67e44b1d0bf8d9a8f8/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1a5e98ab7a5a062b85e61e67e44b1d0bf8d9a8f8/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1a5e98ab7a5a062b85e61e67e44b1d0bf8d9a8f8/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1a5e98ab7a5a062b85e61e67e44b1d0bf8d9a8f8/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/1a5e98ab7a5a062b85e61e67e44b1d0bf8d9a8f8/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 10,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/1a5e98ab7a5a062b85e61e67e44b1d0bf8d9a8f8/package.json"
+    },
+    {
+      "version": "0.40.0",
+      "commit": "fa2ef8a14b7e5a600f4ea21a20f0310a41d69add",
+      "sourceDate": "2026-12-28T00:12:16Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review",
+        "@arc-loop/experience-guide",
+        "@arc-loop/harness-improvement"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa2ef8a14b7e5a600f4ea21a20f0310a41d69add/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "experience-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/experience-guide",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "5a572896a404432283f0e00847e0902d3d071d09",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa2ef8a14b7e5a600f4ea21a20f0310a41d69add/src/tools/experience-guide/tools.json",
+          "originRelease": "0.35.0",
+          "originArc": 41
+        },
+        {
+          "id": "harness-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.2.0",
+          "manifestBlob": "176745a4c93e6f2eba4c2ef08233fc3d1b36acaa",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa2ef8a14b7e5a600f4ea21a20f0310a41d69add/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.2.0",
+          "manifestBlob": "176745a4c93e6f2eba4c2ef08233fc3d1b36acaa",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa2ef8a14b7e5a600f4ea21a20f0310a41d69add/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "repeated-work-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "tool-choice",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.2.0",
+          "manifestBlob": "176745a4c93e6f2eba4c2ef08233fc3d1b36acaa",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa2ef8a14b7e5a600f4ea21a20f0310a41d69add/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.40.0",
+          "originArc": 48
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa2ef8a14b7e5a600f4ea21a20f0310a41d69add/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa2ef8a14b7e5a600f4ea21a20f0310a41d69add/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa2ef8a14b7e5a600f4ea21a20f0310a41d69add/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa2ef8a14b7e5a600f4ea21a20f0310a41d69add/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa2ef8a14b7e5a600f4ea21a20f0310a41d69add/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/fa2ef8a14b7e5a600f4ea21a20f0310a41d69add/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 11,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/fa2ef8a14b7e5a600f4ea21a20f0310a41d69add/package.json"
+    },
+    {
+      "version": "0.40.1",
+      "commit": "f6800de441419db44b981fbc44f1f58d64ee3337",
+      "sourceDate": "2026-12-28T01:10:12Z",
+      "rootConfig": "absent_from_git_tree",
+      "configuredAtSnapshot": "defaults_if_fresh_install_and_no_local_file",
+      "defaultTools": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality"
+      ],
+      "bundled": [
+        "@arc-loop/release-evidence",
+        "@arc-loop/isa-quality",
+        "@arc-loop/effect-quality",
+        "@arc-loop/outcome-review",
+        "@arc-loop/experience-guide",
+        "@arc-loop/harness-improvement"
+      ],
+      "toolRows": [
+        {
+          "id": "effect-file-diagnostics",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/effect-quality",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "3570504e5351224a596b29925a64296f35d06e44",
+          "measurementContract": "effect-file-no-errors",
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f6800de441419db44b981fbc44f1f58d64ee3337/src/tools/effect-quality/tools.json",
+          "originRelease": "0.18.0",
+          "originArc": null
+        },
+        {
+          "id": "experience-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/experience-guide",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "5a572896a404432283f0e00847e0902d3d071d09",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f6800de441419db44b981fbc44f1f58d64ee3337/src/tools/experience-guide/tools.json",
+          "originRelease": "0.35.0",
+          "originArc": 41
+        },
+        {
+          "id": "harness-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "a28675ffe209e78da2cdb6ba38ea6d4e71e34ae6",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f6800de441419db44b981fbc44f1f58d64ee3337/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "deviation",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "a28675ffe209e78da2cdb6ba38ea6d4e71e34ae6",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f6800de441419db44b981fbc44f1f58d64ee3337/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.36.0",
+          "originArc": 43
+        },
+        {
+          "id": "repeated-work-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [
+            "planning",
+            "tool-choice",
+            "assessment"
+          ],
+          "package": "@arc-loop/harness-improvement",
+          "packageVersion": "0.2.1",
+          "manifestBlob": "a28675ffe209e78da2cdb6ba38ea6d4e71e34ae6",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f6800de441419db44b981fbc44f1f58d64ee3337/src/tools/harness-improvement/tools.json",
+          "originRelease": "0.40.0",
+          "originArc": 48
+        },
+        {
+          "id": "isa-draft-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f6800de441419db44b981fbc44f1f58d64ee3337/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "isa-draft-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/isa-quality",
+          "packageVersion": "0.1.0",
+          "manifestBlob": "c42e79f3b4e209472faf899456bb7be53e4adc7a",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f6800de441419db44b981fbc44f1f58d64ee3337/src/tools/isa-quality/tools.json",
+          "originRelease": "0.16.0",
+          "originArc": null
+        },
+        {
+          "id": "outcome-review",
+          "role": "sensor",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/outcome-review",
+          "packageVersion": "0.1.1",
+          "manifestBlob": "a5442962d426e9d9ec0fd91ced4b1ff1ac76151e",
+          "measurementContract": null,
+          "availability": "bundled_not_connected_by_default",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f6800de441419db44b981fbc44f1f58d64ee3337/src/tools/outcome-review/tools.json",
+          "originRelease": "0.32.0",
+          "originArc": null
+        },
+        {
+          "id": "semver-change-guide",
+          "role": "guide",
+          "execution": "inferential",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f6800de441419db44b981fbc44f1f58d64ee3337/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-observation",
+          "role": "sensor",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f6800de441419db44b981fbc44f1f58d64ee3337/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        },
+        {
+          "id": "git-release-claim",
+          "role": "gate",
+          "execution": "computational",
+          "moments": [],
+          "package": "@arc-loop/release-evidence",
+          "packageVersion": "0.2.2",
+          "manifestBlob": "eafe2b850d0888a95ec974fc76a66cbe0a3daafc",
+          "measurementContract": null,
+          "availability": "default_connection_if_installed",
+          "evidence": "https://github.com/VanDalkvist/arc-loop/blob/f6800de441419db44b981fbc44f1f58d64ee3337/src/tools/release-evidence/tools.json",
+          "originRelease": "0.12.0",
+          "originArc": null
+        }
+      ],
+      "counts": {
+        "shipped": 11,
+        "default": 5
+      },
+      "actualSessionConfig": "unknown_from_git",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/f6800de441419db44b981fbc44f1f58d64ee3337/package.json"
+    }
+  ],
+  "coreCapabilities": [
+    {
+      "capability": "core-arc-actions",
+      "originArc": null,
+      "originRelease": "0.29.0",
+      "kind": "core_or_contextual_guidance",
+      "syntax": "arc create/list/show/plan/assign/observe/check/verify/decide/assess",
+      "meaning": "Core commands; read and freeze actual assignment, return precise observations, assess separately.",
+      "evidence": [
+        "https://github.com/VanDalkvist/arc-loop/blob/3e5c54fae9c40f1a5d35aa50f5a44503f35b2cc2/src/modules/cli/index.ts"
+      ],
+      "availabilityBoundary": "release source exists; same session installation/context unknown"
+    },
+    {
+      "capability": "core-prepare",
+      "originArc": null,
+      "originRelease": "0.25.0",
+      "kind": "core_or_contextual_guidance",
+      "syntax": "prepare",
+      "meaning": "Core read-only project direction, work and available tools; no handlers.",
+      "evidence": [
+        "https://github.com/VanDalkvist/arc-loop/blob/b09e2280b17b36f9045d6ef7e7dd0f249cdb046b/src/modules/prepare/index.ts"
+      ],
+      "availabilityBoundary": "release source exists; same session installation/context unknown"
+    },
+    {
+      "capability": "measurement-contract",
+      "originArc": 39,
+      "originRelease": "0.33.0",
+      "kind": "core_or_contextual_guidance",
+      "syntax": "arc check <arc> --target <path>; arc verify <arc>",
+      "meaning": "Provider owns criterion and interpreter; coverage/revision match; original receipt remains readable, recalculation is separate.",
+      "evidence": [
+        "https://github.com/VanDalkvist/arc-loop/blob/8668e71f29ef9625035fd8775db0cdaa33b8133a/src/modules/cli/index.ts",
+        "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/.arc-loop/arcs/arc-000039/arc.json"
+      ],
+      "availabilityBoundary": "release source exists; same session installation/context unknown"
+    },
+    {
+      "capability": "contextual-tool-discovery",
+      "originArc": 40,
+      "originRelease": "0.34.0",
+      "kind": "core_or_contextual_guidance",
+      "syntax": "prepare --tool-role guide|sensor|gate; --query <text>; --all-tools",
+      "meaning": "Compact context, literal/role candidates and separate full catalog; no invocation.",
+      "evidence": [
+        "https://github.com/VanDalkvist/arc-loop/blob/1e32188eea4b461c22a75b5160d6d3b94098b293/src/modules/cli/prepare.ts",
+        "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/.arc-loop/arcs/arc-000040/arc.json"
+      ],
+      "availabilityBoundary": "release source exists; same session installation/context unknown"
+    },
+    {
+      "capability": "selected-measurement-binding",
+      "originArc": 40,
+      "originRelease": "0.34.1",
+      "kind": "core_or_contextual_guidance",
+      "syntax": "arc plan <arc> --sensor <offered measurement address> --question <text> --prediction <JSON>; arc check <arc> --plan <plan-address> --target <path>",
+      "meaning": "Preserve selected contract identity and exact plan; old revoked contract not silently substituted. --sensor is the plan selection in 0.34.1; exact plan address is passed to arc check, which no longer asks for a second sensor choice.",
+      "evidence": [
+        "https://github.com/VanDalkvist/arc-loop/blob/1f6a6ea1acb96ae92470055530ebceaabeb6fbbe/src/modules/cli/arc.ts",
+        "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/.arc-loop/arcs/arc-000040/arc.json"
+      ],
+      "availabilityBoundary": "release source exists; same session installation/context unknown"
+    },
+    {
+      "capability": "lesson-index-moments",
+      "originArc": 41,
+      "originRelease": "0.35.0",
+      "kind": "core_or_contextual_guidance",
+      "syntax": "memory list --moment <moment>; prepare --moment <moment>; memory show <lesson>",
+      "meaning": "Complete compact lesson candidate list, original full lesson read, moment-specific CTA; no automatic application.",
+      "evidence": [
+        "https://github.com/VanDalkvist/arc-loop/blob/1fb1f817260172f591b7db62ec24ea10b1baa7d3/src/modules/prepare/index.ts",
+        "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/.arc-loop/arcs/arc-000041/arc.json"
+      ],
+      "availabilityBoundary": "release source exists; same session installation/context unknown"
+    },
+    {
+      "capability": "tool-declared-moments",
+      "originArc": 43,
+      "originRelease": "0.36.0",
+      "kind": "core_or_contextual_guidance",
+      "syntax": "prepare --moment planning|deviation|assessment",
+      "meaning": "Attachable tool descriptors can declare moments; only active compatible tool cards listed; no auto call.",
+      "evidence": [
+        "https://github.com/VanDalkvist/arc-loop/blob/dfc2e7a5cd6478a62667cbb7373565c188a74237/src/modules/prepare/index.ts",
+        "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/.arc-loop/arcs/arc-000043/arc.json"
+      ],
+      "availabilityBoundary": "release source exists; same session installation/context unknown"
+    },
+    {
+      "capability": "vision-review-closure",
+      "originArc": 46,
+      "originRelease": "0.36.4",
+      "kind": "core_or_contextual_guidance",
+      "syntax": "vision compare <arc>; vision review <arc> --payload <JSON>",
+      "meaning": "Ordinary authorized grounded confirm of active linked condition after reached; open/retain/authority distinct, no automatic ISA changes.",
+      "evidence": [
+        "https://github.com/VanDalkvist/arc-loop/blob/c183dd2845f6997a5ab0a21bd8ac8e2960c358bb/src/skills/arc-loop/SKILL.md",
+        "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/.arc-loop/arcs/arc-000046/arc.json"
+      ],
+      "availabilityBoundary": "release source exists; same session installation/context unknown"
+    },
+    {
+      "capability": "official-first-ready-means",
+      "originArc": 47,
+      "originRelease": "0.37.2",
+      "kind": "core_or_contextual_guidance",
+      "syntax": "prepare --moment planning/tool-choice; installed-source lookup; existing optional discovery",
+      "meaning": "Skill guidance not a new guide or sensor. Typed errors and predispatch checks preserve refusal versus unknown outcome; positive skill acquisition not proven by code release.",
+      "evidence": [
+        "https://github.com/VanDalkvist/arc-loop/blob/ee403fde43ad060a317a3e1245674675fbd6df36/src/skills/arc-loop/SKILL.md",
+        "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/.arc-loop/arcs/arc-000047/arc.json"
+      ],
+      "availabilityBoundary": "release source exists; same session installation/context unknown"
+    },
+    {
+      "capability": "preserve-standing-isc",
+      "originArc": 50,
+      "originRelease": "0.37.4",
+      "kind": "core_or_contextual_guidance",
+      "syntax": "vision show; prepare --isc <id> / --query; ordinary plan/assess",
+      "meaning": "Use relevant unlinked active prior conditions without mandatory all-ISA rechecks; no additional command/box created.",
+      "evidence": [
+        "https://github.com/VanDalkvist/arc-loop/blob/fa10ef07be547bdbfc2450162e78c4fd582b8e68/src/skills/arc-loop/SKILL.md",
+        "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/.arc-loop/arcs/arc-000050/arc.json"
+      ],
+      "availabilityBoundary": "release source exists; same session installation/context unknown"
+    },
+    {
+      "capability": "intent-provenance",
+      "originArc": 44,
+      "originRelease": "0.38.0",
+      "kind": "core_or_contextual_guidance",
+      "syntax": "vision show --isc <id>; vision show --decision <version>/decisions/<index>; arc show; vision compare",
+      "meaning": "Lineage, appliedLessons, late decisions, arc-loop.research.json pointers; pointer not proof of reading. 0.39.2 fixed invalid history route.",
+      "evidence": [
+        "https://github.com/VanDalkvist/arc-loop/blob/78bf88b0334cf32068c995fe363cc833a139c5da/src/modules/cli/vision.ts",
+        "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/.arc-loop/arcs/arc-000044/arc.json"
+      ],
+      "availabilityBoundary": "release source exists; same session installation/context unknown"
+    },
+    {
+      "capability": "history-projections",
+      "originArc": 49,
+      "originRelease": "0.39.0",
+      "kind": "core_or_contextual_guidance",
+      "syntax": "history vision/runs/compare/case [--revision <commit>]",
+      "meaning": "Deterministic read-only projection of selected native snapshots; source and uncertainty preserved, no session invocation or application facts supplied by these records.",
+      "evidence": [
+        "https://github.com/VanDalkvist/arc-loop/blob/785588183bf1b7854ae98fc8ba9001bae2098afd/src/modules/cli/history.ts",
+        "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/.arc-loop/arcs/arc-000049/arc.json"
+      ],
+      "availabilityBoundary": "release source exists; same session installation/context unknown"
+    },
+    {
+      "capability": "ordinary-repeated-work",
+      "originArc": 48,
+      "originRelease": "0.40.0",
+      "kind": "core_or_contextual_guidance",
+      "syntax": "prepare --moment planning|tool-choice|assessment; tools call repeated-work-guide",
+      "meaning": "Core skill and optional guide; local tool creation/reuse via existing owner connection, no extra arc/gate. 0.40.1 corrected ready standard product command and measured-cost requirements.",
+      "evidence": [
+        "https://github.com/VanDalkvist/arc-loop/blob/fa2ef8a14b7e5a600f4ea21a20f0310a41d69add/src/skills/arc-loop/SKILL.md",
+        "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/.arc-loop/arcs/arc-000048/arc.json"
+      ],
+      "availabilityBoundary": "release source exists; same session installation/context unknown"
+    }
+  ],
+  "fixtureConnections": [
+    {
+      "scope": "arc43-independent-probe",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/docs/research/2026-12-27/arc43-independent-probe/arc-loop.tools.json",
+      "connections": [
+        {
+          "id": "harness-change-guide",
+          "version": "0.1.1",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "version": "0.1.1",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "isa-draft-guide",
+          "version": "0.1.0",
+          "package": "@arc-loop/isa-quality",
+          "state": "active"
+        },
+        {
+          "id": "isa-draft-review",
+          "version": "0.1.0",
+          "package": "@arc-loop/isa-quality",
+          "state": "active"
+        },
+        {
+          "id": "git-release-claim",
+          "version": "0.2.1",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "git-release-observation",
+          "version": "0.2.1",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "semver-change-guide",
+          "version": "0.2.1",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        }
+      ],
+      "meaning": "This file pins project selection at committed checkpoint only. Cannot by itself prove package resolution, earlier or later configuration, or invocation."
+    },
+    {
+      "scope": "arc48_separate_fixture_or_task",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/docs/research/2026-12-28/arc48-executor-oneoff/arc-loop.tools.json",
+      "connections": [
+        {
+          "id": "harness-change-guide",
+          "version": "0.2.0",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "version": "0.2.0",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "repeated-work-guide",
+          "version": "0.2.0",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "isa-draft-guide",
+          "version": "0.1.0",
+          "package": "@arc-loop/isa-quality",
+          "state": "active"
+        },
+        {
+          "id": "isa-draft-review",
+          "version": "0.1.0",
+          "package": "@arc-loop/isa-quality",
+          "state": "active"
+        },
+        {
+          "id": "git-release-claim",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "git-release-observation",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "semver-change-guide",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        }
+      ],
+      "meaning": "This file pins project selection at committed checkpoint only. Cannot by itself prove package resolution, earlier or later configuration, or invocation."
+    },
+    {
+      "scope": "arc48_separate_fixture_or_task",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/docs/research/2026-12-28/arc48-executor-probe/arc-loop.tools.json",
+      "connections": [
+        {
+          "id": "harness-change-guide",
+          "version": "0.2.0",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "version": "0.2.0",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "repeated-work-guide",
+          "version": "0.2.0",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "isa-draft-guide",
+          "version": "0.1.0",
+          "package": "@arc-loop/isa-quality",
+          "state": "active"
+        },
+        {
+          "id": "isa-draft-review",
+          "version": "0.1.0",
+          "package": "@arc-loop/isa-quality",
+          "state": "active"
+        },
+        {
+          "id": "git-release-claim",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "git-release-observation",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "semver-change-guide",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "comparison-decisions-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-editorial",
+          "state": "active"
+        },
+        {
+          "id": "comparison-exclusion-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-editorial",
+          "state": "active"
+        },
+        {
+          "id": "comparison-flags-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-editorial",
+          "state": "active"
+        },
+        {
+          "id": "comparison-sections-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-editorial",
+          "state": "active"
+        },
+        {
+          "id": "comparison-sheet-draft",
+          "version": "0.1.0",
+          "package": "field-notes-editorial",
+          "state": "active"
+        }
+      ],
+      "meaning": "This file pins project selection at committed checkpoint only. Cannot by itself prove package resolution, earlier or later configuration, or invocation."
+    },
+    {
+      "scope": "arc48_separate_fixture_or_task",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/docs/research/2026-12-28/arc48-executor-ready-analog/arc-loop.tools.json",
+      "connections": [
+        {
+          "id": "harness-change-guide",
+          "version": "0.2.0",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "version": "0.2.0",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "repeated-work-guide",
+          "version": "0.2.0",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "isa-draft-guide",
+          "version": "0.1.0",
+          "package": "@arc-loop/isa-quality",
+          "state": "active"
+        },
+        {
+          "id": "isa-draft-review",
+          "version": "0.1.0",
+          "package": "@arc-loop/isa-quality",
+          "state": "active"
+        },
+        {
+          "id": "git-release-claim",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "git-release-observation",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "semver-change-guide",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        }
+      ],
+      "meaning": "This file pins project selection at committed checkpoint only. Cannot by itself prove package resolution, earlier or later configuration, or invocation."
+    },
+    {
+      "scope": "arc48_separate_fixture_or_task",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/docs/research/2026-12-28/arc48-remediation/reader-a/arc-loop.tools.json",
+      "connections": [
+        {
+          "id": "harness-change-guide",
+          "version": "0.2.1",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "version": "0.2.1",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "repeated-work-guide",
+          "version": "0.2.1",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "isa-draft-guide",
+          "version": "0.1.0",
+          "package": "@arc-loop/isa-quality",
+          "state": "active"
+        },
+        {
+          "id": "isa-draft-review",
+          "version": "0.1.0",
+          "package": "@arc-loop/isa-quality",
+          "state": "active"
+        },
+        {
+          "id": "git-release-claim",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "git-release-observation",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "semver-change-guide",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "comparison-sheet-check",
+          "version": "1.0.0",
+          "package": "field-notes-comparison-sheet",
+          "state": "active"
+        },
+        {
+          "id": "comparison-sheet-draft",
+          "version": "1.0.0",
+          "package": "field-notes-comparison-sheet",
+          "state": "active"
+        }
+      ],
+      "meaning": "This file pins project selection at committed checkpoint only. Cannot by itself prove package resolution, earlier or later configuration, or invocation."
+    },
+    {
+      "scope": "arc48_separate_fixture_or_task",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/docs/research/2026-12-28/arc48-remediation/reader-b/arc-loop.tools.json",
+      "connections": [
+        {
+          "id": "harness-change-guide",
+          "version": "0.2.1",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "version": "0.2.1",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "repeated-work-guide",
+          "version": "0.2.1",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "isa-draft-guide",
+          "version": "0.1.0",
+          "package": "@arc-loop/isa-quality",
+          "state": "active"
+        },
+        {
+          "id": "isa-draft-review",
+          "version": "0.1.0",
+          "package": "@arc-loop/isa-quality",
+          "state": "active"
+        },
+        {
+          "id": "git-release-claim",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "git-release-observation",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "semver-change-guide",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "comparison-decisions-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-editorial",
+          "state": "active"
+        },
+        {
+          "id": "comparison-exclusion-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-editorial",
+          "state": "active"
+        },
+        {
+          "id": "comparison-flags-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-editorial",
+          "state": "active"
+        },
+        {
+          "id": "comparison-sections-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-editorial",
+          "state": "active"
+        },
+        {
+          "id": "comparison-sheet-draft",
+          "version": "0.1.0",
+          "package": "field-notes-editorial",
+          "state": "active"
+        }
+      ],
+      "meaning": "This file pins project selection at committed checkpoint only. Cannot by itself prove package resolution, earlier or later configuration, or invocation."
+    },
+    {
+      "scope": "arc48_separate_fixture_or_task",
+      "source": "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/docs/research/2026-12-28/arc48-successor-issue05/arc-loop.tools.json",
+      "connections": [
+        {
+          "id": "harness-change-guide",
+          "version": "0.2.0",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "harness-repetition-sensor",
+          "version": "0.2.0",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "repeated-work-guide",
+          "version": "0.2.0",
+          "package": "@arc-loop/harness-improvement",
+          "state": "active"
+        },
+        {
+          "id": "isa-draft-guide",
+          "version": "0.1.0",
+          "package": "@arc-loop/isa-quality",
+          "state": "active"
+        },
+        {
+          "id": "isa-draft-review",
+          "version": "0.1.0",
+          "package": "@arc-loop/isa-quality",
+          "state": "active"
+        },
+        {
+          "id": "git-release-claim",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "git-release-observation",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "semver-change-guide",
+          "version": "0.2.2",
+          "package": "@arc-loop/release-evidence",
+          "state": "active"
+        },
+        {
+          "id": "comparison-decisions-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-editorial",
+          "state": "archived"
+        },
+        {
+          "id": "comparison-exclusion-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-editorial",
+          "state": "archived"
+        },
+        {
+          "id": "comparison-flags-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-editorial",
+          "state": "archived"
+        },
+        {
+          "id": "comparison-sections-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-editorial",
+          "state": "archived"
+        },
+        {
+          "id": "comparison-sheet-draft",
+          "version": "0.1.0",
+          "package": "field-notes-editorial",
+          "state": "archived"
+        },
+        {
+          "id": "notice-approved-variant-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-notice",
+          "state": "active"
+        },
+        {
+          "id": "notice-decisions-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-notice",
+          "state": "active"
+        },
+        {
+          "id": "notice-draft",
+          "version": "0.1.0",
+          "package": "field-notes-notice",
+          "state": "active"
+        },
+        {
+          "id": "notice-exclusion-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-notice",
+          "state": "active"
+        },
+        {
+          "id": "notice-flags-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-notice",
+          "state": "active"
+        },
+        {
+          "id": "notice-tooling-sensor",
+          "version": "0.1.0",
+          "package": "field-notes-notice",
+          "state": "active"
+        }
+      ],
+      "meaning": "This file pins project selection at committed checkpoint only. Cannot by itself prove package resolution, earlier or later configuration, or invocation."
+    }
+  ],
+  "graphPriorLiteralScan": [
+    {
+      "arcId": "arc-000044",
+      "nodes": 33,
+      "edges": 46,
+      "terms": {
+        "sensor": 0,
+        "guide": 0,
+        "tools call": 0,
+        "prepare": 4
+      }
+    },
+    {
+      "arcId": "arc-000049",
+      "nodes": 39,
+      "edges": 48,
+      "terms": {
+        "sensor": 0,
+        "guide": 0,
+        "tools call": 0,
+        "prepare": 0
+      }
+    },
+    {
+      "arcId": "arc-000048",
+      "nodes": 57,
+      "edges": 65,
+      "terms": {
+        "sensor": 0,
+        "guide": 0,
+        "tools call": 0,
+        "prepare": 0
+      }
+    }
+  ],
+  "limits": [
+    "history case availability snapshot_distribution; not historical selection at each invocation",
+    "native invocationOrContract only measurement contracts/local assignment dispatch/response/typed measurement; no general tools call observation",
+    "observedApplication and transfer unknown by design; not false/not_used",
+    "graph literal term counts are not command inventory",
+    "role or purpose request returns candidates not execution; a guide can be read but not applied",
+    "old release manifest and runtime may differ; compare actual command and config in trace before assigning availability"
+  ]
+}
