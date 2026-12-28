@@ -1,0 +1,143 @@
+{
+  "vision": {
+    "status": "absent",
+    "code": "NO_VISION",
+    "source": {
+      "cli": "arc-loop vision show",
+      "mcp": {
+        "name": "vision_show",
+        "arguments": {}
+      }
+    }
+  },
+  "tools": {
+    "status": "not_requested",
+    "total": 8,
+    "matched": null,
+    "shown": 0,
+    "offset": 0,
+    "remaining": 0,
+    "nextOffset": null,
+    "items": [],
+    "fullIndex": {
+      "cli": "arc-loop prepare --all-tools",
+      "mcp": {
+        "name": "prepare",
+        "arguments": {
+          "allTools": true
+        }
+      }
+    },
+    "roles": {
+      "guide": 4,
+      "sensor": 3,
+      "gate": 1
+    },
+    "issues": [],
+    "disabled": 0,
+    "source": {
+      "cli": "arc-loop --llms",
+      "mcp": {
+        "method": "tools/list"
+      }
+    },
+    "discover": [
+      {
+        "description": "Before an action, find guidance by purpose.",
+        "cli": "arc-loop prepare --tool-role guide --query <keyword>",
+        "mcp": {
+          "name": "prepare",
+          "arguments": {
+            "toolRole": "guide"
+          }
+        }
+      },
+      {
+        "description": "After an action, find observations by purpose.",
+        "cli": "arc-loop prepare --tool-role sensor --query <keyword>",
+        "mcp": {
+          "name": "prepare",
+          "arguments": {
+            "toolRole": "sensor"
+          }
+        }
+      },
+      {
+        "description": "For a decision, find applicable gates.",
+        "cli": "arc-loop prepare --tool-role gate --query <keyword>",
+        "mcp": {
+          "name": "prepare",
+          "arguments": {
+            "toolRole": "gate"
+          }
+        }
+      },
+      {
+        "description": "Reveal the complete catalog if the scope is uncertain.",
+        "cli": "arc-loop prepare --all-tools",
+        "mcp": {
+          "name": "prepare",
+          "arguments": {
+            "allTools": true
+          }
+        }
+      }
+    ]
+  },
+  "momentTools": {
+    "status": "ready",
+    "total": 8,
+    "matched": 1,
+    "shown": 1,
+    "offset": 0,
+    "remaining": 0,
+    "nextOffset": null,
+    "items": [
+      {
+        "id": "repeated-work-guide",
+        "package": "@arc-loop/harness-improvement",
+        "version": "0.2.1",
+        "revision": "ad9d7c4720583ea07f941845040f026e44856bfbaa4aa57a6b433d01141bbec4",
+        "role": "guide",
+        "execution": "inferential",
+        "purpose": "On an ordinary arc, even when the current result has no error, decide whether repeated manual preparation should stay one-off, use a ready analog or become a changed or new local product tool. Weigh its measured cost, checked standard means, accepted product decision and exclusion that the material must carry, and the justification to keep it replaceable. Returns questions and checks; never creates, edits, decides or grants authority.",
+        "moments": [
+          "planning",
+          "tool-choice",
+          "assessment"
+        ],
+        "reason": {
+          "kind": "declared_moment",
+          "moment": "tool-choice"
+        },
+        "judgement": "Agent interprets the returned help; not acceptance or authorization.",
+        "input": {
+          "cli": "arc-loop tools call repeated-work-guide --schema",
+          "mcp": {
+            "status": "registered",
+            "method": "tools/list",
+            "toolName": "tools_call_repeated-work-guide"
+          }
+        },
+        "availableOnlyAtRead": true
+      }
+    ],
+    "fullIndex": {
+      "cli": "arc-loop prepare",
+      "mcp": {
+        "name": "prepare",
+        "arguments": {}
+      }
+    },
+    "source": {
+      "cli": "arc-loop prepare --moment tool-choice",
+      "mcp": {
+        "name": "prepare",
+        "arguments": {
+          "moment": "tool-choice"
+        }
+      }
+    },
+    "reading": "Active project tools that declared this decision moment. Call one with tools call <id> --payload <JSON> (MCP tools_call_<id>); inspect its input with the listed schema command. Declaring a moment runs nothing and grants no authority."
+  }
+}

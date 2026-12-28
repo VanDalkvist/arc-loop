@@ -1,0 +1,804 @@
+{
+  "connections": [
+    {
+      "execution": "inferential",
+      "id": "harness-change-guide",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "description": "Primary source or locator for this case.",
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "proposed": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "create",
+                  "change",
+                  "move-moment",
+                  "disable",
+                  "leave-alone",
+                  "undecided"
+                ],
+                "type": "string"
+              },
+              "authority": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "owner": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "place": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "reconsiderWhen": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "protection": {
+            "additionalProperties": false,
+            "properties": {
+              "accuracy": {
+                "description": "Was the warning correct and relevant for this case?",
+                "enum": [
+                  "true-warning",
+                  "false-warning",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              "clarity": {
+                "description": "Did the signal say what is wrong and what to change at that moment?",
+                "enum": [
+                  "clear",
+                  "unclear",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "guide",
+                  "sensor",
+                  "gate",
+                  "check",
+                  "skill",
+                  "rule",
+                  "other",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              "owner": {
+                "description": "Who owns its meaning and changes.",
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "place": {
+                "description": "Where it lives.",
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "present": {
+                "description": "Did an applicable guide, sensor, gate, check, skill or rule exist for this decision?",
+                "enum": [
+                  "yes",
+                  "no",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              "timing": {
+                "description": "When its signal was available to the acting agent relative to the decision.",
+                "enum": [
+                  "before-decision",
+                  "after-decision",
+                  "never-delivered",
+                  "unknown"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "present"
+            ],
+            "type": "object"
+          },
+          "recurrence": {
+            "description": "What comparison with past experience established, if anything.",
+            "enum": [
+              "new",
+              "repeat-delivery",
+              "similar-symptom",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "recurrenceSource": {
+            "description": "Source for the recurrence statement.",
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "subject": {
+            "description": "Recipient, object or decision affected.",
+            "maxLength": 1000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "symptom": {
+            "description": "What happened instead of the promised result or what repeated work occurred.",
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "symptom",
+          "subject",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "moments": [
+        "planning",
+        "deviation",
+        "assessment"
+      ],
+      "package": "@arc-loop/harness-improvement",
+      "purpose": "Before changing a project's checks, guides or tools after a deviation or repeated work, distinguish absence, late delivery, unclear result or false warning, and weigh creating, changing, moving the moment, disabling or leaving the harness alone. Returns questions and required justification fields; never decides, edits, connects or disables anything.",
+      "revision": "ad9d7c4720583ea07f941845040f026e44856bfbaa4aa57a6b433d01141bbec4",
+      "role": "guide",
+      "settings": {},
+      "state": "active",
+      "version": "0.2.1"
+    },
+    {
+      "execution": "inferential",
+      "id": "harness-repetition-sensor",
+      "inputSchema": {
+        "$defs": {
+          "signal": {
+            "additionalProperties": false,
+            "properties": {
+              "accuracy": {
+                "enum": [
+                  "true-warning",
+                  "false-warning",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              "clarity": {
+                "enum": [
+                  "clear",
+                  "unclear",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              "timing": {
+                "enum": [
+                  "before-decision",
+                  "after-decision",
+                  "never-delivered",
+                  "unknown"
+                ],
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "arc": {
+            "description": "Optional arc whose recorded runs and returns are compared through the read-only readArc port.",
+            "pattern": "^arc-[0-9]{6}$",
+            "type": "string"
+          },
+          "case": {
+            "additionalProperties": false,
+            "properties": {
+              "address": {
+                "description": "Exact recorded run/return address if the case comes from one.",
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "evidence": {
+                "maxLength": 2000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "identity": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "revision": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "signal": {
+                "$ref": "#/$defs/signal"
+              },
+              "subject": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "symptom": {
+                "maxLength": 4000,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "symptom",
+              "subject",
+              "evidence"
+            ],
+            "type": "object"
+          },
+          "past": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "address": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "evidence": {
+                  "maxLength": 2000,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "id": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "identity": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "outcome": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "revision": {
+                  "maxLength": 500,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "signal": {
+                  "$ref": "#/$defs/signal"
+                },
+                "source": {
+                  "maxLength": 2000,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "subject": {
+                  "maxLength": 1000,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "symptom": {
+                  "maxLength": 4000,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "symptom",
+                "subject",
+                "evidence"
+              ],
+              "type": "object"
+            },
+            "maxItems": 50,
+            "type": "array"
+          }
+        },
+        "required": [
+          "case"
+        ],
+        "type": "object"
+      },
+      "moments": [
+        "planning",
+        "deviation",
+        "assessment"
+      ],
+      "package": "@arc-loop/harness-improvement",
+      "purpose": "After a deviation or when returning to a past result, compare the case, subject, signal availability moment and past experience. Separates a new independent case, a repeat delivery and a merely similar symptom, and keeps unknown causes and system-wide constraints unproven. Returns comparison input only; no verdict, model or authority.",
+      "revision": "ad9d7c4720583ea07f941845040f026e44856bfbaa4aa57a6b433d01141bbec4",
+      "role": "sensor",
+      "settings": {},
+      "state": "active",
+      "version": "0.2.1"
+    },
+    {
+      "execution": "inferential",
+      "id": "repeated-work-guide",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "cost": {
+            "additionalProperties": false,
+            "description": "Measured repeated cost; occurrences and manualSteps are required for a complete justification and for create-local/change-local to be consistent.",
+            "properties": {
+              "manualSteps": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "note": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "occurrences": {
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "evidence": {
+            "description": "Primary source or locator for the repeated operation and its cost.",
+            "maxLength": 2000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "existingMeans": {
+            "additionalProperties": false,
+            "properties": {
+              "checked": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "productCommand": {
+                "description": "available means the product's standard command already produces the needed material (ready means); absent means it does not; not-checked means it was not checked.",
+                "enum": [
+                  "available",
+                  "absent",
+                  "not-checked"
+                ],
+                "type": "string"
+              },
+              "projectTools": {
+                "enum": [
+                  "matching",
+                  "none",
+                  "not-checked"
+                ],
+                "type": "string"
+              },
+              "readyAnalog": {
+                "description": "exists means a checked ready analog or standard command produces the material; none means no ready means exists; unknown.",
+                "enum": [
+                  "exists",
+                  "none",
+                  "unknown"
+                ],
+                "type": "string"
+              },
+              "readyAnalogName": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "operation": {
+            "description": "The manual preparation that repeated or threatens to repeat.",
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "productBoundary": {
+            "additionalProperties": false,
+            "properties": {
+              "acceptedDecision": {
+                "description": "The accepted product decision the material must carry.",
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "exclusion": {
+                "description": "This product's exclusion that keeps a generic universal report from counting.",
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "proposed": {
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "use-ready",
+                  "create-local",
+                  "change-local",
+                  "leave-alone",
+                  "undecided"
+                ],
+                "type": "string"
+              },
+              "authority": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "owner": {
+                "maxLength": 500,
+                "minLength": 1,
+                "type": "string"
+              },
+              "place": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              "reconsiderWhen": {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "repetition": {
+            "description": "Whether the operation recurs or will recur in comparable work.",
+            "enum": [
+              "one-off",
+              "repeated",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "subject": {
+            "description": "Material, recipient or product decision affected.",
+            "maxLength": 1000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "operation",
+          "subject",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "moments": [
+        "planning",
+        "tool-choice",
+        "assessment"
+      ],
+      "package": "@arc-loop/harness-improvement",
+      "purpose": "On an ordinary arc, even when the current result has no error, decide whether repeated manual preparation should stay one-off, use a ready analog or become a changed or new local product tool. Weigh its measured cost, checked standard means, accepted product decision and exclusion that the material must carry, and the justification to keep it replaceable. Returns questions and checks; never creates, edits, decides or grants authority.",
+      "revision": "ad9d7c4720583ea07f941845040f026e44856bfbaa4aa57a6b433d01141bbec4",
+      "role": "guide",
+      "settings": {},
+      "state": "active",
+      "version": "0.2.1"
+    },
+    {
+      "execution": "inferential",
+      "id": "isa-draft-guide",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "criteria": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "criterion": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "probe": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "check": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "threshold": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "tool": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "required": [
+                "id",
+                "criterion"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "fog": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "question": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "resolveWhen": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "question"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "idealState": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "package": "@arc-loop/isa-quality",
+      "purpose": "Frame an observable micro-ISA before opening an arc: independent criteria, named probes, and honest fog. Returns questions and a worked example, not acceptance.",
+      "revision": "5c8d138e5502404c141119a9928e2c58561196c9033d4e3b70c3f2854b9b419e",
+      "role": "guide",
+      "settings": {},
+      "state": "active",
+      "version": "0.1.0"
+    },
+    {
+      "execution": "inferential",
+      "id": "isa-draft-review",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "criteria": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "criterion": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "probe": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "check": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "threshold": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "tool": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "type": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              },
+              "required": [
+                "id",
+                "criterion"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "fog": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "question": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "resolveWhen": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "question"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "idealState": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "idealState",
+          "criteria"
+        ],
+        "type": "object"
+      },
+      "package": "@arc-loop/isa-quality",
+      "purpose": "Review a proposed micro-ISA by asking criterion-specific questions about atomicity, falsifiability, evidence and coverage, and surfacing explicit draft gaps. Requires the agent's semantic judgement; never declares the arc acceptable.",
+      "revision": "5c8d138e5502404c141119a9928e2c58561196c9033d4e3b70c3f2854b9b419e",
+      "role": "sensor",
+      "settings": {},
+      "state": "active",
+      "version": "0.1.0"
+    },
+    {
+      "execution": "computational",
+      "id": "git-release-claim",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "expectedCommit": {
+            "description": "Independently expected full release commit. Do not copy the observed tag target into this field.",
+            "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+            "type": "string"
+          },
+          "version": {
+            "description": "Exact intended SemVer, without a tag prefix or semver range.",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "expectedCommit"
+        ],
+        "type": "object"
+      },
+      "package": "@arc-loop/release-evidence",
+      "purpose": "Decide whether an assertion that a particular Git source release was published is supported by a fresh bounded Git snapshot and exact tag re-read. Does not promise the branch has not advanced; never authorizes an arc outcome, installation or registry publication.",
+      "revision": "428c0eeab3cd2773aa51de9c84635b2b37818bcfe510699c912b2b4e97efe5c1",
+      "role": "gate",
+      "settings": {},
+      "state": "active",
+      "version": "0.2.2"
+    },
+    {
+      "execution": "computational",
+      "id": "git-release-observation",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "expectedCommit": {
+            "description": "Independently expected full release commit. Do not copy the observed tag target into this field.",
+            "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+            "type": "string"
+          },
+          "version": {
+            "description": "Exact intended SemVer, without a tag prefix or semver range.",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "expectedCommit"
+        ],
+        "type": "object"
+      },
+      "package": "@arc-loop/release-evidence",
+      "purpose": "Read independent, time-bounded remote Git source-release facts for one intended version: exact tag and commit, manifest and ancestry from the actually fetched release branch. Does not publish or accept work.",
+      "revision": "428c0eeab3cd2773aa51de9c84635b2b37818bcfe510699c912b2b4e97efe5c1",
+      "role": "sensor",
+      "settings": {},
+      "state": "active",
+      "version": "0.2.2"
+    },
+    {
+      "execution": "inferential",
+      "id": "semver-change-guide",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "impact": {
+            "enum": [
+              "evidence-only",
+              "compatible-fix",
+              "new-capability",
+              "breaking",
+              "uncertain"
+            ],
+            "type": "string"
+          },
+          "previousVersion": {
+            "description": "Previous known package release, without a v prefix.",
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "stage": {
+            "enum": [
+              "work-in-progress",
+              "complete",
+              "undecided"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "package": "@arc-loop/release-evidence",
+      "purpose": "Decide whether a completed change set warrants a bump, what contract actually changed, or why this is not a release. The caller interprets the change, not the commit label. Does not publish.",
+      "revision": "194503865c768568ebc0ecfc3bfe2da8a7a463a1ebf08e83f3a9c13958fccc24",
+      "role": "guide",
+      "settings": {},
+      "state": "active",
+      "version": "0.2.2"
+    }
+  ],
+  "schemaVersion": 1
+}

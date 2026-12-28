@@ -1,0 +1,155 @@
+{
+  "tool": {
+    "id": "harness-change-guide",
+    "package": "@arc-loop/harness-improvement",
+    "version": "0.2.1",
+    "revision": "ad9d7c4720583ea07f941845040f026e44856bfbaa4aa57a6b433d01141bbec4",
+    "role": "guide",
+    "execution": "inferential"
+  },
+  "result": {
+    "scope": "guide-questions-not-decision",
+    "case": {
+      "symptom": "Предыдущий аудит опубликован, но читатель не может восстановить эволюцию реальных команд, Guide/Sensor/Gate, сигналов и последующих действий по новым аркам",
+      "subject": "Контроль достаточности сравнительного исследования перед передачей читателю",
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/docs/research/2026-12-28/arc-44-49-48-comparative-synthesis.md#3-что-накопилось-в-самом-продукте",
+      "recurrence": "similar-symptom",
+      "recurrenceSource": "docs/research/2026-12-28/audit-method-arc/repetition-result.json"
+    },
+    "protection": {
+      "present": "unknown",
+      "kind": "check",
+      "owner": "Авторы и принимающий исследовательского отчёта",
+      "place": "Сравнительный аудит и независимая сверка native аналитики",
+      "timing": "unknown",
+      "clarity": "unknown",
+      "accuracy": "unknown"
+    },
+    "mechanisms": [
+      {
+        "id": "absence",
+        "description": "No applicable guide, sensor, gate, check, skill or rule existed at the decision.",
+        "fit": "undetermined",
+        "suppliedFacts": {
+          "present": "unknown",
+          "timing": "unknown",
+          "clarity": "unknown",
+          "accuracy": "unknown"
+        }
+      },
+      {
+        "id": "late-delivery",
+        "description": "A protection existed but its signal was available only after the decision or never reached the acting agent.",
+        "fit": "undetermined",
+        "suppliedFacts": {
+          "present": "unknown",
+          "timing": "unknown",
+          "clarity": "unknown",
+          "accuracy": "unknown"
+        }
+      },
+      {
+        "id": "unclear",
+        "description": "A timely signal arrived but did not say what is wrong or what to change at that moment.",
+        "fit": "undetermined",
+        "suppliedFacts": {
+          "present": "unknown",
+          "timing": "unknown",
+          "clarity": "unknown",
+          "accuracy": "unknown"
+        }
+      },
+      {
+        "id": "false-warning",
+        "description": "A signal fired but was wrong, outdated or irrelevant for this case (false warning).",
+        "fit": "undetermined",
+        "suppliedFacts": {
+          "present": "unknown",
+          "timing": "unknown",
+          "clarity": "unknown",
+          "accuracy": "unknown"
+        }
+      }
+    ],
+    "signalWorked": false,
+    "options": [
+      {
+        "action": "create",
+        "fit": "undetermined",
+        "when": "No applicable protection existed and the loss can recur in this project. Prefer the cheapest local check in the same arc; a one-off local test does not have to become a package.",
+        "caution": "Do not create a duplicate when a signal already exists, and do not change composition without authority."
+      },
+      {
+        "action": "change",
+        "fit": "undetermined",
+        "when": "The protection exists but its signal is unclear or its scope is wrong. Improve that protection instead of adding a parallel one.",
+        "caution": "Name what was unclear and how the changed wording or scope fixes it."
+      },
+      {
+        "action": "move-moment",
+        "fit": "undetermined",
+        "when": "An accurate signal exists but reaches the acting agent after the decision or never arrives. Change when it is delivered or read, not what is checked.",
+        "caution": "Do not add another detector when the existing signal is merely late."
+      },
+      {
+        "action": "disable",
+        "fit": "undetermined",
+        "when": "The protection is a systematic false warning or no longer fits the project. Narrow or disable it with the owner instead of leaving noise.",
+        "caution": "Name the owner and the narrower rule or removal condition."
+      },
+      {
+        "action": "leave-alone",
+        "fit": "consistent",
+        "when": "There is no useful correction: a one-off case, an existing signal already timely, clear and accurate, or no authority to change the environment. Record why and do not create a duplicate or package.",
+        "caution": "An unexplained repeat with a working signal calls for investigating the cause, not adding another check."
+      }
+    ],
+    "requiredJustification": {
+      "action": "change",
+      "complete": true,
+      "fields": [
+        {
+          "field": "owner",
+          "provided": true,
+          "question": "Who owns this check, guide, skill or rule and its meaning?"
+        },
+        {
+          "field": "place",
+          "provided": true,
+          "question": "Where will the change live (file, command or project package)?"
+        },
+        {
+          "field": "authority",
+          "provided": true,
+          "question": "Within whose authority is this change? Without named authority return the fork to the owner."
+        },
+        {
+          "field": "reconsiderWhen",
+          "provided": true,
+          "question": "What observation or condition will make you revise or remove this change?"
+        }
+      ],
+      "missing": [],
+      "localTestBoundary": "A local test or check owned by the product may stay in the project; it need not become a package. A separate package needs a repeated contract with an independent owner and update cycle.",
+      "review": [
+        "Changing the explanation or scope fits an unclear signal; name what was unclear first.",
+        "Recurrence is not established by a repeat delivery or a similar symptom; compare an independent case before calling the loss repeated."
+      ]
+    },
+    "questions": [
+      "Which mechanism fits the observed facts: absence, late delivery, unclear signal or false warning? Name the facts for and against each.",
+      "Was a local check, guide or rule available before the decision, and when exactly did its signal reach the acting agent?",
+      "What bad example would still look like success, what good example must pass, and what remains unknown?",
+      "Does past experience show a new independent case, or only a repeat delivery / similar symptom?",
+      "What observation would refute the chosen mechanism or the change?",
+      "If authority to change the environment is missing, which owner holds that decision?"
+    ],
+    "checksBeforeChanging": [
+      "Reproduce the bad example and a good example separately from the recipient result.",
+      "Check an unknown case: does the change leave it unknown rather than turning it into success?",
+      "Name the signal address (where and when it reaches the acting agent) and its cost.",
+      "Name the owner, place, authority and reconsideration condition; if authority is missing, return the fork to the owner."
+    ],
+    "boundary": "Returns questions and justification checks only: it does not decide, verdict transfer, edit files, run a model, connect or disable tools, or grant authority. A local test need not become a package; an existing sufficient signal should not be duplicated. No automatic harness change follows."
+  }
+}

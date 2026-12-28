@@ -1,0 +1,127 @@
+{
+  "tool": {
+    "id": "repeated-work-guide",
+    "package": "@arc-loop/harness-improvement",
+    "version": "0.2.1",
+    "revision": "ad9d7c4720583ea07f941845040f026e44856bfbaa4aa57a6b433d01141bbec4",
+    "role": "guide",
+    "execution": "inferential"
+  },
+  "result": {
+    "scope": "guide-questions-not-decision",
+    "case": {
+      "operation": "Повторно раскрывать вложенные команды и вычислять сквозные различия по сессиям, вместо того чтобы отвечать из уже опубликованных карт и текущего history case.",
+      "subject": "Ручная подготовка сравнительного session audit Arc Loop",
+      "evidence": "https://github.com/VanDalkvist/arc-loop/blob/255c1b233c258b5680a7094c3f8f7e1f69c71e56/docs/research/2026-12-28/arc49-analytics-sufficiency-audit.md",
+      "repetition": "repeated"
+    },
+    "cost": {
+      "occurrences": null,
+      "manualSteps": null,
+      "note": "Повторное исследование трёх новых сессий действительно начато. Измерена цена других задач RAT, а не цена этой ручной операции; точное число однотипных действий и стоимость текущего аудита ещё не установлены.",
+      "reminder": "Estimate the repeated cost before deciding; report creation, discovery, use and support costs separately and compare equal inputs without weakening quality."
+    },
+    "existingMeans": {
+      "productCommand": "absent",
+      "projectTools": "none",
+      "readyAnalog": "unknown",
+      "readyAnalogName": "",
+      "checked": "history case проверялся в опубликованном black-box аудите: observedApplication и transfer UNKNOWN; стандартный вывод охватывает native факты, но не полный журнал фактических команд и сигналов. Доступный в core подход — read-only history + ссылка на research source."
+    },
+    "productBoundary": {
+      "acceptedDecision": "В аудите видны наблюдаемые вызовы, реальные сигналы и действия, отдельные границы источника и неизвестность",
+      "exclusion": "Не вводить новый сборщик, телеметрию, обязательные поля, отдельный гейт/стадию или universal score; не считать raw SQLite опубликованным материалом.",
+      "complete": true
+    },
+    "options": [
+      {
+        "action": "use-ready",
+        "fit": "undetermined",
+        "when": "A checked product command, attached project tool or ready analog already produces the material; use it rather than duplicating it.",
+        "caution": "Name the analog and verify it carries this product's accepted decision and exclusion, not only a generic report."
+      },
+      {
+        "action": "create-local",
+        "fit": "undetermined",
+        "when": "The same manual preparation recurs, standard means were checked, no ready analog or attached tool fits, and the material can carry the accepted decision and exclusion.",
+        "caution": "Do not create for a one-off, when a ready analog exists, or when an attached tool already matches."
+      },
+      {
+        "action": "change-local",
+        "fit": "not-indicated",
+        "when": "An attached local tool exists but its material no longer matches the accepted decision or exclusion; change or narrow it in the same product arc.",
+        "caution": "Change the existing tool rather than duplicating it; preserve earlier facts and reasons."
+      },
+      {
+        "action": "leave-alone",
+        "fit": "consistent",
+        "when": "A one-off task, no useful correction, or missing authority: do the work directly, or return the fork to the owner.",
+        "caution": "Repeated work with no ready analog and named authority is not automatically a leave-alone case."
+      }
+    ],
+    "requiredJustification": {
+      "action": "leave-alone",
+      "complete": false,
+      "fields": [
+        {
+          "field": "owner",
+          "provided": false,
+          "question": "Who owns this check, guide, skill or rule and its meaning?"
+        },
+        {
+          "field": "place",
+          "provided": false,
+          "question": "Where will the change live (file, command or project package)?"
+        },
+        {
+          "field": "authority",
+          "provided": false,
+          "question": "Within whose authority is this change? Without named authority return the fork to the owner."
+        },
+        {
+          "field": "reconsiderWhen",
+          "provided": false,
+          "question": "What observation or condition will make you revise or remove this change?"
+        }
+      ],
+      "cost": {
+        "complete": false,
+        "missing": [
+          "cost.occurrences",
+          "cost.manualSteps"
+        ]
+      },
+      "missing": [
+        "owner",
+        "place",
+        "authority",
+        "reconsiderWhen",
+        "cost.occurrences",
+        "cost.manualSteps"
+      ],
+      "localToolBoundary": "A local tool owned by this product may stay in the project and need not become a shared package. A second arc, separate journal or second completion status is not required.",
+      "review": [
+        "Authority is not named: do not change project tools or add a local tool without the owner's authority.",
+        "Name the repeated cost before deciding: cost.occurrences, cost.manualSteps.",
+        "Name every required justification field before changing the harness: owner, place, authority, reconsiderWhen"
+      ]
+    },
+    "questions": [
+      "What exact manual preparation repeats, how often and at what measured cost (occurrences and manual steps)?",
+      "Quantify occurrences and manual steps instead of relying on a general impression of repetition.",
+      "Which standard product command, attached project tool or ready analog was checked, and what did each return?",
+      "What accepted product decision and exclusion must the material carry, and how will a generic universal report be rejected?",
+      "How will the useful material and the recipient's result be verified separately, and what costs for creation, discovery, use and support will be recorded?",
+      "If the condition changes or the tool becomes useless, how will the stale choice be narrowed or removed while preserving its reason?"
+    ],
+    "checksBeforeBuilding": [
+      "Reproduce one real input manually and record its cost before changing anything.",
+      "Check standard means first: product command, attached project tools and a ready analog; use an existing fit instead of duplicating it.",
+      "Name the accepted decision and this product's exclusion the output must carry; reject a plain universal report.",
+      "Keep creation inside the same product arc; do not add a second arc, separate journal or second completion status.",
+      "Verify the material and the recipient result separately from tool success; compare equal inputs on a pre-selected measure without weakening quality.",
+      "Name owner, place, authority and reconsideration condition; if authority is missing, return the fork to the owner."
+    ],
+    "boundary": "Returns questions and checks only: it does not decide, edit files, run a model, create or connect tools, or grant authority. A local tool must carry this product's accepted decision and exclusion, not a generic report; a one-off task and a ready analog do not justify a duplicate. No automatic harness change follows."
+  }
+}
