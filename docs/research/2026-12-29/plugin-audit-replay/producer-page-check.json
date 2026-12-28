@@ -1,0 +1,132 @@
+{
+  "rawTasks": 16793,
+  "taskIdMismatchThreads": [],
+  "metricsPairs": 6480,
+  "pairMismatches": [],
+  "validPages": 50,
+  "nestedMismatch": [],
+  "rawOkMismatch": [],
+  "rawErrorMismatch": [],
+  "statusCounts": {
+    "partial": 4,
+    "ok": 25
+  },
+  "nestedCompleteness": {
+    "true": 2583,
+    "false": 2
+  },
+  "legacyAB": [
+    {
+      "thread": 30203,
+      "primary": [
+        {
+          "start": "30210",
+          "end": "30247",
+          "duration": 1438
+        }
+      ],
+      "legacy": [
+        {
+          "start": "30210",
+          "end": "30247",
+          "duration": 1438,
+          "rawMatched": 0,
+          "rawCallCount": 0,
+          "rawResultCount": 0
+        },
+        {
+          "start": "30394",
+          "end": "30845",
+          "duration": 606022,
+          "rawMatched": 85,
+          "rawCallCount": 85,
+          "rawResultCount": 85
+        },
+        {
+          "start": "30870",
+          "end": "30881",
+          "duration": 112882,
+          "rawMatched": 1,
+          "rawCallCount": 1,
+          "rawResultCount": 1
+        }
+      ],
+      "inputAuthors": [
+        {
+          "id": "30210",
+          "kind": "conversation",
+          "main": true,
+          "conversation": "1"
+        },
+        {
+          "id": "30394",
+          "kind": "conversation",
+          "main": false,
+          "conversation": "27951"
+        },
+        {
+          "id": "30870",
+          "kind": "conversation",
+          "main": false,
+          "conversation": "27951"
+        }
+      ]
+    },
+    {
+      "thread": 30217,
+      "primary": [
+        {
+          "start": "30224",
+          "end": "30250",
+          "duration": 1559
+        }
+      ],
+      "legacy": [
+        {
+          "start": "30224",
+          "end": "30250",
+          "duration": 1559,
+          "rawMatched": 0,
+          "rawCallCount": 0,
+          "rawResultCount": 0
+        },
+        {
+          "start": "30397",
+          "end": "30714",
+          "duration": 264164,
+          "rawMatched": 46,
+          "rawCallCount": 46,
+          "rawResultCount": 46
+        },
+        {
+          "start": "30873",
+          "end": "30880",
+          "duration": 64261,
+          "rawMatched": 0,
+          "rawCallCount": 0,
+          "rawResultCount": 0
+        }
+      ],
+      "inputAuthors": [
+        {
+          "id": "30224",
+          "kind": "conversation",
+          "main": true,
+          "conversation": "1"
+        },
+        {
+          "id": "30397",
+          "kind": "conversation",
+          "main": false,
+          "conversation": "27951"
+        },
+        {
+          "id": "30873",
+          "kind": "conversation",
+          "main": false,
+          "conversation": "27951"
+        }
+      ]
+    }
+  ]
+}

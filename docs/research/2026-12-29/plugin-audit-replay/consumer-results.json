@@ -1,0 +1,2103 @@
+{
+  "pages": [
+    {
+      "page": "1-001",
+      "bytes": 1079248,
+      "validator": true,
+      "entries": 500,
+      "usageNull": 3,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 2265,
+        "mdBytes": 53430,
+        "detailMdBytes": 976206,
+        "entries": 500
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1121,
+        "issues": 226,
+        "counts": {
+          "callsite:not-observed": 173,
+          "callsite:observed": 51,
+          "invocation:observed": 224,
+          "manual:unknown": 1,
+          "pair:observed": 224,
+          "result:unknown": 224,
+          "signal:unavailable": 224
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 224
+        }
+      }
+    },
+    {
+      "page": "1-002",
+      "bytes": 841393,
+      "validator": true,
+      "entries": 500,
+      "usageNull": 2,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 212,
+        "cells": 580,
+        "detailFacts": 1677,
+        "mdBytes": 53434,
+        "detailMdBytes": 720914,
+        "entries": 500
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1172,
+        "issues": 238,
+        "counts": {
+          "callsite:not-observed": 161,
+          "callsite:observed": 72,
+          "callsite:partial": 1,
+          "invocation:observed": 235,
+          "manual:unknown": 1,
+          "pair:observed": 234,
+          "result:unknown": 234,
+          "signal:unavailable": 234
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "NESTED_INCOMPLETE": 1,
+          "RESULT_UNKNOWN": 234,
+          "TOOL_CALL_UNMATCHED": 1
+        }
+      }
+    },
+    {
+      "page": "1-003",
+      "bytes": 920633,
+      "validator": true,
+      "entries": 500,
+      "usageNull": 1,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 1873,
+        "mdBytes": 53369,
+        "detailMdBytes": 806418,
+        "entries": 500
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1137,
+        "issues": 230,
+        "counts": {
+          "callsite:not-observed": 180,
+          "callsite:observed": 47,
+          "invocation:observed": 228,
+          "manual:unknown": 1,
+          "pair:observed": 227,
+          "result:unknown": 227,
+          "signal:unavailable": 227
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 227,
+          "TOOL_CALL_UNMATCHED": 1
+        }
+      }
+    },
+    {
+      "page": "1-004",
+      "bytes": 1097745,
+      "validator": true,
+      "entries": 500,
+      "usageNull": 2,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 2314,
+        "mdBytes": 53321,
+        "detailMdBytes": 998835,
+        "entries": 500
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1098,
+        "issues": 223,
+        "counts": {
+          "callsite:observed": 44,
+          "callsite:not-observed": 175,
+          "invocation:observed": 220,
+          "manual:unknown": 1,
+          "pair:observed": 220,
+          "result:unknown": 219,
+          "signal:unavailable": 219
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 219,
+          "TOOL_CALL_UNMATCHED": 1,
+          "TOOL_RESULT_ORPHAN": 1
+        }
+      }
+    },
+    {
+      "page": "1-005",
+      "bytes": 955411,
+      "validator": true,
+      "entries": 500,
+      "usageNull": 2,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 1971,
+        "mdBytes": 53404,
+        "detailMdBytes": 849775,
+        "entries": 500
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1048,
+        "issues": 213,
+        "counts": {
+          "callsite:not-observed": 156,
+          "callsite:observed": 53,
+          "invocation:observed": 210,
+          "manual:unknown": 1,
+          "pair:observed": 210,
+          "result:unknown": 209,
+          "signal:unavailable": 209
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 209,
+          "TOOL_CALL_UNMATCHED": 1,
+          "TOOL_RESULT_ORPHAN": 1
+        }
+      }
+    },
+    {
+      "page": "1-006",
+      "bytes": 1210330,
+      "validator": true,
+      "entries": 500,
+      "usageNull": 3,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 2608,
+        "mdBytes": 53442,
+        "detailMdBytes": 1129195,
+        "entries": 500
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 987,
+        "issues": 200,
+        "counts": {
+          "callsite:not-observed": 145,
+          "callsite:observed": 52,
+          "invocation:observed": 197,
+          "manual:unknown": 1,
+          "pair:observed": 198,
+          "result:unknown": 197,
+          "signal:unavailable": 197
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 197,
+          "TOOL_RESULT_ORPHAN": 1
+        }
+      }
+    },
+    {
+      "page": "1-007",
+      "bytes": 914177,
+      "validator": true,
+      "entries": 426,
+      "usageNull": 7,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 2069,
+        "mdBytes": 53316,
+        "detailMdBytes": 893502,
+        "entries": 426
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 723,
+        "issues": 148,
+        "counts": {
+          "callsite:not-observed": 95,
+          "callsite:observed": 49,
+          "invocation:observed": 146,
+          "manual:unknown": 1,
+          "pair:observed": 144,
+          "result:unknown": 144,
+          "signal:unavailable": 144
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 144,
+          "TOOL_CALL_UNMATCHED": 2
+        }
+      }
+    },
+    {
+      "page": "1-008",
+      "bytes": 107836,
+      "validator": true,
+      "entries": 0,
+      "usageNull": 0,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 163,
+        "cells": 531,
+        "detailFacts": 1040,
+        "mdBytes": 42285,
+        "detailMdBytes": 446961,
+        "entries": 0
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1,
+        "issues": 2,
+        "counts": {
+          "manual:unknown": 1
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1
+        }
+      }
+    },
+    {
+      "page": "1-009",
+      "bytes": 56323,
+      "validator": true,
+      "entries": 0,
+      "usageNull": 0,
+      "complete": true,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 164,
+        "cells": 532,
+        "detailFacts": 637,
+        "mdBytes": 42690,
+        "detailMdBytes": 253663,
+        "entries": 0
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1,
+        "issues": 2,
+        "counts": {
+          "manual:unknown": 1
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1
+        }
+      }
+    },
+    {
+      "page": "9290-001",
+      "bytes": 731691,
+      "validator": true,
+      "entries": 500,
+      "usageNull": 0,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 1530,
+        "mdBytes": 53654,
+        "detailMdBytes": 685427,
+        "entries": 500
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1441,
+        "issues": 290,
+        "counts": {
+          "callsite:not-observed": 277,
+          "callsite:observed": 11,
+          "invocation:observed": 288,
+          "manual:unknown": 1,
+          "pair:observed": 288,
+          "result:unknown": 288,
+          "signal:unavailable": 288
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 288
+        }
+      }
+    },
+    {
+      "page": "9290-002",
+      "bytes": 228635,
+      "validator": true,
+      "entries": 131,
+      "usageNull": 0,
+      "complete": true,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 785,
+        "mdBytes": 53290,
+        "detailMdBytes": 325670,
+        "entries": 131
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 361,
+        "issues": 74,
+        "counts": {
+          "callsite:not-observed": 68,
+          "callsite:observed": 4,
+          "invocation:observed": 72,
+          "manual:unknown": 1,
+          "pair:observed": 72,
+          "result:unknown": 72,
+          "signal:unavailable": 72
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 72
+        }
+      }
+    },
+    {
+      "page": "10342-001",
+      "bytes": 303667,
+      "validator": true,
+      "entries": 207,
+      "usageNull": 0,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 875,
+        "mdBytes": 53723,
+        "detailMdBytes": 376880,
+        "entries": 207
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 586,
+        "issues": 119,
+        "counts": {
+          "callsite:not-observed": 117,
+          "invocation:observed": 117,
+          "manual:unknown": 1,
+          "pair:observed": 117,
+          "result:unknown": 117,
+          "signal:unavailable": 117
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 117
+        }
+      }
+    },
+    {
+      "page": "16617-001",
+      "bytes": 143808,
+      "validator": true,
+      "entries": 67,
+      "usageNull": 0,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 709,
+        "mdBytes": 53314,
+        "detailMdBytes": 294348,
+        "entries": 67
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 156,
+        "issues": 33,
+        "counts": {
+          "callsite:observed": 31,
+          "invocation:observed": 31,
+          "manual:unknown": 1,
+          "pair:observed": 31,
+          "result:unknown": 31,
+          "signal:unavailable": 31
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 31
+        }
+      }
+    },
+    {
+      "page": "16829-001",
+      "bytes": 720754,
+      "validator": true,
+      "entries": 474,
+      "usageNull": 0,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 1432,
+        "mdBytes": 53453,
+        "detailMdBytes": 648758,
+        "entries": 474
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1146,
+        "issues": 231,
+        "counts": {
+          "callsite:observed": 229,
+          "invocation:observed": 229,
+          "manual:unknown": 1,
+          "pair:observed": 229,
+          "result:unknown": 229,
+          "signal:unavailable": 229
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 229
+        }
+      }
+    },
+    {
+      "page": "16829-002",
+      "bytes": 87601,
+      "validator": true,
+      "entries": 0,
+      "usageNull": 0,
+      "complete": true,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 162,
+        "cells": 530,
+        "detailFacts": 876,
+        "mdBytes": 42327,
+        "detailMdBytes": 381866,
+        "entries": 0
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1,
+        "issues": 2,
+        "counts": {
+          "manual:unknown": 1
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1
+        }
+      }
+    },
+    {
+      "page": "19419-001",
+      "bytes": 646943,
+      "validator": true,
+      "entries": 500,
+      "usageNull": 0,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 1334,
+        "mdBytes": 53426,
+        "detailMdBytes": 602918,
+        "entries": 500
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1592,
+        "issues": 321,
+        "counts": {
+          "callsite:not-observed": 318,
+          "invocation:observed": 319,
+          "manual:unknown": 1,
+          "pair:observed": 318,
+          "result:unknown": 318,
+          "signal:unavailable": 318
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 318,
+          "TOOL_CALL_UNMATCHED": 1
+        }
+      }
+    },
+    {
+      "page": "19419-002",
+      "bytes": 248606,
+      "validator": true,
+      "entries": 129,
+      "usageNull": 0,
+      "complete": true,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 836,
+        "mdBytes": 53418,
+        "detailMdBytes": 351939,
+        "entries": 129
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 357,
+        "issues": 74,
+        "counts": {
+          "callsite:not-observed": 66,
+          "callsite:observed": 5,
+          "invocation:observed": 71,
+          "manual:unknown": 1,
+          "pair:observed": 72,
+          "result:unknown": 71,
+          "signal:unavailable": 71
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 71,
+          "TOOL_RESULT_ORPHAN": 1
+        }
+      }
+    },
+    {
+      "page": "20232-001",
+      "bytes": 301083,
+      "validator": true,
+      "entries": 165,
+      "usageNull": 0,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 931,
+        "mdBytes": 53734,
+        "detailMdBytes": 401178,
+        "entries": 165
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 571,
+        "issues": 116,
+        "counts": {
+          "callsite:not-observed": 114,
+          "invocation:observed": 114,
+          "manual:unknown": 1,
+          "pair:observed": 114,
+          "result:unknown": 114,
+          "signal:unavailable": 114
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 114
+        }
+      }
+    },
+    {
+      "page": "21079-001",
+      "bytes": 232843,
+      "validator": true,
+      "entries": 149,
+      "usageNull": 0,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 797,
+        "mdBytes": 53760,
+        "detailMdBytes": 340838,
+        "entries": 149
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 366,
+        "issues": 75,
+        "counts": {
+          "callsite:observed": 73,
+          "invocation:observed": 73,
+          "manual:unknown": 1,
+          "pair:observed": 73,
+          "result:unknown": 73,
+          "signal:unavailable": 73
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 73
+        }
+      }
+    },
+    {
+      "page": "21873-001",
+      "bytes": 301467,
+      "validator": true,
+      "entries": 213,
+      "usageNull": 0,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 880,
+        "mdBytes": 53736,
+        "detailMdBytes": 383847,
+        "entries": 213
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 516,
+        "issues": 105,
+        "counts": {
+          "callsite:observed": 95,
+          "callsite:not-observed": 8,
+          "invocation:observed": 103,
+          "manual:unknown": 1,
+          "pair:observed": 103,
+          "result:unknown": 103,
+          "signal:unavailable": 103
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 103
+        }
+      }
+    },
+    {
+      "page": "21881-001",
+      "bytes": 301168,
+      "validator": true,
+      "entries": 243,
+      "usageNull": 0,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 816,
+        "mdBytes": 53664,
+        "detailMdBytes": 350850,
+        "entries": 243
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 591,
+        "issues": 120,
+        "counts": {
+          "callsite:not-observed": 118,
+          "invocation:observed": 118,
+          "manual:unknown": 1,
+          "pair:observed": 118,
+          "result:unknown": 118,
+          "signal:unavailable": 118
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 118
+        }
+      }
+    },
+    {
+      "page": "21913-001",
+      "bytes": 548266,
+      "validator": true,
+      "entries": 500,
+      "usageNull": 2,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 212,
+        "cells": 580,
+        "detailFacts": 1089,
+        "mdBytes": 53918,
+        "detailMdBytes": 488572,
+        "entries": 500
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1483,
+        "issues": 300,
+        "counts": {
+          "callsite:not-observed": 280,
+          "callsite:observed": 15,
+          "callsite:partial": 1,
+          "invocation:observed": 298,
+          "manual:unknown": 1,
+          "pair:observed": 296,
+          "result:unknown": 296,
+          "signal:unavailable": 296
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "NESTED_INCOMPLETE": 1,
+          "RESULT_UNKNOWN": 296,
+          "TOOL_CALL_UNMATCHED": 1
+        }
+      }
+    },
+    {
+      "page": "21913-002",
+      "bytes": 48666,
+      "validator": true,
+      "entries": 5,
+      "usageNull": 0,
+      "complete": true,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 162,
+        "cells": 530,
+        "detailFacts": 536,
+        "mdBytes": 42648,
+        "detailMdBytes": 207380,
+        "entries": 5
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 3,
+        "issues": 4,
+        "counts": {
+          "manual:unknown": 1,
+          "pair:observed": 2
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "TOOL_RESULT_ORPHAN": 2
+        }
+      }
+    },
+    {
+      "page": "21921-001",
+      "bytes": 499902,
+      "validator": true,
+      "entries": 394,
+      "usageNull": 2,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 1089,
+        "mdBytes": 53642,
+        "detailMdBytes": 488977,
+        "entries": 394
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 946,
+        "issues": 191,
+        "counts": {
+          "callsite:observed": 181,
+          "callsite:not-observed": 8,
+          "invocation:observed": 189,
+          "manual:unknown": 1,
+          "pair:observed": 189,
+          "result:unknown": 189,
+          "signal:unavailable": 189
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 189
+        }
+      }
+    },
+    {
+      "page": "21921-002",
+      "bytes": 59917,
+      "validator": true,
+      "entries": 0,
+      "usageNull": 0,
+      "complete": true,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 162,
+        "cells": 530,
+        "detailFacts": 658,
+        "mdBytes": 42327,
+        "detailMdBytes": 270254,
+        "entries": 0
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1,
+        "issues": 2,
+        "counts": {
+          "manual:unknown": 1
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1
+        }
+      }
+    },
+    {
+      "page": "27937-001",
+      "bytes": 333020,
+      "validator": true,
+      "entries": 283,
+      "usageNull": 0,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 856,
+        "mdBytes": 53680,
+        "detailMdBytes": 371546,
+        "entries": 283
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 891,
+        "issues": 180,
+        "counts": {
+          "callsite:not-observed": 178,
+          "invocation:observed": 178,
+          "manual:unknown": 1,
+          "pair:observed": 178,
+          "result:unknown": 178,
+          "signal:unavailable": 178
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 178
+        }
+      }
+    },
+    {
+      "page": "27951-001",
+      "bytes": 556104,
+      "validator": true,
+      "entries": 436,
+      "usageNull": 0,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 1189,
+        "mdBytes": 53774,
+        "detailMdBytes": 533853,
+        "entries": 436
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1196,
+        "issues": 241,
+        "counts": {
+          "callsite:not-observed": 221,
+          "callsite:observed": 18,
+          "invocation:observed": 239,
+          "manual:unknown": 1,
+          "pair:observed": 239,
+          "result:unknown": 239,
+          "signal:unavailable": 239
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 239
+        }
+      }
+    },
+    {
+      "page": "28302-001",
+      "bytes": 259948,
+      "validator": true,
+      "entries": 201,
+      "usageNull": 0,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 772,
+        "mdBytes": 53221,
+        "detailMdBytes": 326855,
+        "entries": 201
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 476,
+        "issues": 97,
+        "counts": {
+          "callsite:not-observed": 95,
+          "invocation:observed": 95,
+          "manual:unknown": 1,
+          "pair:observed": 95,
+          "result:unknown": 95,
+          "signal:unavailable": 95
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 95
+        }
+      }
+    },
+    {
+      "page": "28336-001",
+      "bytes": 267351,
+      "validator": true,
+      "entries": 181,
+      "usageNull": 0,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 840,
+        "mdBytes": 53246,
+        "detailMdBytes": 361547,
+        "entries": 181
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 431,
+        "issues": 88,
+        "counts": {
+          "callsite:observed": 86,
+          "invocation:observed": 86,
+          "manual:unknown": 1,
+          "pair:observed": 86,
+          "result:unknown": 86,
+          "signal:unavailable": 86
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 86
+        }
+      }
+    },
+    {
+      "page": "30203-001",
+      "bytes": 211974,
+      "validator": true,
+      "entries": 154,
+      "usageNull": 0,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 727,
+        "mdBytes": 53208,
+        "detailMdBytes": 303699,
+        "entries": 154
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 431,
+        "issues": 88,
+        "counts": {
+          "callsite:not-observed": 86,
+          "invocation:observed": 86,
+          "manual:unknown": 1,
+          "pair:observed": 86,
+          "result:unknown": 86,
+          "signal:unavailable": 86
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 86
+        }
+      }
+    },
+    {
+      "page": "30217-001",
+      "bytes": 144636,
+      "validator": true,
+      "entries": 84,
+      "usageNull": 0,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 657,
+        "mdBytes": 53195,
+        "detailMdBytes": 267748,
+        "entries": 84
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 231,
+        "issues": 48,
+        "counts": {
+          "callsite:not-observed": 46,
+          "invocation:observed": 46,
+          "manual:unknown": 1,
+          "pair:observed": 46,
+          "result:unknown": 46,
+          "signal:unavailable": 46
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 46
+        }
+      }
+    },
+    {
+      "page": "30231-001",
+      "bytes": 76572,
+      "validator": true,
+      "entries": 13,
+      "usageNull": 0,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 587,
+        "mdBytes": 53139,
+        "detailMdBytes": 231697,
+        "entries": 13
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 21,
+        "issues": 6,
+        "counts": {
+          "callsite:not-observed": 4,
+          "invocation:observed": 4,
+          "manual:unknown": 1,
+          "pair:observed": 4,
+          "result:unknown": 4,
+          "signal:unavailable": 4
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 4
+        }
+      }
+    },
+    {
+      "page": "37402-001",
+      "bytes": 201834,
+      "validator": true,
+      "entries": 126,
+      "usageNull": 0,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 756,
+        "mdBytes": 54032,
+        "detailMdBytes": 319654,
+        "entries": 126
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 346,
+        "issues": 71,
+        "counts": {
+          "callsite:observed": 47,
+          "callsite:not-observed": 22,
+          "invocation:observed": 69,
+          "manual:unknown": 1,
+          "pair:observed": 69,
+          "result:unknown": 69,
+          "signal:unavailable": 69
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 69
+        }
+      }
+    },
+    {
+      "page": "37416-001",
+      "bytes": 639004,
+      "validator": true,
+      "entries": 500,
+      "usageNull": 0,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 1187,
+        "mdBytes": 53876,
+        "detailMdBytes": 537093,
+        "entries": 500
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1197,
+        "issues": 242,
+        "counts": {
+          "callsite:observed": 226,
+          "callsite:not-observed": 13,
+          "invocation:observed": 240,
+          "manual:unknown": 1,
+          "pair:observed": 239,
+          "result:unknown": 239,
+          "signal:unavailable": 239
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 239,
+          "TOOL_CALL_UNMATCHED": 1
+        }
+      }
+    },
+    {
+      "page": "37416-002",
+      "bytes": 317027,
+      "validator": true,
+      "entries": 222,
+      "usageNull": 0,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 162,
+        "cells": 530,
+        "detailFacts": 1040,
+        "mdBytes": 42992,
+        "detailMdBytes": 467944,
+        "entries": 222
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 512,
+        "issues": 105,
+        "counts": {
+          "callsite:observed": 102,
+          "invocation:observed": 102,
+          "manual:unknown": 1,
+          "pair:observed": 103,
+          "result:unknown": 102,
+          "signal:unavailable": 102
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 102,
+          "TOOL_RESULT_ORPHAN": 1
+        }
+      }
+    },
+    {
+      "page": "37416-003",
+      "bytes": 54707,
+      "validator": true,
+      "entries": 0,
+      "usageNull": 0,
+      "complete": true,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 161,
+        "cells": 529,
+        "detailFacts": 617,
+        "mdBytes": 42307,
+        "detailMdBytes": 249853,
+        "entries": 0
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1,
+        "issues": 2,
+        "counts": {
+          "manual:unknown": 1
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1
+        }
+      }
+    },
+    {
+      "page": "37647-001",
+      "bytes": 682656,
+      "validator": true,
+      "entries": 500,
+      "usageNull": 0,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 1285,
+        "mdBytes": 53628,
+        "detailMdBytes": 579634,
+        "entries": 500
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1171,
+        "issues": 236,
+        "counts": {
+          "callsite:observed": 232,
+          "callsite:not-observed": 2,
+          "invocation:observed": 234,
+          "manual:unknown": 1,
+          "pair:observed": 234,
+          "result:unknown": 234,
+          "signal:unavailable": 234
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 234
+        }
+      }
+    },
+    {
+      "page": "37647-002",
+      "bytes": 759819,
+      "validator": true,
+      "entries": 500,
+      "usageNull": 6,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 1481,
+        "mdBytes": 53551,
+        "detailMdBytes": 670287,
+        "entries": 500
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1137,
+        "issues": 230,
+        "counts": {
+          "callsite:observed": 223,
+          "callsite:not-observed": 4,
+          "invocation:observed": 228,
+          "manual:unknown": 1,
+          "pair:observed": 227,
+          "result:unknown": 227,
+          "signal:unavailable": 227
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 227,
+          "TOOL_CALL_UNMATCHED": 1
+        }
+      }
+    },
+    {
+      "page": "37647-003",
+      "bytes": 381612,
+      "validator": true,
+      "entries": 181,
+      "usageNull": 0,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 1285,
+        "mdBytes": 53515,
+        "detailMdBytes": 579141,
+        "entries": 181
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 412,
+        "issues": 85,
+        "counts": {
+          "callsite:observed": 82,
+          "invocation:observed": 82,
+          "manual:unknown": 1,
+          "pair:observed": 83,
+          "result:unknown": 82,
+          "signal:unavailable": 82
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 82,
+          "TOOL_RESULT_ORPHAN": 1
+        }
+      }
+    },
+    {
+      "page": "37647-004",
+      "bytes": 95342,
+      "validator": true,
+      "entries": 0,
+      "usageNull": 0,
+      "complete": true,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 162,
+        "cells": 530,
+        "detailFacts": 937,
+        "mdBytes": 42332,
+        "detailMdBytes": 413074,
+        "entries": 0
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1,
+        "issues": 2,
+        "counts": {
+          "manual:unknown": 1
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1
+        }
+      }
+    },
+    {
+      "page": "37770-001",
+      "bytes": 428053,
+      "validator": true,
+      "entries": 297,
+      "usageNull": 0,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 1123,
+        "mdBytes": 53647,
+        "detailMdBytes": 504623,
+        "entries": 297
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 711,
+        "issues": 144,
+        "counts": {
+          "callsite:observed": 142,
+          "invocation:observed": 142,
+          "manual:unknown": 1,
+          "pair:observed": 142,
+          "result:unknown": 142,
+          "signal:unavailable": 142
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 142
+        }
+      }
+    },
+    {
+      "page": "37778-001",
+      "bytes": 637726,
+      "validator": true,
+      "entries": 500,
+      "usageNull": 3,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 1285,
+        "mdBytes": 53639,
+        "detailMdBytes": 579495,
+        "entries": 500
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1306,
+        "issues": 263,
+        "counts": {
+          "callsite:not-observed": 239,
+          "callsite:observed": 22,
+          "invocation:observed": 261,
+          "manual:unknown": 1,
+          "pair:observed": 261,
+          "result:unknown": 261,
+          "signal:unavailable": 261
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 261
+        }
+      }
+    },
+    {
+      "page": "37778-002",
+      "bytes": 183099,
+      "validator": true,
+      "entries": 140,
+      "usageNull": 0,
+      "complete": true,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 162,
+        "cells": 530,
+        "detailFacts": 669,
+        "mdBytes": 42640,
+        "detailMdBytes": 275566,
+        "entries": 140
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 291,
+        "issues": 60,
+        "counts": {
+          "callsite:not-observed": 49,
+          "callsite:observed": 9,
+          "invocation:observed": 58,
+          "manual:unknown": 1,
+          "pair:observed": 58,
+          "result:unknown": 58,
+          "signal:unavailable": 58
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 58
+        }
+      }
+    },
+    {
+      "page": "44497-001",
+      "bytes": 774097,
+      "validator": true,
+      "entries": 500,
+      "usageNull": 7,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 1620,
+        "mdBytes": 53855,
+        "detailMdBytes": 735213,
+        "entries": 500
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1197,
+        "issues": 242,
+        "counts": {
+          "callsite:not-observed": 213,
+          "callsite:observed": 26,
+          "invocation:observed": 240,
+          "manual:unknown": 1,
+          "pair:observed": 239,
+          "result:unknown": 239,
+          "signal:unavailable": 239
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 239,
+          "TOOL_CALL_UNMATCHED": 1
+        }
+      }
+    },
+    {
+      "page": "44497-002",
+      "bytes": 55122,
+      "validator": true,
+      "entries": 13,
+      "usageNull": 0,
+      "complete": true,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 160,
+        "cells": 528,
+        "detailFacts": 528,
+        "mdBytes": 41960,
+        "detailMdBytes": 203268,
+        "entries": 13
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 26,
+        "issues": 7,
+        "counts": {
+          "callsite:not-observed": 3,
+          "callsite:observed": 2,
+          "invocation:observed": 5,
+          "manual:unknown": 1,
+          "pair:observed": 5,
+          "result:unknown": 5,
+          "signal:unavailable": 5
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 5
+        }
+      }
+    },
+    {
+      "page": "44511-001",
+      "bytes": 393963,
+      "validator": true,
+      "entries": 197,
+      "usageNull": 4,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 1172,
+        "mdBytes": 53711,
+        "detailMdBytes": 520198,
+        "entries": 197
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 426,
+        "issues": 87,
+        "counts": {
+          "callsite:observed": 81,
+          "callsite:not-observed": 4,
+          "invocation:observed": 85,
+          "manual:unknown": 1,
+          "pair:observed": 85,
+          "result:unknown": 85,
+          "signal:unavailable": 85
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 85
+        }
+      }
+    },
+    {
+      "page": "44525-001",
+      "bytes": 463658,
+      "validator": true,
+      "entries": 299,
+      "usageNull": 0,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 210,
+        "cells": 578,
+        "detailFacts": 1176,
+        "mdBytes": 53861,
+        "detailMdBytes": 529870,
+        "entries": 299
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 706,
+        "issues": 143,
+        "counts": {
+          "callsite:observed": 141,
+          "invocation:observed": 141,
+          "manual:unknown": 1,
+          "pair:observed": 141,
+          "result:unknown": 141,
+          "signal:unavailable": 141
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 141
+        }
+      }
+    },
+    {
+      "page": "46203-001",
+      "bytes": 593931,
+      "validator": true,
+      "entries": 500,
+      "usageNull": 7,
+      "complete": false,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 1177,
+        "mdBytes": 53634,
+        "detailMdBytes": 528998,
+        "entries": 500
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 1286,
+        "issues": 259,
+        "counts": {
+          "callsite:not-observed": 240,
+          "callsite:observed": 17,
+          "invocation:observed": 257,
+          "manual:unknown": 1,
+          "pair:observed": 257,
+          "result:unknown": 257,
+          "signal:unavailable": 257
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 257
+        }
+      }
+    },
+    {
+      "page": "46203-002",
+      "bytes": 46242,
+      "validator": true,
+      "entries": 3,
+      "usageNull": 0,
+      "complete": true,
+      "status": "partial",
+      "sensor": {
+        "ok": true,
+        "status": "partial"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 160,
+        "cells": 528,
+        "detailFacts": 528,
+        "mdBytes": 41877,
+        "detailMdBytes": 203396,
+        "entries": 3
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 6,
+        "issues": 3,
+        "counts": {
+          "callsite:not-observed": 1,
+          "invocation:observed": 1,
+          "manual:unknown": 1,
+          "pair:observed": 1,
+          "result:unknown": 1,
+          "signal:unavailable": 1
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 1
+        }
+      }
+    },
+    {
+      "page": "46211-001",
+      "bytes": 454251,
+      "validator": true,
+      "entries": 274,
+      "usageNull": 5,
+      "complete": true,
+      "status": "ok",
+      "sensor": {
+        "ok": true,
+        "status": "ok"
+      },
+      "map": {
+        "ok": true,
+        "columns": 10,
+        "rows": 211,
+        "cells": 579,
+        "detailFacts": 1204,
+        "mdBytes": 53787,
+        "detailMdBytes": 539031,
+        "entries": 274
+      },
+      "semantic": {
+        "ok": true,
+        "facts": 616,
+        "issues": 125,
+        "counts": {
+          "callsite:observed": 111,
+          "callsite:not-observed": 12,
+          "invocation:observed": 123,
+          "manual:unknown": 1,
+          "pair:observed": 123,
+          "result:unknown": 123,
+          "signal:unavailable": 123
+        },
+        "issuesByCode": {
+          "INPUT_PAIRS_ABSENT": 1,
+          "MANUAL_EXTERNAL_UNKNOWN": 1,
+          "RESULT_UNKNOWN": 123
+        }
+      }
+    }
+  ],
+  "compactFirstPages": {
+    "ok": true,
+    "columns": 38,
+    "rows": 434,
+    "cells": 5183,
+    "detailFacts": 19768,
+    "mdBytes": 207367,
+    "detailMdBytes": 9411481,
+    "entries": 8957
+  },
+  "fullFirstPages": {
+    "ok": true,
+    "columns": 38,
+    "rows": 17888,
+    "cells": 519166,
+    "detailFacts": 19768,
+    "mdBytes": 24695051,
+    "detailMdBytes": 9411478,
+    "entries": 8957
+  },
+  "allPages": {
+    "ok": false,
+    "code": "INVALID_INPUT"
+  },
+  "parentWindowMap": {
+    "ok": true,
+    "columns": 18,
+    "rows": 214,
+    "cells": 1805,
+    "detailFacts": 13142,
+    "mdBytes": 74759,
+    "detailMdBytes": 5818873,
+    "entries": 3426
+  },
+  "nullControl": {
+    "ok": true,
+    "columns": 10,
+    "rows": 62,
+    "cells": 430,
+    "detailFacts": 430,
+    "mdBytes": 21017,
+    "detailMdBytes": 164385,
+    "entries": 3
+  }
+}
