@@ -117,3 +117,7 @@
 ## Предыдущие серии
 
 [Арки 37–45 и основания решений](2026-12-25/README.md) · [ранние постановки](2026-12-24/README.md) · [срез после 0.28](2026-12-24/after-028/README.md). Порядок в исторических картах отражает момент публикации, а не текущую очередь.
+
+## Первый аудит новых Pi Durable Audit / Arc Loop Audit
+
+[Сводка и покрытие](2026-12-28/first-plugin-audit/README.md) · [Arc Loop 44/49/48](2026-12-28/first-plugin-audit/arc-loop-sessions.md) · [Arc Loop Audit](2026-12-28/first-plugin-audit/arc-loop-audit-sessions.md) · [Pi Durable Audit](2026-12-28/first-plugin-audit/pi-durable-audit-sessions.md) · [Координация](2026-12-28/first-plugin-audit/coordination.md) · [Проблемы и критерии следующей приёмки](2026-12-28/first-plugin-audit/issues.md). 29 real scoped ATIF, 29 sensor, 21 карта, 11 partial. Не заменять историческую оценку новой проекцией, raw не публиковался.

@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "snapshotKind": "user-supplied Pi Roam worker, WAL-consolidated read-only backup",
+    "conversationCount": 68,
+    "entryCount": 17714,
+    "scopeConversations": 29,
+    "scopeSourceEntries": 13207,
+    "projectedEntries": 8957,
+    "omittedEntries": 4250,
+    "sourceHashesVerified": true,
+    "quickCheck": "ok"
+  },
+  "instrument": {
+    "producer": "pi-durable-audit@0.2.3",
+    "producerCommit": "c9dbf9c87604025d5869cd2d633653a96f1a3224",
+    "consumer": "@arc-loop/audit@0.3.2",
+    "consumerCommit": "0704b4f86b49c0acfc79ead5ae8ccdd469987f26",
+    "limits": {
+      "maxThreads": 16,
+      "entriesPerThread": 500,
+      "tasksPerThread": 512
+    }
+  },
+  "counts": {
+    "validated": 29,
+    "sensorAccepted": 29,
+    "individualMapsAccepted": 21,
+    "individualMapsRejected": 8,
+    "complete": 18,
+    "partial": 11,
+    "entriesTruncated": 9,
+    "tasksTruncated": 9,
+    "phasesTruncated": 1
+  },
+  "threads": [
+    {
+      "thread": 1,
+      "role": "main",
+      "sourceEntries": 3426,
+      "projectedEntries": 500,
+      "projectedTasks": 512,
+      "projectedPhases": 25,
+      "status": "partial",
+      "issues": [
+        "ENTRIES_TRUNCATED",
+        "TASKS_TRUNCATED"
+      ],
+      "sensor": "accepted",
+      "comparisonMap": "privacy_violation"
+    },
+    {
+      "thread": 9290,
+      "role": "worker",
+      "sourceEntries": 631,
+      "projectedEntries": 500,
+      "projectedTasks": 512,
+      "projectedPhases": 10,
+      "status": "partial",
+      "issues": [
+        "ENTRIES_TRUNCATED",
+        "TASKS_TRUNCATED"
+      ],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 10342,
+      "role": "reviewer",
+      "sourceEntries": 207,
+      "projectedEntries": 207,
+      "projectedTasks": 200,
+      "projectedPhases": 3,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 16617,
+      "role": "worker",
+      "sourceEntries": 67,
+      "projectedEntries": 67,
+      "projectedTasks": 132,
+      "projectedPhases": 2,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 16829,
+      "role": "worker",
+      "sourceEntries": 474,
+      "projectedEntries": 474,
+      "projectedTasks": 512,
+      "projectedPhases": 8,
+      "status": "partial",
+      "issues": [
+        "TASKS_TRUNCATED"
+      ],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 19419,
+      "role": "worker",
+      "sourceEntries": 629,
+      "projectedEntries": 500,
+      "projectedTasks": 512,
+      "projectedPhases": 6,
+      "status": "partial",
+      "issues": [
+        "ENTRIES_TRUNCATED",
+        "TASKS_TRUNCATED"
+      ],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 20232,
+      "role": "reviewer",
+      "sourceEntries": 165,
+      "projectedEntries": 165,
+      "projectedTasks": 158,
+      "projectedPhases": 5,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 21079,
+      "role": "reviewer",
+      "sourceEntries": 149,
+      "projectedEntries": 149,
+      "projectedTasks": 220,
+      "projectedPhases": 1,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 21873,
+      "role": "reviewer",
+      "sourceEntries": 213,
+      "projectedEntries": 213,
+      "projectedTasks": 303,
+      "projectedPhases": 3,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 21881,
+      "role": "reviewer",
+      "sourceEntries": 243,
+      "projectedEntries": 243,
+      "projectedTasks": 239,
+      "projectedPhases": 3,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 21913,
+      "role": "worker",
+      "sourceEntries": 505,
+      "projectedEntries": 500,
+      "projectedTasks": 512,
+      "projectedPhases": 8,
+      "status": "partial",
+      "issues": [
+        "ENTRIES_TRUNCATED",
+        "TASKS_TRUNCATED"
+      ],
+      "sensor": "accepted",
+      "comparisonMap": "privacy_violation"
+    },
+    {
+      "thread": 21921,
+      "role": "worker",
+      "sourceEntries": 394,
+      "projectedEntries": 394,
+      "projectedTasks": 512,
+      "projectedPhases": 10,
+      "status": "partial",
+      "issues": [
+        "TASKS_TRUNCATED"
+      ],
+      "sensor": "accepted",
+      "comparisonMap": "privacy_violation"
+    },
+    {
+      "thread": 27937,
+      "role": "reviewer",
+      "sourceEntries": 283,
+      "projectedEntries": 283,
+      "projectedTasks": 279,
+      "projectedPhases": 3,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 27951,
+      "role": "worker",
+      "sourceEntries": 436,
+      "projectedEntries": 436,
+      "projectedTasks": 465,
+      "projectedPhases": 4,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 28302,
+      "role": "worker",
+      "sourceEntries": 201,
+      "projectedEntries": 201,
+      "projectedTasks": 195,
+      "projectedPhases": 5,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 28336,
+      "role": "worker",
+      "sourceEntries": 181,
+      "projectedEntries": 181,
+      "projectedTasks": 263,
+      "projectedPhases": 4,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 30203,
+      "role": "worker",
+      "sourceEntries": 154,
+      "projectedEntries": 154,
+      "projectedTasks": 150,
+      "projectedPhases": 3,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 30217,
+      "role": "worker",
+      "sourceEntries": 84,
+      "projectedEntries": 84,
+      "projectedTasks": 80,
+      "projectedPhases": 3,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 30231,
+      "role": "worker",
+      "sourceEntries": 13,
+      "projectedEntries": 13,
+      "projectedTasks": 10,
+      "projectedPhases": 2,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 37402,
+      "role": "reviewer",
+      "sourceEntries": 126,
+      "projectedEntries": 126,
+      "projectedTasks": 179,
+      "projectedPhases": 2,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 37416,
+      "role": "reviewer",
+      "sourceEntries": 722,
+      "projectedEntries": 500,
+      "projectedTasks": 512,
+      "projectedPhases": 10,
+      "status": "partial",
+      "issues": [
+        "ENTRIES_TRUNCATED",
+        "TASKS_TRUNCATED"
+      ],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 37647,
+      "role": "worker",
+      "sourceEntries": 1181,
+      "projectedEntries": 500,
+      "projectedTasks": 512,
+      "projectedPhases": 30,
+      "status": "partial",
+      "issues": [
+        "ENTRIES_TRUNCATED",
+        "TASKS_TRUNCATED"
+      ],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 37770,
+      "role": "worker",
+      "sourceEntries": 297,
+      "projectedEntries": 297,
+      "projectedTasks": 497,
+      "projectedPhases": 8,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 37778,
+      "role": "worker",
+      "sourceEntries": 640,
+      "projectedEntries": 500,
+      "projectedTasks": 512,
+      "projectedPhases": 20,
+      "status": "partial",
+      "issues": [
+        "ENTRIES_TRUNCATED",
+        "TASKS_TRUNCATED"
+      ],
+      "sensor": "accepted",
+      "comparisonMap": "privacy_violation"
+    },
+    {
+      "thread": 44497,
+      "role": "worker",
+      "sourceEntries": 513,
+      "projectedEntries": 500,
+      "projectedTasks": 504,
+      "projectedPhases": 32,
+      "status": "partial",
+      "issues": [
+        "ENTRIES_TRUNCATED",
+        "PHASES_TRUNCATED"
+      ],
+      "sensor": "accepted",
+      "comparisonMap": "privacy_violation"
+    },
+    {
+      "thread": 44511,
+      "role": "worker",
+      "sourceEntries": 197,
+      "projectedEntries": 197,
+      "projectedTasks": 350,
+      "projectedPhases": 18,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "privacy_violation"
+    },
+    {
+      "thread": 44525,
+      "role": "reviewer",
+      "sourceEntries": 299,
+      "projectedEntries": 299,
+      "projectedTasks": 452,
+      "projectedPhases": 8,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "accepted"
+    },
+    {
+      "thread": 46203,
+      "role": "worker",
+      "sourceEntries": 503,
+      "projectedEntries": 500,
+      "projectedTasks": 502,
+      "projectedPhases": 18,
+      "status": "partial",
+      "issues": [
+        "ENTRIES_TRUNCATED"
+      ],
+      "sensor": "accepted",
+      "comparisonMap": "privacy_violation"
+    },
+    {
+      "thread": 46211,
+      "role": "worker",
+      "sourceEntries": 274,
+      "projectedEntries": 274,
+      "projectedTasks": 431,
+      "projectedPhases": 16,
+      "status": "ok",
+      "issues": [],
+      "sensor": "accepted",
+      "comparisonMap": "privacy_violation"
+    }
+  ]
+}

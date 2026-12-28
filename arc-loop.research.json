@@ -109,6 +109,18 @@
       {
         "title": "Аудит Arc Loop: одна карта потребностей, детерминированный слой и следующая арка",
         "path": "docs/research/2026-12-28/audit-synthesis-map.md"
+      },
+      {
+        "title": "Первый реальный аудит плагинов и покрытие",
+        "path": "docs/research/2026-12-28/first-plugin-audit/README.md"
+      },
+      {
+        "title": "Повторная сверка 44/49/48",
+        "path": "docs/research/2026-12-28/first-plugin-audit/arc-loop-sessions.md"
+      },
+      {
+        "title": "Проблемы новых audit-плагинов",
+        "path": "docs/research/2026-12-28/first-plugin-audit/issues.md"
       }
     ],
     "arc-000044": [
@@ -179,6 +191,18 @@
       {
         "title": "Аудит Arc Loop: одна карта потребностей, детерминированный слой и следующая арка",
         "path": "docs/research/2026-12-28/audit-synthesis-map.md"
+      },
+      {
+        "title": "Первый реальный аудит плагинов и покрытие",
+        "path": "docs/research/2026-12-28/first-plugin-audit/README.md"
+      },
+      {
+        "title": "Повторная сверка 44/49/48",
+        "path": "docs/research/2026-12-28/first-plugin-audit/arc-loop-sessions.md"
+      },
+      {
+        "title": "Проблемы новых audit-плагинов",
+        "path": "docs/research/2026-12-28/first-plugin-audit/issues.md"
       }
     ],
     "arc-000047": [
@@ -329,6 +353,18 @@
       {
         "title": "Аудит Arc Loop: одна карта потребностей, детерминированный слой и следующая арка",
         "path": "docs/research/2026-12-28/audit-synthesis-map.md"
+      },
+      {
+        "title": "Первый реальный аудит плагинов и покрытие",
+        "path": "docs/research/2026-12-28/first-plugin-audit/README.md"
+      },
+      {
+        "title": "Повторная сверка 44/49/48",
+        "path": "docs/research/2026-12-28/first-plugin-audit/arc-loop-sessions.md"
+      },
+      {
+        "title": "Проблемы новых audit-плагинов",
+        "path": "docs/research/2026-12-28/first-plugin-audit/issues.md"
       }
     ],
     "arc-000039": [
