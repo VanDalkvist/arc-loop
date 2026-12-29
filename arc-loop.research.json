@@ -9,6 +9,10 @@
       {
         "title": "Воспроизводимая проба Effect 4.2.1",
         "path": "docs/research/2026-12-28/effect-beyond-errors-probe.mjs"
+      },
+      {
+        "title": "Effect: микро-ISA и различающие эксперименты для дальнейшего развития (ресурсы, свойства, история)",
+        "path": "docs/research/2026-12-29/effect-capability-arcs.md"
       }
     ],
     "arc-000024": [
@@ -137,6 +141,10 @@
       {
         "title": "Как развивается Arc Loop — дословный разбор из чата",
         "path": "docs/research/2026-12-29/semantic-audit-core-verbatim.md"
+      },
+      {
+        "title": "Effect: микро-ISA и различающие эксперименты для дальнейшего развития (ресурсы, свойства, история)",
+        "path": "docs/research/2026-12-29/effect-capability-arcs.md"
       }
     ],
     "arc-000044": [
@@ -281,6 +289,10 @@
       {
         "title": "Как развивается Arc Loop — дословный разбор из чата",
         "path": "docs/research/2026-12-29/semantic-audit-core-verbatim.md"
+      },
+      {
+        "title": "Effect: микро-ISA и различающие эксперименты для дальнейшего развития (ресурсы, свойства, история)",
+        "path": "docs/research/2026-12-29/effect-capability-arcs.md"
       }
     ],
     "arc-000026": [
