@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000054",
+  "assignmentSha256": "ca920a84177134aada30518a3d025c4567fd5b074b5c48cecb697ea04984936e",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-29/arc51-cleanup.md; git diff/numstat 278e7a5..cc1d5cd and 383475b..cc1d5cd; both reviewer reports",
+      "id": "check-0001",
+      "observed": "cc1d5cd cleanup map corrected and complete: -13 net production cleanup (artifact-store -9, arc-research -3, review/input -1), tests net 0 (+6/-6), production total +213/-115 net +98 vs base 383475b, tests +307; out-of-scope commits 41e035d/96645d5/069691e/f73ec0c documented; all 9 remnants from 278e7a5 removed/justified with paths/callers; old arc-000051 records/Vision/history untouched.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "fresh tsc and focused tests on cc1d5cd; /tmp/arc54-full-cc1d5cd.txt; isolated CLI tests 3/3; fresh probes; arc51-cleanup.md",
+      "id": "check-0002",
+      "observed": "cc1d5cd code/tests identical to 4fed51d: tsc clean; targeted 13/13; full npm test 139 pass/0 fail/1 cancelled (transport 60s host timeout) and isolated transport+review-journey 3/3 pass; earlier full npm test on fixed code 140/140; core probe 32/32, MCP 4/4 identical, CLI invalid 26/26, six domain codes; no deps/runtime/bench; production/tests separate diff explained.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-cleanup-schema and arc51-cleanup-store reports; arc54 run-000001..000008; git diff 278e7a5..cc1d5cd -- .arc-loop/arcs/arc-000051 .arc-loop/vision empty",
+      "id": "check-0003",
+      "observed": "Both new independent read-only reviewers verified initial 278e7a5, found F1-F8/S1-S3, fixes applied in 4fed51d/cc1d5cd, changed path returned and rechecked; their reports and negatives are recorded in run-000001..000008 after published assignments cf5a631/39153dc/dccbee9; arc-000051, Vision, history and tags v0.41.0/v0.41.1 unchanged.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000006",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

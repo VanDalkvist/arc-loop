@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000054",
+  "assignmentSha256": "aaec7b8df0817db54d3ab3502df1cce0fe9cb760d4bebd42bc0b03edf747de4c",
+  "checks": [
+    {
+      "evidence": "arc51-cleanup-store final cc1d5cd report; docs/research/2026-12-29/arc51-cleanup.md; numstat",
+      "id": "check-0001",
+      "observed": "Independent store reviewer verified map accurately describes diff and kept items; S1-S3 fixed; remaining differences (StoreFs port, attempt, publication, putFailure, out-of-scope manual try/catch, tests) justified with paths/callers; out-of-scope commits noted.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-cleanup-store final cc1d5cd report; fresh artifact-store 3/3",
+      "id": "check-0002",
+      "observed": "Independent store reviewer verified code/tests identical to 4fed51d, tsc clean, artifact-store 3/3 and prior 13/13 + evidence 6/6 + isolated transport 1/1/review-journey 2/2 pass; production cleanup -13 net, tests net 0, +111->+98/+307 explained; no deps/runtime/bench; full npm test not rerun but code identical.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-cleanup-store final cc1d5cd report; arc54 run-000001..8; git diff old records/tags",
+      "id": "check-0003",
+      "observed": "Independent store reviewer confirmed both initial and final read-only reviews under published assignments, fixes returned, negatives recorded, arc-000051/Vision/CHANGELOG/tags unchanged; lead records now complete checks 1-3.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000008",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

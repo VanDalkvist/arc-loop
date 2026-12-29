@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000054",
+  "assignmentSha256": "88b867cc6418fcdc665481719d4f99f03748a9a6a9c53aa708bac08509f7dc2f",
+  "checks": [
+    {
+      "evidence": "arc51-cleanup-schema final cc1d5cd report; git show cc1d5cd; git diff 4fed51d..cc1d5cd",
+      "id": "check-0001",
+      "observed": "Independent schema reviewer verified cc1d5cd map arithmetic and out-of-scope note fixed: -13 net production cleanup, review/input +2/-3, tests +6/-6 net 0, commits 41e035d/96645d5/069691e/f73ec0c documented; F1-F6 fixed; only cosmetic attribution wording noted, no criterion impact.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-cleanup-schema final cc1d5cd report; diff/numstat; isolated test results",
+      "id": "check-0002",
+      "observed": "Independent schema reviewer confirmed code/tests and metadata identical to 4fed51d (src/package etc diff empty), tsc exit 0, prior fresh targeted 13/13 and isolated review-journey 2/2 + transport 1/1 passed; line accounting and no new deps/runtime/bench confirmed; concurrent full-suite timeouts are environment only.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-cleanup-schema final cc1d5cd report; arc54 run records; git diff old records empty",
+      "id": "check-0003",
+      "observed": "Independent schema reviewer confirmed initial and final read-only checks, fixes returned with assignments published before send, arc-000051/Vision/tags unchanged; its only prior condition was recording run-000007/000008 observations and lead assessment, which is completed now with negatives preserved.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000007",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

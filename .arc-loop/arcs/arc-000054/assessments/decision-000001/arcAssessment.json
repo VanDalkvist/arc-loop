@@ -1,0 +1,90 @@
+{
+  "arcId": "arc-000054",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000054",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "c5271d9602aaf836bc1c13902ea4c67e9c3bf41f26b04305fc01a3cd51ad376e",
+      "runId": "run-000006",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000054",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "c5271d9602aaf836bc1c13902ea4c67e9c3bf41f26b04305fc01a3cd51ad376e",
+      "runId": "run-000006",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000054",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "c5271d9602aaf836bc1c13902ea4c67e9c3bf41f26b04305fc01a3cd51ad376e",
+      "runId": "run-000006",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000054",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "517720f0eddccb0276fd3aacabfddef90df8e374624f2eea4d2727fc5e65fd67",
+      "runId": "run-000007",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000054",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "517720f0eddccb0276fd3aacabfddef90df8e374624f2eea4d2727fc5e65fd67",
+      "runId": "run-000007",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000054",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "517720f0eddccb0276fd3aacabfddef90df8e374624f2eea4d2727fc5e65fd67",
+      "runId": "run-000007",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000054",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "424442731a78398c405b827ed3d7d4245bf2a95bd1342a934e0fba4afe5256bd",
+      "runId": "run-000008",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000054",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "424442731a78398c405b827ed3d7d4245bf2a95bd1342a934e0fba4afe5256bd",
+      "runId": "run-000008",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000054",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "424442731a78398c405b827ed3d7d4245bf2a95bd1342a934e0fba4afe5256bd",
+      "runId": "run-000008",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Arc 54 completed as a read-only-bounded cleanup audit of migration 51 boundaries. Base 383475b -> initial 278e7a5 -> cleanup candidate cc1d5cd (code 4fed51d, version unchanged 0.41.1, tags not moved). Removed proven leftovers: manual arcId loop moved into ManifestSchema key ArcId; dead Forbidden branch, unused INVALID_REVIEW_OUTPUT annotation and ReviewInput export removed; nodeFs arrow wrappers and test injected arrows replaced by native references; manual Cause._tag branching replaced by Cause.isFailReason/isDieReason; duplicate docs links deduped; MCP counts reconciled (4/4 author + 14/14 independent). Kept differences justified with paths/callers: review domain logic, schema annotations/code mapper, derived CLI shape, project-tools cross-row checks and outside-51 parser sites, StoreFs port/attempt/publication/putFailure, distinct artifact-store tests, historical docs. Production diff 383475b..cc1d5cd +213/-115 net +98 (was +111; cleanup removed 13 net lines); tests +307 explained by file; no new deps/runtime/bench. Two new independent read-only reviewers checked initial 278e7a5 (found F1-F8/S1-S3, negatives stored in run-000001/2), fixes were returned and rechecked on 4fed51d/cc1d5cd (run-000003..8; schema doc-arithmetic FAIL fixed in cc1d5cd; final both PASS). Fresh checks: tsc clean, focused 13/13, isolated heavy CLI tests 3/3 pass, full npm test 139 pass/0 fail/1 cancelled by 60s transport timeout under host load (earlier 140/140 on identical fixed code), core decode probe 32/32, MCP 4/4 identical, 26/26 invalid CLI payloads matched baseline, 6 domain codes; limitations: publication other/unknown not injected, explicit JS undefined outside JSON/CLI/MCP, .tmp remains on unlink failure; arc-000051 records, Vision, history and tags v0.41.0/v0.41.1 unchanged. No Vision criterion is linked to arc-000054; ISC-53 remains open from arc-000051.",
+  "verdict": "reached"
+}
