@@ -17,6 +17,11 @@
       {
         "title": "Согласованный пакет 51-й: Schema, lifecycle и генерация контрпримеров; граница immutable promise",
         "path": "docs/research/2026-12-29/arc51-effect-scope-addendum.md"
+      },
+      {
+        "title": "Выбор для ISC-5/6: снятие сопровождения своего аналога — самостоятельная польза при тех же гарантиях и сопоставимой сложности",
+        "decision": "vision-000045/decisions/59",
+        "need": "ISC-53"
       }
     ],
     "arc-000024": [
