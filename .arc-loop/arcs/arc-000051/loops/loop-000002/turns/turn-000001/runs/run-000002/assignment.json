@@ -1,0 +1,40 @@
+{
+  "arcId": "arc-000051",
+  "checks": [
+    {
+      "criterion": "ISC-1 · Одна Effect Schema заменяет ручной decodeInput для пяти исходов vision review. Сохраняются обязательные и запрещённые поля, форматы идентификаторов и хешей, непустой текст, строгая проверка формы и прежние коды отказа. Недопустимый вход не пишет в .arc-loop.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "ISC-2 · Разбор arc-loop.tools.json в projectTools.read и arc-loop.research.json в createArcResearch.readManifest использует Schema.fromJsonString с существующей Effect Schema и строгими опциями: отсутствие файла сохраняет прежние defaults/absent, битый JSON, неверная форма и лишнее поле дают прежние INVALID_PROJECT_TOOLS_FILE и INVALID_PROJECT_RESEARCH_FILE; повторяющиеся ключи остаются last-wins как у JSON.parse и не переносятся на канонические записи.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "ISC-3 · Schema проверяет только форму. Доменные отказы vision review (REVIEW_MISSING_POSITIVE_EVIDENCE, VISION_BASE_MISMATCH, VISION_CRITERION_ARCHIVED, NO_EXISTING_CONFIRMATION, STALE_ASSESSMENT_DECISION, STALE_VISION_BASE), идемпотентный повтор и наблюдаемые CLI/MCP-коды недопустимых payload остаются прежними; records.parse с DUPLICATE_KEY и канонические bytes не заменяются Schema.fromJsonString; нет новых зависимостей и глобального Effect Runtime.",
+      "id": "check-0003"
+    },
+    {
+      "criterion": "ISC-4 · В ядре удалены ручной декодер vision review и повторные JSON.parse+decode обёртки конфигураций. Изменение поля или ограничения не требует правки второго списка. Достаточно проверки исходников и действующих сценариев review и CLI; менять схему специально для доказательства не нужно.",
+      "id": "check-0004"
+    },
+    {
+      "criterion": "ISC-5 · В artifact-store.put жизненным циклом временного ресурса управляет Effect. Очистка после получения ресурса выполняется однократно; её ошибка не маскирует первичный отказ и не выдаёт публикацию за откат. Сохраняются синхронный Store, канонические байты, точный повтор, конфликт при других байтах, конкурентная запись без перезаписи, fsync, блокировка, права доступа и наблюдаемые коды. Собственная логика остаётся только для конкретных требований, которые Effect не покрывает. Отдельная реализация для сравнения не нужна.",
+      "id": "check-0005"
+    },
+    {
+      "criterion": "ISC-6 · В тестах run и arc-outcome, включая observeCoverage, существующий самописный генератор или механизм уменьшения примеров, если он есть, заменён подходящим средством Effect. Если заменять нечего и нет непокрытой потребности, сохранить существующие проверки без новой генерации. Не ослаблять обнаружение дубликатов, неполного покрытия и ложного reached. Не нужны сравнительные прогоны, искусственные мутанты и новый тестовый стенд.",
+      "id": "check-0006"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "c1241593b104c3fd60c4ade9b96cd11a993892932d7163085d1abe0f0722f971"
+  },
+  "loopId": "loop-000002",
+  "planSha256": "c315a97ad37353abb6fef90d68da749af6aaca6d9e8cf6eada2084ec94a034e0",
+  "revision": "e4eb360 candidate 0.41.0; assignment 5fa6237",
+  "runId": "run-000002",
+  "sample": "independent-review",
+  "schemaVersion": 2,
+  "target": "Independent read-only review of Arc Loop 0.41.0 candidate e4eb360 (code, tests, docs, exact base 383475b)",
+  "turnId": "turn-000001"
+}
