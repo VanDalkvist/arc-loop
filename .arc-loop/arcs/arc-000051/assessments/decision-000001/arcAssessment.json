@@ -1,0 +1,117 @@
+{
+  "arcId": "arc-000051",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000051",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "resultSha256": "093b49ec70d97b5234c4cb28fbd3293a9eca5d7a63d0a5c7294208dd777343e5",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000051",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "resultSha256": "093b49ec70d97b5234c4cb28fbd3293a9eca5d7a63d0a5c7294208dd777343e5",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000051",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000002",
+      "resultSha256": "093b49ec70d97b5234c4cb28fbd3293a9eca5d7a63d0a5c7294208dd777343e5",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000051",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "resultSha256": "093b49ec70d97b5234c4cb28fbd3293a9eca5d7a63d0a5c7294208dd777343e5",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000051",
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000002",
+      "resultSha256": "093b49ec70d97b5234c4cb28fbd3293a9eca5d7a63d0a5c7294208dd777343e5",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000051",
+      "checkId": "check-0006",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000002",
+      "resultSha256": "093b49ec70d97b5234c4cb28fbd3293a9eca5d7a63d0a5c7294208dd777343e5",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000051",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "resultSha256": "fb9c2421b152d09c048e0b0a1bc6a218b0d6c76d6c12f91a06f6841b7cec71b2",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000051",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "resultSha256": "fb9c2421b152d09c048e0b0a1bc6a218b0d6c76d6c12f91a06f6841b7cec71b2",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000051",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000002",
+      "resultSha256": "fb9c2421b152d09c048e0b0a1bc6a218b0d6c76d6c12f91a06f6841b7cec71b2",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000051",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "resultSha256": "fb9c2421b152d09c048e0b0a1bc6a218b0d6c76d6c12f91a06f6841b7cec71b2",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000051",
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000002",
+      "resultSha256": "fb9c2421b152d09c048e0b0a1bc6a218b0d6c76d6c12f91a06f6841b7cec71b2",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000051",
+      "checkId": "check-0006",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000002",
+      "resultSha256": "fb9c2421b152d09c048e0b0a1bc6a218b0d6c76d6c12f91a06f6841b7cec71b2",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Кандидат dc309d7 (0.41.0, база 383475b) выполнен по действующему плану loop-000002/turn-000001: вход vision review описан одной Effect Schema (ручной decodeInput и второй CLI reviewShape удалены; CLI/MCP форма выводится из ReviewInputSchema); projectTools.read и createArcResearch.readManifest разбирают JSON через Schema.fromJsonString со строгими опциями, сохраняя defaults/absent, коды и last-wins; artifact-store.put управляет временным inode через Effect.acquireUseRelease/Exit/Cause, сохраняя sync Store, канонические bytes, no-replace, fsync, права, коды и различая первичную причину, вторичные отказы и публикацию по readback. В run/arc-outcome самописного генератора не было, существующие проверки сохранены без новой генерации/сравнений. Свежие проверки: tsc чисто, полный npm test 140/140 solo на кандидате; 32/32 payload ядра/CLI и 4/4 MCP совпали с базой, шесть доменных кодов наблюдались; независимая read-only проверка сначала вернула ISC-4 FAIL (остаток reviewShape), исправление dc309d7 перепроверено независимо: все 6 ISC PASS, включая различающую пробу изменения ReviewInputSchema без второго списка. Отрицательные факты сохранены: run-000001/000-002 с ISC-4 FAIL в истории; в смешанных параллельных прогонах полного npm test были отдельные таймауты тяжёлых CLI-тестов (изолированные повторы проходят); состояния publication other/unknown не инжектировались; прямой JS undefined вне JSON/CLI/MCP отличается; тег/npm публикация не выполнялись.",
+  "verdict": "reached"
+}

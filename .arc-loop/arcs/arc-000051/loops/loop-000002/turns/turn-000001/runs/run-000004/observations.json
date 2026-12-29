@@ -1,0 +1,46 @@
+{
+  "arcId": "arc-000051",
+  "assignmentSha256": "7b7f3e6581e943849e4bb53ec5158375946fef6a7c40c8af6d9fc6051c7f3295",
+  "checks": [
+    {
+      "evidence": "arc51-review report (dc309d7); src/modules/review/input.ts; review-input tests",
+      "id": "check-0001",
+      "observed": "Independent re-review on dc309d7: ReviewInputSchema/decodeReviewInput unchanged; CLI/MCP codes/messages matched baseline 32/32 CLI and 14/14 MCP; explicit JS undefined limitation outside JSON/CLI/MCP documented; invalid input no write verified.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-review report (dc309d7); project-tools/arc-research tests and prior probes",
+      "id": "check-0002",
+      "observed": "Independent re-review: fromJsonString paths unchanged since e4eb360; project-tools/arc-research 4/4 tests pass plus prior fresh probes (19 tools, 13 research cases); last-wins and unchanged file confirmed.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-review report (dc309d7); diff e4eb360..dc309d7; evidence/portable-schema tests",
+      "id": "check-0003",
+      "observed": "Independent re-review: domain paths/records.parse/bytes/deps/Runtime unchanged from base; 32/32 CLI and 14/14 MCP invalid payloads byte-identical to 383475b; DUPLICATE_KEY/canonical tests green.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-review report (dc309d7); src/modules/cli/vision.ts:6,23-25; src/modules/review/input.ts:16-57",
+      "id": "check-0004",
+      "observed": "Independent re-review: manual reviewShape removed; form derived from ReviewInputSchema. Discriminating copy probe adding field note to ReviewInputSchema made CLI/MCP accept it without editing second list; current candidate rejects note at transport as expected. Existing review/CLI scenarios pass.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-review report (dc309d7); artifact-store.test.ts; inquiry/evidence.test.ts",
+      "id": "check-0005",
+      "observed": "Independent re-review: artifact-store unchanged since e4eb360; 3/3 product tests pass, 5 extra injection scenarios confirm primary/secondary causes, single cleanup, readback publication; concurrent Store checks green; permanent tests contain no A/B or Effect demo.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-review report (dc309d7); arc-outcome/evidence/failure/portable-schema tests",
+      "id": "check-0006",
+      "observed": "Independent re-review: run/arc-outcome/inquiry unchanged; no generator/shrinker existed or added; existing duplicate/incomplete/false-reached checks pass (16/16 related); historical generation report marked.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000004",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

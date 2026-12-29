@@ -1,0 +1,46 @@
+{
+  "arcId": "arc-000051",
+  "assignmentSha256": "c0699020ffa3f576a3eeeb4f7d2525a136eeffd44a10b29d4413dc2f3da928fd",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-29/arc51-implementation.md; src/modules/review/input.ts; src/modules/review/review-input.test.ts; /tmp fresh probes; /tmp/arc51-fulltest-solo-fixed.txt",
+      "id": "check-0001",
+      "observed": "dc309d7: npx tsc ok; focused tests 29/29 pass; fresh core probe 32/32 baseline codes/accept; CLI 32/32 and MCP identical; solo npm test 140/140 pass on exact dc309d7 content; invalid input rejected before .arc-loop read/write.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "src/modules/project-tools/index.ts; src/modules/arc-research/index.ts; project-tools.test.ts; arc-research.test.ts",
+      "id": "check-0002",
+      "observed": "dc309d7: both config reads use Schema.fromJsonString with existing ConfigSchema/ManifestSchema and onExcessProperty error; project-tools/arc-research tests pass (absent/defaults, malformed/excess, last-wins, canonical rewrite without duplicates, file unchanged).",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "fresh /tmp core/cli/mcp/domain probes; docs/research/2026-12-29/arc51-implementation.md; git diff 383475b..dc309d7",
+      "id": "check-0003",
+      "observed": "dc309d7: core probe 32/32 and CLI probe 32/32 matched baseline codes/messages; MCP 4/4 identical; six domain refusals observed fresh; records.parse/canonical bytes untouched; no new deps or global Runtime.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "src/modules/review/input.ts; src/modules/cli/vision.ts; review-journey/transport/vision-journey tests 29/29 focused incl CLI",
+      "id": "check-0004",
+      "observed": "dc309d7: manual decodeInput and JSON.parse+decode wrappers removed; CLI/MCP review shape derived from ReviewInputSchema via Schema.toJsonSchemaDocument + z.fromJSONSchema; no second field/outcome list remains; existing review/CLI/MCP scenarios pass.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "src/modules/artifact-store/index.ts; artifact-store.test.ts; ar51-review report; inquiry/evidence concurrent tests pass",
+      "id": "check-0005",
+      "observed": "dc309d7: artifact-store.put lifecycle managed by Effect acquireUseRelease/ensuring/runSyncExit; product tests 3/3 pass; independent review 5 extra injection scenarios confirm primary cause, single cleanup, readback publication, sync Store/bytes/conflict/access/codes; no A/B in permanent tests.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "git diff 383475b..dc309d7 run/arc-outcome empty; arc-outcome.test.ts; evidence.test.ts; docs/research/2026-12-29/arc51-generation.md note",
+      "id": "check-0006",
+      "observed": "dc309d7: run/arc-outcome/inquiry tests unchanged and passing; no custom generator existed; no new generation/mutants/bench; historical generation report marked; duplicate/missing/false-reached checks preserved.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000003",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
