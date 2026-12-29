@@ -3,6 +3,7 @@ import { Schema } from "effect";
 import {operation} from "./operation.ts";
 import { payloadOptions } from "./index.ts";
 import { parse } from "../records/index.ts";
+import { ReviewInputSchema } from "../review/input.ts";
 import { changeSchema } from "../vision/change.ts";
 import type { createVision } from "../vision/index.ts";
 import type { createReviews } from "../review/index.ts";
@@ -19,19 +20,8 @@ const changeCodec=z.codec(z.union([shape,z.string()]),shape,{
   },
   encode:value=>value,
 });
-const text=z.string().regex(/\S/);
-const reviewShape=z.strictObject({
-  schemaVersion:z.literal(1).optional(),
-  decisionId:text.optional(),
-  visionCriterionId:text,
-  base:z.strictObject({version:text,sha256:text}),
-  outcome:z.enum(["confirm","revoke","retain","open","authority"]),
-  reason:text,
-  verification:text.optional(),
-  missing:text.optional(),
-  continuation:text.optional(),
-  question:text.optional(),
-});
+const reviewDoc=Schema.toJsonSchemaDocument(ReviewInputSchema,{onExcessProperty:"error"});
+const reviewShape=z.fromJSONSchema({...reviewDoc.schema,$defs:reviewDoc.definitions});
 const reviewCodec=z.codec(z.union([reviewShape,z.string()]),reviewShape,{
   decode:(value,ctx)=>{
     if(typeof value!=="string")return value;
