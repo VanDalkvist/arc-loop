@@ -129,6 +129,10 @@
       {
         "title": "Карта наблюдаемых ограничений агента",
         "path": "docs/research/2026-12-29/agent-bottleneck-transitions.md"
+      },
+      {
+        "title": "Смысловой аудит ядра Arc Loop 41→43→47→44→49→48 на срезе 6821144",
+        "path": "docs/research/2026-12-29/semantic-audit-core.md"
       }
     ],
     "arc-000044": [
@@ -219,6 +223,10 @@
       {
         "title": "Карта наблюдаемых ограничений агента",
         "path": "docs/research/2026-12-29/agent-bottleneck-transitions.md"
+      },
+      {
+        "title": "Смысловой аудит ядра Arc Loop 41→43→47→44→49→48 на срезе 6821144",
+        "path": "docs/research/2026-12-29/semantic-audit-core.md"
       }
     ],
     "arc-000047": [
@@ -257,6 +265,10 @@
       {
         "title": "Карта наблюдаемых ограничений агента",
         "path": "docs/research/2026-12-29/agent-bottleneck-transitions.md"
+      },
+      {
+        "title": "Смысловой аудит ядра Arc Loop 41→43→47→44→49→48 на срезе 6821144",
+        "path": "docs/research/2026-12-29/semantic-audit-core.md"
       }
     ],
     "arc-000026": [
@@ -397,6 +409,10 @@
       {
         "title": "Карта наблюдаемых ограничений агента",
         "path": "docs/research/2026-12-29/agent-bottleneck-transitions.md"
+      },
+      {
+        "title": "Смысловой аудит ядра Arc Loop 41→43→47→44→49→48 на срезе 6821144",
+        "path": "docs/research/2026-12-29/semantic-audit-core.md"
       }
     ],
     "arc-000039": [
@@ -491,6 +507,10 @@
       {
         "title": "Карта наблюдаемых ограничений агента",
         "path": "docs/research/2026-12-29/agent-bottleneck-transitions.md"
+      },
+      {
+        "title": "Смысловой аудит ядра Arc Loop 41→43→47→44→49→48 на срезе 6821144",
+        "path": "docs/research/2026-12-29/semantic-audit-core.md"
       }
     ],
     "arc-000043": [
@@ -525,6 +545,10 @@
       {
         "title": "Карта наблюдаемых ограничений агента",
         "path": "docs/research/2026-12-29/agent-bottleneck-transitions.md"
+      },
+      {
+        "title": "Смысловой аудит ядра Arc Loop 41→43→47→44→49→48 на срезе 6821144",
+        "path": "docs/research/2026-12-29/semantic-audit-core.md"
       }
     ],
     "arc-000046": [
