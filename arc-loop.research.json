@@ -27,6 +27,18 @@
         "title": "История: промежуточное уточнение выбора для ISC-5/6 (заменено решением Vision 46)",
         "decision": "vision-000045/decisions/59",
         "need": "ISC-53"
+      },
+      {
+        "title": "Реализация и проверки 0.41.1",
+        "path": "docs/research/2026-12-29/arc51-implementation.md"
+      },
+      {
+        "title": "Жизненный цикл: историческая проба",
+        "path": "docs/research/2026-12-29/arc51-lifecycle.md"
+      },
+      {
+        "title": "Генерация: историческая проба",
+        "path": "docs/research/2026-12-29/arc51-generation.md"
       }
     ],
     "arc-000024": [
