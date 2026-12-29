@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000055",
+  "assignmentSha256": "808a47ca28f22f3c58d85d28090a597aeee0009798b809895c5d19f541c67b21",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-30/audit-evolution-testing.md; docs/research/README.md:8; arc-loop.research.json; git ls-remote origin refs/heads/main; raw.githubusercontent.com readback",
+      "id": "check-0001",
+      "observed": "Markdown 331 строка (73 508 символов), sha256 9145f05d2a6df8f1f0b0d4d5142605253eb3af6ada46ad68fec820701d696c21; обновлены docs/research/README.md (ссылка в разделе «Тестирование и аудит эволюции Arc Loop») и arc-loop.research.json (10 записей); коммит a5e240fffd85e74785e763c1425acf49f2c05520 отправлен в origin/main; raw readback из GitHub дал тот же sha256; git status чист.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "git diff --name-only 99829d16b4115b3d5a0a3b240bfb08e063fcb6d3..a5e240fffd85e74785e763c1425acf49f2c05520; разделы 0,3,5,6,7,8 документа",
+      "id": "check-0002",
+      "observed": "§3 содержит одну матрицу 8 строк × 6 столбцов (Vision→референсы→детерминизм/смысл→средство/интерфейс/ограничения→есть/пробел→выбор); §5 разбирает 41/43/44/47/48/49 (серия) и 50/51/54 отдельно, аудиторские репо явно исключены из серии; §6 переиспользовать/отвергнуть; §7 минимальные опыты A/B/C с условиями опровержения; §8 ограничения/неизвестное. git diff 99829d1..a5e240f затрагивает только 7 наших файлов; src/, .arc-loop/vision не изменены.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "§8, §9, §10; git ls-remote; promptfoo --version; npm test; локальные проверки .arc-loop (827 JSON, 0 session)",
+      "id": "check-0003",
+      "observed": "Встречно открыты и сверены ключевые первичные страницы: Anthropic 09.01.2026, claude.dev 28.09.2026, OpenAI 22.01.2026, Böckeler 02.04.2026 и 10.08.2026, Jain 13.10.2026, Google 09.09.2026, SWE-Skills-Bench, Miller, MT-Bench, τ-bench, Kapoor; git ls-remote подтвердил Inspect 0.3.299=b808003f…, Promptfoo 0.128.0=b6605dd…, ATIF python-v2.0.0 (tag object cb3bc894…, peeled commit 66dfa36c…). Исправлено расхождение отчёта eval-runners о ATIF-коммите. Локально проверены Promptfoo 0.126.0, установленная pi-roam 1.12.0, npm test (140: 139 pass, 1 cancelled). Запрещённые действия не выполнялись: приватные сессии/БД/ZIP не открывались, установки/деплоя/передачи данных не было; ограничения и непроверенное перечислены в §8.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

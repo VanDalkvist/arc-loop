@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000055",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000055",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "e8bb804ad6be4f778cde0c34d1e1feb70d10d23730c4509d0ea76ed796f5d74f",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000055",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "e8bb804ad6be4f778cde0c34d1e1feb70d10d23730c4509d0ea76ed796f5d74f",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000055",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "e8bb804ad6be4f778cde0c34d1e1feb70d10d23730c4509d0ea76ed796f5d74f",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Опубликовано одно исследование (docs/research/2026-12-30/audit-evolution-testing.md, sha256 9145f05d…, коммит a5e240f, readback совпал) с матрицей 8×6, разбором старых арок 41–54 без аудиторских репо в серии, переиспользовать/отвергнуть и минимальным фальсификатором A/B/C; оба индекса обновлены; ключевые внешние источники встречно проверены лидом, расхождение по ATIF-коммиту исправлено; Vision, реализация и приватные данные не затронуты. Границы: не все утверждения отчётов перепроверены лично (помечено §8/§10).",
+  "verdict": "reached"
+}
