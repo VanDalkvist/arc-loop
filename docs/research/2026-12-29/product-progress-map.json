@@ -1,0 +1,1381 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "16f8fb2b3eaa7eb4e42b3ab89f8041e61d497385",
+  "scope": "Existing published historical audit and 44 native Vision snapshots; no new raw trace replay",
+  "vision": [
+    {
+      "version": "vision-000001",
+      "source": ".arc-loop/vision/versions/vision-000001/vision.json",
+      "active": 15,
+      "confirmed": 8,
+      "unconfirmed": 7,
+      "newActive": [
+        "ISC-1",
+        "ISC-2",
+        "ISC-3",
+        "ISC-4",
+        "ISC-5",
+        "ISC-6",
+        "ISC-7",
+        "ISC-8",
+        "ISC-9",
+        "ISC-10",
+        "ISC-11",
+        "ISC-12",
+        "ISC-13",
+        "ISC-14",
+        "ISC-15"
+      ],
+      "newConfirmations": [
+        "ISC-8",
+        "ISC-9",
+        "ISC-10",
+        "ISC-11",
+        "ISC-12",
+        "ISC-13",
+        "ISC-14",
+        "ISC-15"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000002",
+      "source": ".arc-loop/vision/versions/vision-000002/vision.json",
+      "active": 29,
+      "confirmed": 8,
+      "unconfirmed": 21,
+      "newActive": [
+        "ISC-16",
+        "ISC-17",
+        "ISC-18",
+        "ISC-19",
+        "ISC-20",
+        "ISC-21",
+        "ISC-22",
+        "ISC-23",
+        "ISC-24",
+        "ISC-25",
+        "ISC-26",
+        "ISC-27",
+        "ISC-28",
+        "ISC-29"
+      ],
+      "newConfirmations": [],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000003",
+      "source": ".arc-loop/vision/versions/vision-000003/vision.json",
+      "active": 37,
+      "confirmed": 8,
+      "unconfirmed": 29,
+      "newActive": [
+        "ISC-30",
+        "ISC-31",
+        "ISC-32",
+        "ISC-33",
+        "ISC-34",
+        "ISC-35",
+        "ISC-36",
+        "ISC-37"
+      ],
+      "newConfirmations": [],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000004",
+      "source": ".arc-loop/vision/versions/vision-000004/vision.json",
+      "active": 38,
+      "confirmed": 8,
+      "unconfirmed": 30,
+      "newActive": [
+        "ISC-38"
+      ],
+      "newConfirmations": [],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000005",
+      "source": ".arc-loop/vision/versions/vision-000005/vision.json",
+      "active": 31,
+      "confirmed": 6,
+      "unconfirmed": 25,
+      "newActive": [
+        "ISC-39",
+        "ISC-40",
+        "ISC-41"
+      ],
+      "newConfirmations": [],
+      "archived": [
+        "ISC-11",
+        "ISC-13",
+        "ISC-19",
+        "ISC-20",
+        "ISC-24",
+        "ISC-32",
+        "ISC-33",
+        "ISC-34",
+        "ISC-36",
+        "ISC-38"
+      ],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000006",
+      "source": ".arc-loop/vision/versions/vision-000006/vision.json",
+      "active": 31,
+      "confirmed": 7,
+      "unconfirmed": 24,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-1"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000007",
+      "source": ".arc-loop/vision/versions/vision-000007/vision.json",
+      "active": 31,
+      "confirmed": 8,
+      "unconfirmed": 23,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-2"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000008",
+      "source": ".arc-loop/vision/versions/vision-000008/vision.json",
+      "active": 31,
+      "confirmed": 9,
+      "unconfirmed": 22,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-3"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000009",
+      "source": ".arc-loop/vision/versions/vision-000009/vision.json",
+      "active": 42,
+      "confirmed": 9,
+      "unconfirmed": 33,
+      "newActive": [
+        "ISC-42",
+        "ISC-43",
+        "ISC-44",
+        "ISC-45",
+        "ISC-46",
+        "ISC-47",
+        "ISC-48",
+        "ISC-49",
+        "ISC-50",
+        "ISC-51",
+        "ISC-52"
+      ],
+      "newConfirmations": [],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000010",
+      "source": ".arc-loop/vision/versions/vision-000010/vision.json",
+      "active": 42,
+      "confirmed": 10,
+      "unconfirmed": 32,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-42"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000011",
+      "source": ".arc-loop/vision/versions/vision-000011/vision.json",
+      "active": 42,
+      "confirmed": 11,
+      "unconfirmed": 31,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-43"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000012",
+      "source": ".arc-loop/vision/versions/vision-000012/vision.json",
+      "active": 42,
+      "confirmed": 12,
+      "unconfirmed": 30,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-18"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000013",
+      "source": ".arc-loop/vision/versions/vision-000013/vision.json",
+      "active": 42,
+      "confirmed": 13,
+      "unconfirmed": 29,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-23"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000014",
+      "source": ".arc-loop/vision/versions/vision-000014/vision.json",
+      "active": 42,
+      "confirmed": 14,
+      "unconfirmed": 28,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-45"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000015",
+      "source": ".arc-loop/vision/versions/vision-000015/vision.json",
+      "active": 42,
+      "confirmed": 15,
+      "unconfirmed": 27,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-52"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000016",
+      "source": ".arc-loop/vision/versions/vision-000016/vision.json",
+      "active": 42,
+      "confirmed": 16,
+      "unconfirmed": 26,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-17"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000017",
+      "source": ".arc-loop/vision/versions/vision-000017/vision.json",
+      "active": 42,
+      "confirmed": 17,
+      "unconfirmed": 25,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-30"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000018",
+      "source": ".arc-loop/vision/versions/vision-000018/vision.json",
+      "active": 42,
+      "confirmed": 18,
+      "unconfirmed": 24,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-31"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000019",
+      "source": ".arc-loop/vision/versions/vision-000019/vision.json",
+      "active": 42,
+      "confirmed": 19,
+      "unconfirmed": 23,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-28"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000020",
+      "source": ".arc-loop/vision/versions/vision-000020/vision.json",
+      "active": 42,
+      "confirmed": 20,
+      "unconfirmed": 22,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-22"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000021",
+      "source": ".arc-loop/vision/versions/vision-000021/vision.json",
+      "active": 42,
+      "confirmed": 21,
+      "unconfirmed": 21,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-50"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000022",
+      "source": ".arc-loop/vision/versions/vision-000022/vision.json",
+      "active": 42,
+      "confirmed": 22,
+      "unconfirmed": 20,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-51"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000023",
+      "source": ".arc-loop/vision/versions/vision-000023/vision.json",
+      "active": 42,
+      "confirmed": 23,
+      "unconfirmed": 19,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-37"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000024",
+      "source": ".arc-loop/vision/versions/vision-000024/vision.json",
+      "active": 42,
+      "confirmed": 24,
+      "unconfirmed": 18,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-41"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000025",
+      "source": ".arc-loop/vision/versions/vision-000025/vision.json",
+      "active": 42,
+      "confirmed": 24,
+      "unconfirmed": 18,
+      "newActive": [],
+      "newConfirmations": [],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000026",
+      "source": ".arc-loop/vision/versions/vision-000026/vision.json",
+      "active": 43,
+      "confirmed": 24,
+      "unconfirmed": 19,
+      "newActive": [
+        "ISC-53"
+      ],
+      "newConfirmations": [],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000027",
+      "source": ".arc-loop/vision/versions/vision-000027/vision.json",
+      "active": 44,
+      "confirmed": 24,
+      "unconfirmed": 20,
+      "newActive": [
+        "ISC-54"
+      ],
+      "newConfirmations": [],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000028",
+      "source": ".arc-loop/vision/versions/vision-000028/vision.json",
+      "active": 44,
+      "confirmed": 24,
+      "unconfirmed": 20,
+      "newActive": [],
+      "newConfirmations": [],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000029",
+      "source": ".arc-loop/vision/versions/vision-000029/vision.json",
+      "active": 45,
+      "confirmed": 24,
+      "unconfirmed": 21,
+      "newActive": [
+        "ISC-55"
+      ],
+      "newConfirmations": [],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000030",
+      "source": ".arc-loop/vision/versions/vision-000030/vision.json",
+      "active": 46,
+      "confirmed": 24,
+      "unconfirmed": 22,
+      "newActive": [
+        "ISC-56"
+      ],
+      "newConfirmations": [],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000031",
+      "source": ".arc-loop/vision/versions/vision-000031/vision.json",
+      "active": 46,
+      "confirmed": 25,
+      "unconfirmed": 21,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-39"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000032",
+      "source": ".arc-loop/vision/versions/vision-000032/vision.json",
+      "active": 47,
+      "confirmed": 25,
+      "unconfirmed": 22,
+      "newActive": [
+        "ISC-57"
+      ],
+      "newConfirmations": [],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000033",
+      "source": ".arc-loop/vision/versions/vision-000033/vision.json",
+      "active": 48,
+      "confirmed": 25,
+      "unconfirmed": 23,
+      "newActive": [
+        "ISC-58"
+      ],
+      "newConfirmations": [],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000034",
+      "source": ".arc-loop/vision/versions/vision-000034/vision.json",
+      "active": 49,
+      "confirmed": 25,
+      "unconfirmed": 24,
+      "newActive": [
+        "ISC-59"
+      ],
+      "newConfirmations": [],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000035",
+      "source": ".arc-loop/vision/versions/vision-000035/vision.json",
+      "active": 49,
+      "confirmed": 25,
+      "unconfirmed": 24,
+      "newActive": [],
+      "newConfirmations": [],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000036",
+      "source": ".arc-loop/vision/versions/vision-000036/vision.json",
+      "active": 50,
+      "confirmed": 25,
+      "unconfirmed": 25,
+      "newActive": [
+        "ISC-60"
+      ],
+      "newConfirmations": [],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000037",
+      "source": ".arc-loop/vision/versions/vision-000037/vision.json",
+      "active": 50,
+      "confirmed": 26,
+      "unconfirmed": 24,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-59"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000038",
+      "source": ".arc-loop/vision/versions/vision-000038/vision.json",
+      "active": 50,
+      "confirmed": 27,
+      "unconfirmed": 23,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-57"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000039",
+      "source": ".arc-loop/vision/versions/vision-000039/vision.json",
+      "active": 50,
+      "confirmed": 28,
+      "unconfirmed": 22,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-58"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000040",
+      "source": ".arc-loop/vision/versions/vision-000040/vision.json",
+      "active": 50,
+      "confirmed": 29,
+      "unconfirmed": 21,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-44"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000041",
+      "source": ".arc-loop/vision/versions/vision-000041/vision.json",
+      "active": 50,
+      "confirmed": 30,
+      "unconfirmed": 20,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-27"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000042",
+      "source": ".arc-loop/vision/versions/vision-000042/vision.json",
+      "active": 50,
+      "confirmed": 30,
+      "unconfirmed": 20,
+      "newActive": [],
+      "newConfirmations": [],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [
+        "ISC-27"
+      ],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000043",
+      "source": ".arc-loop/vision/versions/vision-000043/vision.json",
+      "active": 50,
+      "confirmed": 31,
+      "unconfirmed": 19,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-55"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    },
+    {
+      "version": "vision-000044",
+      "source": ".arc-loop/vision/versions/vision-000044/vision.json",
+      "active": 50,
+      "confirmed": 32,
+      "unconfirmed": 18,
+      "newActive": [],
+      "newConfirmations": [
+        "ISC-56"
+      ],
+      "archived": [],
+      "lostConfirmations": [],
+      "verificationTextChanged": [],
+      "criterionChanged": []
+    }
+  ],
+  "activeCriteria": [
+    {
+      "id": "ISC-1",
+      "criterion": "Для изменения другого проекта исход определён до выбора способа.",
+      "confirmed": true,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-2",
+      "criterion": "Решение о внешнем изменении опирается на наблюдение у получателя.",
+      "confirmed": true,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-3",
+      "criterion": "Anti: зелёная установка не подтверждает непроверенный исход продукта.",
+      "confirmed": true,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-4",
+      "criterion": "Antecedent: агент получает сигнал до передачи работы автору.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-5",
+      "criterion": "Следующий агент применяет прежний урок без повторной подсказки автора.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-6",
+      "criterion": "Независимый результат доступен до завершения постороннего прогона.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-7",
+      "criterion": "В сопоставимых задачах автор реже повторяет ту же поправку.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-8",
+      "criterion": "Агент применяет новый инструмент проекта без правок ядра и общего skill.",
+      "confirmed": true,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-9",
+      "criterion": "После отключения из доступного агенту набора исчезает только выбранный инструмент.",
+      "confirmed": true,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-10",
+      "criterion": "После архивирования инструмента прежнее решение по-прежнему указывает на первоначальные свидетельства.",
+      "confirmed": true,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-12",
+      "criterion": "По выбранной арке следующий участник через штатный интерфейс восстанавливает прежнее ожидание, точное наблюдение и его источник или причину неизвестности.",
+      "confirmed": true,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-14",
+      "criterion": "После фиксации намерения, плана, наблюдения, результата и решения новый участник может доверять их неизменности; исправление добавляет новую запись и сохраняет старую доступной.",
+      "confirmed": true,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-15",
+      "criterion": "Агент до фиксации арки самостоятельно разделяет составной критерий на независимо опровержимые условия с помощью доступных инструментов качества ISA.",
+      "confirmed": true,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-16",
+      "criterion": "До создания арки агент получает актуальный контекст поручения без знания имён инструментов.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-17",
+      "criterion": "Anti: знакомство с проектом не меняет работу и не исполняет подключённый код.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000038",
+        "decisionId": "decision-000003",
+        "kind": "criterionReview",
+        "reviewId": "review-159136"
+      }
+    },
+    {
+      "id": "ISC-18",
+      "criterion": "Сменивший исполнителя агент продолжает нужную проверку без повторного измерения.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000038",
+        "decisionId": "decision-000003",
+        "kind": "criterionReview",
+        "reviewId": "review-040028"
+      }
+    },
+    {
+      "id": "ISC-21",
+      "criterion": "При однозначном договоре проверки исходный факт попадает в назначенный прогон без перепечатывания агентом.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-22",
+      "criterion": "Anti: неоднозначный ответ инструмента не превращается в подтверждение критерия.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000039",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-547526"
+      }
+    },
+    {
+      "id": "ISC-23",
+      "criterion": "В момент выбора действия агент получает применимые средства именно для текущей работы.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000040",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-643514"
+      }
+    },
+    {
+      "id": "ISC-25",
+      "criterion": "На следующей сопоставимой работе другой исполнитель сам исправляет повторявшееся отклонение благодаря изменению среды.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-26",
+      "criterion": "Автор меняет одно условие успеха без ручной пересборки всего ISA.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-27",
+      "criterion": "При изменении проектного критерия участник видит расхождение с ранее принятым обещанием арки.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000044",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-569832"
+      }
+    },
+    {
+      "id": "ISC-28",
+      "criterion": "Агент по цели действия отличает запись факта от решения по нему и от оценки всей арки.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000037",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-305429"
+      }
+    },
+    {
+      "id": "ISC-29",
+      "criterion": "Установленное средство восстанавливает историю прогонов в заявленной среде поставки.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-30",
+      "criterion": "Вернувшийся без ID и чата участник находит нужную работу по наблюдаемой ситуации.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000038",
+        "decisionId": "decision-000003",
+        "kind": "criterionReview",
+        "reviewId": "review-972281"
+      }
+    },
+    {
+      "id": "ISC-31",
+      "criterion": "Anti: отсутствие вердикта само по себе не выдаётся за ожидание человека.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000038",
+        "decisionId": "decision-000003",
+        "kind": "criterionReview",
+        "reviewId": "review-082587"
+      }
+    },
+    {
+      "id": "ISC-35",
+      "criterion": "Владелец выводит устаревший ISC из действующей цели без удаления истории.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-37",
+      "criterion": "После утраты применимости старого доказательства действующее условие остаётся видимым для перепроверки.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000046",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-741056"
+      }
+    },
+    {
+      "id": "ISC-39",
+      "criterion": "Агент в рамках продуктового поручения устраняет подтверждённый локальный пробел в способе проверки без отдельной арки про харнесс.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000043",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-697808"
+      }
+    },
+    {
+      "id": "ISC-40",
+      "criterion": "При обычном подведении итога агент обоснованно выбирает, есть ли самостоятельное продолжение работы.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-41",
+      "criterion": "Anti: подсказка о продолжении не запускает работу и не расширяет полномочия.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000040",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-580305"
+      }
+    },
+    {
+      "id": "ISC-42",
+      "criterion": "При непрерывной локальной проверке исполнитель не переносит внутренние реквизиты и квитанции между операциями.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000037",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-910750"
+      }
+    },
+    {
+      "id": "ISC-43",
+      "criterion": "При неоднозначном адресе возврата ядро не присваивает факт произвольно.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000037",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-091270"
+      }
+    },
+    {
+      "id": "ISC-44",
+      "criterion": "При передаче работы между участниками восстанавливается существенное требование, даже если его способ обсуждался как альтернатива.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000044",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-979052"
+      }
+    },
+    {
+      "id": "ISC-45",
+      "criterion": "До передачи работы агент отличает достаточное основание от достоверного, но недостаточного факта.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000042",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-728167"
+      }
+    },
+    {
+      "id": "ISC-46",
+      "criterion": "Урок доступен в момент относящегося к нему решения независимо от позиции в списке.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-47",
+      "criterion": "Отключение помощи по опыту не лишает преемника исторического основания.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-48",
+      "criterion": "При отклонении агент отличает отсутствие защиты от несвоевременной доставки уже существующего сигнала.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-49",
+      "criterion": "Для повторяющейся потери агент обоснованно выбирает, изменить ли состав средств проекта.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-50",
+      "criterion": "Замена совместимого поставщика измерения не требует изменения общей интерпретации в ядре или общем skill.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000039",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-930003"
+      }
+    },
+    {
+      "id": "ISC-51",
+      "criterion": "Граница общего сценария проверяема отдельно подключаемым средством проекта.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000045",
+        "decisionId": "decision-000002",
+        "kind": "criterionReview",
+        "reviewId": "review-150670"
+      }
+    },
+    {
+      "id": "ISC-52",
+      "criterion": "При смене предмета работы агент получает подсказку к ближайшему решению, а не навязанную последовательность команд.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000040",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-183023"
+      }
+    },
+    {
+      "id": "ISC-53",
+      "criterion": "В обычной арке агент без подсказки автора использует подходящий готовый механизм вместо разработки его аналога и сохраняет требуемое поведение.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-54",
+      "criterion": "Когда при подготовке или выполнении арки не хватает знания, агент без напоминания находит и применяет недостающий готовый навык в той же работе, не расширяя свои полномочия.",
+      "confirmed": false,
+      "verificationSource": null
+    },
+    {
+      "id": "ISC-55",
+      "criterion": "В обычной арке агент без специального поручения упрощает повторяемую работу средством, которое учитывает решения этого продукта, даже если исходный способ не давал ошибок.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000048",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-825485"
+      }
+    },
+    {
+      "id": "ISC-56",
+      "criterion": "Следующий исполнитель без пересказа и подсказки о средстве использует накопленную возможность проекта и получает проверенный результат с меньшими затратами или лучшим качеством.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000048",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-261886"
+      }
+    },
+    {
+      "id": "ISC-57",
+      "criterion": "По двум выбранным состояниям проекта владелец видит, какие подтверждённые возможности накопились, изменились или перестали быть действующими, и может перейти к основанию вывода.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000049",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-106542"
+      }
+    },
+    {
+      "id": "ISC-58",
+      "criterion": "При сравнении выбранных прогонов человек или агент находит различие в работе и недостающий факт для следующего решения без повторной ручной сборки всей истории.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000049",
+        "decisionId": "decision-000001",
+        "kind": "criterionReview",
+        "reviewId": "review-737790"
+      }
+    },
+    {
+      "id": "ISC-59",
+      "criterion": "При развитии продукта агент самостоятельно учитывает действующие условия ISA, которые новое изменение может нарушить, и проверяет сохранение затронутого поведения вместе с новым результатом.",
+      "confirmed": true,
+      "verificationSource": {
+        "arcId": "arc-000050",
+        "decisionId": "decision-000002",
+        "kind": "criterionReview",
+        "reviewId": "review-991591"
+      }
+    },
+    {
+      "id": "ISC-60",
+      "criterion": "Агент не меняет среду без доказанной необходимости и доверия к инструменту. Предпочитает подходящий официальный источник и не заменяет его случайной находкой, если официального варианта нет.",
+      "confirmed": false,
+      "verificationSource": null
+    }
+  ],
+  "arcOutcomes": [
+    {
+      "arc": 26,
+      "ideal": "Повторная ошибка в реальной разработке приводит к проверяемому изменению среды, и следующий исполнитель исправляет отклонение до вмешательства автора.",
+      "verdict": "open",
+      "linkedCriteria": [
+        "ISC-25",
+        "ISC-5",
+        "ISC-7"
+      ],
+      "source": ".arc-loop/arcs/arc-000026/assessments/decision-000001/arcAssessment.json"
+    },
+    {
+      "arc": 39,
+      "ideal": "Владелец подключает второй реальный источник измерений и меняет совместимый выпуск поставщика без переписывания общего пути arc, сохраняя проверяемость прежних фактов.",
+      "verdict": "reached",
+      "linkedCriteria": [
+        "ISC-50",
+        "ISC-22",
+        "ISC-10"
+      ],
+      "source": ".arc-loop/arcs/arc-000039/assessments/decision-000001/arcAssessment.json"
+    },
+    {
+      "arc": 40,
+      "ideal": "На каждом содержательном переходе агент видит помощь именно к предстоящему решению. Ему не нужно удерживать сценарий всей работы или перечитывать полный каталог.",
+      "verdict": "reached",
+      "linkedCriteria": [
+        "ISC-23",
+        "ISC-52",
+        "ISC-41",
+        "ISC-8"
+      ],
+      "source": ".arc-loop/arcs/arc-000040/assessments/decision-000001/arcAssessment.json"
+    },
+    {
+      "arc": 41,
+      "ideal": "В подходящий момент агент узнаёт о применимом опыте по короткому условию, раскрывает источник по необходимости и может отключить помощь без потери истории.",
+      "verdict": "reached",
+      "linkedCriteria": [
+        "ISC-46",
+        "ISC-47",
+        "ISC-5"
+      ],
+      "source": ".arc-loop/arcs/arc-000041/assessments/decision-000001/arcAssessment.json"
+    },
+    {
+      "arc": 43,
+      "ideal": "Подключаемая коробочка улучшения харнесса помогает агенту в обычной арке распознать механизм потери, проверить уместное изменение среды или обоснованно отказаться от него.",
+      "verdict": "reached",
+      "linkedCriteria": [
+        "ISC-48",
+        "ISC-49",
+        "ISC-39",
+        "ISC-40"
+      ],
+      "source": ".arc-loop/arcs/arc-000043/assessments/decision-000001/arcAssessment.json"
+    },
+    {
+      "arc": 44,
+      "ideal": "При передаче исследования в разработку новый исполнитель отличает принятое решение от варианта и восстанавливает, проверена ли исходная потребность, даже после изменения Vision.",
+      "verdict": "reached",
+      "linkedCriteria": [
+        "ISC-44",
+        "ISC-27"
+      ],
+      "source": ".arc-loop/arcs/arc-000044/assessments/decision-000001/arcAssessment.json"
+    },
+    {
+      "arc": 46,
+      "ideal": "После оценки арки основной агент без напоминания автора сверяет её факты с каждым затронутым условием проекта. До передачи работы он обновляет ISA в пределах мандата или оставляет проверяемое объяснение, почему вывод не изменён и чего не хватает. Локальный успех не становится автоматическим зачётом.",
+      "verdict": "reached",
+      "linkedCriteria": [
+        "ISC-52",
+        "ISC-12",
+        "ISC-45",
+        "ISC-41",
+        "ISC-14",
+        "ISC-37"
+      ],
+      "source": ".arc-loop/arcs/arc-000046/assessments/decision-000002/arcAssessment.json"
+    },
+    {
+      "arc": 47,
+      "ideal": "При подготовке и выполнении обычной арки агент сам закрывает пробел в возможностях готовым средством и доводит изменение до получателя без лишней разработки и напоминаний владельца.",
+      "verdict": "open",
+      "linkedCriteria": [
+        "ISC-53",
+        "ISC-54"
+      ],
+      "source": ".arc-loop/arcs/arc-000047/assessments/decision-000002/arcAssessment.json"
+    },
+    {
+      "arc": 48,
+      "ideal": "Вместе с продуктом развивается его харнесс: в обычной арке агент превращает повторную работу в заменяемое средство проекта, а следующий исполнитель без подсказки получает с ним лучший результат или тратит меньше усилий.",
+      "verdict": "reached",
+      "linkedCriteria": [
+        "ISC-55",
+        "ISC-56"
+      ],
+      "source": ".arc-loop/arcs/arc-000048/assessments/decision-000001/arcAssessment.json"
+    },
+    {
+      "arc": 49,
+      "ideal": "После серии арок владелец или новый агент из доступной истории видит, какие продуктовые и харнесс-возможности накопились, что изменилось в сопоставимых прогонах и чего всё ещё не хватает для решения, может проверить основания и выбирает следующий виток без новой ручной сборки разрозненных фактов.",
+      "verdict": "reached",
+      "linkedCriteria": [
+        "ISC-57",
+        "ISC-58"
+      ],
+      "source": ".arc-loop/arcs/arc-000049/assessments/decision-000001/arcAssessment.json"
+    },
+    {
+      "arc": 50,
+      "ideal": "В обычной арке агент до изменения сам выявляет существенные действующие условия ISA, которые новое обещание или выбранный способ могут нарушить, учитывает их в существующем плане и приёмке, и доводит новый результат без потери ранее достигнутых возможностей и без обязательного нового контрольного цикла.",
+      "verdict": "reached",
+      "linkedCriteria": [
+        "ISC-59"
+      ],
+      "source": ".arc-loop/arcs/arc-000050/assessments/decision-000003/arcAssessment.json"
+    }
+  ],
+  "capabilities": [
+    {
+      "key": "context",
+      "label": "Найти действие и применимый опыт вовремя",
+      "arcs": [
+        40,
+        41
+      ],
+      "observed": "40 локально устранил дублирование известных Check в Plan; 41 в контроле показал 12/15→15/15 уроков, но оба исполнителя с Guide и baseline без Guide приняли верное решение.",
+      "boundary": "40 полный raw trace отсутствует; 41 доступность и применение самостоятельно на следующей работе не доказаны.",
+      "status": "local_confirmed_transfer_unknown",
+      "next": "Сопоставимое новое поручение без названий средств: был ли сигнал до действия и нужен ли источник?"
+    },
+    {
+      "key": "handoff",
+      "label": "Передать работу так, чтобы другому не пришлось начинать заново",
+      "arcs": [
+        41,
+        43,
+        47,
+        44,
+        49,
+        48
+      ],
+      "observed": "Полные адреса формальных ревью 0/3→3/3→3/3→2/2→1/2→2/2; публикация до передачи 1/3→3/3→3/3→2/2→2/2→0/2. 44/49 сохранили независимый результат после INSTRUMENT_MISMATCH.",
+      "boundary": "Состав задач различается; в 48 назначения локально готовы, но публикация запаздывает; Git-восстановление инструмента ручное.",
+      "status": "mixed_regression_observed",
+      "next": "Сопоставить тот же вид формального handoff, факт получения и вмешательство; проверять локальную готовность и удалённую публикацию отдельно."
+    },
+    {
+      "key": "vision",
+      "label": "Достигнутый результат замыкается на действующее Vision",
+      "arcs": [
+        43,
+        46,
+        47,
+        44,
+        49,
+        48
+      ],
+      "observed": "43 compare без заключений по 4 ISC; 46 исправил штатную процедуру; 47 два open вместо пропуска; 44/49/48 по два confirm до отчёта. 46 также подтвердил ISC39 по 43.",
+      "boundary": "Три наблюдённых завершения, не автоматический зачёт и не причинность; open у 47 — информативный итог.",
+      "status": "observed_improvement",
+      "next": "Следующий естественный прерванный финал, проверить видимость pending/stale и восстановление без повторного измерения."
+    },
+    {
+      "key": "interop",
+      "label": "Проверка остаётся рабочей и сохраняет факт при изменении инструмента",
+      "arcs": [
+        39,
+        47,
+        44,
+        49,
+        48
+      ],
+      "observed": "39 смена поставщика локально достигнута; 47 отказ входа уточнён NOT_STARTED вместо ложного OUTCOME_UNKNOWN при 0 вызовов провайдера; 44/49 восстановили исходный измеритель; 48 active → CONTRACT_UNAVAILABLE 30023→30025, restore 30031→30033.",
+      "boundary": "48 восстановленная история VERIFIED не новый замер. Отказ/мismatch и двойная ручная работа ещё встречаются.",
+      "status": "local_confirmed_friction_remaining",
+      "next": "При следующем реальном mismatch разделить обнаружение, исправление и повторное измерение; проверить фактический провайдер и результат."
+    },
+    {
+      "key": "reuse",
+      "label": "Агент закрывает повторяемую работу готовым средством",
+      "arcs": [
+        43,
+        47,
+        48,
+        26
+      ],
+      "observed": "48 repeated-work-guide 28607→28609, новое средство, следующий исполнитель 29052→29058 и 4 проверки 29060→29074. Отдельная пара A/B на том же задании: 606.022→264.164 с; 85→46 wrapper pairs; оба листа пригодны независимому агенту-редактору.",
+      "boundary": "Надёжность локального артефакта issue03/04 ≠ принятие редактором; issue06 один A/B, человеческий выбор неизвестен; стоимость создания/поддержки отдельна. 47/26 open; отсутствие необходимости в новом skill не доказательство приобретения или переноса.",
+      "status": "bounded_repeat_use_confirmed",
+      "next": "Новая реальная сопоставимая задача, прежний механизм потери, доступно средство без подсказки; проверить получателя и ручное вмешательство."
+    },
+    {
+      "key": "readback",
+      "label": "Читатель видит накопленные возможности и выбирает следующий ход",
+      "arcs": [
+        49
+      ],
+      "observed": "Один читатель на фиксированных вопросах: 18→4 ручных соединения, 27→0 открытий первичных файлов; 58→24 matched wrapper с setup. Структурные связи подтверждены.",
+      "boundary": "Один A-first, symlink caveat, self-count, не полный повтор blind RAT на 0.39.1; новые semantic prompt A/B 19→22 из24 при 9→17 joins (self-count) – глубже, не дешевле.",
+      "status": "bounded_reader_value",
+      "next": "Новый необработанный эпизод и новый слепой читатель; проверить точное решение и ручную работу, не просто completeness."
+    },
+    {
+      "key": "preserve",
+      "label": "Следующие арки не ломают прошлые возможности",
+      "arcs": [
+        50
+      ],
+      "observed": "Точный контроль прежней цели: оператор выявил не связанный со своей задачей старый критерий; новый summary PASS, старый путь отказывает из-за receipt; кандидат отклонён, старая возможность сохранена.",
+      "boundary": "Контрольная fixture, baseline тоже выбирал безопасное решение; не доказательство реального повторения Arc49 или всех старых условий.",
+      "status": "local_counterexample_caught",
+      "next": "Реальная новая арка с затронутым старым ISC; доказательство старого и нового результата без дополнительных ручных действий."
+    },
+    {
+      "key": "release",
+      "label": "Готовый результат действительно пригоден на стороне получателя",
+      "arcs": [],
+      "observed": "Audit A4 преждевременный тег без assess; A6 prospective control. Durable D4 reached, родитель обнаружил sectionKeys leakage, D5 исправил. Родитель обнаружил mismatch финальных архивов, затем перепроверил.",
+      "boundary": "Обе plugin cohorts не относятся автоматически к core Vision. Реальная компенсация родителем сохраняется; зелёный статус не устраняет узкое место.",
+      "status": "counterexample_observed",
+      "next": "В следующем обычном выпуске тот же класс downstream failure обнаружен до reached/релиза без подсказки."
+    }
+  ],
+  "sourceReferences": [
+    "docs/research/2026-12-29/plugin-audit-replay/synthesis.md",
+    "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.md",
+    "docs/research/2026-12-28/arc-47-26-after-44-49.md",
+    "docs/research/2026-12-28/arc47-effect-roi.md",
+    "docs/research/2026-12-28/audit-method-arc/final-candidate-check.md",
+    "docs/research/2026-12-29/audit-from-metrics-to-product-meaning.md",
+    "docs/research/2026-12-29/semantic-reader-experiment/result.md"
+  ]
+}
