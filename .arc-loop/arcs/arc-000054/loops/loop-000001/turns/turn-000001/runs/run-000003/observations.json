@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000054",
+  "assignmentSha256": "c4ba3ce5ff7c7ad1669942a0cf11bec5e353e7056dfc04d0e1e0e792aaca9b0d",
+  "checks": [
+    {
+      "evidence": "arc54 run-000003 author measurements; arc51-cleanup-schema final report on 4fed51d; docs/research/2026-12-29/arc51-cleanup.md",
+      "id": "check-0001",
+      "observed": "Candidate 4fed51d map existed with coverage of F1-F6/S1-S3 and justifications, but independent schema re-review found editorial defects in cleanup map: cleanup net line total written -9 instead of actual -13, review/input wording -2 instead of -1, and no note that separate commits 96645d5/41e035d/069691e lie between 278e7a5 and candidate.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "author fresh tsc/focused/probes on 4fed51d; /tmp/arc54-fulltest.txt 140/140; isolated transport+review-journey 3/3; arc51-cleanup.md",
+      "id": "check-0002",
+      "observed": "4fed51d code/behavior cleanup verified: tsc clean, focused 13/13, core decode probe 32/32, MCP invalid 4/4 identical, 6 domain codes; full npm test on fixed code 140/140 once, later host-load run had isolated timeout but isolated transport+review-journey 3/3 pass; +213/-115 net +98 prod and +307 tests accounted per file; no deps/new runtime/bench.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc54 runs 1/2 initial negatives; arc51-cleanup-schema and arc51-cleanup-store reports on 4fed51d",
+      "id": "check-0003",
+      "observed": "Both independent reviewers checked 278e7a5 and returned 4fed51d; assignments published before send; their findings preserved in run-000001/2 and reports; but schema returned check-0001 FAIL on doc arithmetic and final doc correction/re-check still pending.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000003",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

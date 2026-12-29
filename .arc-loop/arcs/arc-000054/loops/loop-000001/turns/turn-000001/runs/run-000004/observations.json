@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000054",
+  "assignmentSha256": "635ac392bf57bc766ce8bfd3803b3311c26937a2e352bd23107dfe86a24bc8f1",
+  "checks": [
+    {
+      "evidence": "arc51-cleanup-schema final report on 4fed51d; docs/research/2026-12-29/arc51-cleanup.md",
+      "id": "check-0001",
+      "observed": "Schema-zone final review on 4fed51d: F1-F6 fixed and verified (ArcId in Schema.Record and loop removed; Forbidden branch, INVALID_REVIEW_OUTPUT annotation, ReviewInput export removed; README duplicate links removed; MCP counts reconciled with native run evidence). FAIL only for map editorial defects F7 (-9 vs actual -13; input wording) and missing F8 note about out-of-scope commits 96645d5/41e035d/069691e.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "arc51-cleanup-schema final report on 4fed51d; isolated test outputs",
+      "id": "check-0002",
+      "observed": "Schema-zone code/behavior cleanup passed on 4fed51d: tsc clean, target tests 13/13, isolated review-journey 2/2 and transport 1/1, CLI probes matched base; no deps/runtime/stand; line accounting verified; concurrent full npm test timeouts were environment only and isolated repeats passed.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "assignment cf5a631/39153dc; arc51-cleanup-schema reports",
+      "id": "check-0003",
+      "observed": "Initial 278e7a5 audit and final 4fed51d re-check completed read-only with assignments published; but final doc correction not yet made and run-000004 record not yet saved, so the full criterion is not yet closed.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000004",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

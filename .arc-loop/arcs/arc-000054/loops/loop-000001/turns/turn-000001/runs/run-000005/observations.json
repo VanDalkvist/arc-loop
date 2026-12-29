@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000054",
+  "assignmentSha256": "aab60730b84e602d33992cf9944dff9169dc2ef67a92866b7ee73e43ea263939",
+  "checks": [
+    {
+      "evidence": "arc51-cleanup-store final report on 4fed51d; src/modules/artifact-store/index.ts; artifact-store.test.ts",
+      "id": "check-0001",
+      "observed": "Store-zone final review on 4fed51d: S1-S3 fixed and verified (nodeFs shorthand, Cause.isFailReason/isDieReason, direct nodeFs refs in injected); all store guarantees preserved (sync Store, canonical bytes/access, repeat/conflict, no-replace concurrency, fsync/order/single cleanup, primary cause, readback publication, CLI EACCES); map covers S1-S3 and kept items; one editorial arithmetic note (-9 vs -13) to correct in map.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-cleanup-store final report; fresh isolated tests",
+      "id": "check-0002",
+      "observed": "Store-zone cleanup passed on 4fed51d: tsc clean, targeted 13/13, evidence 6/6, isolated transport 1/1 and review-journey 2/2; production +108/-20 artifact-store (net -9 in cleanup), tests +221 unchanged scenarios, +307 total explained; no new deps/runtime/bench; falsifier not observed.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc54 run-000002/000005 reports; assignment 39153dc",
+      "id": "check-0003",
+      "observed": "Both reviewers checked initial and final revisions read-only under published assignments; store PASS recorded in report, schema doc issue still to fix and run records not yet saved, so full check remains open.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000005",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
