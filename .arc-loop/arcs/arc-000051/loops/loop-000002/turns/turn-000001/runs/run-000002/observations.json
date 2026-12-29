@@ -1,0 +1,46 @@
+{
+  "arcId": "arc-000051",
+  "assignmentSha256": "4ee7a29de82da1ee9228af0ba0dc47de94f3a4eb984aefbd524ba38dc3436054",
+  "checks": [
+    {
+      "evidence": "arc51-review report; src/modules/review/input.ts:16-94; src/modules/review/index.ts:395",
+      "id": "check-0001",
+      "observed": "Independent read-only review: single Effect Schema replaces decodeInput for five outcomes; 62-payload probe vs old decoder matched on all JSON-representable cases; invalid input writes nothing; CLI 17/17 and MCP 4/4 matched baseline.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-review report; src/modules/project-tools/index.ts:47,222; src/modules/arc-research/index.ts:22,131",
+      "id": "check-0002",
+      "observed": "Independent review: Schema.fromJsonString present in both config paths; independent 19 tools + 13 research probes confirmed absent/defaults, malformed/excess codes and duplicate-key last-wins; files not rewritten; records/bytes untouched.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-review report; git diff 383475b e4eb360; package.json/lock",
+      "id": "check-0003",
+      "observed": "Independent review: domain refusal paths unchanged vs base; idempotent repeat and invalid snapshot unchanged covered by passing review-journey tests; records.parse DUPLICATE_KEY/canonical bytes untouched; only package version changed, no new deps or global Runtime.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-review report; src/modules/cli/vision.ts:22-42 at e4eb360",
+      "id": "check-0004",
+      "observed": "Independent review: manual decodeInput and JSON.parse+decode wrappers removed, but src/modules/cli/vision.ts:22-42 still contained second manual reviewShape field/outcome list validated before core; changing ReviewInputSchema would require editing it too.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "arc51-review report; src/modules/artifact-store/index.ts:131-181; artifact-store.test.ts; inquiry/evidence concurrent tests",
+      "id": "check-0005",
+      "observed": "Independent review: Effect owns put lifecycle; 3/3 product tests and 5 additional injection scenarios confirm primary cause, ordered secondaries, single cleanup, readback publication (absent/published), no rollback claim, preserved sync Store/bytes/conflict/access/codes; no A/B code in permanent tests.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-review report; git diff empty for run/arc-outcome/inquiry; arc51-generation.md",
+      "id": "check-0006",
+      "observed": "Independent review: no generator/shrinker found in run/arc-outcome tests; existing duplicate/missing/false-reached checks unchanged and green; no new generation or bench; generation report marked historical.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,46 @@
+{
+  "arcId": "arc-000051",
+  "assignmentSha256": "438ace7764649c5d28b95e0db89e1156cf15c03fe689944df7d04a45710d9509",
+  "checks": [
+    {
+      "evidence": "docs/research/2026-12-29/arc51-implementation.md; src/modules/review/input.ts; src/modules/review/review-input.test.ts; fresh /tmp core probe 32/32",
+      "id": "check-0001",
+      "observed": "e4eb360: review input decoded by single Effect Schema ReviewInputSchema; manual decodeInput removed; fresh core probe 32/32 baseline codes and accept/reject matched on candidate content.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-29/arc51-implementation.md; src/modules/project-tools/index.ts; src/modules/arc-research/index.ts; project-tools/arc-research tests",
+      "id": "check-0002",
+      "observed": "e4eb360: projectTools.read and createArcResearch.readManifest use Schema.fromJsonString with strict options; absent/defaults, malformed/excess codes, duplicate-key last-wins and unchanged file verified by tests and fresh probes.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "docs/research/2026-12-29/arc51-implementation.md; fresh domain/CLI/MCP probes; full npm test 140/140 solo on fixed candidate content",
+      "id": "check-0003",
+      "observed": "e4eb360: Schema checks form only; six domain codes observed fresh; CLI 32/32 and MCP 4/4 invalid-payload responses matched baseline; records.parse DUPLICATE_KEY/canonical bytes and dependencies/Runtime untouched.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-review report; src/modules/cli/vision.ts at e4eb360; fixed later in dc309d7 by deriving shape from ReviewInputSchema",
+      "id": "check-0004",
+      "observed": "e4eb360: manual decodeInput and JSON.parse+decode wrappers removed, but independent review found a second manual field/outcome list reviewShape in src/modules/cli/vision.ts still validated CLI/MCP before the Effect Schema.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "docs/research/2026-12-29/arc51-implementation.md; src/modules/artifact-store/index.ts; artifact-store.test.ts; arc51-review report",
+      "id": "check-0005",
+      "observed": "e4eb360: artifact-store.put lifecycle owned by Effect acquireUseRelease/Exit/Cause; primary/secondary errors, single cleanup and readback publication verified by product tests and independent extra injection scenarios; sync Store/canonical bytes/no-replace/fsync/access/codes preserved.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc51-review report; git diff 383475b..e4eb360 run/arc-outcome empty; arc51-generation.md note",
+      "id": "check-0006",
+      "observed": "e4eb360: no custom generator/shrinker existed in run/arc-outcome tests; existing duplicate/missing/false-reached checks unchanged and passing; no new generation, mutants or bench; reports marked historical.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
