@@ -40,6 +40,8 @@
 [От отдельных функций к управлению исполняемой работой: микро-ISA ресурсной границы, генерации контрпримеров и read-only pipeline](2026-12-29/effect-capability-arcs.md) · arc-000047, arc-000049, arc-000051. Переоценка на текущем main, прежние пробы и границы сохранены; новые арки не открыты.
 
 ## arc-000051 · Effect Schema на ручных границах входа
+[Согласованный расширенный пакет 51-й: Schema + lifecycle + генерация контрпримеров, граница immutable promise](2026-12-29/arc51-effect-scope-addendum.md) · arc-000051. Формулировка и критерии предложены, native обещание и Vision не изменены; Git/Cache отложен.
+
 
 [Обещание и критерии](../../.arc-loop/arcs/arc-000051/arc.json) · [ISA 37](../../.arc-loop/vision/versions/vision-000037/vision.json) · [Исследование: что Effect может дать вне ошибок, пробы 4.2.1 и ложнопохожие аналоги](2026-12-28/effect-beyond-errors.md) · [проба](2026-12-28/effect-beyond-errors-probe.mjs) · arc-000047, arc-000049. Не заменять Schema канонический JSON, duplicate-key парсер и realpath-containment; Incur и Runtime не трогать.
 

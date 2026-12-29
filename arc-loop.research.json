@@ -13,6 +13,10 @@
       {
         "title": "Effect: микро-ISA и различающие эксперименты для дальнейшего развития (ресурсы, свойства, история)",
         "path": "docs/research/2026-12-29/effect-capability-arcs.md"
+      },
+      {
+        "title": "Согласованный пакет 51-й: Schema, lifecycle и генерация контрпримеров; граница immutable promise",
+        "path": "docs/research/2026-12-29/arc51-effect-scope-addendum.md"
       }
     ],
     "arc-000024": [
