@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000054",
+  "assignmentSha256": "0fd0a665d149cb61be739fd1c94f226f09f24a02ffd2736b9100e341ffaf27f9",
+  "checks": [
+    {
+      "evidence": "arc51-cleanup-schema initial report; exact revision 278e7a5; assignment run-000001",
+      "id": "check-0001",
+      "observed": "Initial read-only audit at 278e7a5 found concrete leftovers and no published map yet: arc-research manual arcId regex loop (F1); review/input.ts dead Forbidden branch (F2), unused INVALID_REVIEW_OUTPUT filter annotation (F3), unused export type ReviewInput (F4); duplicate docs links (F5); CHANGELOG MCP count mismatch (F6). Reviewer inventory covered base 383475b..278e7a5 and live references; line accounting confirmed prod +221/-110 (+111 net), tests +307.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "arc51-cleanup-schema initial report; git diff 383475b..278e7a5; tsc and focused tests",
+      "id": "check-0002",
+      "observed": "Initial state still contains F1-F6; no cleanup changes yet. Proven non-remnants justified: errorDetailOf stable-code mapping, two visionCriterionId codes, derived CLI reviewShape, project-tools cross-row domain checks, review/index domain logic, active instructions; target tests 10/10 and 15/15 CLI probes matched base. Remnants must be removed or justified in an explicit map.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "arc51-cleanup-schema initial report; assignment run-000001 published cf5a631 before send",
+      "id": "check-0003",
+      "observed": "Independent initial read-only audit completed from published assignment on exact 278e7a5 (base 383475b, v0.41.1); no repo edits; arc-000051/Vision/tags untouched. Final fixed-revision re-review by both reviewers not yet performed.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000054",
+  "assignmentSha256": "9d36bd134cf53b1a1749447acb4737dc86cbb411e0aaa260d5ff04cdde60a042",
+  "checks": [
+    {
+      "evidence": "arc51-cleanup-store initial report; exact revision 278e7a5; assignment run-000002",
+      "id": "check-0001",
+      "observed": "Initial read-only audit at 278e7a5 found concrete store-zone remnants: nodeFs six arrow wrappers in artifact-store/index.ts:37-44 (real wrapper-for-wrapper), manual reason._tag Fail/Die branching at 173-179 instead of Effect Cause.isFailReason/isDieReason, extra arrows in artifact-store.test.ts:49-54; no published map yet. Other items (StoreFs seam, publication/putFailure, 9 distinct fault scenarios, CLI EACCES, last-wins tests) justified as needed guarantees; no A/B copies or old try/finally remain.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "arc51-cleanup-store initial report; assignment run-000002; focused test outputs",
+      "id": "check-0002",
+      "observed": "Initial cleanup not yet done: findings 1-3 pending; behavior guarantees currently intact (tsc, artifact-store 3/3, arc-research/project-tools/review-input 10/10, evidence 6/6). Full npm test under shared checkout load was not reliable during audit (HEAD moved/other process); isolated tests passed. Line accounting: artifact-store +117/-20; tests +221 store, +86 schema zone.",
+      "outcome": "FAIL"
+    },
+    {
+      "evidence": "arc51-cleanup-store initial report; assignment run-000002; git diff 278e7a5..HEAD src empty at audit",
+      "id": "check-0003",
+      "observed": "Independent initial read-only audit completed from published assignment on exact 278e7a5; no repo edits; environment negatives recorded (concurrent HEAD move and CPU process affect full-suite instrument/timeouts; not code regression). Final fixed-revision re-review by both reviewers pending.",
+      "outcome": "INCONCLUSIVE"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
