@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "sourceRevision": "16f8fb2b3eaa7eb4e42b3ab89f8041e61d497385",
+  "scope": "secondary synthesis of published native+session replay evidence; no new raw run",
+  "rows": [
+    {
+      "id": "orientation",
+      "name": "Найти контекст и не переписать известное",
+      "wanted": "Выбрать нужное средство и начать проверку без повторного ручного ввода.",
+      "status": "local_relief",
+      "confidence": "controlled_and_observed",
+      "observations": [
+        {
+          "stage": "39",
+          "state": "friction",
+          "evidence": "baseline §1: три неверных входа до полного адреса"
+        },
+        {
+          "stage": "40",
+          "state": "local_relief",
+          "evidence": "baseline §3: известный Check попадает в Plan, C не передаёт sensor заново; контролируемый A/B/C"
+        },
+        {
+          "stage": "41",
+          "state": "local_relief",
+          "evidence": "baseline §1: заголовки 12/15→15/15, прежние три на второй странице"
+        },
+        {
+          "stage": "47",
+          "state": "observed",
+          "evidence": "baseline §1: 15/15 до плана, lessonRefs 4/4/3"
+        }
+      ],
+      "remaining": "Нужное средство не всегда выбирается и применено; в 41 первоначальное назначение после тестов, 43 author штатный prepare до первой правки не найден. Не доказано, что discovery лишний раз не понадобится.",
+      "next": "Свежий оператор с теми же исходными требованиями: нашёл ли правильный контекст/договор до правки и не повторил ли ввод; результат проверки того же получателя.",
+      "sources": [
+        "../2026-12-28/arc-loop-harness-behavior-baseline.md",
+        "../2026-12-28/arc-loop-harness-behavior-evolution.md"
+      ]
+    },
+    {
+      "id": "handoff",
+      "name": "Передать точное задание до ухода исполнителя",
+      "wanted": "Независимый проверяющий получает неизменяемое назначение и полный адрес, продолжает без восстановления из чата.",
+      "status": "regression",
+      "confidence": "matched_git_and_trace",
+      "observations": [
+        {
+          "stage": "41",
+          "state": "friction",
+          "fullAddress": {
+            "n": 0,
+            "d": 3
+          },
+          "publishedBeforeHandoff": {
+            "n": 1,
+            "d": 3
+          },
+          "evidence": "comparative synthesis §2, source trace + Git"
+        },
+        {
+          "stage": "43",
+          "state": "observed",
+          "fullAddress": {
+            "n": 3,
+            "d": 3
+          },
+          "publishedBeforeHandoff": {
+            "n": 3,
+            "d": 3
+          },
+          "evidence": "comparative synthesis §2, source trace + Git"
+        },
+        {
+          "stage": "47",
+          "state": "observed",
+          "fullAddress": {
+            "n": 3,
+            "d": 3
+          },
+          "publishedBeforeHandoff": {
+            "n": 3,
+            "d": 3
+          },
+          "evidence": "comparative synthesis §2, source trace + Git"
+        },
+        {
+          "stage": "44",
+          "state": "observed",
+          "fullAddress": {
+            "n": 2,
+            "d": 2
+          },
+          "publishedBeforeHandoff": {
+            "n": 2,
+            "d": 2
+          },
+          "evidence": "comparative synthesis §2, source trace + Git"
+        },
+        {
+          "stage": "49",
+          "state": "friction",
+          "fullAddress": {
+            "n": 1,
+            "d": 2
+          },
+          "publishedBeforeHandoff": {
+            "n": 2,
+            "d": 2
+          },
+          "evidence": "comparative synthesis §2, source trace + Git"
+        },
+        {
+          "stage": "48",
+          "state": "regression",
+          "fullAddress": {
+            "n": 2,
+            "d": 2
+          },
+          "publishedBeforeHandoff": {
+            "n": 0,
+            "d": 2
+          },
+          "evidence": "comparative synthesis §2, source trace + Git"
+        }
+      ],
+      "remaining": "48 оба назначения были локально до передачи, но 0/2 в remote. A1/A2 плагина назначения после review, A6 исправленный случай; не потеря всех результатов, а риск восстановления.",
+      "next": "Следующий естественный handoff: source locator, remote revision, адрес отправки и чтение преемником. Сравнить только реальные независимые поручения, не все Runs.",
+      "sources": [
+        "../2026-12-28/arc-44-49-48-comparative-synthesis.md",
+        "plugin-audit-replay/map-evidence.md#r06",
+        "plugin-audit-replay/map-evidence.md#r07"
+      ]
+    },
+    {
+      "id": "instrument",
+      "name": "Продолжить проверку при смене ревизии",
+      "wanted": "Не потерять дорогое независимое измерение, когда main ушёл дальше.",
+      "status": "compensation",
+      "confidence": "repeated_observed",
+      "observations": [
+        {
+          "stage": "43",
+          "state": "compensation",
+          "evidence": "baseline §2: INSTRUMENT_MISMATCH 19:17:00→19:17:49, прежний инструмент и Run"
+        },
+        {
+          "stage": "44",
+          "state": "compensation",
+          "evidence": "27253→27255, 27277→27283 restore исходной ревизии"
+        },
+        {
+          "stage": "49",
+          "state": "compensation",
+          "evidence": "26787 refusal, прежние две ревизии восстановлены, независимый читатель повторно не привлекался"
+        },
+        {
+          "stage": "48",
+          "state": "friction",
+          "evidence": "30023→30025 active, CONTRACT_UNAVAILABLE; 30031→30033 восстановлена ревизия; historical VERIFIED; отдельный observe mismatch не восстановлен как тот же старый Run"
+        }
+      ],
+      "remaining": "Повторную независимую проверку избегают в наблюдавшихся 43/44/49; ручной Git/worktree остаётся. CONTRACT_UNAVAILABLE — другое нарушение исполнимости; не суммировать с mismatch как один механизм.",
+      "next": "На следующем фактическом mismatch проверить возврат того же Run, факт сохранения результата и ручное число восстановительных действий; отдельно проверять реальный executable provider.",
+      "sources": [
+        "../2026-12-28/arc-loop-harness-behavior-baseline.md",
+        "plugin-audit-replay/core-review.md"
+      ]
+    },
+    {
+      "id": "vision",
+      "name": "Замкнуть достигнутое на обещание Vision",
+      "wanted": "После оценки не терять решение о связанном условии при остановке или передаче.",
+      "status": "repeated_relief",
+      "confidence": "native_and_trace",
+      "observations": [
+        {
+          "stage": "39",
+          "state": "observed",
+          "evidence": "три native receipts authority/authority/retain; review уже существовал"
+        },
+        {
+          "stage": "43",
+          "state": "friction",
+          "evidence": "0/4 связанных окончательных выводов, compare выполнен; трактовка полномочий"
+        },
+        {
+          "stage": "47",
+          "state": "observed",
+          "evidence": "2/2 open, allConcluded по каждой из двух оценок; не confirm"
+        },
+        {
+          "stage": "44",
+          "state": "observed",
+          "evidence": "2/2 confirm; 27854→27856, 27862→27864, 27866→27868 (третья review уточнение)"
+        },
+        {
+          "stage": "49",
+          "state": "observed",
+          "evidence": "2/2 confirm; native review-106542/737790"
+        },
+        {
+          "stage": "48",
+          "state": "observed",
+          "evidence": "2/2 confirm; 31224→31226,31228→31230"
+        }
+      ],
+      "remaining": "Все три последних наблюдения закрывают конкретные связанные условия, не доказывают автоматическую причину или исчезновение проблемы в других проектах. 47 open остаётся честным результатом.",
+      "next": "Новый обычный reached или прерванная задача: видно ли pending до передачи, завершает ли преемник review на точных фактах без отдельного поручения и без автоматического confirm.",
+      "sources": [
+        "../2026-12-28/arc-loop-harness-behavior-evolution.md",
+        "plugin-audit-replay/core-review.md"
+      ]
+    },
+    {
+      "id": "reuse",
+      "name": "Решить повторную работу существующим средством",
+      "wanted": "Новый исполнитель обнаруживает готовую коробочку и решает ту же задачу без создания новой.",
+      "status": "local_relief",
+      "confidence": "one_pair_and_controlled",
+      "observations": [
+        {
+          "stage": "41",
+          "state": "unknown_effect",
+          "evidence": "два кандидата вызвали experience-guide, два baseline тоже правильны без него"
+        },
+        {
+          "stage": "43",
+          "state": "observed",
+          "evidence": "repeat_delivery→change consistent; пять проверок, точное тело 1198 символов; внешний перенос не установлен"
+        },
+        {
+          "stage": "48",
+          "state": "local_relief",
+          "evidence": "28607→28609,29052→29058,29060→29074,29162; отдельный A/B same task: 606.022→264.164s,85→46 wrapper pairs; оба листа пригодны редактору, B лучше по источнику строк"
+        }
+      ],
+      "remaining": "Непосредственный use/check 11 против 14; стоимость первого создания/поддержки не исчезла. Устойчивое снижение узких мест на новом типе задачи и приобретение нового нужного навыка (47) неизвестны.",
+      "next": "В новом естественном независимом задании: доступность, самостоятельное обнаружение, исполнимость, результат у адресата, затраты поиска/создания/поддержки раздельно. Не требовать обязательного Guide.",
+      "sources": [
+        "../2026-12-28/arc-loop-harness-behavior-baseline.md",
+        "plugin-audit-replay/core-review.md",
+        "session-audit-independent-validity.md",
+        "audit-from-metrics-to-product-meaning.md"
+      ]
+    },
+    {
+      "id": "outcome",
+      "name": "Обнаружить непригодный результат до релиза",
+      "wanted": "Получатель реально получает нужный результат; зелёная проверка не скрывает разрыв.",
+      "status": "recurrence",
+      "confidence": "observed_different_mechanisms",
+      "observations": [
+        {
+          "stage": "43",
+          "state": "local_relief",
+          "evidence": "sent flag не достаточен, точное тело 1198 и 5 тестов; локальный fixture"
+        },
+        {
+          "stage": "44",
+          "state": "friction",
+          "evidence": "5/5 PASS, reviewer обнаружил 2 дефекта; 3/3 re-review"
+        },
+        {
+          "stage": "A4",
+          "state": "friction",
+          "evidence": "ранний v0.3.1 tag до intake54960, без assess"
+        },
+        {
+          "stage": "A6",
+          "state": "local_relief",
+          "evidence": "55212→55218 plan,55236/55242 addressed handoff,55311→55321 observe/assess; final archive mismatch55346→55349, исправленная перепроверка55359→55361"
+        },
+        {
+          "stage": "D4",
+          "state": "observed",
+          "evidence": "две отрицательные версии 6/9, затем 9/9/reached52451→52453"
+        },
+        {
+          "stage": "D5",
+          "state": "compensation",
+          "evidence": "parent 54144→54148/54181→54183 обнаружил privacy-defect после reached; 54725→54735 и54737→54739 повторная проверка"
+        }
+      ],
+      "remaining": "Это повтор класса разрыва проверки и поставки, но причины неодинаковые. Родительская дополнительная проверка была нужна. Не доказана устойчивость обнаружения без неё. Прежние отрицательные результаты сохранены.",
+      "next": "Следующий обычный выпуск: проверка точного артефакта на границе потребителя и существующий sensor должны поймать реальный downstream negative до tag/reached; сохранить false positives и не добавлять второй обязательный цикл.",
+      "sources": [
+        "plugin-audit-replay/synthesis.md",
+        "plugin-audit-replay/map-evidence.md#r48",
+        "plugin-audit-replay/coord-replay.md",
+        "plugin-audit-replay/durable-audit-replay.md",
+        "../2026-12-28/arc-44-49-48-comparative-synthesis.md"
+      ]
+    },
+    {
+      "id": "audit",
+      "name": "Восстановить картину работы без ручного склеивания",
+      "wanted": "Владелец и новый аналитик видят, какую часть проблемы снял харнесс и где всё ещё теряется результат.",
+      "status": "measurement_constraint",
+      "confidence": "reproduced_plus_one_reader",
+      "observations": [
+        {
+          "stage": "49",
+          "state": "local_relief",
+          "evidence": "один A-first reader 18→4 joins, 27→0 primary opens; 58→24 wrappers включая setup; оговорка symlink, нет второго полного RAT"
+        },
+        {
+          "stage": "first-replay",
+          "state": "friction",
+          "evidence": "8957 из 13207 записей в first-page consumer, усечённый scope"
+        },
+        {
+          "stage": "replay-0.3.1/0.5.3",
+          "state": "compensation",
+          "evidence": "29/29 threads,50/50 pages,13207/13207 entries,16793 tasks,6480 pairs,3914 nested; 50 страниц нельзя собрать в единый consumer map; true delegated A/B phases lost 30394/30397"
+        },
+        {
+          "stage": "reader-skill",
+          "state": "unknown_effect",
+          "evidence": "19/24→22/24, opens23→39, joins9→17 самоотчёт; depth better, effort reduction not proved"
+        }
+      ],
+      "remaining": "Фактические фазы/источник семантики восстанавливаются вручную; Input A 6472 неизвестных результатов, Input B требует первичной привязки. Нельзя считать неизвестность отсутствием проблемы.",
+      "next": "Сначала воспроизвести реальный A/B counterexample и page-chain на той же базе, затем новый снимок с исправлениями: fixed questions, held-out episode, источник, ручные joins/time одной границы, privacy. Не вводить ручные отметки для разработчиков.",
+      "sources": [
+        "plugin-audit-replay/toolchain-retest.md",
+        "plugin-audit-replay/issues.md",
+        "semantic-reader-experiment/result.md",
+        "../2026-12-28/arc-49-session-comparative-audit.md"
+      ]
+    }
+  ]
+}
