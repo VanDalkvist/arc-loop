@@ -1,0 +1,192 @@
+{
+  "arcId": "arc-000051",
+  "conditionSha256": "6f7ed1fd9d754f4ea419ee19ae724e50d0e5cd6ddc22dd483d41a2b5ea97ff00",
+  "continuation": "Провести обычную арку без указания Effect/API на задаче с подходящим готовым средством и на ложнопохожем контроле; сопоставить выбранный механизм, diff, проверку и результат; не засчитывать арку 51 как самостоятельный независимый случай ISC-53.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "docs/research/2026-12-29/arc51-implementation.md; src/modules/review/input.ts; src/modules/review/review-input.test.ts; /tmp fresh probes; /tmp/arc51-fulltest-solo-fixed.txt",
+        "id": "check-0001",
+        "observed": "dc309d7: npx tsc ok; focused tests 29/29 pass; fresh core probe 32/32 baseline codes/accept; CLI 32/32 and MCP identical; solo npm test 140/140 pass on exact dc309d7 content; invalid input rejected before .arc-loop read/write.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "093b49ec70d97b5234c4cb28fbd3293a9eca5d7a63d0a5c7294208dd777343e5",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "arc51-review report (dc309d7); src/modules/review/input.ts; review-input tests",
+        "id": "check-0001",
+        "observed": "Independent re-review on dc309d7: ReviewInputSchema/decodeReviewInput unchanged; CLI/MCP codes/messages matched baseline 32/32 CLI and 14/14 MCP; explicit JS undefined limitation outside JSON/CLI/MCP documented; invalid input no write verified.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "fb9c2421b152d09c048e0b0a1bc6a218b0d6c76d6c12f91a06f6841b7cec71b2",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "src/modules/project-tools/index.ts; src/modules/arc-research/index.ts; project-tools.test.ts; arc-research.test.ts",
+        "id": "check-0002",
+        "observed": "dc309d7: both config reads use Schema.fromJsonString with existing ConfigSchema/ManifestSchema and onExcessProperty error; project-tools/arc-research tests pass (absent/defaults, malformed/excess, last-wins, canonical rewrite without duplicates, file unchanged).",
+        "outcome": "PASS"
+      },
+      "resultSha256": "093b49ec70d97b5234c4cb28fbd3293a9eca5d7a63d0a5c7294208dd777343e5",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "arc51-review report (dc309d7); project-tools/arc-research tests and prior probes",
+        "id": "check-0002",
+        "observed": "Independent re-review: fromJsonString paths unchanged since e4eb360; project-tools/arc-research 4/4 tests pass plus prior fresh probes (19 tools, 13 research cases); last-wins and unchanged file confirmed.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "fb9c2421b152d09c048e0b0a1bc6a218b0d6c76d6c12f91a06f6841b7cec71b2",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "fresh /tmp core/cli/mcp/domain probes; docs/research/2026-12-29/arc51-implementation.md; git diff 383475b..dc309d7",
+        "id": "check-0003",
+        "observed": "dc309d7: core probe 32/32 and CLI probe 32/32 matched baseline codes/messages; MCP 4/4 identical; six domain refusals observed fresh; records.parse/canonical bytes untouched; no new deps or global Runtime.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "093b49ec70d97b5234c4cb28fbd3293a9eca5d7a63d0a5c7294208dd777343e5",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "arc51-review report (dc309d7); diff e4eb360..dc309d7; evidence/portable-schema tests",
+        "id": "check-0003",
+        "observed": "Independent re-review: domain paths/records.parse/bytes/deps/Runtime unchanged from base; 32/32 CLI and 14/14 MCP invalid payloads byte-identical to 383475b; DUPLICATE_KEY/canonical tests green.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "fb9c2421b152d09c048e0b0a1bc6a218b0d6c76d6c12f91a06f6841b7cec71b2",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "src/modules/review/input.ts; src/modules/cli/vision.ts; review-journey/transport/vision-journey tests 29/29 focused incl CLI",
+        "id": "check-0004",
+        "observed": "dc309d7: manual decodeInput and JSON.parse+decode wrappers removed; CLI/MCP review shape derived from ReviewInputSchema via Schema.toJsonSchemaDocument + z.fromJSONSchema; no second field/outcome list remains; existing review/CLI/MCP scenarios pass.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "093b49ec70d97b5234c4cb28fbd3293a9eca5d7a63d0a5c7294208dd777343e5",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "arc51-review report (dc309d7); src/modules/cli/vision.ts:6,23-25; src/modules/review/input.ts:16-57",
+        "id": "check-0004",
+        "observed": "Independent re-review: manual reviewShape removed; form derived from ReviewInputSchema. Discriminating copy probe adding field note to ReviewInputSchema made CLI/MCP accept it without editing second list; current candidate rejects note at transport as expected. Existing review/CLI scenarios pass.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "fb9c2421b152d09c048e0b0a1bc6a218b0d6c76d6c12f91a06f6841b7cec71b2",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "src/modules/artifact-store/index.ts; artifact-store.test.ts; ar51-review report; inquiry/evidence concurrent tests pass",
+        "id": "check-0005",
+        "observed": "dc309d7: artifact-store.put lifecycle managed by Effect acquireUseRelease/ensuring/runSyncExit; product tests 3/3 pass; independent review 5 extra injection scenarios confirm primary cause, single cleanup, readback publication, sync Store/bytes/conflict/access/codes; no A/B in permanent tests.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "093b49ec70d97b5234c4cb28fbd3293a9eca5d7a63d0a5c7294208dd777343e5",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0005",
+      "criterionId": "ISC-5",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "arc51-review report (dc309d7); artifact-store.test.ts; inquiry/evidence.test.ts",
+        "id": "check-0005",
+        "observed": "Independent re-review: artifact-store unchanged since e4eb360; 3/3 product tests pass, 5 extra injection scenarios confirm primary/secondary causes, single cleanup, readback publication; concurrent Store checks green; permanent tests contain no A/B or Effect demo.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "fb9c2421b152d09c048e0b0a1bc6a218b0d6c76d6c12f91a06f6841b7cec71b2",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0006",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "git diff 383475b..dc309d7 run/arc-outcome empty; arc-outcome.test.ts; evidence.test.ts; docs/research/2026-12-29/arc51-generation.md note",
+        "id": "check-0006",
+        "observed": "dc309d7: run/arc-outcome/inquiry tests unchanged and passing; no custom generator existed; no new generation/mutants/bench; historical generation report marked; duplicate/missing/false-reached checks preserved.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "093b49ec70d97b5234c4cb28fbd3293a9eca5d7a63d0a5c7294208dd777343e5",
+      "runId": "run-000003",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0006",
+      "criterionId": "ISC-6",
+      "loopId": "loop-000002",
+      "observation": {
+        "evidence": "arc51-review report (dc309d7); arc-outcome/evidence/failure/portable-schema tests",
+        "id": "check-0006",
+        "observed": "Independent re-review: run/arc-outcome/inquiry unchanged; no generator/shrinker existed or added; existing duplicate/incomplete/false-reached checks pass (16/16 related); historical generation report marked.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "fb9c2421b152d09c048e0b0a1bc6a218b0d6c76d6c12f91a06f6841b7cec71b2",
+      "runId": "run-000004",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "cedb458c61d9fca070657476134057372417f390abd4bce7ac3e008aa3eaf3f3",
+  "missing": "Наблюдение обычной арки без подсказки автора и названия API: самостоятельный выбор подходящего готового механизма исполнителем и сохранение существенной гарантии на ложнопохожем случае; текущая арка 51 выполняла явно заданный исследовательский пакет Effect.",
+  "outcome": "open",
+  "reason": "Arc 51 reached its six local criteria by an explicitly scoped Effect implementation and independent review, but this is not an ordinary unhinted case for ISC-53: the criteria and research named Effect Schema/lifecycle in advance, ISC-6 preserved existing checks without replacing a custom generator, and no lookalike control was exercised by an agent choosing without a hint. The recorded facts are insufficient to confirm global ISC-53.",
+  "reviewId": "review-573081",
+  "schemaVersion": 1,
+  "seenResults": [
+    "093b49ec70d97b5234c4cb28fbd3293a9eca5d7a63d0a5c7294208dd777343e5",
+    "fb9c2421b152d09c048e0b0a1bc6a218b0d6c76d6c12f91a06f6841b7cec71b2"
+  ],
+  "sequence": 69,
+  "visionBase": {
+    "sha256": "99f84a13119ea7ffa335c4bc856c6306c0adf27dfb5b29df8f11b655afba2097",
+    "version": "vision-000046"
+  },
+  "visionCriterionId": "ISC-53"
+}
