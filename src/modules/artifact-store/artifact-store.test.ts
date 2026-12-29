@@ -46,12 +46,12 @@ function injected(faults: Partial<Record<Step, Fault>> = {}) {
       return fault ? fault(real, ...args) : real(...args);
     };
   const fs = {
-    openSync: wrap("open", (path: string, flags: string, mode: number) => nodeFs.openSync(path, flags, mode)),
-    writeFileSync: wrap("write", (fd: number, data: string) => nodeFs.writeFileSync(fd, data)),
-    fsyncSync: wrap("fsync", (fd: number) => nodeFs.fsyncSync(fd)),
-    closeSync: wrap("close", (fd: number) => nodeFs.closeSync(fd)),
-    linkSync: wrap("link", (existing: string, next: string) => nodeFs.linkSync(existing, next)),
-    unlinkSync: wrap("unlink", (path: string) => nodeFs.unlinkSync(path)),
+    openSync: wrap("open", nodeFs.openSync),
+    writeFileSync: wrap("write", nodeFs.writeFileSync),
+    fsyncSync: wrap("fsync", nodeFs.fsyncSync),
+    closeSync: wrap("close", nodeFs.closeSync),
+    linkSync: wrap("link", nodeFs.linkSync),
+    unlinkSync: wrap("unlink", nodeFs.unlinkSync),
   };
   return { fs, calls, count: (step: Step) => calls.filter((x) => x === step).length };
 }

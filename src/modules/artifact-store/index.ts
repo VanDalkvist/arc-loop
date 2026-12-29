@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { Effect, Exit } from "effect";
+import { Cause, Effect, Exit } from "effect";
 import { fail } from "../failure/index.ts";
 import {
   closeSync,
@@ -34,14 +34,7 @@ interface StoreFs {
   readonly unlinkSync: (path: string) => void;
 }
 
-const nodeFs: StoreFs = {
-  openSync: (path, flags, mode) => openSync(path, flags, mode),
-  writeFileSync: (fd, data) => writeFileSync(fd, data),
-  fsyncSync: (fd) => fsyncSync(fd),
-  closeSync: (fd) => closeSync(fd),
-  linkSync: (existingPath, newPath) => linkSync(existingPath, newPath),
-  unlinkSync: (path) => unlinkSync(path),
-};
+const nodeFs: StoreFs = { openSync, writeFileSync, fsyncSync, closeSync, linkSync, unlinkSync };
 
 // Runs one synchronous filesystem step as an Effect failure without changing
 // the thrown value: the original Errno/DomainFailure identity and code stay.
@@ -171,10 +164,8 @@ export function openStore(base: string, fs: StoreFs = nodeFs) {
     // Cause keeps the failure order: the first reason is the primary cause and
     // later reasons are failures of close/link/cleanup.
     const errors: unknown[] = exit.cause.reasons.map((reason) =>
-      reason._tag === "Fail"
-        ? reason.error
-        : reason._tag === "Die"
-          ? reason.defect
+      Cause.isFailReason(reason) ? reason.error
+        : Cause.isDieReason(reason) ? reason.defect
           : reason,
     );
     throw putFailure(errors[0], errors.slice(1), publication(parts, name, encoded));

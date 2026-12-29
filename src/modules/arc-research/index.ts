@@ -15,9 +15,10 @@ const DecisionReference = Schema.Struct({
 });
 const LessonReference = Schema.Struct({ title: Nonblank, lesson: LessonId });
 const ReferenceSchema = Schema.Union([FileReference, DecisionReference, LessonReference], { mode: "oneOf" });
+const ArcId = Schema.String.check(Schema.isPattern(/^arc-[0-9]{6}$/u));
 const ManifestSchema = Schema.Struct({
   schemaVersion: Schema.Literal(1),
-  arcs: Schema.Record(Schema.String, Schema.Array(ReferenceSchema)),
+  arcs: Schema.Record(ArcId, Schema.Array(ReferenceSchema)),
 });
 const decodeManifest = Schema.decodeUnknownSync(Schema.fromJsonString(ManifestSchema), { onExcessProperty: "error" });
 const manifestFile = "arc-loop.research.json";
@@ -128,11 +129,7 @@ function readManifest(projectDir: string): { status: "absent" } | { status: "err
     return { status: "error", code: failureOf(error) };
   }
   try {
-    const manifest = decodeManifest(raw);
-    for (const arcId of Object.keys(manifest.arcs))
-      if (!/^arc-[0-9]{6}$/u.test(arcId))
-        return { status: "error", code: "INVALID_PROJECT_RESEARCH_FILE" };
-    return { status: "ready", manifest };
+    return { status: "ready", manifest: decodeManifest(raw) };
   } catch {
     return { status: "error", code: "INVALID_PROJECT_RESEARCH_FILE" };
   }

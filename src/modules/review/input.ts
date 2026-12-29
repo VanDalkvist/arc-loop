@@ -54,8 +54,8 @@ export const ReviewInputSchema = Schema.Struct({
         if (!value.question) return "MISSING_REVIEW_QUESTION";
         return forbidden(["verification", "missing", "continuation"]);
     }
-  }, { message: "INVALID_REVIEW_OUTPUT" }));
-export type ReviewInput = typeof ReviewInputSchema.Type;
+  }));
+type ReviewInput = typeof ReviewInputSchema.Type;
 
 const decodeReviewInputSchema = Schema.decodeUnknownResult(ReviewInputSchema, { onExcessProperty: "error" });
 
@@ -75,7 +75,6 @@ function errorDetailOf(issue: SchemaIssue.Issue): string | undefined {
       }
       case "InvalidType": return annotation(node.ast.annotations?.message);
       case "AnyOf": return annotation(node.ast.annotations?.message);
-      case "Forbidden": return annotation(node.annotations?.message);
       default: return undefined;
     }
   };
