@@ -40,8 +40,8 @@
 
 ## 4. Раздельный diff и объяснение строк (383475b..итог)
 
-Production без тестов (6 файлов): +213 / -115 (net +98) против +221 / -110 (net +111) на 278e7a5; уборочный diff 278e7a5..итог: -9 строк production и 0 чистых строк tests (в тесте заменены 6 стрелок, +6/-6).
-- src/modules/review/input.ts: 93 добавленных строк — схема, фильтр пяти исходов, преобразование SchemaIssue в прежние коды; удалено 0; в уборке сокращено 2 строки/1 аннотация.
+Production без тестов (6 файлов): +213 / -115 (net +98) против +221 / -110 (net +111) на 278e7a5; уборочный diff 278e7a5..4fed51d: -13 строк net в production (artifact-store -9, arc-research -3, review/input -1) и 0 net-строк tests (в artifact-store.test.ts заменены 6 стрелок, +6/-6). В диапазоне 278e7a5..4fed51d есть отдельные коммиты других владельцев: 41e035d (docs/research/2026-12-29/arc51-learning-audit.md), f73ec0c (записи arc-000054), 96645d5 (корневой arc-loop.tools.json — конфигурация харнесса arc-harness-high, вне границ 51) и 069691e (обновление ROADMAP); они не входят в уборочный diff arc-000054 и не меняют src модулей 51.
+- src/modules/review/input.ts: 93 добавленных строк — схема, фильтр пяти исходов, преобразование SchemaIssue в прежние коды; удалено 0; в уборке +2/-3 (net -1): удалены мёртвая Forbidden-ветка, неиспользуемая аннотация INVALID_REVIEW_OUTPUT и export типа.
 - src/modules/review/index.ts: +3/-72 — удалён ручной декодер и типы; осталась доменная логика.
 - src/modules/cli/vision.ts: +3/-13 — ручной reviewShape заменён выводом из схемы (3 строки).
 - src/modules/arc-research/index.ts: +4/-8 — fromJsonString + ArcId в Schema.Record вместо ручного цикла.
