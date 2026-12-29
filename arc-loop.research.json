@@ -3,11 +3,19 @@
   "arcs": {
     "arc-000054": [
       {
+        "title": "Как строят аудиты эволюции агентных систем и что переиспользовать для Arc Loop",
+        "path": "docs/research/2026-12-30/audit-evolution-testing.md"
+      },
+      {
         "title": "Вычистка остатков миграции 51: карта до/после, удалённое и сохранённые гарантии",
         "path": "docs/research/2026-12-29/arc51-cleanup.md"
       }
     ],
     "arc-000051": [
+      {
+        "title": "Как строят аудиты эволюции агентных систем и что переиспользовать для Arc Loop",
+        "path": "docs/research/2026-12-30/audit-evolution-testing.md"
+      },
       {
         "title": "Действующее решение: Effect по умолчанию, исключения по требованиям продукта, без конкурирующих реализаций",
         "decision": "vision-000046/decisions/60",
@@ -82,6 +90,10 @@
       }
     ],
     "arc-000049": [
+      {
+        "title": "Как строят аудиты эволюции агентных систем и что переиспользовать для Arc Loop",
+        "path": "docs/research/2026-12-30/audit-evolution-testing.md"
+      },
       {
         "title": "Реализация 0.39.0: read-only проекция истории, проверенные факты и RAT",
         "path": "docs/research/2026-12-28/arc49-history-projection.md"
@@ -185,6 +197,10 @@
     ],
     "arc-000044": [
       {
+        "title": "Как строят аудиты эволюции агентных систем и что переиспользовать для Arc Loop",
+        "path": "docs/research/2026-12-30/audit-evolution-testing.md"
+      },
+      {
         "title": "Реализация 0.38.0: происхождение ISC, поздние решения и указатель исследований",
         "path": "docs/research/2026-12-28/arc44-provenance-and-research.md"
       },
@@ -283,6 +299,10 @@
     ],
     "arc-000047": [
       {
+        "title": "Как строят аудиты эволюции агентных систем и что переиспользовать для Arc Loop",
+        "path": "docs/research/2026-12-30/audit-evolution-testing.md"
+      },
+      {
         "title": "Что показали 44 и 49: штатный Effect и пределы переноса",
         "path": "docs/research/2026-12-28/arc-47-26-after-44-49.md"
       },
@@ -338,6 +358,10 @@
       }
     ],
     "arc-000048": [
+      {
+        "title": "Как строят аудиты эволюции агентных систем и что переиспользовать для Arc Loop",
+        "path": "docs/research/2026-12-30/audit-evolution-testing.md"
+      },
       {
         "title": "Итог 0.40.1: skill, repeated-work-guide, равный замер, оценки и Vision",
         "path": "docs/research/2026-12-28/arc48-ordinary-harness.md"
@@ -541,6 +565,10 @@
     ],
     "arc-000041": [
       {
+        "title": "Как строят аудиты эволюции агентных систем и что переиспользовать для Arc Loop",
+        "path": "docs/research/2026-12-30/audit-evolution-testing.md"
+      },
+      {
         "title": "Сквозное исследование фактического использования харнесса",
         "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.md"
       },
@@ -582,6 +610,10 @@
       }
     ],
     "arc-000043": [
+      {
+        "title": "Как строят аудиты эволюции агентных систем и что переиспользовать для Arc Loop",
+        "path": "docs/research/2026-12-30/audit-evolution-testing.md"
+      },
       {
         "title": "Сквозное исследование фактического использования харнесса",
         "path": "docs/research/2026-12-28/arc-loop-harness-behavior-evolution.md"
@@ -627,6 +659,18 @@
       {
         "title": "Карта наблюдаемых ограничений агента",
         "path": "docs/research/2026-12-29/agent-bottleneck-transitions.md"
+      }
+    ],
+    "arc-000050": [
+      {
+        "title": "Как строят аудиты эволюции агентных систем и что переиспользовать для Arc Loop",
+        "path": "docs/research/2026-12-30/audit-evolution-testing.md"
+      }
+    ],
+    "arc-000055": [
+      {
+        "title": "Как строят аудиты эволюции агентных систем и что переиспользовать для Arc Loop",
+        "path": "docs/research/2026-12-30/audit-evolution-testing.md"
       }
     ]
   }

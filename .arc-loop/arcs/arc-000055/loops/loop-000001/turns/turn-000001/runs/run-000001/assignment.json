@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000055",
+  "checks": [
+    {
+      "criterion": "ISC-1 · Markdown в docs/research/2026-12-30/... содержит дату/срез, границы, разделение A/B/C/D/E, матрицу и источники с URL/датами/версиями/SHA; оба индекса (docs/research/README.md и arc-loop.research.json) обновлены; коммит только своих файлов отправлен в origin main и прочитан обратно; ссылка работает.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "ISC-2 · Матрица и разделы покрывают Vision→референсы→детерминизм/смысл→готовое средство/интерфейс/ограничения→существующее/пробел→выбор; пять приоритетов (система vs один отчёт, перенос без подсказки, вклад человека, регрессии, цена проверки) разобраны на старых арках 41/43/44/47/48/49/50/51/54; аудиторские репо не включены в серию прогресса; есть переиспользовать/отвергнуть и минимальный фальсификатор; Vision и реализация не изменены.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "ISC-3 · Ключевые внешние источники встречно проверены (Böckeler/Fowler, Anthropic, OpenAI, Inspect/статистика, ATIF/Harbor/Promptfoo, Pi Durable/Pi Roam, графы/БД); точные версии/SHA/даты зафиксированы; расхождения subagent-отчётов отмечены; ограничения и неизвестное перечислены; запрещённые действия не совершались.",
+      "id": "check-0003"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "c5dfd3d301f9e716e4c7db33b4af8bc98da15eb39fa959930ac4913ffd5f68b3"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "73ef25eca9585676f8915946906456f9f1b11139936cb93428989de3ac67e2b0",
+  "revision": "99829d16b4115b3d5a0a3b240bfb08e063fcb6d3",
+  "runId": "run-000001",
+  "sample": "audit-evolution-research-verification",
+  "schemaVersion": 2,
+  "target": "docs/research/2026-12-30/audit-evolution-testing-research.md + docs/research/README.md + arc-loop.research.json",
+  "turnId": "turn-000001"
+}
