@@ -44,7 +44,7 @@ export type MeasurementContract = {
   readonly interpret: (response: unknown, context: { readonly target: string; readonly revision: string }) => unknown;
 };
 type Config = { schemaVersion: (typeof ConfigSchema.Type)["schemaVersion"]; connections: Connection[] };
-const decodeConfig = Schema.decodeUnknownSync(ConfigSchema, { onExcessProperty: "error" });
+const decodeConfig = Schema.decodeUnknownSync(Schema.fromJsonString(ConfigSchema), { onExcessProperty: "error" });
 const decodeJsonObject = Schema.decodeUnknownSync(Schema.JsonObject, { onExcessProperty: "error" });
 const hash = (bytes: Uint8Array | string) => createHash("sha256").update(bytes).digest("hex");
 const message = (error: unknown) => error instanceof Error ? error.message : String(error);
@@ -219,7 +219,7 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
       if (!lstatSync(file).isFile()) return fail("INVALID_PROJECT_TOOLS_FILE");
       const raw = readFileSync(file, "utf8");
       let parsed;
-      try { parsed = decodeConfig(JSON.parse(raw)); }
+      try { parsed = decodeConfig(raw); }
       catch { return fail("INVALID_PROJECT_TOOLS_FILE"); }
       const rows = parsed.connections;
       const keys = new Set<string>(), activeIds = new Set<string>();

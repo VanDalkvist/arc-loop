@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { fail } from "../failure/index.ts";
+import { decodeReviewInput } from "./input.ts";
 import type { Store } from "../artifact-store/index.ts";
 import type { Inquiry } from "../inquiry/index.ts";
 import {
@@ -15,18 +16,7 @@ import type { createArcOutcomes } from "../arc-outcome/index.ts";
 import type { createVision } from "../vision/index.ts";
 
 type ReviewOutcome = CriterionReview["outcome"];
-type ReviewInput = {
-  schemaVersion?: 1;
-  decisionId?: string;
-  visionCriterionId: string;
-  base: { version: string; sha256: string };
-  outcome: ReviewOutcome;
-  reason: string;
-  verification?: string;
-  missing?: string;
-  continuation?: string;
-  question?: string;
-};
+
 type Fact = {
   criterionId: string;
   loopId: string;
@@ -52,12 +42,6 @@ type ReviewSummary = {
 };
 
 const parent = ["vision", "reviews"];
-function text(value: unknown, name: string): string {
-  if (typeof value !== "string" || !/\S/u.test(value)) fail("INVALID_REVIEW_" + name.toUpperCase());
-  return value;
-}
-const optionalText = (value: unknown, name: string): string | undefined =>
-  value === undefined ? undefined : text(value, name);
 const conditionOf = (criterion: { id: string; criterion: string; probe: unknown }) => ({
   id: criterion.id, criterion: criterion.criterion, probe: criterion.probe,
 });
@@ -66,59 +50,6 @@ type BoundArc = Extract<ReturnType<Inquiry["arc"]>, { schemaVersion: 4 }> & {
   vision: NonNullable<Extract<ReturnType<Inquiry["arc"]>, { schemaVersion: 4 }>["vision"]>;
 };
 type Ledger = ReturnType<ReturnType<typeof createArcOutcomes>["ledger"]>;
-function decodeInput(raw: unknown): ReviewInput {
-  if (!raw || typeof raw !== "object" || Array.isArray(raw)) fail("INVALID_REVIEW_INPUT");
-  const value = raw as Record<string, unknown>;
-  const allowed = new Set([
-    "schemaVersion", "decisionId", "visionCriterionId", "base", "outcome", "reason",
-    "verification", "missing", "continuation", "question",
-  ]);
-  for (const key of Object.keys(value)) if (!allowed.has(key)) fail("UNKNOWN_REVIEW_FIELD", "UNKNOWN_REVIEW_FIELD:" + key);
-  if (value.schemaVersion !== undefined && value.schemaVersion !== 1) fail("INVALID_REVIEW_SCHEMA");
-  if (value.decisionId !== undefined && (typeof value.decisionId !== "string" || !/^decision-[0-9]{6}$/u.test(value.decisionId)))
-    fail("INVALID_REVIEW_DECISION");
-  const criterionId = text(value.visionCriterionId, "visionCriterionId");
-  if (!/^ISC-[1-9][0-9]*$/u.test(criterionId)) fail("INVALID_REVIEW_VISION_CRITERION");
-  const base = value.base;
-  if (!base || typeof base !== "object" || Array.isArray(base)) fail("INVALID_REVIEW_BASE");
-  const b = base as Record<string, unknown>;
-  for (const key of Object.keys(b)) if (key !== "version" && key !== "sha256") fail("UNKNOWN_REVIEW_BASE_FIELD", "UNKNOWN_REVIEW_BASE_FIELD:" + key);
-  if (typeof b.version !== "string" || !/^vision-[0-9]{6}$/u.test(b.version)) fail("INVALID_REVIEW_BASE_VERSION");
-  if (typeof b.sha256 !== "string" || !/^[a-f0-9]{64}$/u.test(b.sha256)) fail("INVALID_REVIEW_BASE_SHA256");
-  const outcome = value.outcome;
-  if (outcome !== "confirm" && outcome !== "revoke" && outcome !== "retain" && outcome !== "open" && outcome !== "authority")
-    fail("INVALID_REVIEW_OUTCOME");
-  const reason = text(value.reason, "reason");
-  const verification = optionalText(value.verification, "verification");
-  const missing = optionalText(value.missing, "missing");
-  const continuation = optionalText(value.continuation, "continuation");
-  const question = optionalText(value.question, "question");
-  const only = (...names: ("verification" | "missing" | "continuation" | "question")[]) => {
-    for (const name of ["verification", "missing", "continuation", "question"] as const)
-      if ((value[name] !== undefined) && !names.includes(name)) fail("UNEXPECTED_REVIEW_FIELD", "UNEXPECTED_REVIEW_FIELD:" + name);
-  };
-  switch (outcome) {
-    case "confirm": if (!verification) fail("MISSING_REVIEW_VERIFICATION"); only("verification"); break;
-    case "revoke": only(); break;
-    case "retain": only(); break;
-    case "open":
-      if (!missing || !continuation) fail("MISSING_REVIEW_GAP");
-      only("missing", "continuation"); break;
-    case "authority": if (!question) fail("MISSING_REVIEW_QUESTION"); only("question"); break;
-  }
-  return {
-    ...(value.schemaVersion === undefined ? {} : { schemaVersion: 1 as const }),
-    ...(value.decisionId === undefined ? {} : { decisionId: value.decisionId as string }),
-    visionCriterionId: criterionId,
-    base: { version: b.version, sha256: b.sha256 },
-    outcome, reason,
-    ...(verification === undefined ? {} : { verification }),
-    ...(missing === undefined ? {} : { missing }),
-    ...(continuation === undefined ? {} : { continuation }),
-    ...(question === undefined ? {} : { question }),
-  };
-}
-
 function semanticOf(record: Pick<CriterionReview, "arcId" | "visionCriterionId" | "conditionSha256" |
   "factsSha256" | "seenResults" | "outcome" | "reason"> & Partial<CriterionReview>) {
   return {
@@ -461,7 +392,7 @@ export function createReviews(
     }
   }
   function review(arcId: string, raw: unknown) {
-    const input = decodeInput(raw);
+    const input = decodeReviewInput(raw);
     const read = inquiry.arc({ arcId });
     if (read.schemaVersion !== 4 || !read.vision) fail("NO_PROJECT_CRITERIA");
     const arc = read as BoundArc;

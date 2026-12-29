@@ -19,7 +19,7 @@ const ManifestSchema = Schema.Struct({
   schemaVersion: Schema.Literal(1),
   arcs: Schema.Record(Schema.String, Schema.Array(ReferenceSchema)),
 });
-const decodeManifest = Schema.decodeUnknownSync(ManifestSchema, { onExcessProperty: "error" });
+const decodeManifest = Schema.decodeUnknownSync(Schema.fromJsonString(ManifestSchema), { onExcessProperty: "error" });
 const manifestFile = "arc-loop.research.json";
 
 export type ArcResearchPorts = {
@@ -128,8 +128,7 @@ function readManifest(projectDir: string): { status: "absent" } | { status: "err
     return { status: "error", code: failureOf(error) };
   }
   try {
-    const parsed = JSON.parse(raw) as unknown;
-    const manifest = decodeManifest(parsed);
+    const manifest = decodeManifest(raw);
     for (const arcId of Object.keys(manifest.arcs))
       if (!/^arc-[0-9]{6}$/u.test(arcId))
         return { status: "error", code: "INVALID_PROJECT_RESEARCH_FILE" };

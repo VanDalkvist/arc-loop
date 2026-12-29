@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { Effect, Exit } from "effect";
 import { fail } from "../failure/index.ts";
 import {
   closeSync,
@@ -23,8 +24,67 @@ import {
   type Records,
 } from "../records/index.ts";
 
+/** Local filesystem operations of put. The default is node:fs; tests inject failures. */
+interface StoreFs {
+  readonly openSync: (path: string, flags: string, mode: number) => number;
+  readonly writeFileSync: (fd: number, data: string) => void;
+  readonly fsyncSync: (fd: number) => void;
+  readonly closeSync: (fd: number) => void;
+  readonly linkSync: (existingPath: string, newPath: string) => void;
+  readonly unlinkSync: (path: string) => void;
+}
+
+const nodeFs: StoreFs = {
+  openSync: (path, flags, mode) => openSync(path, flags, mode),
+  writeFileSync: (fd, data) => writeFileSync(fd, data),
+  fsyncSync: (fd) => fsyncSync(fd),
+  closeSync: (fd) => closeSync(fd),
+  linkSync: (existingPath, newPath) => linkSync(existingPath, newPath),
+  unlinkSync: (path) => unlinkSync(path),
+};
+
+// Runs one synchronous filesystem step as an Effect failure without changing
+// the thrown value: the original Errno/DomainFailure identity and code stay.
+const attempt = <A>(run: () => A) =>
+  Effect.try({ try: run, catch: (error: unknown) => error });
+
+// Actual artifact state of the path, read back after a failed put step instead
+// of inferring a rollback from the failed operation.
+type Publication = "published" | "other" | "absent" | "unknown";
+
+function describeError(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+/**
+ * One failed put: the first error is the primary cause, later errors are the
+ * failures of later steps (close/link/cleanup), and `publication` is the state
+ * read back from the artifact path. The primary error's code stays observable
+ * through the existing transport.
+ */
+function putFailure(
+  primary: unknown,
+  secondary: readonly unknown[],
+  publication: Publication,
+): AggregateError {
+  const details = secondary.length
+    ? "; secondary: " + secondary.map(describeError).join("; ")
+    : "";
+  const error = new AggregateError(
+    [primary, ...secondary],
+    describeError(primary) + details + "; publication=" + publication,
+  );
+  const code = (primary as { readonly code?: unknown } | null | undefined)?.code;
+  Object.assign(error, {
+    cause: primary,
+    publication,
+    ...(typeof code === "string" && code ? { code } : {}),
+  });
+  return error;
+}
+
 // Trusted owner-controlled local filesystem. Store methods cannot replace a published fact.
-export function openStore(base: string) {
+export function openStore(base: string, fs: StoreFs = nodeFs) {
   const root = join(base, ".arc-loop");
   function directory(parts: readonly string[], create = false): string {
     let dir = root;
@@ -53,6 +113,21 @@ export function openStore(base: string) {
       fail("NON_CANONICAL", "NON_CANONICAL:" + name);
     return record;
   }
+  function publication(
+    parts: readonly string[],
+    name: Artifact,
+    encoded: string,
+  ): Publication {
+    try {
+      return bytes(read(parts, name)) === encoded ? "published" : "other";
+    } catch (error) {
+      const code = (error as { readonly code?: unknown } | null | undefined)?.code;
+      if (code === "ENOENT") return "absent";
+      return (error as { readonly _tag?: unknown } | null | undefined)?._tag === "DomainFailure"
+        ? "other"
+        : "unknown";
+    }
+  }
   function put<K extends Artifact>(
     parts: readonly string[],
     name: K,
@@ -61,26 +136,48 @@ export function openStore(base: string) {
     const encoded = bytes(validate(name, value));
     const file = join(directory(parts, true), name + ".json");
     const temp = join(root, randomUUID() + ".tmp");
-    // Exclusive create of a complete, read-only inode, then publish by no-replace link.
-    const fd = openSync(temp, "wx", 0o400);
-    try {
-      try {
-        writeFileSync(fd, encoded);
-        fsyncSync(fd);
-      } finally {
-        closeSync(fd);
-      }
-      try {
-        linkSync(temp, file);
-      } catch (e) {
-        if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
-      }
-    } finally {
-      unlinkSync(temp);
+    // Effect owns the lifecycle of the acquired temporary inode: close after
+    // write/fsync, a failed step terminates the use phase before no-replace
+    // link, and release unlinks the temp exactly once. Arc Loop keeps the domain
+    // protocol: exclusive create, read-only mode, fsync, no-replace link,
+    // EEXIST -> read/compare CONFLICT, canonical bytes and publication readback.
+    const program = Effect.acquireUseRelease(
+      attempt(() => fs.openSync(temp, "wx", 0o400)),
+      (fd) =>
+        Effect.gen(function* () {
+          yield* Effect.ensuring(
+            attempt(() => {
+              fs.writeFileSync(fd, encoded);
+              fs.fsyncSync(fd);
+            }),
+            Effect.sync(() => fs.closeSync(fd)),
+          );
+          yield* attempt(() => {
+            try {
+              fs.linkSync(temp, file);
+            } catch (error) {
+              if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+            }
+          });
+        }),
+      () => attempt(() => fs.unlinkSync(temp)),
+    );
+    const exit = Effect.runSyncExit(program);
+    if (Exit.isSuccess(exit)) {
+      const saved = read(parts, name);
+      if (bytes(saved) !== encoded) fail("CONFLICT", "CONFLICT:" + name);
+      return saved;
     }
-    const saved = read(parts, name);
-    if (bytes(saved) !== encoded) fail("CONFLICT", "CONFLICT:" + name);
-    return saved;
+    // Cause keeps the failure order: the first reason is the primary cause and
+    // later reasons are failures of close/link/cleanup.
+    const errors: unknown[] = exit.cause.reasons.map((reason) =>
+      reason._tag === "Fail"
+        ? reason.error
+        : reason._tag === "Die"
+          ? reason.defect
+          : reason,
+    );
+    throw putFailure(errors[0], errors.slice(1), publication(parts, name, encoded));
   }
   function optional(parts: readonly string[], kind: Artifact) {
     try {

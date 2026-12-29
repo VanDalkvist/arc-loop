@@ -116,3 +116,18 @@ test("absent or malformed project research manifests are explicit read-only stat
     assert.deepEqual(readFileSync(join(dir, "arc-loop.research.json")), before);
   }
 });
+
+test("research manifest JSON parsing keeps the last duplicate key like JSON.parse without rewriting the file", t => {
+  const dir = fixture(t);
+  mkdirSync(join(dir, "docs"));
+  writeFileSync(join(dir, "docs", "primary.md"), "# primary\n");
+  const body = '{"schemaVersion":1,"arcs":{"arc-000001":[{"title":"First","path":"docs/missing.md"}],"arc-000001":[{"title":"Last","path":"docs/primary.md"}]}}';
+  writeFileSync(join(dir, "arc-loop.research.json"), body);
+  const research = createArcResearch(dir, ports);
+  const result = research.forArc("arc-000001");
+  assert.equal(result.status, "ready");
+  assert.equal(result.items.length, 1);
+  assert.equal((result.items[0] as any).title, "Last");
+  assert.equal((result.items[0] as any).status, "ready");
+  assert.equal(readFileSync(join(dir, "arc-loop.research.json"), "utf8"), body);
+});

@@ -155,3 +155,26 @@ test("host retains strict historical config validation and invokes the original 
   assert.equal(core.list()[0].reason,"previous version");
   assert.equal(readFileSync(conf,"utf8"),archived);
 });
+
+test("project tools config JSON parsing keeps the last duplicate key like JSON.parse without rewriting", t => {
+  const dir = fixture(t), providerDir = provider(dir, "toolbox", [tool("guide-a", "guide")]);
+  const core = createProjectTools(dir, { presentInputSchema: presentToolInput });
+  const conf = join(dir, "arc-loop.tools.json");
+  core.add("toolbox", "guide-a");
+  const original = readFileSync(conf, "utf8");
+  const duplicated = original
+    .replace('"schemaVersion": 1', '"schemaVersion": 2,\n  "schemaVersion": 1')
+    .replace('"state": "active"', '"state": "archived",\n      "state": "active"');
+  assert.notEqual(duplicated, original);
+  writeFileSync(conf, duplicated);
+  const rows = core.list();
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0]!.state, "active");
+  assert.equal(existsSync(join(providerDir, "loaded")), false);
+  assert.equal(readFileSync(conf, "utf8"), duplicated);
+  core.setEnabled("toolbox", false, "guide-a");
+  const canonical = readFileSync(conf, "utf8");
+  assert.equal(canonical.split('"schemaVersion"').length - 1, 1);
+  assert.equal(canonical.split('"state"').length - 1, 1);
+  assert.equal(core.list()[0]!.state, "disabled");
+});
