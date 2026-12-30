@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000056",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000056",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "560e1965b41c519d8913d01a766f45ce2878e2f64b45d8de9053ab708eea0036",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000056",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "560e1965b41c519d8913d01a766f45ce2878e2f64b45d8de9053ab708eea0036",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000056",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "560e1965b41c519d8913d01a766f45ce2878e2f64b45d8de9053ab708eea0036",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Arc 56 closed the post-local-success continuation defect on real data: reassessment.nextActions and read-only CTA in --json/short output show open missing/continuation and the next substantive step without starting work or changing the ISA; pending before local assessment is action=assess with CTA arc show/arc assess (vision review is not offered and returns NO_ARC_ASSESSMENT on real Arc21 49b1871); open ISC-8 at frozen Arc19/20 d24620b leads to arc list with missing/continuation from review-198342/review-108411; assessed pending arc-000016 leads to vision review --payload; compare/arc-show ping-pong removed; vision compare/review return MCP structuredContent and scripts/acceptance/intent-transfer.mjs parses it; SKILL/README/CHANGELOG/SemVer 0.43.1 updated in 508ab09. Checks: npx tsc --noEmit clean; node scripts/verify-real-arcs.mjs passed 6 checks over real records; npm run check -- 56 passed; real CLI/MCP on Arc19/20/21, authority and assessed-pending; independent stable-core-review PASS at 508ab09 (0.43.1) on real CLI/MCP paths, no automatic ISA changes. Limits: synthetic tests and npm test not run per owner directive; live arc-loop-audit advanced concurrently so immutable git archives d24620b and 49b1871 were used; reviewer PASS delivered via lead coordination; no ISA criterion changed here.",
+  "verdict": "reached"
+}
