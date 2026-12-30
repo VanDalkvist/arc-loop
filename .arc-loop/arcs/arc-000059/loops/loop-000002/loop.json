@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000059",
+  "arcSha256": "db65865d7ebb3bd67c433aabab3097551eef4978f5dc950aa04db4b41e2f2e46",
+  "loopId": "loop-000002",
+  "question": "Как закрепить в AGENTS.md правило на случай возникшего INSTRUMENT_MISMATCH без изменения кода, переписывания истории и искусственного воспроизведения?",
+  "schemaVersion": 2
+}
