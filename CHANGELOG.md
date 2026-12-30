@@ -6,6 +6,10 @@
 
 Пока без изменений продукта.
 
+## [0.43.0](https://github.com/VanDalkvist/arc-loop/tree/v0.43.0)
+
+- Активный путь очищен от синтетического набора: удалены 55 синтетических `*.test.ts`/`*.test.mjs` и фикстуры/хелперы `src/modules/cli/fixtures/` и `src/modules/project-tools/fixtures/rule-reference/`; обязательный `npm test` больше не запускает synthetic suite. Вместо него `scripts/verify-real-arcs.mjs` проверяет реальные записи `.arc-loop` (все файлы проходят `parse`/Effect `validate`/канонические bytes и связи digest/count/fact), реальные `vision show` (текущая, закреплённая версия и `ISC-62`), `history case` реальных арок 20/56/57 и `arc verify` реальной квитанции с отказом на неоднозначный выбор. Старые синтетические файлы сохранены в истории Git; посторонние build/schema/acceptance-скрипты и исторические research-документы не удалялись. SemVer minor 0.42.0 → 0.43.0: меняется только тестовый gate, публичный runtime API не ломался. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.42.0...v0.43.0).
+
 ## [0.42.0](https://github.com/VanDalkvist/arc-loop/tree/v0.42.0)
 
 - После локального `reached` связанные проектные условия с открытым выводом больше не теряют следующий шаг: `reassessment` в `arc show`, `arc list`, `vision compare`, `vision review` и `history case` несёт машиночитаемое `nextActions` (`open` с `missing`/`continuation`, `authority` с `question`, `pending`/`stale` с причиной), а `vision compare`/`vision review` прикрепляют нативную CTA в любом режиме, включая `--json` без `--full-output` (тогда `cta` на верхнем уровне; с `--full-output` — `meta.cta`). `arc show` больше не пропускает CTA при `pending: []` и `open: [ISC-8]`, `vision review` возвращает доступное продолжение. Подсказка ведёт добрать доступный недостающий факт в том же разрешённом поручении или зафиксировать явную границу с условием возврата, сверить существующие обещания через `arc list` и записать вывод через `vision review`; она ничего не запускает и не меняет ISA. SKILL, README и справка согласованы. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.41.1...v0.42.0).
