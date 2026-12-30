@@ -30,11 +30,11 @@ $CLI vision review arc-000020 --payload "$(cat review-198342.json)" --json
 
 ### `vision compare arc-000020 --json` (аналогично `arc-000019`)
 
-- 0.41.1: ключи без `cta`; `reassessment` без `nextActions`: `allConcluded: true`, `pendingCriterionIds: []`, `openCriterionIds: ["ISC-8"]`. `missing`/`continuation` есть только в `distinct[ISC-8].conclusion` (`review-198342`; для Arc19 — `review-108411`). Явного следующего действия и CTA нет.
+- 0.41.1: ключи без `cta`; `reassessment` без `nextActions`: `allConcluded: true`, `pendingCriterionIds: []`, `openCriterionIds: ["ISC-8"]`. `missing`/`continuation` есть в `distinct[ISC-8].conclusion` (`review-198342`; для Arc19 — `review-108411`), а также в `contributions[].conclusion` (Arc20 индексы 2/3 — ISC-3/ISC-4 → ISC-8; Arc19 индексы 1/2 — ISC-2/ISC-3 → ISC-8). В `reassessment` summary, `nextActions` и `cta` их не было. Явного следующего действия и CTA нет.
 - 0.43.1: добавлены `reassessment.nextActions` и top-level `cta`:
   - `nextActions = [{visionCriterionId: "ISC-8", status: "open", action: "recover-missing-fact", reviewId: "review-198342", missing: "Independent proof that the semantic reader could not access the oracle key, plus judge/reader calibration beyond the two good controls (false-pass/false-alarm agreement).", continuation: "Keep the frozen 12+2 corpus; move oracle key out of the reader accessible tree or use an encrypted/precommitted key with independent evaluator, run a second blind reader/calibration incl forced Unknown cases, and verify zero false pass/alarm before confirm."}]` (для Arc19 `reviewId: "review-108411"`).
   - `cta.commands = ["arc-loop arc list"]`; `cta.description` содержит `missing — …; continuation — …` и указывает добрать доступный факт в том же поручении или зафиксировать явную границу с условием возврата.
-- `allConcluded` остаётся `true` в обеих версиях (open — это записанный вывод); в 0.43.1 open и следующий шаг явно вынесены в `nextActions`/`cta`, тогда как в 0.41.1 их не было и детали лежали только в `distinct[].conclusion`.
+- `allConcluded` остаётся `true` в обеих версиях (open — это записанный вывод); в 0.43.1 open и следующий шаг явно вынесены в `nextActions`/`cta`, тогда как в 0.41.1 их не было ни в сводке `reassessment`, ни в `cta`/`nextActions`, и детали лежали только в `distinct[].conclusion` и `contributions[].conclusion`.
 
 ### `arc show arc-000020 --json` (аналогично `arc-000019`)
 
@@ -58,7 +58,7 @@ $CLI vision review arc-000020 --payload "$(cat review-198342.json)" --json
 
 ## Отрицательные наблюдения и границы
 
-- Дефект 0.41.1 — не отсутствие данных, а их недоступность в сводке: `missing`/`continuation` уже лежали в `distinct[ISC-8].conclusion`, но сводка `reassessment` показывала только `openCriterionIds`/`allConcluded: true`; потребитель, читающий только верхний уровень `--json`, не видел следующего действия.
+- Дефект 0.41.1 — не отсутствие данных, а их недоступность в сводке: `missing`/`continuation` уже лежали в `distinct[ISC-8].conclusion` и в `contributions[].conclusion` (Arc20 индексы 2/3, Arc19 индексы 1/2), но сводка `reassessment` показывала только `openCriterionIds`/`allConcluded: true`, а `cta`/`nextActions` отсутствовали; потребитель, читающий только верхний уровень `--json`, не видел следующего действия.
 - В 0.43.1 поле `allConcluded: true` не переопределено (семантика «вывод записан» сохранена); оно всё ещё может ввести в заблуждение клиента, игнорирующего `nextActions`/`cta`.
 - Проверен один frozen-вход (`809404f`) и один точный повтор `review-198342`; это не измерение поведения агента, переноса на новые задачи и не переоценка старых арок/ISA. Синтетические тесты/мутации не использовались.
 - У companion-файла `…20261230143744.tar.gz.sha256` значение `52969b29…` совпадает с `treeSha256` релиза `v0.41.1`, а не с sha256 самого tar (`8fadba6e…`); идентичность кода 0.41.1 подтверждена сравнением распакованного `dist` с официальным архивом `arc-loop-v0.41.1.tgz`.
