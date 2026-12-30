@@ -1,0 +1,21 @@
+{
+  "arcId": "arc-000058",
+  "checks": [
+    {
+      "criterion": "Локальная установка .agent-tools/ в arc-loop исключена из Git без коммита содержимого инструмента; установленный CLI 0.43.1 остаётся на месте и фактически используется; чужие коммиты origin/main сохранены.",
+      "id": "check-0001"
+    }
+  ],
+  "instrument": {
+    "gitRevision": "b1611c340027415b4bfe7b38cf552386496a58c0",
+    "sourceSha256": "f706dc4d33943694155b030e5f9f5790600203a181dbe454cc29188df60cbb5c"
+  },
+  "loopId": "loop-000001",
+  "planSha256": "829ce0e7ee1e91f9c8614463323b5c070ad8be9739ced588521ae7df716c2c8d",
+  "revision": "b1611c340027415b4bfe7b38cf552386496a58c0",
+  "runId": "run-000001",
+  "sample": "ignore-local-agent-tools",
+  "schemaVersion": 2,
+  "target": ".gitignore",
+  "turnId": "turn-000001"
+}
