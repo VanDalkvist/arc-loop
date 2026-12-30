@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000056",
+  "arcSha256": "85f1a79b7ea01c3d9d5394743639e61db4e02cca5da79a2be94ef2668a8dbd9d",
+  "loopId": "loop-000001",
+  "question": "Почему после локального reached с open ISC-8 и известными missing/continuation действие не последовало и как штатный путь гарантирует обоснованное продолжение или явную границу на реальных арках?",
+  "schemaVersion": 2
+}
