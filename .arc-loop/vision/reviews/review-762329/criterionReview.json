@@ -1,0 +1,51 @@
+{
+  "arcId": "arc-000056",
+  "conditionSha256": "d9a47ab9d59d46ce379a0bcc4df539380b180dd8a74e12f49aff01257e081ee7",
+  "continuation": "Проверить на следующей реальной обычной арке после reached: доступный следующий факт/условие видны в штатном выводе; агент по фактам выбирает продолжение или остановку, не создаёт дублирующую арку и не меняет ISA без полномочий.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "arc-loop main 508ab09 (0.43.1); frozen git archives arc-loop-audit d24620b и 49b1871; docs/research/2026-12-30/arc56-continuation-after-reached.md; src/skills/arc-loop/SKILL.md; CLI/MCP transcripts в /tmp (локально)",
+        "id": "check-0001",
+        "observed": "Реальный CLI/MCP на frozen Arc19/20 (d24620b) и Arc21 (49b1871): vision compare/review и arc show возвращают reassessment.nextActions и cta в --json без --full-output (top-level cta; --full-output meta.cta; MCP structuredContent + _meta.cta + текст). Open ISC-8 несёт missing и continuation из review-198342/review-108411; pending без локальной оценки (Arc21, assessment null) даёт action=assess и CTA arc show + arc assess --judgement без vision review (фактический vision review возвращает NO_ARC_ASSESSMENT); оценённый pending (реальная arc-000016) даёт action=review и CTA vision review --payload; authority ведёт к vision show --isc; open ведёт к arc list без пинг-понга compare↔arc show. CTA ничего не запускает и не меняет ISA; SKILL, README, справка и исследование согласованы; точный повтор vision review не изменил файлы копии.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "560e1965b41c519d8913d01a766f45ce2878e2f64b45d8de9053ab708eea0036",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "frozen arc-loop-audit d24620b и 49b1871; arc-000021 plan 292046f / assignment 809404f; arc-loop main 508ab09; docs/research/2026-12-30/arc56-continuation-after-reached.md",
+        "id": "check-0002",
+        "observed": "На реальном продолжении после локального reached Arc19/20 (open ISC-8, review-198342 с missing/continuation) и текущей Arc21 (49b1871: assessment null, pending ISC-9, план 292046f и назначение real-arc-audit-stability 809404f, run-000001/run-000002) исправленный путь ведёт к доступным шагам: compare/arc show для Arc21 показывают pending returns и arc assess (без недоступного vision review), для open ISC-8 — arc list для сверки существующих обещаний, для оценённого pending — vision review --payload; при недоступном/вне полномочий CTA формулирует явную границу с условием возврата. Улучшение харнесса сделано в том же продуктовом поручении arc-000056; бесконечный цикл и фабрикация будущего переноса отсутствуют. Живой arc-loop-audit продолжался параллельно; использованы неизменяемые Git-архивы d24620b и 49b1871.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "560e1965b41c519d8913d01a766f45ce2878e2f64b45d8de9053ab708eea0036",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "1bea0042dcec873073f28dad1600685fbca8a9a379f606059ee736c5bac64145",
+  "missing": "Реальный обычный случай после локального reached/оценки с открытым условием или независимым следующим исходом, где агент без отдельного указания владельца сам обоснованно выбирает продолжить/остановиться/вернуть развилку владельцу.",
+  "outcome": "open",
+  "reason": "Реальный дефект continuation после локального reached/open исправлен и проверен (nextActions/CTA в --json/MCP, pending без assessment ведёт к assess, open показывает missing/continuation, повторы идемпотентны, автоизменений ISA нет), но подтверждение ISC-40 требует обычного выбора продолжения без отдельного прямого указания владельца; в этой волне продолжение Arc21/22 шло по прямому мандату, поэтому основание для confirm неполное.",
+  "reviewId": "review-762329",
+  "schemaVersion": 1,
+  "seenResults": [
+    "560e1965b41c519d8913d01a766f45ce2878e2f64b45d8de9053ab708eea0036"
+  ],
+  "sequence": 70,
+  "visionBase": {
+    "sha256": "598684f03d369d75add068c17a0afd737685a3eaf5e2536b12a69600bacb2e93",
+    "version": "vision-000048"
+  },
+  "visionCriterionId": "ISC-40"
+}

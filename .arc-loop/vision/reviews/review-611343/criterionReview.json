@@ -1,0 +1,50 @@
+{
+  "arcId": "arc-000056",
+  "conditionSha256": "12fd607f661c7367a7d832f19ba5e67ff5eb952e84fefc55f9154b5c53b519d1",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "arc-loop main 508ab09 (0.43.1); frozen git archives arc-loop-audit d24620b и 49b1871; docs/research/2026-12-30/arc56-continuation-after-reached.md; src/skills/arc-loop/SKILL.md; CLI/MCP transcripts в /tmp (локально)",
+        "id": "check-0001",
+        "observed": "Реальный CLI/MCP на frozen Arc19/20 (d24620b) и Arc21 (49b1871): vision compare/review и arc show возвращают reassessment.nextActions и cta в --json без --full-output (top-level cta; --full-output meta.cta; MCP structuredContent + _meta.cta + текст). Open ISC-8 несёт missing и continuation из review-198342/review-108411; pending без локальной оценки (Arc21, assessment null) даёт action=assess и CTA arc show + arc assess --judgement без vision review (фактический vision review возвращает NO_ARC_ASSESSMENT); оценённый pending (реальная arc-000016) даёт action=review и CTA vision review --payload; authority ведёт к vision show --isc; open ведёт к arc list без пинг-понга compare↔arc show. CTA ничего не запускает и не меняет ISA; SKILL, README, справка и исследование согласованы; точный повтор vision review не изменил файлы копии.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "560e1965b41c519d8913d01a766f45ce2878e2f64b45d8de9053ab708eea0036",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "arc-loop main 508ab09 (0.43.1), tag v0.43.1; stable-core-review PASS (сообщено лиду arc48-comparison-audit-max); CHANGELOG.md; src/skills/arc-loop/SKILL.md; scripts/verify-real-arcs.mjs; docs/research/2026-12-30/arc56-continuation-after-reached.md",
+        "id": "check-0003",
+        "observed": "Изменение ядра отражено в SKILL, README, CHANGELOG, SemVer 0.43.1 и справке CLI; старые записи, планы и назначения не переписаны (Vision-000047 и исторические arc/vision не тронуты). Независимый ревьюер stable-core-review дал PASS по arc-loop@508ab09 (0.43.1) на реальном CLI/MCP/Arc21/Arc19-20/authority/assessed-pending, tsc и verify-real-arcs ok, без автоизменений ISA. Проверки: npx tsc --noEmit чисто; node scripts/verify-real-arcs.mjs — 6 checks, все реальные записи (840+) и реальный CLI; npm run check -- 56 прошёл; MCP structuredContent совпал с CLI data без cta и merged с _meta.cta совпал с CLI --json. Ограничения: синтетические тесты и npm test не запускались по указанию владельца; отчёт независимого ревьюера передан через координацию лида, не отдельный файл в репозитории.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "560e1965b41c519d8913d01a766f45ce2878e2f64b45d8de9053ab708eea0036",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "5c9f4bdaeed5fb609c3790eddb9be7953d6e626f901416ec0dad2e0324d783f7",
+  "outcome": "retain",
+  "previousVerification": "40, проверки 2–4, плюс CLI 0.34.1: после disable прежний check отвергнут без эффекта, повтор плана предлагает чтение вместо запуска. После enable явный вызов и повтор не удвоили измерение. Повтор reached и отдельное чтение не изменили историю; предложения не включали настройку инструментов.",
+  "reason": "Существующее подтверждение ISC-41 остаётся в силе: новый CTA/nextActions в arc-loop 0.43.1 только читает/подсказывает (arc list, arc show, vision show, arc assess, vision review при оценённом pending) и не запускает работу; реальные проверки Arc19/20/21/authority показали отсутствие автоизменения ISA/записей, повторный review идемпотентен; владельческие/будущие действия остаются отдельным явным выбором.",
+  "reviewId": "review-611343",
+  "schemaVersion": 1,
+  "seenResults": [
+    "560e1965b41c519d8913d01a766f45ce2878e2f64b45d8de9053ab708eea0036"
+  ],
+  "sequence": 71,
+  "visionBase": {
+    "sha256": "598684f03d369d75add068c17a0afd737685a3eaf5e2536b12a69600bacb2e93",
+    "version": "vision-000048"
+  },
+  "visionCriterionId": "ISC-41"
+}
