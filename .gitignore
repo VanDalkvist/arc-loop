@@ -1,4 +1,5 @@
 node_modules/
+.agent-tools/
 # This project tracks its own work at the root; nested consumer workspaces stay local.
 .arc-loop/
 !/.arc-loop/
