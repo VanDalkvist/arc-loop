@@ -248,7 +248,7 @@ if (import.meta.main) {
   const mcp = async (name, args) => {
     const reply = await rpc("tools/call", { name, arguments: args });
     assert.equal(reply.result?.isError ?? false, false, json(reply));
-    const data = reply.result.structuredContent ?? JSON.parse(reply.result.content[0].text);
+    const data = reply.result.structuredContent ?? JSON.parse(reply.result.content[0].text.split("\n\n")[0]);
     return reply.result._meta?.cta ? { ...data, cta: reply.result._meta.cta } : data;
   };
   assert.deepEqual(await mcp("vision_show", { isc: "ISC-1" }), lineage);

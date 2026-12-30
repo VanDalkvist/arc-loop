@@ -147,10 +147,17 @@ export function arcCommands(
         const review = "reassessment" in value ? value.reassessment : null;
         const projectNote = review && unresolvedConditions(review)
           ? reassessmentText(review) : null;
-        if (projectNote) commands.push({ command: "vision compare", args: { arc: c.args.arc },
-          description: "Read linked conditions before handoff; recording open, retain or authority does not change ISA." });
-        if (projectNote && review?.openCriterionIds.length)
-          commands.push({ command: "arc list", description: "Compare existing promises before continuing a matching promise or opening one independent outcome." });
+        if (projectNote && review) {
+          const assessed = review.assessment !== null;
+          if ((review.pendingCriterionIds.length || review.staleCriterionIds.length) && assessed)
+            commands.push({ command: "vision review", args: { arc: c.args.arc }, options: { payload: true },
+              description: "Record a reasoned conclusion after checking the cited facts; the payload names the exact base and outcome." });
+          if (review.openCriterionIds.length)
+            commands.push({ command: "arc list", description: "Compare existing promises before continuing a matching promise or opening one independent outcome." });
+          for (const action of review.nextActions ?? []) if (action.status === "authority")
+            commands.push({ command: "vision show", options: { isc: action.visionCriterionId },
+              description: "Read the linked criterion lineage and the owner question; no separate work is suggested." });
+        }
         if (!reached) commands.push(momentGuidance("planning",
           "If you are about to add a new question or replan in this open arc, read applicable experience."));
         if (!commands.length) return value;

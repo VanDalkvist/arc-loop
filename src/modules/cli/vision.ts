@@ -61,13 +61,14 @@ export function createVisionCommands(vision: ReturnType<typeof createVision>, re
       run:({options})=>operation(()=>vision.change(options.payload)),
     })
     .command("compare",{
-      description:"Compare an arc's pinned ISA criteria with their current state, without changing its original promise. Also shows per distinct linked project ISC the original/current revisions, probe, threshold, standing confirmation, exact cited observations or absence reason, and the latest reasoned conclusion or gap. The result carries reassessment.nextActions (open missing/continuation, authority question, pending/stale reason) and a read-only CTA; no work starts and the ISA does not change.",
+      description:"Compare an arc's pinned ISA criteria with their current state, without changing its original promise. Also shows per distinct linked project ISC the original/current revisions, probe, threshold, standing confirmation, exact cited observations or absence reason, and the latest reasoned conclusion or gap. The result carries reassessment.nextActions (open missing/continuation, authority question, pending/stale reason or assess before review) and a read-only CTA; no work starts and the ISA does not change.",
       args:z.object({arc:z.string()}),
+      output:z.looseObject({}).meta({type:"object"}),
       run:(c)=>{
         const value=operation(()=>reviews.compareArc(c.args.arc));
         const reassessment = "reassessment" in value ? value.reassessment : null;
         return reassessment
-          ? c.ok(value,{cta:nextAfterConditions(c.args.arc,reassessment,{includeCompare:false})})
+          ? c.ok(value,{cta:nextAfterConditions(c.args.arc,reassessment)})
           : value;
       },
     })
@@ -75,9 +76,10 @@ export function createVisionCommands(vision: ReturnType<typeof createVision>, re
       description: "The accepting agent records a reasoned conclusion for a linked project ISC after arc assessment. Ordinary owner-authorized Arc Loop work includes evidence-grounded confirm of a linked active current criterion after reached, unless project/task restrictions exclude it. No separate approval is needed for each such confirm. A local verdict cannot automatically confirm anything or grant authority. retain, open (missing and continuation) or authority (question) leaves ISA unchanged; use these when recording is permitted but ISA change is not. Read-only writes nothing. Revoke requires separate authority, as do changes of goals or scope. The result carries reassessment.nextActions and a read-only CTA for open, pending, stale or authority conditions; suggestions start no work and change no ISA.",
       args: z.object({ arc: z.string().describe("Arc whose latest assessment facts are reviewed, e.g. arc-000001") }),
       options: z.object({ payload: reviewCodec }),
+      output: z.looseObject({}).meta({ type: "object" }),
       run: (c) => {
         const value = operation(() => reviews.review(c.args.arc, c.options.payload));
-        return c.ok(value, { cta: nextAfterConditions(c.args.arc, value.reassessment, { includeCompare: true }) });
+        return c.ok(value, { cta: nextAfterConditions(c.args.arc, value.reassessment) });
       },
     });
 }

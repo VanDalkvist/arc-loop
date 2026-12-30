@@ -6,6 +6,10 @@
 
 Пока без изменений продукта.
 
+## [0.43.1](https://github.com/VanDalkvist/arc-loop/tree/v0.43.1)
+
+- Исправление двух блокеров независимого ревью 0.42.0: пока локальная оценка арки не записана (`reassessment.assessment === null`), `pending`-условия имеют `nextActions[].action: "assess"`, а `vision compare`/`vision review` не предлагают `vision review` (он возвращает `NO_ARC_ASSESSMENT`), а ведут к `arc show` (pending returns/наблюдения) и `arc assess`; `vision review` в CTA появляется только после записи локальной оценки. Убран необязательный пинг-понг `vision compare ↔ arc show`: `open` ведёт к `arc list`, оценённый `pending`/`stale` — к `vision review --payload`, `authority` — к `vision show --isc`, без оценки — к `arc show`/`arc assess`. `vision compare`/`vision review` отдают MCP `structuredContent`; активный потребитель `scripts/acceptance/intent-transfer.mjs` разбирает и `structuredContent`, и текст с CTA-суффиксом. SKILL/справка/исследование арки 56 обновлены. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.43.0...v0.43.1).
+
 ## [0.43.0](https://github.com/VanDalkvist/arc-loop/tree/v0.43.0)
 
 - Активный путь очищен от синтетического набора: удалены 55 синтетических `*.test.ts`/`*.test.mjs` и фикстуры/хелперы `src/modules/cli/fixtures/` и `src/modules/project-tools/fixtures/rule-reference/`; обязательный `npm test` больше не запускает synthetic suite. Вместо него `scripts/verify-real-arcs.mjs` проверяет реальные записи `.arc-loop` (все файлы проходят `parse`/Effect `validate`/канонические bytes и связи digest/count/fact), реальные `vision show` (текущая, закреплённая версия и `ISC-62`), `history case` реальных арок 20/56/57 и `arc verify` реальной квитанции с отказом на неоднозначный выбор. Старые синтетические файлы сохранены в истории Git; посторонние build/schema/acceptance-скрипты и исторические research-документы не удалялись. SemVer minor 0.42.0 → 0.43.0: меняется только тестовый gate, публичный runtime API не ломался. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.42.0...v0.43.0).

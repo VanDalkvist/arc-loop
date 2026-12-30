@@ -63,7 +63,7 @@ export function nextAfterReceipt(arc:string,status?:string):SuggestedAction[] {
 export type ConditionNextAction = {
   visionCriterionId: string;
   status: "open" | "authority" | "pending" | "stale";
-  action: "recover-missing-fact" | "owner-decision" | "review";
+  action: "recover-missing-fact" | "owner-decision" | "review" | "assess";
   reviewId?: string;
   missing?: string;
   continuation?: string;
@@ -71,6 +71,7 @@ export type ConditionNextAction = {
   reason?: string;
 };
 export type ConditionReassessment = {
+  assessment?: { decisionId: string; verdict: string; summary: string } | null;
   pendingCriterionIds: readonly string[];
   openCriterionIds: readonly string[];
   authorityCriterionIds: readonly string[];
@@ -87,6 +88,7 @@ export function unresolvedConditions(r: ConditionReassessment): boolean {
 // The open conclusion carries the exact missing fact and continuation condition.
 export function reassessmentText(r: ConditionReassessment | null): string | null {
   if (!r) return null;
+  const assessed = r.assessment !== undefined && r.assessment !== null;
   const actions = r.nextActions ?? [];
   const open = actions.filter(a => a.status === "open" && a.missing !== undefined && a.continuation !== undefined);
   const authority = actions.filter(a => a.status === "authority" && a.question !== undefined);
@@ -101,26 +103,41 @@ export function reassessmentText(r: ConditionReassessment | null): string | null
   if (!parts.length) return "Все затронутые проектные условия имеют сохранённый вывод; это не даёт новых полномочий.";
   return parts.join(" ") + " Перед передачей сверяйте каждый затронутый ISC по vision compare: текущая проба, порог, прежнее основание и факты. Запись вывода через vision review не требует мандата менять ISA: retain при сохранении основания, open с недостающим фактом и условием продолжения, authority с вопросом владельцу. В обычном разрешённом владельцем поручении после reached достаточный факт по актуальному связанному ISC подтверждается через confirm без отдельного согласования; сама локальная оценка ничего не зачитывает. Явное ограничение проекта или поручения сохраняется, в read-only ничего не записывается; revoke и изменение цели требуют отдельных полномочий. Не оставляйте pending только из-за запрета изменения ISA, если запись вывода разрешена; не повторяйте уже обоснованный вывод без нового факта. Локальная оценка и подсказка не меняют ISA и не дают полномочий."
     + (r.openCriterionIds.length ? " Для open доберите доступный недостающий факт в том же разрешённом поручении (новое наблюдение — новый Run, изменённое предсказание — новый Turn), сверьте существующие обещания через arc list и продолжите подходящую арку либо зафиксируйте явную границу с условием возврата; подсказка не запускает работу и не меняет ISA." : "")
-    + (r.authorityCriterionIds.length ? " Для authority вопрос адресован владельцу; отдельная работа не предлагается." : "");
+    + (r.authorityCriterionIds.length ? " Для authority вопрос адресован владельцу; отдельная работа не предлагается." : "")
+    + (!assessed && (r.pendingCriterionIds.length > 0 || r.staleCriterionIds.length > 0)
+      ? " Локальная оценка арки ещё не записана: vision review пока недоступен; сначала прочитайте arc show (pending returns и наблюдения), доберите доступные факты и запишите локальную оценку через arc assess."
+      : "");
 }
 
 export function nextAfterConditions(
   arc: string,
   r: ConditionReassessment,
-  options: { includeCompare?: boolean } = {},
 ): { description: string; commands: SuggestedAction[] } {
   const unresolved = unresolvedConditions(r);
+  const assessed = r.assessment !== undefined && r.assessment !== null;
+  const pendingOrStale = r.pendingCriterionIds.length > 0 || r.staleCriterionIds.length > 0;
   const open = r.openCriterionIds.length > 0 || (r.nextActions ?? []).some(a => a.status === "open");
+  const authority = (r.nextActions ?? []).filter(a => a.status === "authority");
   const commands: SuggestedAction[] = [];
   if (!unresolved) {
     commands.push({ command: "arc list", description: "Compare existing promises; stop if no independent authorized outcome remains." });
   } else {
-    if (options.includeCompare !== false)
-      commands.push({ command: "vision compare", args: { arc }, description: "Read linked project criteria, the current probe, threshold, evidence and reasoned conclusion." });
-    commands.push({ command: "arc show", args: { arc }, description: "Read the promise, current facts, pending returns and available continuation." });
-    if (r.pendingCriterionIds.length > 0 || r.staleCriterionIds.length > 0)
-      commands.push({ command: "vision review", args: { arc }, options: { payload: true }, description: "Record a reasoned conclusion after checking the cited facts; the payload names the exact base and outcome." });
-    if (open) commands.push({ command: "arc list", description: "Compare existing promises before continuing a matching promise or opening one independent outcome." });
+    if (pendingOrStale) {
+      if (assessed) commands.push({ command: "vision review", args: { arc }, options: { payload: true },
+        description: "Record a reasoned conclusion after checking the cited facts; the payload names the exact base and outcome." });
+      else {
+        commands.push({ command: "arc show", args: { arc },
+          description: "Read the promise, pending returns and available observations first." });
+        commands.push({ command: "arc assess", args: { arc }, options: { judgement: true },
+          description: "After the available observations, record the local assessment; vision review is available only after it." });
+      }
+    }
+    if (open) commands.push({ command: "arc list",
+      description: "Compare existing promises before continuing a matching promise or opening one independent outcome." });
+    for (const a of authority) commands.push({ command: "vision show", options: { isc: a.visionCriterionId },
+      description: "Read the linked criterion lineage and the owner question; no separate work is suggested." });
+    if (!commands.length) commands.push({ command: "arc show", args: { arc },
+      description: "Read the promise, current facts and remaining gaps." });
   }
   const note = reassessmentText(r) ?? "Все затронутые проектные условия имеют сохранённый вывод; это не даёт новых полномочий.";
   return {

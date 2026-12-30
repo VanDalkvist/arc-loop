@@ -43,7 +43,7 @@ type ReviewSummary = {
 type NextAction = {
   visionCriterionId: string;
   status: "open" | "authority" | "pending" | "stale";
-  action: "recover-missing-fact" | "owner-decision" | "review";
+  action: "recover-missing-fact" | "owner-decision" | "review" | "assess";
   reviewId?: string;
   missing?: string;
   continuation?: string;
@@ -303,7 +303,7 @@ export function createReviews(
       ...(previous ? { previousReview: summaryOf(previous) } : {}),
     };
   }
-  function nextActionsOf(items: ReturnType<typeof itemFor>[]): NextAction[] {
+  function nextActionsOf(items: ReturnType<typeof itemFor>[], assessed: boolean): NextAction[] {
     const actions: NextAction[] = [];
     for (const item of items) {
       if (item.status === "open" && item.conclusion) {
@@ -321,7 +321,7 @@ export function createReviews(
         });
       } else if (item.status === "pending" || item.status === "stale") {
         actions.push({
-          visionCriterionId: item.visionCriterionId, status: item.status, action: "review",
+          visionCriterionId: item.visionCriterionId, status: item.status, action: assessed ? "review" : "assess",
           ...(item.conclusionAbsentReason ? { reason: item.conclusionAbsentReason } : {}),
         });
       }
@@ -356,7 +356,7 @@ export function createReviews(
       staleCriterionIds: idsWith(i => i.status === "stale"),
       archivedCriterionIds: idsWith(i => i.status === "archived"),
       allConcluded: items.every(i => i.hasConclusion || i.status === "archived"),
-      nextActions: nextActionsOf(items),
+      nextActions: nextActionsOf(items, ledger.position.decisionId !== undefined),
       decisionsSincePin: vision.decisionsSince(arc.vision.version).decisions,
       items,
     };
