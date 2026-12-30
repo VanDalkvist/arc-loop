@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000057",
+  "assignmentSha256": "5c3990f479e091f85ee2794d8343cea0f5614b559eb29fef69937a985bdb34d8",
+  "checks": [
+    {
+      "evidence": "arc-loop b2b1520 и 508ab09; package.json; scripts/verify-real-arcs.mjs; docs/research/2026-12-30/real-arcs-cleanup.md; independent trust-review PASS (передан лидом arc48-comparison-audit-max)",
+      "id": "check-0001",
+      "observed": "Активный путь очищен: коммит b2b1520 (0.43.0) удалил 55 синтетических *.test.ts/*.test.mjs и фикстуры/хелперы src/modules/cli/fixtures + src/modules/project-tools/fixtures/rule-reference (всего 68 файлов) из активного дерева; история сохранена в Git. package.json scripts.test = node scripts/verify-real-arcs.mjs; в src нет *.test.* и fixtures; README/AGENTS/SKILL/CHANGELOG обновлены. Build/schema/acceptance-скрипты и исторические research-документы сохранены. Независимый trust-review дал PASS по arc-loop@508ab09 (0.43.1): 68 файлов удалены, docs/0.43.1 clean; остаточная оговорка — 8 opt-in scripts/acceptance с disposable fixtures вне gate сохранены как посторонние проверки.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "scripts/verify-real-arcs.mjs; вывод node scripts/verify-real-arcs.mjs; ./node_modules/.bin/tsc --noEmit; реальные .arc-loop записи (840); CLI vision show/history case/arc verify; independent trust-review PASS at 508ab09",
+      "id": "check-0002",
+      "observed": "Реальная проверка без синтетики: node scripts/verify-real-arcs.mjs прошёл 6/6 checks на 840 реальных файлах .arc-loop (47 arc, 48 vision, 69 criterionReview, 62 arcAssessment, 62 loop, 80 plan, 144 assignment, 142 observations, 142 result, 20 decision, 15 lesson, 9 arcCriteria): parse/Effect validate/канонические bytes, digest-связи, реальные CLI vision show (текущая, vision-000047, ISC-62), history case arc-000020/56/57 (integrity ok, issues []), arc verify arc-000020 HISTORICAL-квитанция и реальный AMBIGUOUS_ASSIGNMENT. ./node_modules/.bin/tsc --noEmit прошёл без ошибок. Независимый trust-review PASS на arc-loop@508ab09 подтвердил verify-real-arcs 6/6 и tsc ok; оговорка — 8 opt-in scripts/acceptance с disposable fixtures вне gate сохранены как посторонние проверки.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "arc-loop b2b1520, 508ab09; package.json/package-lock 0.43.0/0.43.1; CHANGELOG.md; README.md; AGENTS.md; src/skills/arc-loop/SKILL.md; docs/research/2026-12-30/real-arcs-cleanup.md; independent trust-review PASS",
+      "id": "check-0003",
+      "observed": "Изменение отражено нативно: b2b1520 поднял package.json/package-lock 0.42.0 -> 0.43.0 и обновил README/AGENTS/SKILL/CHANGELOG; последующий main 508ab09 несёт 0.43.1 с исправлением arc56, независимый trust-review подтвердил docs/0.43.1 clean. Старые планы/назначения/записи .arc-loop не переписаны; синтетические прогоны не засчитывались, проверки шли только на реальных записях и реальном CLI. Independent trust-review PASS по arc-000057 cleanup на arc-loop@508ab09; остаточная оговорка — 8 opt-in acceptance probes вне gate.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000057",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000057",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "14102796a0615d3fadaa2ddf2505021bec47b39639c70ffb2f1a5c5abd36fa74",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000057",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "14102796a0615d3fadaa2ddf2505021bec47b39639c70ffb2f1a5c5abd36fa74",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000057",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "14102796a0615d3fadaa2ddf2505021bec47b39639c70ffb2f1a5c5abd36fa74",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Arc 57 очистила активный путь ядра от синтетики и заменила synthetic gate реальной проверкой. Коммит b2b1520 удалил 55 синтетических *.test.ts/*.test.mjs и 13 fixture/helper файлов (68 всего), package.json scripts.test = node scripts/verify-real-arcs.mjs; README/AGENTS/SKILL/CHANGELOG и SemVer 0.43.0/0.43.1 обновлены, старые записи сохранены. Реальная проверка: node scripts/verify-real-arcs.mjs прошёл 6/6 checks на 840 реальных файлах .arc-loop (parse/Effect validate/канонические bytes, digest-связи, реальные CLI vision show, history case arc-000020/56/57, arc verify HISTORICAL и AMBIGUOUS_ASSIGNMENT), tsc --noEmit без ошибок. Независимый trust-review дал PASS по arc-000057 cleanup на arc-loop@508ab09 (0.43.1): 68 файлов удалены, verify-real-arcs 6/6, tsc ok, docs/0.43.1 clean. Остаточная оговорка: 8 opt-in scripts/acceptance с disposable fixtures вне gate сохранены как посторонние проверки. Синтетические прогоны не засчитывались; старые планы/назначения/записи не переписаны; последующие main-коммиты после 508ab09 меняли только roadmap-документы и записи arc56.",
+  "verdict": "reached"
+}
