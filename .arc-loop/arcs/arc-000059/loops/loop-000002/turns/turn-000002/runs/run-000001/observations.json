@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000059",
+  "assignmentSha256": "e0dcf3a268937c7dab6f7b785b57fa5b725fdecaba4deb3aa14c8b9bfb0fe3d5",
+  "checks": [
+    {
+      "evidence": "package.json scripts.arc-loop at 29b7b7dbac13a509b44480ea9e0fa074b9f0afd2; npm run arc-loop -- --version; npm run arc-loop -- arc assign/show/observe/verify; .arc-loop/arcs/arc-000059/loops/loop-000002/turns/turn-000002/runs/run-000001/assignment.json instrument",
+      "id": "check-0001",
+      "observed": "npm run arc-loop -- --version через изменённый npm-маршрут вывел строку npm-скрипта '.agent-tools/node_modules/.bin/arc-loop --version' и 0.43.1 (exit 0). Этим же npm-маршрутом выполнены arc assign/show/observe/verify; новое назначение run-000001 в turn-000002 имеет instrument sourceSha256=9c8adb185ce6970e3bc77d6a9c75f2ff26462fecddbd32b0add8d9d47d6d0793 (установленный CLI). package.json scripts.arc-loop остаётся .agent-tools/node_modules/.bin/arc-loop без src и fallback.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "AGENTS.md:5 at 29b7b7dbac13a509b44480ea9e0fa074b9f0afd2; git show --stat 29b7b7d; git diff --name-only a6eed9e..29b7b7d -- . ':!.arc-loop'",
+      "id": "check-0002",
+      "observed": "AGENTS.md:5 в ревизии 29b7b7d содержит точную фразу: 'If `INSTRUMENT_MISMATCH` occurs, do not use a worktree to restore the CLI; assign a new Run and repeat the check with the installed version without carrying over old facts.' Инструкционный маршрут npm run arc-loop -> установленный CLI и отдельная продуктовая проверка на исходниках сохранены. Изменение 29b7b7d затрагивает только AGENTS.md (1 файл, +1/-1); diff не-.arc-loop от a6eed9e до 29b7b7d — только AGENTS.md; нового кода, форматов, механизмов, настроек, миграций или обёрток нет.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": ".arc-loop/arcs/arc-000059/loops/loop-000002/turns/turn-000002/runs/run-000001/assignment.json (commit f78b745); shasum -a 256 assignment.json; git diff --name-only a6eed9e..29b7b7d -- .arc-loop/arcs/arc-000059/loops/loop-000001 .arc-loop/arcs/arc-000059/assessments/decision-000001 .arc-loop/arcs/arc-000059/arc.json",
+      "id": "check-0003",
+      "observed": "Назначение arc-000059/loop-000002/turn-000002/run-000001 на ревизии 29b7b7dbac13a509b44480ea9e0fa074b9f0afd2 опубликовано до измерений (assignment в commit f78b745; assignmentSha256=e0dcf3a268937c7dab6f7b785b57fa5b725fdecaba4deb3aa14c8b9bfb0fe3d5; instrument sourceSha256=9c8adb185ce6970e3bc77d6a9c75f2ff26462fecddbd32b0add8d9d47d6d0793). Возврат доставлен на этот адрес и привязан к тому же assignmentSha256; arc verify установленным CLI выполняется после доставки. Прежние записи arc-000059 (arc.json, loop-000001 включая run-000001/run-000002, decision-000001) не изменены: git diff a6eed9e..29b7b7d по ним пуст. Worktree не восстанавливался, INSTRUMENT_MISMATCH не воспроизводился искусственно.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "npm run check (exit 0); npm test (exit 0, 6 checks); scripts/arc-ready.mjs:16; scripts/verify-real-arcs.mjs:14; git log --oneline a6eed9e..29b7b7d",
+      "id": "check-0004",
+      "observed": "Продуктовая проверка на исходниках на ревизии 29b7b7d: npm run check прошёл (tsc --noEmit && node scripts/arc-ready.mjs --check, exit 0; чистый baseline); npm test прошёл (node scripts/verify-real-arcs.mjs, exit 0, real-arcs verification passed: 6 checks; реальные записи .arc-loop и CLI-проверки через src/composition/arc-loop.ts). scripts/arc-ready.mjs:16 и scripts/verify-real-arcs.mjs:14 по-прежнему используют исходниковый вход; arc-ready с номером арки законно требует незавершённую арку, поэтому для уже reached arc-000059 не применялся и не подменялся. Прежние записи и origin/main сохранены fast-forward без переписывания.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000002",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000002"
+}
