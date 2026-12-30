@@ -7,7 +7,7 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "arc-loop": "node src/composition/arc-loop.ts",
+    "arc-loop": ".agent-tools/node_modules/.bin/arc-loop",
     "ready": "node scripts/arc-ready.mjs",
     "check": "tsc --noEmit && node scripts/arc-ready.mjs --check",
     "test": "node scripts/verify-real-arcs.mjs",
