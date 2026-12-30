@@ -1,0 +1,16 @@
+{
+  "arcId": "arc-000058",
+  "assignmentSha256": "200f2a70888e221d608fbf271f53c2b10cc807f482e1eb8ca9550b71774bca36",
+  "checks": [
+    {
+      "evidence": "arc-loop@b1611c340027415b4bfe7b38cf552386496a58c0/.gitignore; shared arc-loop-cli.sh check/run; pi-durable wrapper; git log",
+      "id": "check-0001",
+      "observed": "В arc-loop .agent-tools/ добавлен в .gitignore (git check-ignore .gitignore:2:.agent-tools/), git status чистый, содержимое локального CLI не закоммичено; установленный .agent-tools CLI 0.43.1 (build 9c8adb18…) сохранён и фактически использован (shared run arc show arc-000056 → reached; pi-durable wrapper arc show arc-000008 → reached); чужие 3 docs-коммита origin/main (ce01764 и др.) сохранены fast-forward, текущий main включает их.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}

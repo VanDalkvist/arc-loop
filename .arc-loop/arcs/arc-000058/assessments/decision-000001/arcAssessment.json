@@ -1,0 +1,18 @@
+{
+  "arcId": "arc-000058",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000058",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "88e4c3ad7ffa534be8e287e39624a192f4f4d081f72e62bf2750c04d66c36812",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Arc58 reached: .agent-tools/ ignored in arc-loop .gitignore without committing tool contents; local CLI 0.43.1 preserved and actually used; foreign roadmap commits preserved fast-forward and git status clean.",
+  "verdict": "reached"
+}
