@@ -1,0 +1,31 @@
+{
+  "arcId": "arc-000059",
+  "checks": [
+    {
+      "criterion": "Штатный `npm run arc-loop` в arc-loop по-прежнему запускает установленный `.agent-tools/node_modules/.bin/arc-loop`, а не `node src/composition/arc-loop.ts`, и реальные операции ведения этой арки выполнены через него.",
+      "id": "check-0001"
+    },
+    {
+      "criterion": "AGENTS.md:5 содержит краткое правило на случай `INSTRUMENT_MISMATCH`: без worktree для восстановления CLI, назначить новый Run и повторить проверку установленной версией, не переносить старые факты; инструкции согласованы, продуктовая проверка остаётся на исходниках отдельно, новых механизмов, кода, настроек или миграций нет.",
+      "id": "check-0002"
+    },
+    {
+      "criterion": "Назначение нового Run опубликовано до измерений, возврат привязан к тому же assignmentSha256 и проверяется установленным CLI; прежние записи и факты arc-000059 сохранены, не переписаны и не выданы за новые; worktree не восстанавливался, INSTRUMENT_MISMATCH не воспроизводился искусственно.",
+      "id": "check-0003"
+    },
+    {
+      "criterion": "Продуктовая проверка разрабатываемого продукта отдельно на исходниках проходит на новой ревизии (`npm test` и `npm run check` на чистом baseline; arc-ready с номером арки законно требует незавершённую арку и не подменяется); прежние реальные записи и чужие изменения origin/main сохранены.",
+      "id": "check-0004"
+    }
+  ],
+  "instrument": {
+    "sourceSha256": "9c8adb185ce6970e3bc77d6a9c75f2ff26462fecddbd32b0add8d9d47d6d0793"
+  },
+  "loopId": "loop-000002",
+  "planSha256": "fbf93788e405e41bd245132509cfa80b43d480e90c3beaf3ee1a2419594ce1e2",
+  "revision": "29b7b7dbac13a509b44480ea9e0fa074b9f0afd2",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "target": "AGENTS.md:5 INSTRUMENT_MISMATCH instruction (arc-000059 follow-up)",
+  "turnId": "turn-000002"
+}
