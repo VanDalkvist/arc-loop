@@ -2,16 +2,15 @@
 <rect width="1120" height="1070" rx="14" fill="#f5f2ea"/>
 <text x="35" y="46" font-family="Georgia, serif" font-size="31" font-weight="600" fill="#2d2925">Что уже работает в Arc Loop</text>
 <text x="1075" y="44" text-anchor="end" font-family="monospace" font-size="16" fill="#665f57">VISION 48 · 30.12.2026</text>
+<rect x="248" y="118" width="510" height="875" rx="8" fill="#eaf0e8"/><rect x="774" y="118" width="316" height="875" rx="8" fill="#f5ebd9"/>
 <g fill="#665f57" font-family="Arial, sans-serif" font-size="19" font-weight="600" text-anchor="middle">
-<text x="362" y="99">Раннее подтверждение</text><text x="630" y="99">Подтверждено позже</text><text x="929" y="99">Ещё открыто в Vision</text>
+<text x="362" y="99">Подтверждено раньше</text><text x="630" y="99">Подтверждено позже</text><text x="929" y="99">Пока не подтверждено</text>
 </g>
 <g>
 
 <text x="35" y="149" font-family="Georgia, serif" font-size="24" fill="#2d2925" font-weight="600" text-anchor="start"><tspan x="35" dy="0">Vision</tspan><tspan x="35" dy="29">Arc</tspan></text>
 <text x="35" y="213" font-family="Arial, sans-serif" font-size="15" fill="#665f57" font-weight="400" text-anchor="start"><tspan x="35" dy="0">Сохранить намерение</tspan></text>
-<path d="M362 158 Q496 118 630 158" fill="none" stroke="#346547" stroke-width="2.8"/>
-<path d="M630 158 Q780 118 929 158" fill="none" stroke="#ad6b22" stroke-width="2.3" stroke-dasharray="7 7"/>
-<circle cx="362" cy="158" r="6.5" fill="#346547"/><circle cx="630" cy="158" r="9" fill="#346547"/><circle cx="929" cy="158" r="9" fill="#f5f2ea" stroke="#ad6b22" stroke-width="2.2"/>
+<circle cx="362" cy="158" r="5" fill="#346547"/><circle cx="630" cy="158" r="5" fill="#346547"/><circle cx="929" cy="158" r="5.5" fill="#f5f2ea" stroke="#ad6b22" stroke-width="2"/>
 <text x="362" y="187" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="400" text-anchor="middle"><tspan x="362" dy="0">План и результат</tspan><tspan x="362" dy="24">остаются в истории</tspan></text>
 <text x="630" y="187" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="600" text-anchor="middle"><tspan x="630" dy="0">Видно расхождение ISC</tspan><tspan x="630" dy="24">с прежней Arc</tspan></text>
 <text x="929" y="187" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="400" text-anchor="middle"><tspan x="929" dy="0">Менять один ISC</tspan><tspan x="929" dy="24">без пересборки ISA</tspan></text>
@@ -23,9 +22,7 @@
 <path d="M28 261 H1090" stroke="#ded8cc" stroke-width="1"/>
 <text x="35" y="295" font-family="Georgia, serif" font-size="24" fill="#2d2925" font-weight="600" text-anchor="start"><tspan x="35" dy="0">Arc · Loop</tspan><tspan x="35" dy="29">Turn · Run</tspan></text>
 <text x="35" y="359" font-family="Arial, sans-serif" font-size="15" fill="#665f57" font-weight="400" text-anchor="start"><tspan x="35" dy="0">Вести проверяемую работу</tspan></text>
-<path d="M362 304 Q496 264 630 304" fill="none" stroke="#346547" stroke-width="2.8"/>
-<path d="M630 304 Q780 264 929 304" fill="none" stroke="#ad6b22" stroke-width="2.3" stroke-dasharray="7 7"/>
-<circle cx="362" cy="304" r="6.5" fill="#346547"/><circle cx="630" cy="304" r="9" fill="#346547"/><circle cx="929" cy="304" r="9" fill="#f5f2ea" stroke="#ad6b22" stroke-width="2.2"/>
+<circle cx="362" cy="304" r="5" fill="#346547"/><circle cx="630" cy="304" r="5" fill="#346547"/><circle cx="929" cy="304" r="5.5" fill="#f5f2ea" stroke="#ad6b22" stroke-width="2"/>
 <text x="362" y="333" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="400" text-anchor="middle"><tspan x="362" dy="0">Агент уточняет</tspan><tspan x="362" dy="24">критерии Arc</tspan></text>
 <text x="630" y="333" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="600" text-anchor="middle"><tspan x="630" dy="0">Run без ручного</tspan><tspan x="630" dy="24">переноса квитанций</tspan></text>
 <text x="929" y="333" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="400" text-anchor="middle"><tspan x="929" dy="0">Факт в назначенный Run</tspan><tspan x="929" dy="24">без перепечатывания</tspan></text>
@@ -37,9 +34,7 @@
 <path d="M28 407 H1090" stroke="#ded8cc" stroke-width="1"/>
 <text x="35" y="441" font-family="Georgia, serif" font-size="24" fill="#2d2925" font-weight="600" text-anchor="start"><tspan x="35" dy="0">Assessment</tspan><tspan x="35" dy="29">Vision review</tspan></text>
 <text x="35" y="505" font-family="Arial, sans-serif" font-size="15" fill="#665f57" font-weight="400" text-anchor="start"><tspan x="35" dy="0">Доверять результату</tspan></text>
-<path d="M362 450 Q496 410 630 450" fill="none" stroke="#346547" stroke-width="2.8"/>
-<path d="M630 450 Q780 410 929 450" fill="none" stroke="#ad6b22" stroke-width="2.3" stroke-dasharray="7 7"/>
-<circle cx="362" cy="450" r="6.5" fill="#346547"/><circle cx="630" cy="450" r="9" fill="#346547"/><circle cx="929" cy="450" r="9" fill="#f5f2ea" stroke="#ad6b22" stroke-width="2.2"/>
+<circle cx="362" cy="450" r="5" fill="#346547"/><circle cx="630" cy="450" r="5" fill="#346547"/><circle cx="929" cy="450" r="5.5" fill="#f5f2ea" stroke="#ad6b22" stroke-width="2"/>
 <text x="362" y="479" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="400" text-anchor="middle"><tspan x="362" dy="0">Решение по факту</tspan><tspan x="362" dy="24">у получателя</tspan></text>
 <text x="630" y="479" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="600" text-anchor="middle"><tspan x="630" dy="0">Агент отличает факт</tspan><tspan x="630" dy="24">от основания оценки</tspan></text>
 <text x="929" y="479" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="400" text-anchor="middle"><tspan x="929" dy="0">Самостоятельно</tspan><tspan x="929" dy="24">выбирать продолжение</tspan></text>
@@ -50,10 +45,8 @@
 <g>
 <path d="M28 553 H1090" stroke="#ded8cc" stroke-width="1"/>
 <text x="35" y="587" font-family="Georgia, serif" font-size="24" fill="#2d2925" font-weight="600" text-anchor="start"><tspan x="35" dy="0">Guide · Sensor</tspan><tspan x="35" dy="29">Gate · Tool</tspan></text>
-<text x="35" y="651" font-family="Arial, sans-serif" font-size="15" fill="#665f57" font-weight="400" text-anchor="start"><tspan x="35" dy="0">Помощь к нужному решению</tspan></text>
-<path d="M362 596 Q496 556 630 596" fill="none" stroke="#346547" stroke-width="2.8"/>
-<path d="M630 596 Q780 556 929 596" fill="none" stroke="#ad6b22" stroke-width="2.3" stroke-dasharray="7 7"/>
-<circle cx="362" cy="596" r="6.5" fill="#346547"/><circle cx="630" cy="596" r="9" fill="#346547"/><circle cx="929" cy="596" r="9" fill="#f5f2ea" stroke="#ad6b22" stroke-width="2.2"/>
+<text x="35" y="651" font-family="Arial, sans-serif" font-size="15" fill="#665f57" font-weight="400" text-anchor="start"><tspan x="35" dy="0">Tools в момент выбора</tspan></text>
+<circle cx="362" cy="596" r="5" fill="#346547"/><circle cx="630" cy="596" r="5" fill="#346547"/><circle cx="929" cy="596" r="5.5" fill="#f5f2ea" stroke="#ad6b22" stroke-width="2"/>
 <text x="362" y="625" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="400" text-anchor="middle"><tspan x="362" dy="0">Tool подключается</tspan><tspan x="362" dy="24">без правок ядра</tspan></text>
 <text x="630" y="625" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="600" text-anchor="middle"><tspan x="630" dy="0">Средство доступно</tspan><tspan x="630" dy="24">к нужному решению</tspan></text>
 <text x="929" y="625" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="400" text-anchor="middle"><tspan x="929" dy="0">Сигнал до передачи</tspan><tspan x="929" dy="24">работы автору</tspan></text>
@@ -65,9 +58,7 @@
 <path d="M28 699 H1090" stroke="#ded8cc" stroke-width="1"/>
 <text x="35" y="733" font-family="Georgia, serif" font-size="18.5" fill="#2d2925" font-weight="600" text-anchor="start"><tspan x="35" dy="0">Lesson</tspan><tspan x="35" dy="29">Harness improvement</tspan></text>
 <text x="35" y="797" font-family="Arial, sans-serif" font-size="15" fill="#665f57" font-weight="400" text-anchor="start"><tspan x="35" dy="0">Передавать опыт</tspan></text>
-<path d="M362 742 Q496 702 630 742" fill="none" stroke="#346547" stroke-width="2.8"/>
-<path d="M630 742 Q780 702 929 742" fill="none" stroke="#ad6b22" stroke-width="2.3" stroke-dasharray="7 7"/>
-<circle cx="362" cy="742" r="6.5" fill="#346547"/><circle cx="630" cy="742" r="9" fill="#346547"/><circle cx="929" cy="742" r="9" fill="#f5f2ea" stroke="#ad6b22" stroke-width="2.2"/>
+<circle cx="362" cy="742" r="5" fill="#346547"/><circle cx="630" cy="742" r="5" fill="#346547"/><circle cx="929" cy="742" r="5.5" fill="#f5f2ea" stroke="#ad6b22" stroke-width="2"/>
 <text x="362" y="771" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="400" text-anchor="middle"><tspan x="362" dy="0">Агент чинит проверку</tspan><tspan x="362" dy="24">в той же Arc</tspan></text>
 <text x="630" y="771" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="600" text-anchor="middle"><tspan x="630" dy="0">Преемник применяет</tspan><tspan x="630" dy="24">накопленное средство</tspan></text>
 <text x="929" y="771" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="400" text-anchor="middle"><tspan x="929" dy="0">Сам исправляет</tspan><tspan x="929" dy="24">повторное отклонение</tspan></text>
@@ -79,9 +70,7 @@
 <path d="M28 845 H1090" stroke="#ded8cc" stroke-width="1"/>
 <text x="35" y="879" font-family="Georgia, serif" font-size="24" fill="#2d2925" font-weight="600" text-anchor="start"><tspan x="35" dy="0">History</tspan><tspan x="35" dy="29">Прогоны</tspan></text>
 <text x="35" y="943" font-family="Arial, sans-serif" font-size="15" fill="#665f57" font-weight="400" text-anchor="start"><tspan x="35" dy="0">Возвращаться и сравнивать</tspan></text>
-<path d="M362 888 Q496 848 630 888" fill="none" stroke="#346547" stroke-width="2.8"/>
-<path d="M630 888 Q780 848 929 888" fill="none" stroke="#ad6b22" stroke-width="2.3" stroke-dasharray="7 7"/>
-<circle cx="362" cy="888" r="6.5" fill="#346547"/><circle cx="630" cy="888" r="9" fill="#346547"/><circle cx="929" cy="888" r="9" fill="#f5f2ea" stroke="#ad6b22" stroke-width="2.2"/>
+<circle cx="362" cy="888" r="5" fill="#346547"/><circle cx="630" cy="888" r="5" fill="#346547"/><circle cx="929" cy="888" r="5.5" fill="#f5f2ea" stroke="#ad6b22" stroke-width="2"/>
 <text x="362" y="917" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="400" text-anchor="middle"><tspan x="362" dy="0">Преемник продолжает</tspan><tspan x="362" dy="24">проверку без повтора</tspan></text>
 <text x="630" y="917" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="600" text-anchor="middle"><tspan x="630" dy="0">Видны изменения</tspan><tspan x="630" dy="24">между состояниями</tspan></text>
 <text x="929" y="917" font-family="Arial, sans-serif" font-size="19" fill="#2d2925" font-weight="400" text-anchor="middle"><tspan x="929" dy="0">Проверять эволюцию</tspan><tspan x="929" dy="24">на реальных арках</tspan></text>
