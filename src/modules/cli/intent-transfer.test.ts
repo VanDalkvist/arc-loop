@@ -255,7 +255,7 @@ test("arc and vision expose provenance, addressed late decisions and project res
     return reply.result;
   };
   const valueOf = (result: any) => {
-    const data = result.structuredContent ?? JSON.parse(result.content[0].text);
+    const data = result.structuredContent ?? JSON.parse(result.content[0].text.split("\n\n")[0]);
     return result._meta?.cta ? { ...data, cta: result._meta.cta } : data;
   };
   assert.deepEqual(valueOf(await callMcp("vision_show", { isc: "ISC-1" })), lineage);

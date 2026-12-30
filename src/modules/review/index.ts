@@ -40,6 +40,16 @@ type ReviewSummary = {
   question?: string;
   factsSha256: string;
 };
+type NextAction = {
+  visionCriterionId: string;
+  status: "open" | "authority" | "pending" | "stale";
+  action: "recover-missing-fact" | "owner-decision" | "review";
+  reviewId?: string;
+  missing?: string;
+  continuation?: string;
+  question?: string;
+  reason?: string;
+};
 
 const parent = ["vision", "reviews"];
 const conditionOf = (criterion: { id: string; criterion: string; probe: unknown }) => ({
@@ -293,6 +303,31 @@ export function createReviews(
       ...(previous ? { previousReview: summaryOf(previous) } : {}),
     };
   }
+  function nextActionsOf(items: ReturnType<typeof itemFor>[]): NextAction[] {
+    const actions: NextAction[] = [];
+    for (const item of items) {
+      if (item.status === "open" && item.conclusion) {
+        actions.push({
+          visionCriterionId: item.visionCriterionId, status: "open", action: "recover-missing-fact",
+          reviewId: item.conclusion.reviewId,
+          ...(item.conclusion.missing !== undefined ? { missing: item.conclusion.missing } : {}),
+          ...(item.conclusion.continuation !== undefined ? { continuation: item.conclusion.continuation } : {}),
+        });
+      } else if (item.status === "authority" && item.conclusion) {
+        actions.push({
+          visionCriterionId: item.visionCriterionId, status: "authority", action: "owner-decision",
+          reviewId: item.conclusion.reviewId,
+          ...(item.conclusion.question !== undefined ? { question: item.conclusion.question } : {}),
+        });
+      } else if (item.status === "pending" || item.status === "stale") {
+        actions.push({
+          visionCriterionId: item.visionCriterionId, status: item.status, action: "review",
+          ...(item.conclusionAbsentReason ? { reason: item.conclusionAbsentReason } : {}),
+        });
+      }
+    }
+    return actions;
+  }
   function reassessment(arcId: string) {
     const read = inquiry.arc({ arcId });
     if (read.schemaVersion !== 4 || !read.vision) return null;
@@ -321,6 +356,7 @@ export function createReviews(
       staleCriterionIds: idsWith(i => i.status === "stale"),
       archivedCriterionIds: idsWith(i => i.status === "archived"),
       allConcluded: items.every(i => i.hasConclusion || i.status === "archived"),
+      nextActions: nextActionsOf(items),
       decisionsSincePin: vision.decisionsSince(arc.vision.version).decisions,
       items,
     };
@@ -366,6 +402,7 @@ export function createReviews(
         staleCriterionIds: state.staleCriterionIds,
         archivedCriterionIds: state.archivedCriterionIds,
         allConcluded: state.allConcluded,
+        nextActions: state.nextActions,
       },
     };
   }

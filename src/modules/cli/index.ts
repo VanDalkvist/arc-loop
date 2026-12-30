@@ -61,6 +61,7 @@ function renderOverview(value: unknown): string {
     const { arcId, idealState, criteria, criteriaOrigin, vision, position, work, matches, orientation } = arc;
     const reassessment = (arc as typeof arc & { reassessment?: {
       pendingCriterionIds: string[]; openCriterionIds: string[]; authorityCriterionIds: string[];
+      nextActions?: readonly { visionCriterionId: string; status: string; missing?: string; continuation?: string; question?: string }[];
     } }).reassessment;
     return [
     arcId,
@@ -88,7 +89,11 @@ function renderOverview(value: unknown): string {
     ...(reassessment ? [
       `  Проектные условия без вывода: ${reassessment.pendingCriterionIds.join(", ") || "нет"}`,
       ...(reassessment.openCriterionIds.length ? [`  Проектные условия с открытым пробелом: ${reassessment.openCriterionIds.join(", ")}`] : []),
+      ...(reassessment.nextActions ?? []).filter(a => a.status === "open").map(a =>
+        `    ${a.visionCriterionId}: missing — ${a.missing ?? "?"}; continuation — ${a.continuation ?? "?"}`),
       ...(reassessment.authorityCriterionIds.length ? [`  Проектные условия с вопросом владельцу: ${reassessment.authorityCriterionIds.join(", ")}`] : []),
+      ...(reassessment.nextActions ?? []).filter(a => a.status === "authority").map(a =>
+        `    ${a.visionCriterionId}: вопрос владельцу — ${a.question ?? "?"}`),
     ] : []),
     ...work.questions.flatMap(q => [`    ${q.loopId}: ${q.question}`, ...q.turns.flatMap(t => t.runs.filter(r => r.state !== "RETURN_RECORDED").map(r => `      ${t.turnId}/${r.runId}: ${r.state}`))]),
     ...(matches ?? []).map(m => `  Совпадение ${m.field}: ${m.text}`),
@@ -120,7 +125,7 @@ export function createCli({
         distinctCount: reassessment.distinctCount, pendingCriterionIds: reassessment.pendingCriterionIds,
         openCriterionIds: reassessment.openCriterionIds, authorityCriterionIds: reassessment.authorityCriterionIds,
         staleCriterionIds: reassessment.staleCriterionIds, archivedCriterionIds: reassessment.archivedCriterionIds,
-        allConcluded: reassessment.allConcluded,
+        allConcluded: reassessment.allConcluded, nextActions: reassessment.nextActions,
       } } : arc;
     }) };
   });

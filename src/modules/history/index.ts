@@ -1033,6 +1033,7 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
             pendingCriterionIds: state.pendingCriterionIds, openCriterionIds: state.openCriterionIds,
             authorityCriterionIds: state.authorityCriterionIds, staleCriterionIds: state.staleCriterionIds,
             archivedCriterionIds: state.archivedCriterionIds, allConcluded: state.allConcluded,
+            nextActions: state.nextActions,
           },
           items,
           meaning: "Linked ISA criteria use the same review semantics as vision compare. A local arc verdict is separate from global confirmations; an open conclusion names the missing fact and continuation, not a confirmation.",

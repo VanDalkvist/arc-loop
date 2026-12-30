@@ -9,7 +9,7 @@ import { parse, recordSchema } from "../records/index.ts";
 import { fail, failureCode } from "../failure/index.ts";
 import { operation, failure } from "./operation.ts";
 import type { ToolBinding } from "../project-tools/index.ts";
-import { selectedMeasurement, nextAfterPlan, nextAfterReceipt, momentGuidance, type SuggestedAction } from "./guidance.ts";
+import { selectedMeasurement, nextAfterPlan, nextAfterReceipt, momentGuidance, reassessmentText, unresolvedConditions, type SuggestedAction } from "./guidance.ts";
 
 const text = z.string().regex(/\S/);
 const args = z.object({ arc: text.describe("Promise to work on, e.g. arc-000001") });
@@ -87,18 +87,8 @@ const reviewSummary = (r: Reassessment) => ({
   staleCriterionIds: r.staleCriterionIds,
   archivedCriterionIds: r.archivedCriterionIds,
   allConcluded: r.allConcluded,
+  nextActions: r.nextActions,
 });
-function reassessmentText(r: Reassessment | null) {
-  if (!r) return null;
-  const parts = [
-    ...(r.pendingCriterionIds.length ? [`Нет вывода по проектным условиям: ${r.pendingCriterionIds.join(", ")}.`] : []),
-    ...(r.staleCriterionIds.length ? [`Требует пересмотра после смены ISA: ${r.staleCriterionIds.join(", ")}.`] : []),
-    ...(r.openCriterionIds.length ? [`Зафиксирован конкретный пробел: ${r.openCriterionIds.join(", ")}.`] : []),
-    ...(r.authorityCriterionIds.length ? [`Нужно решение владельца: ${r.authorityCriterionIds.join(", ")}.`] : []),
-  ];
-  if (!parts.length) return "Все затронутые проектные условия имеют сохранённый вывод; это не даёт новых полномочий.";
-  return parts.join(" ") + " Перед передачей сверяйте каждый затронутый ISC по vision compare: текущая проба, порог, прежнее основание и факты. Запись вывода через vision review не требует мандата менять ISA: retain при сохранении основания, open с недостающим фактом и условием продолжения, authority с вопросом владельцу. В обычном разрешённом владельцем поручении после reached достаточный факт по актуальному связанному ISC подтверждается через confirm без отдельного согласования; сама локальная оценка ничего не зачитывает. Явное ограничение проекта или поручения сохраняется, в read-only ничего не записывается; revoke и изменение цели требуют отдельных полномочий. Не оставляйте pending только из-за запрета изменения ISA, если запись вывода разрешена; не повторяйте уже обоснованный вывод без нового факта. Локальная оценка и подсказка не меняют ISA и не дают полномочий.";
-}
 export function arcCommands(
   planning: ReturnType<typeof createPlanning>,
   actions: ReturnType<typeof createActions>,
@@ -135,7 +125,7 @@ export function arcCommands(
       render,
     })
     .command("show", {
-      description: "Read the promise, questions, predictions, pending deliveries, the last assessment with its verified basis, facts not cited by it, cited grounds and linked project criteria awaiting a conclusion.",
+      description: "Read the promise, questions, predictions, pending deliveries, the last assessment with its verified basis, facts not cited by it, cited grounds, linked project criteria awaiting a conclusion, reassessment.nextActions and the available next action.",
       args,
       output: z.looseObject({}).meta({ type: "object" }),
       run: (c) => {
@@ -155,16 +145,18 @@ export function arcCommands(
         // on an ordinary read or on a reached outcome.
         const commands: SuggestedAction[] = [...pending];
         const review = "reassessment" in value ? value.reassessment : null;
-        const projectNote = review && (review.pendingCriterionIds.length || review.staleCriterionIds.length)
+        const projectNote = review && unresolvedConditions(review)
           ? reassessmentText(review) : null;
         if (projectNote) commands.push({ command: "vision compare", args: { arc: c.args.arc },
           description: "Read linked conditions before handoff; recording open, retain or authority does not change ISA." });
+        if (projectNote && review?.openCriterionIds.length)
+          commands.push({ command: "arc list", description: "Compare existing promises before continuing a matching promise or opening one independent outcome." });
         if (!reached) commands.push(momentGuidance("planning",
           "If you are about to add a new question or replan in this open arc, read applicable experience."));
         if (!commands.length) return value;
         return c.ok(value, { cta: {
           description: (reached
-            ? "This promise is recorded as reached. Pending returns stay listed here if any remain; no further planning is suggested."
+            ? "This promise is recorded as reached. Pending returns stay listed here if any remain; no further planning is suggested for the local promise."
             : pending.length
               ? "Continue any pending return at its exact address first. If you are about to ask a new question or replan in this open arc, read applicable planning experience; suggestions are optional and start no work."
               : "If you are about to ask a new question or replan in this open arc, read applicable planning experience; reading the arc does not require it and nothing starts.") + (projectNote ? " " + projectNote : ""),

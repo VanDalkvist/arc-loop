@@ -39,7 +39,7 @@ test("owner evolves one ISA via CLI and MCP without changing earlier arc promise
   assert.ok((await rpc("initialize",{protocolVersion:"2025-11-25",capabilities:{},clientInfo:{name:"vision-fixture",version:"1"}})).result);
   child.stdin.write(JSON.stringify({jsonrpc:"2.0",method:"notifications/initialized"})+"\n");
   const callMcp=async(name:string,args:unknown)=>{
-    const r=await rpc("tools/call",{name,arguments:args});assert.equal(r.result?.isError??false,false,JSON.stringify(r));assert.ok(r.result);return JSON.parse(r.result.content[0].text);
+    const r=await rpc("tools/call",{name,arguments:args});assert.equal(r.result?.isError??false,false,JSON.stringify(r));assert.ok(r.result);const data=JSON.parse(r.result.content[0].text.split("\n\n")[0]);return r.result._meta?.cta?{...data,cta:r.result._meta.cta}:data;
   };
   const candidate={...first.vision,version:"vision-000002",previous:pin,
     criteria:[{...first.vision.criteria[0],archive:{reason:"Replacement"}},first.vision.criteria[1],

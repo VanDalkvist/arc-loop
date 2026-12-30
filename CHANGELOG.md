@@ -6,6 +6,10 @@
 
 Пока без изменений продукта.
 
+## [0.42.0](https://github.com/VanDalkvist/arc-loop/tree/v0.42.0)
+
+- После локального `reached` связанные проектные условия с открытым выводом больше не теряют следующий шаг: `reassessment` в `arc show`, `arc list`, `vision compare`, `vision review` и `history case` несёт машиночитаемое `nextActions` (`open` с `missing`/`continuation`, `authority` с `question`, `pending`/`stale` с причиной), а `vision compare`/`vision review` прикрепляют нативную CTA в любом режиме, включая `--json` без `--full-output` (тогда `cta` на верхнем уровне; с `--full-output` — `meta.cta`). `arc show` больше не пропускает CTA при `pending: []` и `open: [ISC-8]`, `vision review` возвращает доступное продолжение. Подсказка ведёт добрать доступный недостающий факт в том же разрешённом поручении или зафиксировать явную границу с условием возврата, сверить существующие обещания через `arc list` и записать вывод через `vision review`; она ничего не запускает и не меняет ISA. SKILL, README и справка согласованы. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.41.1...v0.42.0).
+
 ## [0.41.1](https://github.com/VanDalkvist/arc-loop/tree/v0.41.1)
 
 - Исправление после независимого возврата по 0.41.0: CLI/MCP-форма `vision review` выводится из той же `ReviewInputSchema` (`Schema.toJsonSchemaDocument` + `z.fromJSONSchema`), второй ручной список полей/исходов `reviewShape` удалён; наблюдаемые CLI/MCP коды и сообщения недопустимых payload совпали с базой (32/32 CLI, 14/14 MCP), изменение схемы меняет транспорт без правки второго списка. Остальные продуктовые гарантии 0.41.0 сохранены; тег v0.41.0 не переписывался. [Изменения](https://github.com/VanDalkvist/arc-loop/compare/v0.41.0...v0.41.1).

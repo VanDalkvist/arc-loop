@@ -189,7 +189,8 @@ test("linked project criteria surface pending conclusions after assessment and r
   const call = async (name: string, args: unknown) => {
     const reply = await rpc("tools/call", { name, arguments: args });
     assert.equal(reply.result?.isError ?? false, false, JSON.stringify(reply));
-    return JSON.parse(reply.result.content[0].text);
+    const data = reply.result.structuredContent ?? JSON.parse(reply.result.content[0].text.split("\n\n")[0]);
+    return reply.result._meta?.cta ? { ...data, cta: reply.result._meta.cta } : data;
   };
   const mcpShow = await rpc("tools/call", { name: "arc_show", arguments: { arc: "arc-000001" } });
   assert.equal(mcpShow.result?.isError ?? false, false);

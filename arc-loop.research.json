@@ -1,6 +1,12 @@
 {
   "schemaVersion": 1,
   "arcs": {
+    "arc-000056": [
+      {
+        "title": "Arc 56: продолжение после локального reached",
+        "path": "docs/research/2026-12-30/arc56-continuation-after-reached.md"
+      }
+    ],
     "arc-000054": [
       {
         "title": "Как строят аудиты эволюции агентных систем и что переиспользовать для Arc Loop",

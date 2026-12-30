@@ -59,3 +59,72 @@ export function nextAfterReceipt(arc:string,status?:string):SuggestedAction[] {
       ?"Before deciding what to change after this deviation, read applicable experience."
       :"Before deciding whether this result is sufficient, read applicable experience.")];
 }
+
+export type ConditionNextAction = {
+  visionCriterionId: string;
+  status: "open" | "authority" | "pending" | "stale";
+  action: "recover-missing-fact" | "owner-decision" | "review";
+  reviewId?: string;
+  missing?: string;
+  continuation?: string;
+  question?: string;
+  reason?: string;
+};
+export type ConditionReassessment = {
+  pendingCriterionIds: readonly string[];
+  openCriterionIds: readonly string[];
+  authorityCriterionIds: readonly string[];
+  staleCriterionIds: readonly string[];
+  nextActions?: readonly ConditionNextAction[];
+};
+
+export function unresolvedConditions(r: ConditionReassessment): boolean {
+  return r.pendingCriterionIds.length > 0 || r.staleCriterionIds.length > 0 ||
+    r.openCriterionIds.length > 0 || r.authorityCriterionIds.length > 0;
+}
+
+// Reads the recorded condition state without starting work or changing the ISA.
+// The open conclusion carries the exact missing fact and continuation condition.
+export function reassessmentText(r: ConditionReassessment | null): string | null {
+  if (!r) return null;
+  const actions = r.nextActions ?? [];
+  const open = actions.filter(a => a.status === "open" && a.missing !== undefined && a.continuation !== undefined);
+  const authority = actions.filter(a => a.status === "authority" && a.question !== undefined);
+  const parts = [
+    ...(r.pendingCriterionIds.length ? [`Нет вывода по проектным условиям: ${r.pendingCriterionIds.join(", ")}.`] : []),
+    ...(r.staleCriterionIds.length ? [`Требует пересмотра после смены ISA: ${r.staleCriterionIds.join(", ")}.`] : []),
+    ...(r.openCriterionIds.length ? [`Зафиксирован конкретный пробел: ${r.openCriterionIds.join(", ")}.`] : []),
+    ...open.map(a => `${a.visionCriterionId}${a.reviewId ? ` (${a.reviewId})` : ""}: missing — ${a.missing}; continuation — ${a.continuation}`),
+    ...(r.authorityCriterionIds.length ? [`Нужно решение владельца: ${r.authorityCriterionIds.join(", ")}.`] : []),
+    ...authority.map(a => `${a.visionCriterionId}${a.reviewId ? ` (${a.reviewId})` : ""}: вопрос владельцу — ${a.question}`),
+  ];
+  if (!parts.length) return "Все затронутые проектные условия имеют сохранённый вывод; это не даёт новых полномочий.";
+  return parts.join(" ") + " Перед передачей сверяйте каждый затронутый ISC по vision compare: текущая проба, порог, прежнее основание и факты. Запись вывода через vision review не требует мандата менять ISA: retain при сохранении основания, open с недостающим фактом и условием продолжения, authority с вопросом владельцу. В обычном разрешённом владельцем поручении после reached достаточный факт по актуальному связанному ISC подтверждается через confirm без отдельного согласования; сама локальная оценка ничего не зачитывает. Явное ограничение проекта или поручения сохраняется, в read-only ничего не записывается; revoke и изменение цели требуют отдельных полномочий. Не оставляйте pending только из-за запрета изменения ISA, если запись вывода разрешена; не повторяйте уже обоснованный вывод без нового факта. Локальная оценка и подсказка не меняют ISA и не дают полномочий."
+    + (r.openCriterionIds.length ? " Для open доберите доступный недостающий факт в том же разрешённом поручении (новое наблюдение — новый Run, изменённое предсказание — новый Turn), сверьте существующие обещания через arc list и продолжите подходящую арку либо зафиксируйте явную границу с условием возврата; подсказка не запускает работу и не меняет ISA." : "")
+    + (r.authorityCriterionIds.length ? " Для authority вопрос адресован владельцу; отдельная работа не предлагается." : "");
+}
+
+export function nextAfterConditions(
+  arc: string,
+  r: ConditionReassessment,
+  options: { includeCompare?: boolean } = {},
+): { description: string; commands: SuggestedAction[] } {
+  const unresolved = unresolvedConditions(r);
+  const open = r.openCriterionIds.length > 0 || (r.nextActions ?? []).some(a => a.status === "open");
+  const commands: SuggestedAction[] = [];
+  if (!unresolved) {
+    commands.push({ command: "arc list", description: "Compare existing promises; stop if no independent authorized outcome remains." });
+  } else {
+    if (options.includeCompare !== false)
+      commands.push({ command: "vision compare", args: { arc }, description: "Read linked project criteria, the current probe, threshold, evidence and reasoned conclusion." });
+    commands.push({ command: "arc show", args: { arc }, description: "Read the promise, current facts, pending returns and available continuation." });
+    if (r.pendingCriterionIds.length > 0 || r.staleCriterionIds.length > 0)
+      commands.push({ command: "vision review", args: { arc }, options: { payload: true }, description: "Record a reasoned conclusion after checking the cited facts; the payload names the exact base and outcome." });
+    if (open) commands.push({ command: "arc list", description: "Compare existing promises before continuing a matching promise or opening one independent outcome." });
+  }
+  const note = reassessmentText(r) ?? "Все затронутые проектные условия имеют сохранённый вывод; это не даёт новых полномочий.";
+  return {
+    description: unresolved ? note : note + " Остановитесь, если не осталось самостоятельного разрешённого результата; перед независимым продолжением сверьте существующие обещания.",
+    commands,
+  };
+}
