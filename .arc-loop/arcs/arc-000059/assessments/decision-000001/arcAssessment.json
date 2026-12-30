@@ -1,0 +1,45 @@
+{
+  "arcId": "arc-000059",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000059",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "f4b031e2660f87078ec1ebe7bd3377083eda2eb9f7fb92db161b7f942fd77f75",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000059",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "f4b031e2660f87078ec1ebe7bd3377083eda2eb9f7fb92db161b7f942fd77f75",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000059",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "f4b031e2660f87078ec1ebe7bd3377083eda2eb9f7fb92db161b7f942fd77f75",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000059",
+      "checkId": "check-0004",
+      "criterionId": "ISC-4",
+      "loopId": "loop-000001",
+      "resultSha256": "f4b031e2660f87078ec1ebe7bd3377083eda2eb9f7fb92db161b7f942fd77f75",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Arc 59 reached на новой ревизии c312d9fae089fabd28d5ac63f2c7440143448c7a: изменение затрагивает только package.json scripts.arc-loop -> .agent-tools/node_modules/.bin/arc-loop и инструкцию AGENTS.md; новых обёрток/менеджеров/настроек/миграций/fallback/правок ядра или форматов нет. npm run arc-loop теперь реально запускает установленный CLI 0.43.1 (assignment/observation/verify/assess через новый npm-маршрут, instrument sourceSha256 9c8adb...), а продуктовая проверка остаётся на исходниках отдельно (npm run check -- 59 exit 0, npm test exit 0). Run-000001 на прежней ревизии ccec093 сохранён как FAILED/VERIFIED исторический факт (npm-маршрут тогда запускал src); после смены ревизии создан и опубликован до измерений новый Run-000002 с assignmentSha256 9d48c7a8..., возврат привязан к нему, arc verify через установленный CLI даёт VERIFIED/SATISFIED; прежние факты не переписаны и не выданы за новые, worktree не восстанавливался. Vision vision-000048 (sha256 598684f0...) рассмотрена; честного вклада в активный ISC для этой узкой правки dev-маршрута нет, связь не выдумывалась. Оценка — самоанализ ограниченного прямо наблюдаемого изменения.",
+  "verdict": "reached"
+}

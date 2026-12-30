@@ -1,0 +1,34 @@
+{
+  "arcId": "arc-000059",
+  "assignmentSha256": "9d48c7a8b8adb524e96ceb6c8adba932d164915b08710d210f78765ba7f3259e",
+  "checks": [
+    {
+      "evidence": "package.json scripts.arc-loop (revision c312d9fae089fabd28d5ac63f2c7440143448c7a); npm run arc-loop -- --version; npm pkg get scripts.arc-loop; npm run arc-loop -- arc assign/show/observe; .agent-tools/node_modules/.bin/arc-loop --version; assignment run-000002 instrument",
+      "id": "check-0001",
+      "observed": "После правки npm run arc-loop -- --version вывел строку npm-скрипта '.agent-tools/node_modules/.bin/arc-loop --version' и 0.43.1 (exit 0); npm pkg get scripts.arc-loop = .agent-tools/node_modules/.bin/arc-loop. Через новый npm-маршрут реально выполнены arc assign (опубликовано назначение run-000002 с instrument sourceSha256=9c8adb185ce6970e3bc77d6a9c75f2ff26462fecddbd32b0add8d9d47d6d0793 — установленный CLI), arc show arc-000059 (exit 0, arcId arc-000059, run-000001 VERIFIED, run-000002 AWAITING_RETURN) и arc observe. В scripts.arc-loop нет src/composition/arc-loop.ts и fallback-ветки, только прямой путь установленного CLI; отсутствие установки не подменяется исходниками.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "AGENTS.md:5 at c312d9fae089fabd28d5ac63f2c7440143448c7a; package.json scripts; git show --stat c312d9fae089fabd28d5ac63f2c7440143448c7a; git diff --name-only 4dec83668cc67c4583899804d107d96c5efbee26..c312d9fae089fabd28d5ac63f2c7440143448c7a -- . ':!.arc-loop'; scripts/arc-ready.mjs:16; scripts/verify-real-arcs.mjs:14",
+      "id": "check-0002",
+      "observed": "AGENTS.md:5 в ревизии c312d9f говорит вести собственные арки через установленный CLI: npm run arc-loop -- … запускает .agent-tools/node_modules/.bin/arc-loop; при отсутствии установки не подменять src/composition/arc-loop.ts, устанавливать/обновлять существующими средствами между работами без смены версии под активными назначениями; продуктовая проверка остаётся на исходниках отдельно (npm run check, npm test). Изменение c312d9f затрагивает только AGENTS.md и package.json (2 файла, +2/-2); git diff --name-only 4dec836..c312d9f вне .arc-loop — только AGENTS.md и package.json; новых обёрток, менеджеров версий, настроек, миграций, fallback, правок ядра или форматов нет. scripts/arc-ready.mjs:16 и scripts/verify-real-arcs.mjs:14 по-прежнему используют src/composition/arc-loop.ts как продуктовый вход.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": ".arc-loop/arcs/arc-000059/loops/loop-000001/turns/turn-000001/runs/run-000001/assignment.json (commit 16f2cfaa9200ece0b96832a27c4da3a0db630446); runs/run-000002/assignment.json (commit d7c18c61a1a444f414e08b17d7e562e5eb021f37); git rev-parse c312d9f; npm run arc-loop -- arc assign/show/observe; shasum -a 256 assignment.json",
+      "id": "check-0003",
+      "observed": "Назначение run-000001 на прежней кодовой ревизии ccec093 опубликовано до измерений (commit 16f2cfaa9200ece0b96832a27c4da3a0db630446; assignmentSha256=6de8d44506692376b76d8c2e57ace15d085c810871516d910c07fef70d41ddde). После изменения ревизии c312d9fae089fabd28d5ac63f2c7440143448c7a создано и опубликовано до измерений новое назначение run-000002 (commit d7c18c61a1a444f414e08b17d7e562e5eb021f37; assignmentSha256=9d48c7a8b8adb524e96ceb6c8adba932d164915b08710d210f78765ba7f3259e; instrument sourceSha256=9c8adb185ce6970e3bc77d6a9c75f2ff26462fecddbd32b0add8d9d47d6d0793). Прежние факты run-000001 не переписаны и не выданы за новые; worktree не восстанавливался; доставка этого возврата привязана к assignmentSha256 9d48c7...; проверка arc verify выполняется установленным CLI после доставки.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "npm run check -- 59 (exit 0); npm test (exit 0, scripts/verify-real-arcs.mjs 6 checks); scripts/arc-ready.mjs:16; scripts/verify-real-arcs.mjs:14; git log --oneline 4dec836..HEAD",
+      "id": "check-0004",
+      "observed": "Продуктовая проверка отдельно на исходниках на ревизии c312d9f: npm run check -- 59 прошёл (tsc --noEmit && node scripts/arc-ready.mjs --check 59, exit 0; показаны idealState arc-000059 и plan.json); npm test прошёл (node scripts/verify-real-arcs.mjs, exit 0, real-arcs verification passed: 6 checks; реальные записи .arc-loop провалидированы, CLI-проверки идут через src/composition/arc-loop.ts). Прежние реальные записи и чужие изменения origin/main сохранены: история продолжает fast-forward от 4dec83668cc67c4583899804d107d96c5efbee26, переписывания нет.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
