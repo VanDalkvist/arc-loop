@@ -1,0 +1,7 @@
+{
+  "arcId": "arc-000058",
+  "arcSha256": "95ec407227d1d422f84f3446b84bbe598464399f945e7fb9d5ff9a8c9b90c873",
+  "loopId": "loop-000001",
+  "question": "Как исключить локальный .agent-tools из Git в arc-loop, сохранив обновлённый CLI и чужие коммиты?",
+  "schemaVersion": 2
+}

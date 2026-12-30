@@ -1,0 +1,19 @@
+{
+  "alternative": "Удалить .agent-tools или закоммитить его — отвергнуто: нужно сохранить локальный CLI и не коммитить инструмент.",
+  "arcId": "arc-000058",
+  "checks": [
+    {
+      "criterion": "Локальная установка .agent-tools/ в arc-loop исключена из Git без коммита содержимого инструмента; установленный CLI 0.43.1 остаётся на месте и фактически используется; чужие коммиты origin/main сохранены.",
+      "id": "check-0001"
+    }
+  ],
+  "falsifier": "Цель не достигнута, если .agent-tools остаётся untracked или попадает в коммит, если CLI 0.43.1 удалён/не используется или чужие коммиты потеряны.",
+  "goal": "Исключить локальный .agent-tools из Git в arc-loop, проверить что обновлённый CLI 0.43.1 фактически используется и не попадает в git status; сохранить чужие roadmap-коммиты.",
+  "hypothesis": "Добавление .agent-tools/ в .gitignore уберёт untracked-шум без удаления/коммита инструмента; shared check/run и arc show подтвердят фактическое использование 0.43.1.",
+  "intervention": "Добавить .agent-tools/ в .gitignore, проверить git status/check-ignore, выполнить реальный arc show через установленный CLI, закоммитить/запушить только .gitignore.",
+  "loopId": "loop-000001",
+  "loopSha256": "f4e2af957dea5c0475c9c8216162dc2d3984d880e7b7399dd2744ea5e5321a4e",
+  "observation": "arc-loop git status показывает ?? .agent-tools/ после установки 0.43.1; .gitignore не содержит .agent-tools; origin/main имел 3 чужих docs-коммита, fast-forward сохранены.",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
