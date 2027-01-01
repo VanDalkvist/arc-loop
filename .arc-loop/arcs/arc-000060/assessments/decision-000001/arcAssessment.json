@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000060",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000060",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "f963a014bc6df60fe14d7e49f0fb8420bc03032b533260960f8a682827fd476b",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000060",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "f963a014bc6df60fe14d7e49f0fb8420bc03032b533260960f8a682827fd476b",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000060",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "f963a014bc6df60fe14d7e49f0fb8420bc03032b533260960f8a682827fd476b",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Arc 60 reached на ревизии e7d6670817b52c8d473f13a19734c371b50b19ab: создание арки через CLI/MCP/домен требует действующую текущую ISA и непустой явный вклад в активные критерии; отсутствие ISA/устаревшая версия/digest/неизвестные или архивные критерии/пустой вклад отклоняются до записи с hint и структурированным CTA, ISA не создаётся автоматически; старая непривязанная v4-арка не может начать новую работу (UNBOUND_ARC), а явное append-only продолжение `arc continue` пишет visionContinuation.json (arcSha256, текущая ISA, contributions, reason) без переписывания arc.json и циклов, идемпотентно и с отказами для reached/bound/v2/конфликта; продолжение читается в arc show/list, prepare, vision compare, vision show --isc, history case, roadmap и review (без фиктивных подтверждений). Prepare без ISA спокойно объясняет, чего и зачем не хватает, даёт вопрос владельцу, советует опираться на уже работающий продукт и не сочинять ISA за владельца, и возвращает CTA к vision record --schema/--payload и prepare; при существующей ISA подсказки ведут к vision show/подготовке и явной привязке без пересоздания vision. Проверки: npm run check -- 60 exit 0, npm test exit 0 (7 checks на реальных записях, включая отказы без записи и чтение истории), npm run build exit 0 (dist 0.44.0 прошёл путь prepare CTA -> vision record -> prepare -> arc create -> arc plan в пустом temp-проекте и prepare CTA -> vision show -> arc show -> arc continue -> vision compare на копии открытых арок Фермы); реальные старые записи не переписаны (diff только новые файлы arc-000060), фактическая Ферма только читалась и показывает recorded/continuation/pending:assess. Skill, README, установка, AGENTS, CHANGELOG 0.44.0, schema и CLI/MCP описания согласованы; SemVer 0.44.0. Граница: независимый ревьюер не запускался по прямому указанию не запускать субагентов; оценка основана на прямом наблюдении ограниченного изменения и реальных проверках.",
+  "verdict": "reached"
+}
