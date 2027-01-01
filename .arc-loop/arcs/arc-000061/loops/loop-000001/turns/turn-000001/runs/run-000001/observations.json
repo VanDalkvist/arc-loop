@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000061",
+  "assignmentSha256": "e8aa9be79528e00def70c69c26cab3b6598535203bd4bfdc6a65138a2ac71a9e",
+  "checks": [
+    {
+      "evidence": "src/modules/project-tools/index.ts; src/modules/prepare/index.ts; src/modules/cli/arc.ts; src/modules/cli/guidance.ts; src/tools/*/tools.json; scripts/verify-real-arcs.mjs (8 checks pass at 16977b0); /tmp/arc45pack/arc-loop-0.45.0.tgz установлен офлайн в temp consumer; prepare/arc show probes на копиях Фермы и старого конфига",
+      "id": "check-0001",
+      "observed": "На ревизии 16977b0 discovery показывает состояния, а не только активные средства. В установленном из офлайн-архива окружении без arc-loop.tools.json (копия реальной Фермы) prepare --moment assessment: tools.states.active=11, momentTools.items содержит outcome-review state=active, callable=true, moments=[assessment], input.cli='arc-loop tools call outcome-review --schema'; arc show arc-000005 CTA включает arc-loop prepare --moment assessment; prepare --moment planning показывает релевантные isa-quality/harness/experience/semver. В копии существующего старого конфига (pi-durable-audit) states: active=0, unavailable=9 (PROVIDER_REVISION_CHANGED), not_connected=2 (outcome-review, effect-file-diagnostics); карточки содержат issue и connect/afterConnect CTA. При явном owner disable/archive prepare показывает disabled_by_owner/archived_by_owner с ownerDecision и без connect; discovery не пишет файлы и не импортирует/не вызывает обработчики; в конфиге без harness-improvement (connections:[]) outcome-review виден not_connected с tools_connect CTA и подключается.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "src/modules/project-tools/index.ts (connect/catalog); src/modules/cli/project-tools.ts; src/modules/prepare/index.ts; MCP probe: tools/list/tools_connect/tools_call_outcome-review; temp config probes: empty connections, stale pin+settings, owner disable/archive, untrusted; scripts/verify-real-arcs.mjs",
+      "id": "check-0002",
+      "observed": "Делегированное подключение доступно агенту в CLI и MCP и не зависит от уже включённого harness-improvement. tools connect (MCP tools_connect) принимает только доверенные bundled defaults из поставки Arc Loop: подключает отсутствующее (connected outcome-review), обновляет устаревший активный пин с сохранением settings (refreshed harness-improvement 3 действия; stale outcome-review settings custom сохранены), идемпотентно не меняет файл при повторе, пишет только arc-loop.tools.json атомарно. В MCP tools/list есть tools_connect, а после reconnect появляется tools_call_outcome-review. Отказы: OWNER_DISABLED и OWNER_ARCHIVED с hint без CTA обхода и без изменения конфига; NOT_TRUSTED_BUNDLED_TOOL для local-package; активный локальный пакет вне поставки не connectable; описание/код не импортируют провайдер и не делают внешних запросов; конфиг без harness-improvement позволяет подключить outcome-review. Подключение нигде не выдаётся за применение/результат: карточки говорят availability only.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "package.json; package-lock.json; src/tools/*/{package.json,tools.json,README.md}; CHANGELOG.md; README.md; docs/installation.md; AGENTS.md; src/skills/arc-loop/SKILL.md; src/modules/tool-sdk/README.md; docs/research/2027-01-02/tool-discovery-and-delegated-connect.md; npm run check -- 61; npm test; npm run build; npm pack + offline install; temp copy of Ferma .arc-loop; git diff -- .arc-loop (старые файлы не изменены)",
+      "id": "check-0003",
+      "observed": "Все шесть bundled-пакетов входят в arcLoop.defaultTools и package dependencies/bundleDependencies; package.json/package-lock 0.45.0, пакеты 0.2.0/0.3.0/0.2.2, дескрипторы объявляют моменты; README/установка/AGENTS/SKILL/CHANGELOG/tool-sdk обновлены; собственный arc-loop.tools.json обновлён через tools connect (11 active). npm run check -- 61 exit 0; npm test exit 0 (8 checks: реальные записи, discovery outcome-review на assessment, реальный вызов outcome-review на arc-000060 без verdict); npm run build exit 0; npm pack дал arc-loop-0.45.0.tgz, офлайн-установка в чистый temp consumer работает и не создаёт tools.json до записи; копия Фермы: prepare --moment assessment показывает outcome-review active, tools call outcome-review по arc-000005 вернул review-input-only без verdict, attempts SATISFIED coverage 2/2, PASS-наблюдения содержат 626 .local и ограничение 'фактический перенос... не выполнялись' — материал для независимого суждения; sha исходной assessment не изменён. Реальные старые записи .arc-loop не переписаны; чужие проекты не изменялись.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
