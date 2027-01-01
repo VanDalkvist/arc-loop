@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000060",
+  "assignmentSha256": "e3b521c2c7abb533e81aa118cb656762c78b1fce330ac3934dba204c9d311660",
+  "checks": [
+    {
+      "evidence": "src/modules/records/schema.ts; src/modules/records/records.schema.json; src/modules/inquiry/index.ts; src/modules/arc-actions/planning.ts; src/modules/cli/arc.ts; src/modules/isa-guidance/index.ts; scripts/verify-real-arcs.mjs (7 checks pass at e7d6670); temp CLI/MCP probes on copies of real .arc-loop; git diff --name-status 936d98f..e7d6670 -- .arc-loop (только новые файлы arc-000060)",
+      "id": "check-0001",
+      "observed": "Создание арки через CLI/MCP/домен требует действующую текущую ISA и непустой явный вклад в активные критерии. На ревизии e7d6670: schema полной v4-арки требует vision (`completeArcIntent`), историческая v4 без vision вынесена в `historicalUnboundArcIntent` и валидна; `arc create` без --vision в проекте с ISA даёт MISSING_VISION_BINDING с hint «Do not record a new vision» и CTA vision show+prepare; пустой вклад — MISSING_VISION_CONTRIBUTION; устаревшая версия — STALE_VISION; архивный критерий — VISION_ISC_ARCHIVED_AT_PIN; неизвестные local/global — UNKNOWN_LOCAL_ISC/UNKNOWN_VISION_ISC; несовпадающий digest через домен — VISION_PIN_MISMATCH; в пустом проекте — NO_VISION с hint/ownerQuestion/CTA vision record --schema --json, vision record --payload, prepare и без создания файлов (files=0). Успешное создание в temp-копии связало точную текущую vision-000048 (sha256 598684f0...) и пары local→active ISC; MCP tools/list содержит arc_continue и поля vision/reason с описанием Required, MCP-отказы несут _meta.error.code и _meta.cta.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "src/modules/inquiry/index.ts; src/modules/arc-actions/planning.ts; src/modules/arc-outcome/index.ts; src/modules/prepare/index.ts; src/modules/review/index.ts; src/modules/history/index.ts; src/modules/provenance/index.ts; src/modules/roadmap/index.ts; src/modules/cli/arc.ts; src/modules/cli/index.ts; scripts/verify-real-arcs.mjs; temp CLI/MCP probe on copies of real Ferma/arc-loop .arc-loop; vision compare read-only on ~/Projects/ferma at e7d6670",
+      "id": "check-0002",
+      "observed": "Начало новой работы по старой непривязанной арке отклоняется: `arc plan`/`arc assign`/доменный openLoop/propose/start дают UNBOUND_ARC с hint и CTA (vision show, arc show <arc>, arc continue <arc> --vision <vision> --reason <reason>, arc create --vision). `arc continue` пишет append-only visionContinuation.json (schemaVersion 1, arcId, arcSha256, reason, vision) только для открытой v4 без исходной связи; проверяет arcSha256, текущую ISA/digest, активные/local критерии и непустой reason. На копии реальной Фермы 003–005 continue прошёл, sha256 arc.json до/после совпал, exact retry байт-в-байт тот же, другая связь — CONFLICT:visionContinuation; reached — ARC_ALREADY_REACHED, связанная — ARC_ALREADY_BOUND, v2 — LEGACY_ARC_CANNOT_CONTINUE. Чтение показывает visionOrigin/bindingOrigin «continuation», reason/source в arc show/arc list, prepare --isc, vision compare, vision show --isc, history case, roadmap; prepare показывает openUnlinkedArcs и CTA, arc show — visionRecovery и CTA; review без оценки — NO_ARC_ASSESSMENT, на temp-копии после реальной оценки и PASS confirm по продолженной арке сработал (создал версию ISA только в копии). Фактическая Ферма (read-only) показывает vision compare recorded/continuation и pending:assess по 003–005; её проект изменял координатор Фермы, не этот исполнитель.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "git show --stat e7d6670; npm run check -- 60; npm test; npm run build; node dist/composition/arc-loop.js --version/arc show arc-000060; docs/research/2027-01-01/isa-required-arcs.md; git diff --name-status 936d98f..e7d6670 -- .arc-loop; git ls-remote origin refs/heads/main",
+      "id": "check-0003",
+      "observed": "Skill/README/docs installation/AGENTS/CHANGELOG 0.44.0/CLI-MCP descriptions/records.schema.json согласованы с обязательной ISA-привязкой и подсказками/CTA; версия package.json/package-lock.json 0.44.0. На ревизии e7d6670 npm run check -- 60 exit 0 (tsc --noEmit + arc-ready --check 60); npm test exit 0 (real-arcs verification passed: 7 checks, включая отказы создания/плана/продолжения без записи и чтение старых записей); npm run build exit 0, dist/composition/arc-loop.js 0.44.0 прошёл путь prepare CTA -> vision record --schema --json -> vision record --payload -> prepare -> arc create --vision -> arc plan в пустом temp-проекте и путь prepare CTA -> vision show -> arc show -> arc continue -> vision compare на копии открытых арок Фермы. Старые реальные записи не переписаны: git diff 936d98f..e7d6670 -- .arc-loop добавляет только файлы arc-000060. Коммиты e774cd3/e7d6670/93189fb отправлены в origin main; git fetch + ls-remote readback совпал (93189fb).",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000001",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
