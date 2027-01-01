@@ -190,7 +190,7 @@ export function arcCommands(
             ? "This promise is recorded as reached. Pending returns stay listed here if any remain; no further planning is suggested for the local promise."
             : pending.length
               ? "Continue any pending return at its exact address first. If you are about to ask a new question or replan in this open arc, read applicable planning experience; suggestions are optional and start no work."
-              : "If you are about to ask a new question or replan in this open arc, read applicable planning experience; reading the arc does not require it and nothing starts.") + (projectNote ? " " + projectNote : ""),
+              : "If you are about to ask a new question or replan in this open arc, read applicable planning experience; reading the arc does not require it and nothing starts.") + (hasEvidence ? " Before accepting or revisiting evidence, read applicable assessment experience and declared assessment tools." : "") + (projectNote ? " " + projectNote : ""),
           commands,
         } });
       },
