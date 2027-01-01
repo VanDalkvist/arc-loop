@@ -684,6 +684,12 @@
         "title": "Обязательная ISA-привязка арки и явное продолжение уже открытых арок",
         "path": "docs/research/2027-01-01/isa-required-arcs.md"
       }
+    ],
+    "arc-000061": [
+      {
+        "title": "Видимость средств в момент решения и делегированное подключение доверенных bundled-инструментов",
+        "path": "docs/research/2027-01-02/tool-discovery-and-delegated-connect.md"
+      }
     ]
   }
 }
