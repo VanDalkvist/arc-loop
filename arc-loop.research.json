@@ -678,6 +678,12 @@
         "title": "Как строят аудиты эволюции агентных систем и что переиспользовать для Arc Loop",
         "path": "docs/research/2026-12-30/audit-evolution-testing.md"
       }
+    ],
+    "arc-000060": [
+      {
+        "title": "Обязательная ISA-привязка арки и явное продолжение уже открытых арок",
+        "path": "docs/research/2027-01-01/isa-required-arcs.md"
+      }
     ]
   }
 }
