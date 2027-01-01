@@ -1,12 +1,24 @@
 {
   "name": "@arc-loop/isa-quality",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Optional feedforward and inferential review of micro-ISA draft quality.",
+  "description": "Bundled trusted feedforward and inferential review of micro-ISA draft quality.",
   "license": "MIT",
-  "engines": {"node": ">=22.18.0"},
-  "exports": {"./arc-loop-tools": "./tools.json", "./entry": "./entry.mjs"},
-  "files": ["tools.json", "entry.mjs", "README.md", "LICENSE"],
-  "scripts": {"test": "node --test *.test.mjs"}
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "exports": {
+    "./arc-loop-tools": "./tools.json",
+    "./entry": "./entry.mjs"
+  },
+  "files": [
+    "tools.json",
+    "entry.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test *.test.mjs"
+  }
 }

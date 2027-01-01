@@ -5,6 +5,7 @@
       "id": "semver-change-guide",
       "role": "guide",
       "execution": "inferential",
+      "moments": ["planning", "assessment"],
       "purpose": "Decide whether a completed change set warrants a bump, what contract actually changed, or why this is not a release. The caller interprets the change, not the commit label. Does not publish.",
       "inputSchema": {
         "type": "object",
@@ -43,6 +44,7 @@
       "id": "git-release-observation",
       "role": "sensor",
       "execution": "computational",
+      "moments": ["tool-choice", "assessment"],
       "purpose": "Read independent, time-bounded remote Git source-release facts for one intended version: exact tag and commit, manifest and ancestry from the actually fetched release branch. Does not publish or accept work.",
       "inputSchema": {
         "type": "object",
@@ -72,6 +74,7 @@
       "id": "git-release-claim",
       "role": "gate",
       "execution": "computational",
+      "moments": ["handover", "assessment"],
       "purpose": "Decide whether an assertion that a particular Git source release was published is supported by a fresh bounded Git snapshot and exact tag re-read. Does not promise the branch has not advanced; never authorizes an arc outcome, installation or registry publication.",
       "inputSchema": {
         "type": "object",

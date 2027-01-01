@@ -1,6 +1,41 @@
 {
   "connections": [
     {
+      "execution": "computational",
+      "id": "effect-file-diagnostics",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "file": {
+            "description": "A TypeScript source file relative to the project, for example src/counter.ts.",
+            "maxLength": 2048,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "type": "object"
+      },
+      "measurement": {
+        "contract": "effect-file-no-errors",
+        "criterion": "Effect diagnostics report no errors for the assigned file.",
+        "fingerprint": "de3bd15c73cea8d7fc82952d61e8fa04d1384a9bda024ebdc399af06807452dd"
+      },
+      "moments": [
+        "tool-choice",
+        "deviation"
+      ],
+      "package": "@arc-loop/effect-quality",
+      "purpose": "Read the configured official Effect diagnostics for one local TypeScript file. Returns native rule, code, location, tool versions and coverage; an unavailable checker or unchecked file is not a clean result. Does not install, patch or fix anything.",
+      "revision": "615d735c9178de886c56f9f158d7abe2b6d70bc15bc0b17cd526cbf13f8ffa1d",
+      "role": "sensor",
+      "settings": {},
+      "state": "active",
+      "version": "0.3.0"
+    },
+    {
       "execution": "inferential",
       "id": "experience-guide",
       "inputSchema": {
@@ -26,13 +61,20 @@
         },
         "type": "object"
       },
+      "moments": [
+        "planning",
+        "tool-choice",
+        "deviation",
+        "handover",
+        "assessment"
+      ],
       "package": "@arc-loop/experience-guide",
       "purpose": "Before a decision or after the task changes, find project lessons that may change this choice by decision moment and stated conditions. Returns candidate headings, conditions, omitted counts and applicability questions for the agent; does not apply a lesson, judge transfer or grant authority.",
-      "revision": "363eabbad00a1e0d4699fcbf88fe0fb2526e13a76abd1d8b69db194843de63c4",
+      "revision": "0e084228d535466c7007705c7b344b21d8d26801fab153bdfdde43dd7d66df82",
       "role": "guide",
       "settings": {},
       "state": "active",
-      "version": "0.1.1"
+      "version": "0.2.0"
     },
     {
       "execution": "inferential",
@@ -197,11 +239,11 @@
       ],
       "package": "@arc-loop/harness-improvement",
       "purpose": "Before changing a project's checks, guides or tools after a deviation or repeated work, distinguish absence, late delivery, unclear result or false warning, and weigh creating, changing, moving the moment, disabling or leaving the harness alone. Returns questions and required justification fields; never decides, edits, connects or disables anything.",
-      "revision": "ad9d7c4720583ea07f941845040f026e44856bfbaa4aa57a6b433d01141bbec4",
+      "revision": "7eef5536ce3e5f5176d72fbea3619b5f0a8e4fef4ef68f302bcf17cf3980b090",
       "role": "guide",
       "settings": {},
       "state": "active",
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "execution": "inferential",
@@ -369,11 +411,11 @@
       ],
       "package": "@arc-loop/harness-improvement",
       "purpose": "After a deviation or when returning to a past result, compare the case, subject, signal availability moment and past experience. Separates a new independent case, a repeat delivery and a merely similar symptom, and keeps unknown causes and system-wide constraints unproven. Returns comparison input only; no verdict, model or authority.",
-      "revision": "ad9d7c4720583ea07f941845040f026e44856bfbaa4aa57a6b433d01141bbec4",
+      "revision": "7eef5536ce3e5f5176d72fbea3619b5f0a8e4fef4ef68f302bcf17cf3980b090",
       "role": "sensor",
       "settings": {},
       "state": "active",
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "execution": "inferential",
@@ -539,11 +581,11 @@
       ],
       "package": "@arc-loop/harness-improvement",
       "purpose": "On an ordinary arc, even when the current result has no error, decide whether repeated manual preparation should stay one-off, use a ready analog or become a changed or new local product tool. Weigh its measured cost, checked standard means, accepted product decision and exclusion that the material must carry, and the justification to keep it replaceable. Returns questions and checks; never creates, edits, decides or grants authority.",
-      "revision": "ad9d7c4720583ea07f941845040f026e44856bfbaa4aa57a6b433d01141bbec4",
+      "revision": "7eef5536ce3e5f5176d72fbea3619b5f0a8e4fef4ef68f302bcf17cf3980b090",
       "role": "guide",
       "settings": {},
       "state": "active",
-      "version": "0.2.1"
+      "version": "0.2.2"
     },
     {
       "execution": "inferential",
@@ -627,13 +669,16 @@
         "required": [],
         "type": "object"
       },
+      "moments": [
+        "planning"
+      ],
       "package": "@arc-loop/isa-quality",
       "purpose": "Frame an observable micro-ISA before opening an arc: independent criteria, named probes, and honest fog. Returns questions and a worked example, not acceptance.",
-      "revision": "5c8d138e5502404c141119a9928e2c58561196c9033d4e3b70c3f2854b9b419e",
+      "revision": "0cbc57c0bf48aa152d74f49a54653348488780550ab352d4d1fa8cbf50054356",
       "role": "guide",
       "settings": {},
       "state": "active",
-      "version": "0.1.0"
+      "version": "0.2.0"
     },
     {
       "execution": "inferential",
@@ -720,13 +765,43 @@
         ],
         "type": "object"
       },
+      "moments": [
+        "planning"
+      ],
       "package": "@arc-loop/isa-quality",
       "purpose": "Review a proposed micro-ISA by asking criterion-specific questions about atomicity, falsifiability, evidence and coverage, and surfacing explicit draft gaps. Requires the agent's semantic judgement; never declares the arc acceptable.",
-      "revision": "5c8d138e5502404c141119a9928e2c58561196c9033d4e3b70c3f2854b9b419e",
+      "revision": "0cbc57c0bf48aa152d74f49a54653348488780550ab352d4d1fa8cbf50054356",
       "role": "sensor",
       "settings": {},
       "state": "active",
-      "version": "0.1.0"
+      "version": "0.2.0"
+    },
+    {
+      "execution": "inferential",
+      "id": "outcome-review",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "arc": {
+            "pattern": "^arc-[0-9]{6}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "arc"
+        ],
+        "type": "object"
+      },
+      "moments": [
+        "assessment"
+      ],
+      "package": "@arc-loop/outcome-review",
+      "purpose": "Before accepting a promise, inspect all attempts including failures against the original criteria. The reviewer applies the rubric; no model, dispatch, verdict or independence certification.",
+      "revision": "8556764043ba14e14ffd8152e7bff69888e8f7bbd828c187692d9217292a9aca",
+      "role": "sensor",
+      "settings": {},
+      "state": "active",
+      "version": "0.2.0"
     },
     {
       "execution": "computational",
@@ -752,13 +827,17 @@
         ],
         "type": "object"
       },
+      "moments": [
+        "handover",
+        "assessment"
+      ],
       "package": "@arc-loop/release-evidence",
       "purpose": "Decide whether an assertion that a particular Git source release was published is supported by a fresh bounded Git snapshot and exact tag re-read. Does not promise the branch has not advanced; never authorizes an arc outcome, installation or registry publication.",
-      "revision": "428c0eeab3cd2773aa51de9c84635b2b37818bcfe510699c912b2b4e97efe5c1",
+      "revision": "85ef39ef6dcbb0acca7917f74da84de972c072a72b986ce0abab6e995c1b8d90",
       "role": "gate",
       "settings": {},
       "state": "active",
-      "version": "0.2.2"
+      "version": "0.3.0"
     },
     {
       "execution": "computational",
@@ -784,13 +863,17 @@
         ],
         "type": "object"
       },
+      "moments": [
+        "tool-choice",
+        "assessment"
+      ],
       "package": "@arc-loop/release-evidence",
       "purpose": "Read independent, time-bounded remote Git source-release facts for one intended version: exact tag and commit, manifest and ancestry from the actually fetched release branch. Does not publish or accept work.",
-      "revision": "428c0eeab3cd2773aa51de9c84635b2b37818bcfe510699c912b2b4e97efe5c1",
+      "revision": "85ef39ef6dcbb0acca7917f74da84de972c072a72b986ce0abab6e995c1b8d90",
       "role": "sensor",
       "settings": {},
       "state": "active",
-      "version": "0.2.2"
+      "version": "0.3.0"
     },
     {
       "execution": "inferential",
@@ -825,13 +908,17 @@
         },
         "type": "object"
       },
+      "moments": [
+        "planning",
+        "assessment"
+      ],
       "package": "@arc-loop/release-evidence",
       "purpose": "Decide whether a completed change set warrants a bump, what contract actually changed, or why this is not a release. The caller interprets the change, not the commit label. Does not publish.",
-      "revision": "194503865c768568ebc0ecfc3bfe2da8a7a463a1ebf08e83f3a9c13958fccc24",
+      "revision": "7ec8fd38959099172aeed81e0aa1c21acf0b59a3fa65cc3691f152f251f30cef",
       "role": "guide",
       "settings": {},
       "state": "active",
-      "version": "0.2.2"
+      "version": "0.3.0"
     }
   ],
   "schemaVersion": 1

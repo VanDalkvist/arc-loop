@@ -1,9 +1,9 @@
 {
   "name": "@arc-loop/release-evidence",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "Optional Git-backed SemVer release guidance, remote observations, and a publication-claim gate.",
+  "description": "Bundled trusted Git-backed SemVer release guidance, remote observations, and a publication-claim gate.",
   "license": "MIT",
   "engines": {
     "node": ">=22.18.0"

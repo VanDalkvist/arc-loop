@@ -180,6 +180,10 @@ export function arcCommands(
         }
         if (!reached) commands.push(momentGuidance("planning",
           "If you are about to add a new question or replan in this open arc, read applicable experience."));
+        const hasEvidence = value.position.verdict !== "unknown" ||
+          value.loops.some(loop => loop.turns.some(turn => turn.runs.length > 0));
+        if (hasEvidence) commands.push(momentGuidance("assessment",
+          "Before accepting or revisiting this promise's evidence, read applicable experience and declared assessment tools."));
         if (!commands.length) return value;
         return c.ok(value, { cta: {
           description: (recovery ? recovery.reason + " " : "") + (reached
@@ -309,7 +313,7 @@ export function arcCommands(
     })
     .command("assess", {
       description:
-        "Authorized arc evaluator: for reached, cite every check of each supporting run as PASS. Never pool partial samples. Optional read-only continuation suggestions are not execution, a new outcome or authority.",
+        "Authorized arc evaluator: for reached, cite every check of each supporting run as PASS. Never pool partial samples. Before judging, read applicable experience and declared assessment tools (prepare --moment assessment, including outcome-review and not-connected trusted bundled candidates); a tool returns input, not a verdict. Optional read-only continuation suggestions are not execution, a new outcome or authority.",
       args,
       options: z.object({ judgement: json(judgement) }),
       // Both canonical union branches are objects. Native Incur only publishes MCP

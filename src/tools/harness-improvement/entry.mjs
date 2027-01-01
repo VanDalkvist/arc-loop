@@ -154,9 +154,10 @@ export function changeGuide(input = {}) {
       "Reproduce the bad example and a good example separately from the recipient result.",
       "Check an unknown case: does the change leave it unknown rather than turning it into success?",
       "Name the signal address (where and when it reaches the acting agent) and its cost.",
-      "Name the owner, place, authority and reconsideration condition; if authority is missing, return the fork to the owner."
+      "Name the owner, place, authority and reconsideration condition; if authority is missing, return the fork to the owner.",
+      "A trusted bundled tool that is only not connected may be connected by the executing agent in this same arc with tools connect after judging its purpose; an explicit owner disable/archive is binding, local/third-party code needs the owner, and connecting is availability, not application or a result."
     ],
-    boundary: "Returns questions and justification checks only: it does not decide, verdict transfer, edit files, run a model, connect or disable tools, or grant authority. A local test need not become a package; an existing sufficient signal should not be duplicated. No automatic harness change follows."
+    boundary: "Returns questions and justification checks only: it does not decide, verdict transfer, edit files, run a model, connect or disable tools, or grant authority. The executing agent may carry out an ordinary local harness improvement itself within authority, including connecting a trusted bundled tool; no separate approval is needed for that ordinary step. A local test need not become a package; an existing sufficient signal should not be duplicated. No automatic harness change follows from this guide."
   };
 }
 

@@ -3,6 +3,7 @@
     "id": "outcome-review",
     "role": "sensor",
     "execution": "inferential",
+    "moments": ["assessment"],
     "purpose": "Before accepting a promise, inspect all attempts including failures against the original criteria. The reviewer applies the rubric; no model, dispatch, verdict or independence certification.",
     "entry": "./entry",
     "export": "review",

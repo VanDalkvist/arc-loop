@@ -1,12 +1,24 @@
 {
   "name": "@arc-loop/outcome-review",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Project-selected evidence review before accepting an arc.",
+  "description": "Bundled trusted evidence review before accepting an arc.",
   "license": "MIT",
-  "engines": {"node": ">=22.18.0"},
-  "exports": {"./arc-loop-tools": "./tools.json", "./entry": "./entry.mjs"},
-  "files": ["tools.json", "entry.mjs", "README.md", "LICENSE"],
-  "scripts": {"test": "node --test *.test.mjs"}
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "exports": {
+    "./arc-loop-tools": "./tools.json",
+    "./entry": "./entry.mjs"
+  },
+  "files": [
+    "tools.json",
+    "entry.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test *.test.mjs"
+  }
 }

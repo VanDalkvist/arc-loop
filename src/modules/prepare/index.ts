@@ -1,6 +1,6 @@
 import type { createVision } from "../vision/index.ts";
 import type { createMemory } from "../memory/index.ts";
-import type {ProjectTools,ToolBinding} from "../project-tools/index.ts";
+import type {ProjectTools,ToolBinding,CatalogEntry} from "../project-tools/index.ts";
 import {measurementIdentity,measurementAddress} from "../records/index.ts";
 import type { Arc, LessonMoment } from "../records/index.ts";
 import type { EffectiveVisionBinding } from "../inquiry/index.ts";
@@ -41,11 +41,30 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
       ? {status:"registered" as const,method:"tools/list",toolName:"tools_call_"+t.id}
       : {status:"reconnect_required" as const,reason:"Current project tool is active but this command tree has no matching registered binding. Reconnect MCP, then discover via tools/list."}};
   }
-  function toolCard(t:ToolBinding, reason:Record<string,unknown>) {
-    return {
+  function toolCard(entry:CatalogEntry, reason:Record<string,unknown>) {
+    const t=entry.binding;
+    const base = {
       id:t.id,package:t.package,version:t.version,revision:t.revision,role:t.role,execution:t.execution,purpose:t.purpose,
       ...(t.moments ? {moments:t.moments} : {}),
+      state:entry.state,
+      callable:entry.state==="active",
+      trustedBundled:entry.trustedBundled,
       reason,
+    };
+    const connect = entry.connectable ? {
+      cli:`arc-loop tools connect ${t.package} --tool ${t.id}`,
+      mcp:{name:"tools_connect",arguments:{package:t.package,tool:t.id}},
+      description:entry.state==="unavailable"
+        ? "Refresh this trusted bundled connection to the installed Arc Loop distribution revision. Writes arc-loop.tools.json only, preserves settings, imports/calls no provider code and makes no external request."
+        : "Connect this trusted bundled tool for the project. Writes arc-loop.tools.json only; imports/calls no provider code, makes no external request and grants no authority. A live MCP session must reconnect before calling it.",
+    } : undefined;
+    const afterConnect = {
+      cli:`arc-loop tools call ${t.id} --schema --json`,
+      mcp:{name:`tools_call_${t.id}`,note:"Reconnect a live MCP session after connecting; a fresh CLI process sees it immediately."},
+      description:"After connecting, inspect the input and call the tool explicitly; connection is availability, not application, result or transfer.",
+    };
+    if (entry.state === "active") return {
+      ...base,
       ...(t.measurement ? { measurement: t.measurement,
         ifSelected:{cli:"arc-loop arc plan <arc> --sensor "+measurementAddress(measurementIdentity(t)!)+" --question <question> --prediction <prediction-without-checks>",
           mcp:{name:"arc_plan",arguments:{sensor:measurementAddress(measurementIdentity(t)!)}},
@@ -55,6 +74,30 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
           "Interpret the measured fact and its coverage; not acceptance or authorization.",
       input:inputAddress(t),
       availableOnlyAtRead:true
+    };
+    if (entry.state === "not_connected") return {
+      ...base,
+      ...(t.measurement ? { measurement: t.measurement } : {}),
+      judgement:"Trusted bundled tool available in this Arc Loop distribution but not connected in this project. Decide from its purpose whether it can change the current decision; connecting changes availability only and does not call or apply it.",
+      ...(connect ? { connect, afterConnect } : { ownerRequired:"This package is not part of the delegated trusted defaults; the project owner attaches it with tools add." }),
+    };
+    if (entry.state === "unavailable") return {
+      ...base,
+      ...(t.measurement ? { measurement: t.measurement } : {}),
+      judgement:"A connection exists for this tool, but it is not available in this environment or revision. Do not present it as callable or as a result.",
+      issue:entry.issue,
+      ...(connect ? { connect, afterConnect } : { ownerRequired:"This connection needs the project owner's attention; the executing agent cannot replace a local or third-party provider." }),
+    };
+    if (entry.state === "disabled_by_owner") return {
+      ...base,
+      judgement:"Disabled by the project owner. Do not enable, connect or bypass it; ask the owner only if this tool is genuinely needed.",
+      ownerDecision:{decision:"disabled",note:"Owner-controlled disable. This is different from a missing connection and must not be bypassed."},
+    };
+    return {
+      ...base,
+      judgement:"Archived by the project owner. Do not re-add, connect or bypass it; earlier decisions remain readable.",
+      ownerDecision:{decision:"archived",...(entry.reason?{reason:entry.reason}:{}),
+        note:"Owner-controlled archive with reason. This is different from a missing connection and must not be bypassed."},
     };
   }
   return ({query,isc,limit=defaultLimit,offset=0,toolRole,allTools,moment}:Options={})=>{
@@ -148,13 +191,19 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
     const toolIndex=source("arc-loop prepare --all-tools","prepare",{allTools:true});
     const toolRequested=!!(needle||toolRole||allTools);
     const tools=c.status==="error"?c:(()=>{
-      const selected=toolRequested?c.value.tools.filter(t=>(!toolRole||t.role===toolRole) && (allTools||literal(t.id,t.package,t.purpose,t.role,t.execution))):[];
-      const projected=page(c.value.tools,selected.map(t=>toolCard(t,
+      const all=c.value.entries;
+      const selected=toolRequested?all.filter(entry=>(!toolRole||entry.binding.role===toolRole) &&
+        (allTools||literal(entry.binding.id,entry.binding.package,entry.binding.purpose,entry.binding.role,entry.binding.execution,entry.state))):[];
+      const projected=page(all,selected.map(entry=>toolCard(entry,
         {kind:needle&&!allTools?"literal":toolRole?"role":"explicit_catalog",...(needle&&!allTools?{query:query!.trim()}:{}),...(toolRole?{role:toolRole}:{})})
       ),limit,offset,c.value.issues.length>0);
       return {...projected,...(!toolRequested && projected.status==="no_match"?{status:"not_requested",matched:null}:{}),
-        fullIndex:toolIndex,roles:Object.fromEntries(["guide","sensor","gate"].map(role=>[role,c.value.tools.filter(t=>t.role===role).length])),
+        fullIndex:toolIndex,
+        roles:Object.fromEntries(["guide","sensor","gate"].map(role=>[role,all.filter(entry=>entry.binding.role===role).length])),
+        states:{active:c.value.active,not_connected:c.value.notConnected,unavailable:c.value.unavailable,
+          disabled_by_owner:c.value.disabled,archived_by_owner:c.value.archived},
         issues:c.value.issues,disabled:c.value.disabled,
+        reading:"Catalog of active and bundled candidate tools with explicit state: active (callable), not_connected (trusted bundled, connect CTA), unavailable (issue/revision), disabled_by_owner or archived_by_owner (owner decision, never bypassed). Local/third-party packages are not auto-discovered. Discovery reads metadata only and runs no provider handler.",
         source:{cli:"arc-loop --llms",mcp:{method:"tools/list"}},
         discover:[
           {description:"Before an action, find guidance by purpose.",...source("arc-loop prepare --tool-role guide --query <keyword>","prepare",{toolRole:"guide"})},
@@ -164,10 +213,11 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
         ]};
     })();
     const momentTools=!moment?{status:"not_requested" as const}:c.status==="error"?{status:"error" as const,code:c.code,source:source("arc-loop prepare --moment "+moment,"prepare",{moment})}:(()=>{
-      const selected=c.value.tools.filter(t=>t.moments?.includes(moment));
-      const projected=page(c.value.tools,selected.map(t=>toolCard(t,{kind:"declared_moment",moment})),limit,offset,c.value.issues.length>0);
+      const all=c.value.entries;
+      const selected=all.filter(entry=>entry.binding.moments?.includes(moment));
+      const projected=page(all,selected.map(entry=>toolCard(entry,{kind:"declared_moment",moment})),limit,offset,c.value.issues.length>0);
       return {...projected,source:source("arc-loop prepare --moment "+moment,"prepare",{moment}),
-        reading:"Active project tools that declared this decision moment. Call one with tools call <id> --payload <JSON> (MCP tools_call_<id>); inspect its input with the listed schema command. Declaring a moment runs nothing and grants no authority."};
+        reading:"Tools that declared this decision moment, including trusted bundled tools not connected yet: active cards are callable (tools call <id> --payload <JSON>, MCP tools_call_<id>); not_connected and trusted unavailable cards carry a tools connect CTA (metadata only; reconnect MCP before calling); disabled_by_owner/archived_by_owner are explicit owner decisions and must not be bypassed; third-party/local packages are never auto-discovered. Declaring a moment runs nothing and grants no authority; a card or connection is not application or a result."};
     })();
     const openUnlinkedArcs=!isc && v.status==="read" ? (() => {
       const sourceArcs=a.status==="read"?a.value:[];
@@ -197,8 +247,8 @@ export function createPrepare(projectDir: string, vision: VisionRead, memory: Me
       return {...page(all,all.filter(x=>x.visionCriterionId===isc),limit,offset),unlinkedArcs:unlinked.value};
     })():{status:"not_requested"};
     return {project:projectDir,mode:needle||isc?"explicit_filter":"orientation",query:query?.trim()||null,isc:isc||null,
-      scope:"Read-only index. Arcs list the promise, last assessment with verified basis, facts not cited by it, pending returns and explicit owner question; momentTools lists active project tools that declared the requested moment; no inferred task, semantic ranking, handler execution, acceptance or authorization.",
-      selection:"Agent chooses or rejects a candidate by its purpose and current work. Request the kind of help or purpose terms only when needed; the full catalog is separate. Refresh discovery before explicit invocation. MCP registration is the current command tree snapshot; reconnect for a changed binding."+
+      scope:"Read-only index. Arcs list the promise, last assessment with verified basis, facts not cited by it, pending returns and explicit owner question; momentTools and the tools catalog include declared tools with state (active, not_connected, unavailable, disabled_by_owner, archived_by_owner), not just active ones; no inferred task, semantic ranking, handler execution, acceptance or authorization.",
+      selection:"Agent chooses or rejects a candidate by its purpose and current work. A trusted bundled tool that is only not_connected may be connected by the executing agent with tools connect when its purpose can change the current decision; disabled/archived owner decisions and local/third-party packages must not be bypassed or auto-loaded. Request the kind of help or purpose terms only when needed; the full catalog is separate. Refresh discovery before explicit invocation. MCP registration is the current command tree snapshot; reconnect for a changed binding."+
         (v.status==="read"&&(moment==="planning"||moment==="assessment"||moment==="deviation")
           ?" Consider which standing ISA conditions the intended change could disturb, including conditions not linked to this arc. Use targeted `prepare --query` candidates and `prepare --isc <id>` for the current probe and recorded verification when needed; literal matches do not establish applicability. Keep relevant preservation evidence in the ordinary plan and judgement. No complete ISA rerun, additional mandatory operation or automatic verification change.":"")+
         " New arcs require the current ISA version and explicit contributions to its active criteria; an already-open arc without a recorded binding keeps its records and needs an explicit append-only `arc continue` before new work. No ISA is created automatically.",

@@ -1,6 +1,6 @@
 # Release evidence
 
-Three independently selectable tools, for a public HTTPS GitHub repository that releases a **root npm package from Git** with tags named `v<version>`. No daemon, publish command, model, credentials or Arc Loop runtime dependency. Git is the sensor’s executable dependency; this package declares its SemVer dependency.
+Three independently selectable tools, active by default in projects without their own `arc-loop.tools.json` and declaring relevant decision moments, for a public HTTPS GitHub repository that releases a **root npm package from Git** with tags named `v<version>`. No daemon, publish command, model, credentials or Arc Loop runtime dependency. Git is the sensor’s executable dependency; this package declares its SemVer dependency. An owner can disable or archive individual connections; a merely not connected trusted bundled tool is discoverable in `prepare --moment` with a `tools connect` action for the executing agent.
 
 | Tool | When to use it | Result |
 | --- | --- | --- |

@@ -5,6 +5,7 @@
       "id": "experience-guide",
       "role": "guide",
       "execution": "inferential",
+      "moments": ["planning", "tool-choice", "deviation", "handover", "assessment"],
       "purpose": "Before a decision or after the task changes, find project lessons that may change this choice by decision moment and stated conditions. Returns candidate headings, conditions, omitted counts and applicability questions for the agent; does not apply a lesson, judge transfer or grant authority.",
       "inputSchema": {
         "type": "object",

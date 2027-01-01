@@ -1,6 +1,6 @@
 # Guides and sensor for improving a project harness
 
-Optional project package for ordinary Arc Loop work (Arc 43 and Arc 48). An owner attaches it with `arc-loop tools add @arc-loop/harness-improvement`; it is not in the default tool set. It runs no model, writes nothing, changes no tool composition and grants no authority.
+Bundled trusted project package for ordinary Arc Loop work (Arc 43 and Arc 48), active by default in projects without their own `arc-loop.tools.json`. An owner can `disable` or `archive` it; if it is merely not connected in an existing project, `prepare --moment <moment>` shows `not_connected` with a `tools connect` action for the executing agent. The agent may connect trusted bundled tools itself within authority after judging the need; the package itself still runs no model, writes nothing, changes no tool composition and grants no authority.
 
 All three actions declare decision moments. `harness-change-guide` and `harness-repetition-sensor` declare `planning`, `deviation` and `assessment`; `repeated-work-guide` declares `planning`, `tool-choice` and `assessment`. When the package is active, `prepare --moment <moment>` lists the matching actions as `momentTools` with their input address; `arc create`, `arc show` of an open arc, receipts (including a return after PASS) and `arc assess` already point to that contextual action.
 

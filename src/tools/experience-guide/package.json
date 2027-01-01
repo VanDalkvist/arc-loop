@@ -1,9 +1,9 @@
 {
   "name": "@arc-loop/experience-guide",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Opt-in guide that selects candidate project lessons by decision moment and stated conditions.",
+  "description": "Bundled trusted guide that selects candidate project lessons by decision moment and stated conditions.",
   "license": "MIT",
   "engines": {
     "node": ">=22.18.0"

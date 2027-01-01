@@ -5,6 +5,7 @@
       "id": "effect-file-diagnostics",
       "role": "sensor",
       "execution": "computational",
+      "moments": ["tool-choice", "deviation"],
       "purpose": "Read the configured official Effect diagnostics for one local TypeScript file. Returns native rule, code, location, tool versions and coverage; an unavailable checker or unchecked file is not a clean result. Does not install, patch or fix anything.",
       "inputSchema": {
         "type": "object",

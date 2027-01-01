@@ -1,9 +1,9 @@
 {
   "name": "@arc-loop/harness-improvement",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "type": "module",
-  "description": "Opt-in guides and sensor for improving a project harness: loss mechanisms, repetition comparison and repeated work in ordinary arcs.",
+  "description": "Bundled trusted guides and sensor for improving a project harness: loss mechanisms, repetition comparison and repeated work in ordinary arcs.",
   "license": "MIT",
   "engines": {
     "node": ">=22.18.0"

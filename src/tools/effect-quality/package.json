@@ -1,9 +1,9 @@
 {
   "name": "@arc-loop/effect-quality",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "Opt-in read-only observations from the project's official Effect language service.",
+  "description": "Bundled trusted read-only observations from the project's official Effect language service.",
   "license": "MIT",
   "engines": {
     "node": ">=22.18.0"

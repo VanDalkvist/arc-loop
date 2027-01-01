@@ -30,6 +30,23 @@ const ConfigSchema = Schema.Struct({
 export type ToolBinding = typeof Binding.Type;
 export type Connection = typeof StoredConnection.Type;
 export type ConnectionView = Connection & { issue?: string };
+export type CatalogState = "active" | "not_connected" | "unavailable" | "disabled_by_owner" | "archived_by_owner";
+export type CatalogEntry = {
+  readonly state: CatalogState;
+  readonly binding: ToolBinding;
+  readonly trustedBundled: boolean;
+  readonly source: "project" | "distribution";
+  readonly issue?: string;
+  readonly reason?: string;
+  readonly connectable?: boolean;
+};
+export type ConnectResult = {
+  readonly status: "already_active_by_default" | "connected" | "refreshed" | "already_active";
+  readonly connected: readonly ToolBinding[];
+  readonly refreshed: readonly ToolBinding[];
+  readonly unchanged: readonly ToolBinding[];
+  readonly note: string;
+};
 type Provider = {
   binding: ToolBinding; target: string; exportName: string;
   contract?: { target: string; inputName: string; interpretName: string };
@@ -193,7 +210,9 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
   const file = join(root, "arc-loop.tools.json");
   const lock = file + ".lock";
   const shipped = new Set(options.distribution?.packages ?? []);
+  const defaultTools = new Set(options.distribution?.defaults ?? []);
   const distributionRoot = options.distribution ? resolve(options.distribution.root) : undefined;
+  const trustedBundled = (packageName: string) => shipped.has(packageName) && defaultTools.has(packageName);
   function sources(packageName: string): string[] {
     return shipped.has(packageName) && distributionRoot && distributionRoot !== root ? [distributionRoot, root] : [root];
   }
@@ -237,12 +256,12 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
       throw error;
     }
   }
-  function save(config: Config) {
+  function saveEncoded(encoded: string) {
     const tmp = file + "." + randomUUID() + ".tmp";
     const fd = openSync(tmp, "wx", 0o600);
     try {
       try {
-        writeFileSync(fd, canonical({ ...config, connections: sorted(config.connections) }));
+        writeFileSync(fd, encoded);
         fsyncSync(fd);
       } finally { closeSync(fd); }
       renameSync(tmp, file);
@@ -262,7 +281,11 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
     try {
       const config = read();
       const result = fn(config);
-      save(config);
+      const encoded = canonical({ ...config, connections: sorted(config.connections) });
+      let current: string | undefined;
+      try { current = readFileSync(file, "utf8"); }
+      catch (error) { if (errorCode(error) !== "ENOENT") throw error; }
+      if (current !== encoded) saveEncoded(encoded);
       return result;
     } finally {
       try { closeSync(fd); } finally { unlinkSync(lock); }
@@ -335,6 +358,79 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
       return updated;
     });
   }
+  const identity = (row: Connection | ToolBinding): ToolBinding => ({
+    id: row.id, package: row.package, version: row.version, revision: row.revision,
+    role: row.role, execution: row.execution, purpose: row.purpose, inputSchema: row.inputSchema,
+    ...(row.moments ? { moments: row.moments } : {}),
+    ...(row.measurement ? { measurement: row.measurement } : {}),
+  });
+  /**
+   * Delegated connection for the executing agent. Only trusted bundled default
+   * packages from this Arc Loop distribution may be connected or refreshed;
+   * explicit owner disable/archive is binding, local/third-party packages need
+   * the owner, and only arc-loop.tools.json metadata is written (no provider
+   * code is imported or called, no external request or payment).
+   */
+  function connect(packageName: string, toolId?: string): ConnectResult {
+    validPackage(packageName);
+    if (toolId !== undefined && !Schema.is(ToolId)(toolId)) fail("INVALID_TOOL_ID");
+    if (!trustedBundled(packageName))
+      fail("NOT_TRUSTED_BUNDLED_TOOL",
+        `NOT_TRUSTED_BUNDLED_TOOL: ${packageName} is not a trusted bundled Arc Loop default package. The executing agent may connect only trusted bundled modules; a local or third-party package requires the project owner via "arc-loop tools add".`,
+        { hint: "Local and third-party packages are never auto-discovered, auto-loaded or self-connected. If this package is genuinely needed, ask the project owner to review and attach it with tools add." });
+    if (!distributionRoot) fail("DISTRIBUTION_UNAVAILABLE");
+    const providers = describe(distributionRoot, presentInputSchema, packageName, toolId);
+    if (!providers.length) fail("UNKNOWN_PROVIDER_TOOL");
+    if (!existsSync(file)) {
+      // Bundled defaults already apply without a project write.
+      return {
+        status: "already_active_by_default",
+        connected: [], refreshed: [],
+        unchanged: providers.map(provider => provider.binding),
+        note: "Bundled defaults apply without a project write; no provider handler was imported or called.",
+      };
+    }
+    let outcome: ConnectResult | undefined;
+    mutate(config => {
+      for (const row of config.connections) {
+        if (row.package !== packageName || (toolId !== undefined && row.id !== toolId)) continue;
+        if (row.state === "archived")
+          fail("OWNER_ARCHIVED",
+            `OWNER_ARCHIVED: ${packageName}${toolId ? ` --tool ${toolId}` : ""} is archived by the project owner${row.reason ? ` (${row.reason})` : ""}; the executing agent must not re-add or bypass an owner archive. Ask the owner.`,
+            { hint: "An archived connection is an explicit owner decision. Do not reconnect, edit the config file or use another path to load it; a future need returns to the owner." });
+        if (row.state === "disabled")
+          fail("OWNER_DISABLED",
+            `OWNER_DISABLED: ${packageName}${toolId ? ` --tool ${toolId}` : ""} is disabled by the project owner; the executing agent must not enable or bypass an owner disable. Ask the owner to enable it.`,
+            { hint: "A disabled connection is an explicit owner decision. Do not flip arc-loop.tools.json or invoke it through another path; ask the owner if the tool is needed." });
+      }
+      const next = [...config.connections];
+      const connected: ToolBinding[] = [], refreshed: ToolBinding[] = [], unchanged: ToolBinding[] = [];
+      for (const provider of providers) {
+        const index = next.findIndex(row => row.state === "active" &&
+          row.package === packageName && row.id === provider.binding.id);
+        if (index >= 0) {
+          const row = next[index]!;
+          if (canonical(toolBinding(row)) === canonical(provider.binding)) {
+            unchanged.push(provider.binding);
+            continue;
+          }
+          // Refresh a stale active pin for trusted bundled code, preserving settings.
+          next[index] = { ...provider.binding, state: "active", settings: row.settings };
+          refreshed.push(provider.binding);
+          continue;
+        }
+        next.push({ ...provider.binding, state: "active", settings: {} });
+        connected.push(provider.binding);
+      }
+      config.connections = next;
+      outcome = {
+        status: connected.length ? "connected" : refreshed.length ? "refreshed" : "already_active",
+        connected, refreshed, unchanged,
+        note: "Connection writes only arc-loop.tools.json metadata; no provider handler was imported or called and no external request was made. A live MCP session caches its earlier tool tree: reconnect before calling a newly connected action; a fresh CLI process sees it immediately.",
+      };
+    });
+    return outcome!;
+  }
   function list(report?: (issue:CatalogIssue)=>void): ConnectionView[] {
     return read(report).connections.map(row => {
       if (!selected(row)) return row; // Historical identity, no package inspection.
@@ -343,14 +439,86 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
     });
   }
   function catalog() {
-    const issues: CatalogIssue[]=[];
-    const rows=list(issue=>issues.push(issue));
-    for (const row of rows) if(row.state==="active"&&row.issue)
-      issues.push({package:row.package,id:row.id,code:issueCode(row.issue)});
+    const issues: CatalogIssue[] = [];
+    const config = read(issue => issues.push(issue));
+    const distCache = new Map<string, { providers?: Provider[]; error?: string }>();
+    const dist = (name: string) => {
+      if (!distCache.has(name)) {
+        if (!shipped.has(name) || !distributionRoot) distCache.set(name, {});
+        else {
+          try { distCache.set(name, { providers: describe(distributionRoot, presentInputSchema, name) }); }
+          catch (error) { distCache.set(name, { error: issueCode(error) }); }
+        }
+      }
+      return distCache.get(name)!;
+    };
+    const packages = [...new Set([...shipped, ...config.connections.map(row => row.package)])].sort();
+    const entries = new Map<string, CatalogEntry>();
+    for (const name of packages) {
+      const trusted = trustedBundled(name);
+      const info = shipped.has(name) ? dist(name) : {};
+      if (info.error) issues.push({ package: name, code: info.error });
+      const providers = info.providers ?? [];
+      const rows = config.connections.filter(row => row.package === name);
+      const providerById = new Map(providers.map(provider => [provider.binding.id, provider.binding]));
+      const rowById = new Map<string, Connection[]>();
+      for (const row of rows) {
+        const list = rowById.get(row.id);
+        if (list) list.push(row); else rowById.set(row.id, [row]);
+      }
+      const ids = [...new Set([...rowById.keys(), ...providerById.keys()])].sort();
+      for (const id of ids) {
+        const current = providerById.get(id);
+        const group = rowById.get(id) ?? [];
+        const key = name + "\u0000" + id;
+        const archived = group.find(row => row.state === "archived");
+        if (archived) {
+          entries.set(key, { state: "archived_by_owner", trustedBundled: trusted, source: "project",
+            binding: current ?? toolBinding(archived), reason: archived.reason });
+          continue;
+        }
+        const disabled = group.find(row => row.state === "disabled");
+        if (disabled) {
+          entries.set(key, { state: "disabled_by_owner", trustedBundled: trusted, source: "project",
+            binding: current ?? toolBinding(disabled) });
+          continue;
+        }
+        const active = group.find(row => row.state === "active");
+        if (active) {
+          try {
+            const provider = checked(active);
+            entries.set(key, { state: "active", trustedBundled: trusted, source: "project", binding: provider.binding });
+          } catch (error) {
+            const issue = inspectError(error);
+            issues.push({ package: name, id, code: issueCode(error) });
+            entries.set(key, { state: "unavailable", trustedBundled: trusted, source: "project",
+              binding: current ?? toolBinding(active), issue, ...(trusted && current ? { connectable: true } : {}) });
+          }
+          continue;
+        }
+        if (current) entries.set(key, { state: "not_connected", trustedBundled: trusted,
+          source: "distribution", binding: current, ...(trusted ? { connectable: true } : {}) });
+      }
+    }
+    const rank: Record<CatalogState, number> = {
+      active: 0, not_connected: 1, unavailable: 2, disabled_by_owner: 3, archived_by_owner: 4,
+    };
+    const ordered = [...entries.values()].sort((a, b) => rank[a.state] - rank[b.state] ||
+      a.binding.package.localeCompare(b.binding.package) ||
+      a.binding.id.localeCompare(b.binding.id) ||
+      a.binding.revision.localeCompare(b.binding.revision));
+    const uniqueIssues = [...new Map(issues.map(issue =>
+      [issue.package + "\u0000" + (issue.id ?? "") + "\u0000" + issue.code, issue])).values()];
+    const count = (state: CatalogState) => ordered.filter(entry => entry.state === state).length;
     return {
-      tools: rows.flatMap(row=>row.state==="active"&&!row.issue?[toolBinding(row)]:[]),
-      disabled:rows.filter(row=>row.state==="disabled").length,
-      issues,
+      tools: ordered.filter(entry => entry.state === "active").map(entry => entry.binding),
+      entries: ordered,
+      issues: uniqueIssues,
+      active: count("active"),
+      notConnected: count("not_connected"),
+      unavailable: count("unavailable"),
+      disabled: count("disabled_by_owner"),
+      archived: count("archived_by_owner"),
     };
   }
   function available(): ToolBinding[] { return catalog().tools; }
@@ -413,6 +581,6 @@ export function createProjectTools(projectDir: string, options: ProjectToolOptio
       input: input as MeasurementContract["input"], interpret: interpret as MeasurementContract["interpret"],
     };
   }
-  return { add, setEnabled, remove, archive, list, available, catalog, invoke, contract };
+  return { add, connect, setEnabled, remove, archive, list, available, catalog, invoke, contract };
 }
 export type ProjectTools = ReturnType<typeof createProjectTools>;

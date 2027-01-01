@@ -1,6 +1,6 @@
 import { Cli, Errors, z } from "incur";
 import { parse } from "../records/index.ts";
-import { failureCode } from "../failure/index.ts";
+import { failureCode, type FailureCta } from "../failure/index.ts";
 import type { ProjectTools, ToolBinding } from "../project-tools/index.ts";
 
 // A JSON Schema default is documentation. Zod's importer normally materializes
@@ -49,12 +49,16 @@ async function operation<T>(fn: () => T | Promise<T>): Promise<T> {
     return await fn();
   } catch (cause) {
     const message = cause instanceof Error ? cause.message : String(cause);
+    const hint = (cause as { readonly hint?: unknown } | null | undefined)?.hint;
+    const cta = (cause as { readonly cta?: unknown } | null | undefined)?.cta as FailureCta | undefined;
     throw new Errors.IncurError({
       code: failureCode(cause, "PROJECT_TOOL_ERROR"),
       message,
       exitCode: 2,
       retryable: false,
       cause: cause instanceof Error ? cause : undefined,
+      ...(typeof hint === "string" && hint ? { hint } : {}),
+      ...(cta ? { cta: { description: cta.description, commands: [...cta.commands] } } : {}),
     });
   }
 }
@@ -63,6 +67,14 @@ const packageArg = z.object({ package: z.string().describe("Installed package na
 const tool = z.string().optional().describe("Select a particular tool ID in the package");
 const select = z.object({ tool });
 
+function registerDelegatedConnect(tools: ProjectTools, commands: ReturnType<typeof Cli.create>) {
+  return commands.command("connect", {
+    description: "Connect or refresh one trusted bundled Arc Loop tool that is merely not connected in this project. Refuses owner-disabled and owner-archived connections and refuses local or third-party packages. Writes only arc-loop.tools.json metadata: no provider handler is imported or called, no external request or payment is made, settings are preserved and repeated calls are idempotent. A live MCP session must reconnect before calling a newly registered action.",
+    args: packageArg,
+    options: select,
+    run: ({ args, options }) => operation(() => tools.connect(args.package, options.tool)),
+  });
+}
 function registerOwnerTools(tools: ProjectTools, commands: ReturnType<typeof Cli.create>) {
   const settings = jsonInput(z.record(z.string(), z.unknown())).optional();
   return commands
@@ -110,8 +122,9 @@ function description(binding: ToolBinding): string {
 
 /** One native command per active binding; this discovery snapshot grants no execution authority. */
 export function createToolsCommands(tools: ProjectTools, { owner, onRegistered }: { owner: boolean; onRegistered?: (binding: ToolBinding) => void }) {
-  const commands = Cli.create("tools", { description: "Tools selected for this project: discover and call active tools; owners manage attachments." });
+  const commands = Cli.create("tools", { description: "Tools selected for this project: discover and call active tools; the executing agent may connect or refresh trusted bundled tools, while owners manage other attachments." });
   if (owner) registerOwnerTools(tools, commands);
+  registerDelegatedConnect(tools, commands);
   const calls = Cli.create("call", { description: "Call an active tool selected for this project." });
   let bindings: ToolBinding[];
   try {

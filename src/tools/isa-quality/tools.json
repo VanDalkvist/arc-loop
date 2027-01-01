@@ -5,6 +5,7 @@
       "id": "isa-draft-guide",
       "role": "guide",
       "execution": "inferential",
+      "moments": ["planning"],
       "purpose": "Frame an observable micro-ISA before opening an arc: independent criteria, named probes, and honest fog. Returns questions and a worked example, not acceptance.",
       "inputSchema": {
         "type": "object",
@@ -92,6 +93,7 @@
       "id": "isa-draft-review",
       "role": "sensor",
       "execution": "inferential",
+      "moments": ["planning"],
       "purpose": "Review a proposed micro-ISA by asking criterion-specific questions about atomicity, falsifiability, evidence and coverage, and surfacing explicit draft gaps. Requires the agent's semantic judgement; never declares the arc acceptable.",
       "inputSchema": {
         "type": "object",

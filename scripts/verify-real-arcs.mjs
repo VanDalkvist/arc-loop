@@ -289,6 +289,28 @@ check('real CLI refuses creation and new work without a current ISA binding and 
   assert.equal(cli(['arc', 'show', 'arc-000060']).visionOrigin, 'at-open');
 });
 
+check('real project defaults expose all bundled tools and outcome-review at assessment', () => {
+  const pkg = readJsonRecord(join(root, 'package.json'));
+  assert.deepEqual([...pkg.arcLoop.defaultTools].sort(), [...pkg.bundleDependencies].sort());
+  for (const name of pkg.bundleDependencies) assert.equal(pkg.dependencies[name], readJsonRecord(join(root, 'src', 'tools', name.replace('@arc-loop/', ''), 'package.json')).version);
+  const moment = cli(['prepare', '--moment', 'assessment']);
+  const review = moment.momentTools.items.find(item => item.id === 'outcome-review');
+  assert.ok(review, 'outcome-review must be discoverable at assessment');
+  assert.equal(review.state, 'active');
+  assert.equal(review.callable, true);
+  assert.ok(review.input?.cli?.includes('outcome-review'));
+  const catalog = cli(['prepare', '--all-tools']);
+  const packages = new Set(catalog.tools.items.filter(item => item.state === 'active').map(item => item.package));
+  for (const name of pkg.bundleDependencies) assert.ok(packages.has(name), name + ' must be active in the real project');
+  const called = cli(['tools', 'call', 'outcome-review', '--payload', JSON.stringify({ arc: 'arc-000060' })]);
+  assert.equal(called.tool.id, 'outcome-review');
+  assert.equal(called.result.scope, 'review-input-only');
+  assert.equal(called.result.arc, 'arc-000060');
+  assert.ok(called.result.criteria.length >= 3);
+  assert.ok(called.result.attempts.length >= 1);
+  assert.equal(called.result.verdict, undefined);
+});
+
 check('active path has no synthetic test files, fixtures or synthetic gate', () => {
   const activeTests = walk(join(root, 'src')).filter(path => /\.test\.(?:ts|mjs)$/u.test(path));
   assert.deepEqual(activeTests, []);

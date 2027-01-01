@@ -1,6 +1,6 @@
 # Candidate lessons for a decision moment
 
-Optional project guide. An owner attaches it with `arc-loop tools add @arc-loop/experience-guide`; it is not in the default tool set and does not run a model, write files or change history.
+Bundled trusted project guide, active by default in projects without their own `arc-loop.tools.json`; its descriptor declares all decision moments. An owner can `disable` or `archive` it; if it is merely not connected in an existing project, `prepare --moment <moment>` shows `not_connected` with a `tools connect` action for the executing agent. It does not run a model, write files or change history.
 
 `arc-loop tools call experience-guide --payload '{"moment":"assessment","situation":"Only a send acknowledgement is available"}' --json` (MCP: `tools_call_experience-guide`) returns the complete compact candidate list from the project's own memory: heading, `appliesWhen`, `moments`, a `momentMatch` marker, literal word overlap with `situation`, the core's `omissions` counts, and questions for judging applicability. It reads the core-owned lesson index through the read-only `readLessons` port; an explicit moment includes lessons marked for that moment plus older lessons without moments, while lessons marked only for other moments are counted in `omissions.moment`.
 
