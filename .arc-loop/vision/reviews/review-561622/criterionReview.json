@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000060",
+  "conditionSha256": "d1795be40bee8d702722b6c5b93e588ec22093a14d8b65842719f05b6826e471",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "git show --stat e7d6670; npm run check -- 60; npm test; npm run build; node dist/composition/arc-loop.js --version/arc show arc-000060; docs/research/2027-01-01/isa-required-arcs.md; git diff --name-status 936d98f..e7d6670 -- .arc-loop; git ls-remote origin refs/heads/main",
+        "id": "check-0003",
+        "observed": "Skill/README/docs installation/AGENTS/CHANGELOG 0.44.0/CLI-MCP descriptions/records.schema.json согласованы с обязательной ISA-привязкой и подсказками/CTA; версия package.json/package-lock.json 0.44.0. На ревизии e7d6670 npm run check -- 60 exit 0 (tsc --noEmit + arc-ready --check 60); npm test exit 0 (real-arcs verification passed: 7 checks, включая отказы создания/плана/продолжения без записи и чтение старых записей); npm run build exit 0, dist/composition/arc-loop.js 0.44.0 прошёл путь prepare CTA -> vision record --schema --json -> vision record --payload -> prepare -> arc create --vision -> arc plan в пустом temp-проекте и путь prepare CTA -> vision show -> arc show -> arc continue -> vision compare на копии открытых арок Фермы. Старые реальные записи не переписаны: git diff 936d98f..e7d6670 -- .arc-loop добавляет только файлы arc-000060. Коммиты e774cd3/e7d6670/93189fb отправлены в origin main; git fetch + ls-remote readback совпал (93189fb).",
+        "outcome": "PASS"
+      },
+      "resultSha256": "f963a014bc6df60fe14d7e49f0fb8420bc03032b533260960f8a682827fd476b",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "6a66bdb1fa74a0e6b18a19e1d2af7b4d22b7a15b0d2665da4842b1bc8e762967",
+  "outcome": "retain",
+  "previousVerification": "arc-000050 decision-000002; candidate loop-000001/turn-000002/run-000001 4 PASS, exact release loop-000002/turn-000001/run-000002 3 PASS, 0.37.4 full suite 116/116, exact tag fa10ef07. Primary reports docs/research/2026-12-28/arc50-probe/{candidate-operator,controls-operator}/README.md and release-0.37.4.md. Baseline also chose compatible option; no claim of superior output/causal universality or real Arc49 regression.",
+  "reason": "arc-000060: при изменении ядра учтены действующие условия ISA и проверено сохранение затронутого поведения: старые записи читаются, схема/CLI/MCP/skill/prepare/docs согласованы, реальные отказы и успешный путь проверены без нового обязательного ручного шага. Прежнее подтверждение ISC-59 сохраняется.",
+  "reviewId": "review-561622",
+  "schemaVersion": 1,
+  "seenResults": [
+    "f963a014bc6df60fe14d7e49f0fb8420bc03032b533260960f8a682827fd476b"
+  ],
+  "sequence": 74,
+  "visionBase": {
+    "sha256": "598684f03d369d75add068c17a0afd737685a3eaf5e2536b12a69600bacb2e93",
+    "version": "vision-000048"
+  },
+  "visionCriterionId": "ISC-59"
+}

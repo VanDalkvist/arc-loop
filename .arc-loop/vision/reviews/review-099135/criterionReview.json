@@ -1,0 +1,50 @@
+{
+  "arcId": "arc-000060",
+  "conditionSha256": "b4692063cd991155c4ef80b4aa200820cd7a1ab8cbbe9e9cb94b0f59a6cf50c7",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "src/modules/records/schema.ts; src/modules/records/records.schema.json; src/modules/inquiry/index.ts; src/modules/arc-actions/planning.ts; src/modules/cli/arc.ts; src/modules/isa-guidance/index.ts; scripts/verify-real-arcs.mjs (7 checks pass at e7d6670); temp CLI/MCP probes on copies of real .arc-loop; git diff --name-status 936d98f..e7d6670 -- .arc-loop (только новые файлы arc-000060)",
+        "id": "check-0001",
+        "observed": "Создание арки через CLI/MCP/домен требует действующую текущую ISA и непустой явный вклад в активные критерии. На ревизии e7d6670: schema полной v4-арки требует vision (`completeArcIntent`), историческая v4 без vision вынесена в `historicalUnboundArcIntent` и валидна; `arc create` без --vision в проекте с ISA даёт MISSING_VISION_BINDING с hint «Do not record a new vision» и CTA vision show+prepare; пустой вклад — MISSING_VISION_CONTRIBUTION; устаревшая версия — STALE_VISION; архивный критерий — VISION_ISC_ARCHIVED_AT_PIN; неизвестные local/global — UNKNOWN_LOCAL_ISC/UNKNOWN_VISION_ISC; несовпадающий digest через домен — VISION_PIN_MISMATCH; в пустом проекте — NO_VISION с hint/ownerQuestion/CTA vision record --schema --json, vision record --payload, prepare и без создания файлов (files=0). Успешное создание в temp-копии связало точную текущую vision-000048 (sha256 598684f0...) и пары local→active ISC; MCP tools/list содержит arc_continue и поля vision/reason с описанием Required, MCP-отказы несут _meta.error.code и _meta.cta.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "f963a014bc6df60fe14d7e49f0fb8420bc03032b533260960f8a682827fd476b",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "src/modules/inquiry/index.ts; src/modules/arc-actions/planning.ts; src/modules/arc-outcome/index.ts; src/modules/prepare/index.ts; src/modules/review/index.ts; src/modules/history/index.ts; src/modules/provenance/index.ts; src/modules/roadmap/index.ts; src/modules/cli/arc.ts; src/modules/cli/index.ts; scripts/verify-real-arcs.mjs; temp CLI/MCP probe on copies of real Ferma/arc-loop .arc-loop; vision compare read-only on ~/Projects/ferma at e7d6670",
+        "id": "check-0002",
+        "observed": "Начало новой работы по старой непривязанной арке отклоняется: `arc plan`/`arc assign`/доменный openLoop/propose/start дают UNBOUND_ARC с hint и CTA (vision show, arc show <arc>, arc continue <arc> --vision <vision> --reason <reason>, arc create --vision). `arc continue` пишет append-only visionContinuation.json (schemaVersion 1, arcId, arcSha256, reason, vision) только для открытой v4 без исходной связи; проверяет arcSha256, текущую ISA/digest, активные/local критерии и непустой reason. На копии реальной Фермы 003–005 continue прошёл, sha256 arc.json до/после совпал, exact retry байт-в-байт тот же, другая связь — CONFLICT:visionContinuation; reached — ARC_ALREADY_REACHED, связанная — ARC_ALREADY_BOUND, v2 — LEGACY_ARC_CANNOT_CONTINUE. Чтение показывает visionOrigin/bindingOrigin «continuation», reason/source в arc show/arc list, prepare --isc, vision compare, vision show --isc, history case, roadmap; prepare показывает openUnlinkedArcs и CTA, arc show — visionRecovery и CTA; review без оценки — NO_ARC_ASSESSMENT, на temp-копии после реальной оценки и PASS confirm по продолженной арке сработал (создал версию ISA только в копии). Фактическая Ферма (read-only) показывает vision compare recorded/continuation и pending:assess по 003–005; её проект изменял координатор Фермы, не этот исполнитель.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "f963a014bc6df60fe14d7e49f0fb8420bc03032b533260960f8a682827fd476b",
+      "runId": "run-000001",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "45bc9837dde5af9a8616918e31a9d4ab6e50897297b09903cc71d3e1b6c66133",
+  "outcome": "retain",
+  "previousVerification": "arc-000044: vision show --isc ISC-44 (first vision-000009, 29/28/0, null-неизвестные), ISC-42 (first v9, confirm v10, review-910750), ISC-19 (v2→archive v5), ISC-28 (v2, links 24/37 с originalVision v2/v9); reviewer 0.39.2 подтвердил те же ответы и явный отказ VISION_DECISION_HISTORY_MISMATCH на неконсистентной истории; review-journey фиксирует replace→archived без перепривязки и переноса зачёта.",
+  "reason": "arc-000060: создание и продолжение арки пинят точную текущую редакцию и digest ISA, устаревшая версия отклоняется; vision compare показывает bindingOrigin continuation и расхождения без перепривязки. Прежнее подтверждение ISC-27 сохраняется.",
+  "reviewId": "review-099135",
+  "schemaVersion": 1,
+  "seenResults": [
+    "f963a014bc6df60fe14d7e49f0fb8420bc03032b533260960f8a682827fd476b"
+  ],
+  "sequence": 73,
+  "visionBase": {
+    "sha256": "598684f03d369d75add068c17a0afd737685a3eaf5e2536b12a69600bacb2e93",
+    "version": "vision-000048"
+  },
+  "visionCriterionId": "ISC-27"
+}
