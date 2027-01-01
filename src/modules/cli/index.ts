@@ -58,7 +58,8 @@ function renderOverview(value: unknown): string {
     "separately-bound-to-turn": "связаны с прежним витком", "not-recorded": "не зафиксированы",
   } as const;
   return data.arcs.map(arc => {
-    const { arcId, idealState, criteria, criteriaOrigin, vision, position, work, matches, orientation } = arc;
+    const { arcId, idealState, criteria, criteriaOrigin, vision, visionOrigin, visionContinuation, visionRecovery,
+      position, work, matches, orientation } = arc;
     const reassessment = (arc as typeof arc & { reassessment?: {
       pendingCriterionIds: string[]; openCriterionIds: string[]; authorityCriterionIds: string[];
       nextActions?: readonly { visionCriterionId: string; status: string; missing?: string; continuation?: string; question?: string }[];
@@ -67,8 +68,16 @@ function renderOverview(value: unknown): string {
     arcId,
     `  Идеальный результат: ${idealState}`,
     ...(vision ? [
-      `  VISION: ${vision.version} @ ${vision.sha256}`,
+      `  VISION: ${vision.version} @ ${vision.sha256}${visionOrigin === "continuation" ? " (связь зафиксирована продолжением; arc.json не изменён)" : ""}`,
+      ...(visionOrigin === "continuation" && visionContinuation ? [
+        `    Причина продолжения: ${visionContinuation.reason}`,
+        `    Запись продолжения: ${visionContinuation.source}`,
+      ] : []),
       ...vision.contributions.map(({arcCriterionId, visionCriterionId}) => `    Заявленный вклад: ${arcCriterionId} → VISION ${visionCriterionId}`),
+    ] : []),
+    ...(visionRecovery ? [
+      `  Связь с ISA не зафиксирована: ${visionRecovery.reason}`,
+      `    Восстановление: ${visionRecovery.continuation?.cli ?? visionRecovery.newArc.cli}`,
     ] : []),
     `  Критерии (${originLabels[criteriaOrigin.kind]}):`,
     ...(criteria.length ? criteria.map(({ id, criterion }) => `    ${id}: ${criterion}`) : ["    Пока не заданы"]),

@@ -2,6 +2,7 @@ import { bytes, validate, measurementAddress, type MeasurementSelection, type Pr
 import { fail } from "../failure/index.ts";
 import type { Inquiry } from "../inquiry/index.ts";
 import type { createVision } from "../vision/index.ts";
+import { existingIsaGuidance, isMissingVisionPlaceholder, missingContributionGuidance } from "../isa-guidance/index.ts";
 
 export function nextId(kind: "arc" | "loop" | "turn" | "run" | "decision", last?: string) {
   return kind + "-" + String(Number(last?.slice(-6) ?? 0) + 1).padStart(6, "0");
@@ -14,25 +15,44 @@ type Contribution = {
 type Prediction = Omit<Proposal, "schemaVersion" | "arcId" | "loopId" | "turnId" | "checks"> & {
   checks: readonly string[];
 };
-
 export function createPlanning(inquiry: Inquiry, current: ReturnType<typeof createVision>["show"]) {
+  function binding(contribution: Contribution | undefined, action: string) {
+    const source = current();
+    if (contribution === undefined || contribution === null || isMissingVisionPlaceholder(contribution))
+      fail("MISSING_VISION_BINDING",
+        `MISSING_VISION_BINDING: ${action} requires explicit contributions to the current ISA ${source.vision.version}. Read "arc-loop vision show" for its active criteria, then pass --vision with {"version":"${source.vision.version}","contributions":[{"arcCriterionId":"<local ISC>","visionCriterionId":"<active ISA ISC>"}]} (MCP uses the vision object). Do not recreate the existing ISA.`,
+        existingIsaGuidance(action));
+    if (!Array.isArray(contribution.contributions) || contribution.contributions.length === 0)
+      fail("MISSING_VISION_CONTRIBUTION",
+        `MISSING_VISION_CONTRIBUTION: ${action} requires at least one explicit {arcCriterionId, visionCriterionId} contribution mapping a local criterion to an active criterion of the current ISA ${source.vision.version}. Read "arc-loop vision show" and declare the real contribution; an empty list is not accepted and the existing ISA is not recreated.`,
+        missingContributionGuidance(action));
+    if (source.vision.version !== contribution.version)
+      fail("STALE_VISION",
+        `STALE_VISION: requested ISA ${contribution.version} is not the current ISA ${source.vision.version}. Read "arc-loop vision show" and pass its exact version and contributions to active criteria; do not recreate the ISA.`,
+        existingIsaGuidance(action));
+    return { version: contribution.version, sha256: source.sha256, contributions: contribution.contributions };
+  }
+
   function create(idealState: string, criteria: readonly ArcCriterion[], contribution?: Contribution) {
-    const source = contribution && current();
-    if (source && source.vision.version !== contribution?.version)
-      fail("STALE_VISION", "STALE_VISION: read vision show");
-    const vision = source && { ...contribution, sha256: source.sha256 };
+    const vision = binding(contribution, "arc create");
     const ids = inquiry.arcIds();
     const intent = { idealState, criteria, vision };
     for (const arcId of ids) {
       const existing = inquiry.arc({ arcId });
       if (
         existing.schemaVersion === 4 &&
+        "vision" in existing &&
         bytes(intent) ===
           bytes({ idealState: existing.idealState, criteria: existing.criteria, vision: existing.vision })
       )
         return existing;
     }
     return inquiry.open(nextId("arc", ids.at(-1)), idealState, criteria, vision);
+  }
+
+  function continueArc(arcId: string, contribution: Contribution | undefined, reason: unknown) {
+    const vision = binding(contribution, "arc continue");
+    return inquiry.continueArc({ arcId }, vision, reason);
   }
 
   function plan(arcId: string, question: string, prediction: Prediction, selection?: MeasurementSelection) {
@@ -81,5 +101,5 @@ export function createPlanning(inquiry: Inquiry, current: ReturnType<typeof crea
     if(measurementAddress(chosen.selection)!==address)fail("MEASUREMENT_SELECTION_MISMATCH");
     return plan(arcId,question,{...draft,checks:[chosen.criterion]},chosen.selection);
   }
-  return { create, plan, planSelected };
+  return { create, continueArc, plan, planSelected };
 }

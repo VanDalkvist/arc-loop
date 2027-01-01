@@ -86,9 +86,19 @@ const arcVisionBinding = named("arcVisionBinding", S.Struct({
   version: visionId, sha256: digest,
   contributions: uniqueMany(S.Struct({ arcCriterionId: iscId, visionCriterionId: iscId })),
 }));
+// Historical schema-4 arcs were authored before an ISA binding was required.
+// They stay readable; only completeIntent is authored by opening an arc.
+const historicalUnboundIntent = named("historicalUnboundArcIntent", S.Struct({
+  schemaVersion: S.Literal(4), ...arcKey, idealState: text, criteria: arcCriteriaItems,
+}));
 const completeIntent = named("completeArcIntent", S.Struct({
   schemaVersion: S.Literal(4), ...arcKey, idealState: text, criteria: arcCriteriaItems,
-  vision: S.optionalKey(arcVisionBinding),
+  vision: arcVisionBinding,
+}));
+// An explicit, append-only continuation binds an already-open arc to the
+// current ISA without rewriting its original arc.json or loop digests.
+const visionContinuation = named("visionContinuation", S.Struct({
+  schemaVersion: S.Literal(1), arcId, arcSha256: digest, reason: text, vision: arcVisionBinding,
 }));
 const criteriaSource = named("criteriaSource", S.Union([
   S.Struct({ kind: S.Literal("declared"), items: arcCriteriaItems }),
@@ -140,7 +150,8 @@ const criterionReviewFields = {
 export const recordSchemas = {
   vision,
   // Historical records remain readable. Only completeIntent is authored by open.
-  arc: named("arc", S.Union([historicalDirection, completeIntent], { mode: "oneOf" })),
+  arc: named("arc", S.Union([historicalDirection, historicalUnboundIntent, completeIntent], { mode: "oneOf" })),
+  visionContinuation,
   loop: named("loop", S.Struct({ ...schema2, ...loopKey, arcSha256: digest, question: text })),
   proposal: named("proposal", S.Struct(proposalFields)),
   plan: named("plan", S.Struct({ ...proposalFields, loopSha256: digest })),
@@ -203,6 +214,8 @@ export type LoopKey = S.Struct.Type<typeof loopKey>;
 export type TurnKey = S.Struct.Type<typeof turnKey>;
 export type RunKey = S.Struct.Type<typeof runKey>;
 export type Arc = Records["arc"];
+export type ArcVisionBinding = typeof arcVisionBinding.Type;
+export type VisionContinuation = Records["visionContinuation"];
 export type Loop = Records["loop"];
 export type Check = typeof check.Type;
 export type MeasurementSelection = typeof measurementSelection.Type;

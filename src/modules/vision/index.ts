@@ -1,8 +1,9 @@
 import type { Store } from "../artifact-store/index.ts";
 import { fail } from "../failure/index.ts";
-import { bytes, checkId, digest, validate, type Arc, type Records } from "../records/index.ts";
+import { bytes, checkId, digest, validate, type ArcVisionBinding, type Records } from "../records/index.ts";
 
 import { applyChange, decodeChange } from "./change.ts";
+import { noVisionGuidance, existingIsaGuidance } from "../isa-guidance/index.ts";
 
 export type Vision = Records["vision"];
 export type VisionCriterion = Vision["criteria"][number];
@@ -219,9 +220,9 @@ export function createVision(store: Store) {
       if(!source || digest(source)!==change.base.sha256)fail("INVALID_VISION_PARENT");
       return record(applyChange(source,change));
     },
-    compareArc(arc:Arc) {
+    compareArc(arc: { readonly arcId: string; readonly vision?: ArcVisionBinding }) {
       const arcId=arc.arcId;
-      if(arc.schemaVersion!==4||!arc.vision)return {arcId,binding:"not-recorded" as const};
+      if(!arc.vision)return {arcId,binding:"not-recorded" as const};
       const pin=arc.vision, values=history();
       const pinned=values.find(v=>v.version===pin.version);
       const latest=values.at(-1);
@@ -239,7 +240,14 @@ export function createVision(store: Store) {
       if (version) checkId("vision", version);
       const values = history();
       const value = version ? values.find(v => v.version === version) : values.at(-1);
-      if (!value) fail(version ? "UNKNOWN_VISION_VERSION" : "NO_VISION");
+      if (!value) {
+        if (version) fail("UNKNOWN_VISION_VERSION",
+          `UNKNOWN_VISION_VERSION: ${version} is not a recorded ISA snapshot. Read the current ISA with "arc-loop vision show" and use its exact version; do not recreate an existing ISA.`,
+          existingIsaGuidance("Reading an ISA snapshot"));
+        fail("NO_VISION",
+          "NO_VISION: no project ISA is recorded. An arc is part of one ISA vision: creating or continuing an arc requires a current ISA and explicit contributions to its active criteria. Base the first ISA on the already working product and a known task; an authorized owner or delegate records it with \"arc-loop vision record --payload <vision>\" (input shape: \"arc-loop vision record --schema --json\"). Arc Loop does not create an ISA automatically and does not invent the owner's ISA.",
+          noVisionGuidance("Creating or continuing an arc"));
+      }
       return projection(value);
     },
     lineage,

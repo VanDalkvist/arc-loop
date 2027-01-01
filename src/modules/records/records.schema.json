@@ -11,6 +11,9 @@
       "$ref": "#/$defs/arc"
     },
     {
+      "$ref": "#/$defs/visionContinuation"
+    },
+    {
       "$ref": "#/$defs/loop"
     },
     {
@@ -374,6 +377,33 @@
       "minItems": 1,
       "uniqueItems": true
     },
+    "historicalUnboundArcIntent": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "enum": [
+            4
+          ]
+        },
+        "arcId": {
+          "$ref": "#/$defs/arcId"
+        },
+        "idealState": {
+          "$ref": "#/$defs/text"
+        },
+        "criteria": {
+          "$ref": "#/$defs/arcCriteriaItems"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "arcId",
+        "idealState",
+        "criteria"
+      ],
+      "additionalProperties": false
+    },
     "arcVisionBinding": {
       "type": "object",
       "properties": {
@@ -438,7 +468,8 @@
         "schemaVersion",
         "arcId",
         "idealState",
-        "criteria"
+        "criteria",
+        "vision"
       ],
       "additionalProperties": false
     },
@@ -448,9 +479,43 @@
           "$ref": "#/$defs/historicalArcDirection"
         },
         {
+          "$ref": "#/$defs/historicalUnboundArcIntent"
+        },
+        {
           "$ref": "#/$defs/completeArcIntent"
         }
       ]
+    },
+    "visionContinuation": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "number",
+          "enum": [
+            1
+          ]
+        },
+        "arcId": {
+          "$ref": "#/$defs/arcId"
+        },
+        "arcSha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        },
+        "vision": {
+          "$ref": "#/$defs/arcVisionBinding"
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "arcId",
+        "arcSha256",
+        "reason",
+        "vision"
+      ],
+      "additionalProperties": false
     },
     "loopId": {
       "type": "string",

@@ -8,6 +8,8 @@ import {
   checkId,
   digest,
   validate,
+  type ArcCriterion,
+  type ArcVisionBinding,
   type CriterionReview,
   type Observation,
 } from "../records/index.ts";
@@ -56,8 +58,10 @@ const conditionOf = (criterion: { id: string; criterion: string; probe: unknown 
   id: criterion.id, criterion: criterion.criterion, probe: criterion.probe,
 });
 
-type BoundArc = Extract<ReturnType<Inquiry["arc"]>, { schemaVersion: 4 }> & {
-  vision: NonNullable<Extract<ReturnType<Inquiry["arc"]>, { schemaVersion: 4 }>["vision"]>;
+type BoundArc = {
+  readonly arcId: string;
+  readonly criteria: readonly ArcCriterion[];
+  readonly vision: ArcVisionBinding;
 };
 type Ledger = ReturnType<ReturnType<typeof createArcOutcomes>["ledger"]>;
 function semanticOf(record: Pick<CriterionReview, "arcId" | "visionCriterionId" | "conditionSha256" |
@@ -328,11 +332,22 @@ export function createReviews(
     }
     return actions;
   }
-  function reassessment(arcId: string) {
+  function boundOf(arcId: string) {
     const read = inquiry.arc({ arcId });
-    if (read.schemaVersion !== 4 || !read.vision) return null;
-    const arc = read as BoundArc;
-    const compare = vision.compareArc(arc);
+    const binding = inquiry.visionBinding({ arcId });
+    if (!binding || read.schemaVersion !== 4) return null;
+    const arc: BoundArc = {
+      arcId: read.arcId,
+      criteria: read.criteria,
+      vision: { version: binding.version, sha256: binding.sha256, contributions: binding.contributions },
+    };
+    return { arc, origin: binding.origin, ...(binding.reason !== undefined ? { reason: binding.reason } : {}) };
+  }
+  function reassessment(arcId: string) {
+    const bound = boundOf(arcId);
+    if (!bound) return null;
+    const arc = bound.arc;
+    const compare = vision.compareArc({ arcId, vision: arc.vision });
     if (compare.binding !== "recorded") return null;
     const ledger = outcomes.ledger(arcId);
     const reviews = allReviews();
@@ -344,6 +359,10 @@ export function createReviews(
       items.filter(predicate).map(item => item.visionCriterionId);
     return {
       arcId,
+      bindingOrigin: bound.origin,
+      ...(bound.origin === "continuation" ? {
+        continuation: { reason: bound.reason ?? "", source: `.arc-loop/arcs/${arcId}/visionContinuation.json` },
+      } : {}),
       assessment: ledger.position.decisionId ? {
         decisionId: ledger.position.decisionId, verdict: ledger.position.verdict,
         summary: ledger.position.summary,
@@ -362,14 +381,18 @@ export function createReviews(
     };
   }
   function compareArc(arcId: string) {
-    const read = inquiry.arc({ arcId });
-    const compare = vision.compareArc(read);
+    const bound = boundOf(arcId);
+    const compare = vision.compareArc(bound ? { arcId, vision: bound.arc.vision } : { arcId });
     if (compare.binding !== "recorded") return compare;
     const state = reassessment(arcId);
     if (!state) return compare;
     const byCriterion = new Map(state.items.map(item => [item.visionCriterionId, item]));
     return {
       ...compare,
+      bindingOrigin: bound!.origin,
+      ...(bound!.origin === "continuation" ? {
+        continuation: { reason: bound!.reason ?? "", source: `.arc-loop/arcs/${arcId}/visionContinuation.json` },
+      } : {}),
       contributions: compare.contributions.map(contribution => {
         const item = byCriterion.get(contribution.visionCriterionId)!;
         const link = item.links.find(candidate => candidate.arcCriterionId === contribution.arcCriterionId);
@@ -430,9 +453,10 @@ export function createReviews(
   }
   function review(arcId: string, raw: unknown) {
     const input = decodeReviewInput(raw);
-    const read = inquiry.arc({ arcId });
-    if (read.schemaVersion !== 4 || !read.vision) fail("NO_PROJECT_CRITERIA");
-    const arc = read as BoundArc;
+    const bound = boundOf(arcId);
+    if (!bound) fail("NO_PROJECT_CRITERIA",
+      `NO_PROJECT_CRITERIA: ${arcId} has no recorded ISA contribution to review. For an already-open arc without a binding, record an explicit continuation with "arc-loop arc continue ${arcId} --vision <JSON> --reason <text>"; do not invent a historical link.`);
+    const arc = bound.arc;
     if (!arc.vision.contributions.some(l => l.visionCriterionId === input.visionCriterionId))
       fail("UNLINKED_VISION_CRITERION", "UNLINKED_VISION_CRITERION:" + input.visionCriterionId);
     const ledger = outcomes.ledger(arcId);

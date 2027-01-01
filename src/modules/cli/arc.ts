@@ -10,6 +10,7 @@ import { fail, failureCode } from "../failure/index.ts";
 import { operation, failure } from "./operation.ts";
 import type { ToolBinding } from "../project-tools/index.ts";
 import { selectedMeasurement, nextAfterPlan, nextAfterReceipt, momentGuidance, reassessmentText, unresolvedConditions, type SuggestedAction } from "./guidance.ts";
+import { MISSING_REASON_PLACEHOLDER, MISSING_VISION_PLACEHOLDER } from "../isa-guidance/index.ts";
 
 const text = z.string().regex(/\S/);
 const args = z.object({ arc: text.describe("Promise to work on, e.g. arc-000001") });
@@ -24,7 +25,7 @@ const target = {
 const selector = z.strictObject({ ...focus, ...target, address: text, checkId: text }).partial();
 const contribution = z.strictObject({
   version: text,
-  contributions: z.array(z.strictObject({ arcCriterionId: text, visionCriterionId: text })).min(1),
+  contributions: z.array(z.strictObject({ arcCriterionId: text, visionCriterionId: text })),
 });
 const criteria = z.array(z.strictObject({ id: text, criterion: text })).min(1);
 const prediction = z.strictObject({
@@ -78,6 +79,13 @@ function json<T extends z.ZodType>(shape: T) {
     encode: (value) => value,
   });
 }
+function requiredContribution(action: string) {
+  return json(contribution)
+    .default({ version: MISSING_VISION_PLACEHOLDER.version, contributions: MISSING_VISION_PLACEHOLDER.contributions.map(item => ({ ...item })) })
+    .describe(`Required: ${action} needs the current ISA version from vision show and non-empty explicit contributions [{arcCriterionId, visionCriterionId}] to active ISA criteria. Missing or empty is refused with an explanation and a structured CTA; no ISA is created automatically and an existing ISA is never recreated.`);
+}
+const requiredReason = z.string().default(MISSING_REASON_PLACEHOLDER)
+  .describe("Required: why this already-open arc is continued under the current ISA; recorded in visionContinuation.json. Missing is refused with an explanation and a structured CTA.");
 type Reassessment = NonNullable<ReturnType<ReturnType<typeof createReviews>["reassessment"]>>;
 const reviewSummary = (r: Reassessment) => ({
   assessment: r.assessment, linkCount: r.linkCount, distinctCount: r.distinctCount,
@@ -125,7 +133,7 @@ export function arcCommands(
       render,
     })
     .command("show", {
-      description: "Read the promise, questions, predictions, pending deliveries, the last assessment with its verified basis, facts not cited by it, cited grounds, linked project criteria awaiting a conclusion, reassessment.nextActions and the available next action.",
+      description: "Read the promise, questions, predictions, pending deliveries, the last assessment with its verified basis, facts not cited by it, cited grounds, linked project criteria awaiting a conclusion, reassessment.nextActions and the available next action. Effective ISA binding (including an explicit continuation and its reason/source) and visionRecovery for an unlinked open arc are included.",
       args,
       output: z.looseObject({}).meta({ type: "object" }),
       run: (c) => {
@@ -144,6 +152,18 @@ export function arcCommands(
         // after earlier turns. Keep pending returns first; never force planning
         // on an ordinary read or on a reached outcome.
         const commands: SuggestedAction[] = [...pending];
+        const recovery = "visionRecovery" in value
+          ? (value as { visionRecovery?: { reason: string; continuation?: unknown } }).visionRecovery
+          : undefined;
+        if (recovery) {
+          commands.push({ command: "vision show",
+            description: "Read the current ISA version, digest and active criteria; do not recreate an existing ISA." });
+          commands.push(recovery.continuation
+            ? { command: "arc continue", args: { arc: c.args.arc }, options: { vision: true, reason: true },
+                description: "Record an explicit append-only continuation under the current ISA with a reason; arc.json stays unchanged." }
+            : { command: "arc create", options: { vision: true },
+                description: "Open a new arc linked to the current ISA." });
+        }
         const review = "reassessment" in value ? value.reassessment : null;
         const projectNote = review && unresolvedConditions(review)
           ? reassessmentText(review) : null;
@@ -162,7 +182,7 @@ export function arcCommands(
           "If you are about to add a new question or replan in this open arc, read applicable experience."));
         if (!commands.length) return value;
         return c.ok(value, { cta: {
-          description: (reached
+          description: (recovery ? recovery.reason + " " : "") + (reached
             ? "This promise is recorded as reached. Pending returns stay listed here if any remain; no further planning is suggested for the local promise."
             : pending.length
               ? "Continue any pending return at its exact address first. If you are about to ask a new question or replan in this open arc, read applicable planning experience; suggestions are optional and start no work."
@@ -173,14 +193,29 @@ export function arcCommands(
     })
     .command("create", {
       description:
-        "Freeze a distinct promise and its local criteria. Optional vision selects the current version and explicit contributions.",
-      options: z.object({ ideal: text, criteria: json(criteria), vision: json(contribution).optional() }),
+        "Freeze a distinct promise and its local criteria. Requires the current ISA version and explicit contributions to its active criteria; missing/stale/archived/unknown binding is refused with a recovery action and no ISA is created automatically.",
+      options: z.object({ ideal: text, criteria: json(criteria), vision: requiredContribution("arc create") }),
       output: z.fromJSONSchema(recordSchema("arc")).meta({ type: "object" }),
       run: (c) => {
         const arc = operation(() => planning.create(c.options.ideal, c.options.criteria, c.options.vision));
         return c.ok(arc, { cta: {
           description: "Before fixing a question and prediction for this promise, read applicable lesson headings and conditions for planning. No lesson is applied and no work starts.",
           commands: [momentGuidance("planning", "Before planning a question and prediction, read applicable experience.")],
+        } });
+      },
+    })
+    .command("continue", {
+      description:
+        "Explicitly continue an already-open arc without an ISA binding at open: record an append-only visionContinuation.json with the current ISA version, digest, explicit contributions and a reason. arc.json and earlier records stay unchanged; exact retries return the same record; reached arcs, historical v2 arcs, already-bound arcs and stale/archived/unknown criteria are refused; no ISA is created automatically.",
+      args,
+      options: z.object({ vision: requiredContribution("arc continue"), reason: requiredReason }),
+      output: z.fromJSONSchema(recordSchema("visionContinuation")).meta({ type: "object" }),
+      run: (c) => {
+        const record = operation(() => planning.continueArc(c.args.arc, c.options.vision, c.options.reason));
+        return c.ok(record, { cta: {
+          description: "Read the arc to see its effective ISA contribution and unchanged original promise; run a new plan or assignment only if the work is still justified.",
+          commands: [{ command: "arc show", args: { arc: c.args.arc },
+            description: "Read the original promise, the continuation record source and the linked project criteria." }],
         } });
       },
     })

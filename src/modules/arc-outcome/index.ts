@@ -4,7 +4,7 @@ import type { Store } from "../artifact-store/index.ts";
 import type { Inquiry } from "../inquiry/index.ts";
 import {
   bytes, checkId, digest, validate,
-  type ArcAssessment, type ArcCriteria, type ArcCriterion, type ArcEvidence, type Observation, type RunKey,
+  type Arc, type ArcAssessment, type ArcCriteria, type ArcCriterion, type ArcEvidence, type Observation, type RunKey,
 } from "../records/index.ts";
 
 const directory = (arcId: string) => ["arcs", checkId("arc", arcId)];
@@ -68,12 +68,22 @@ export type ArcOrientation = {
   readonly nextRead: string;
   readonly source: ArcOrientationSource;
 };
+export type ArcVisionRecovery = {
+  readonly status: "not-recorded" | "legacy-not-recorded";
+  readonly reason: string;
+  readonly currentIsa: { readonly cli: string; readonly mcp: { readonly name: string; readonly arguments: Record<string, unknown> } };
+  readonly continuation?: { readonly cli: string; readonly mcp: { readonly name: string; readonly arguments: Record<string, unknown> } };
+  readonly newArc: { readonly cli: string; readonly mcp: { readonly name: string; readonly arguments: Record<string, unknown> } };
+};
 export type ArcWorkCard = {
   readonly arcId: string;
   readonly idealState: string;
   readonly criteria: readonly ArcCriterion[];
   readonly vision?: { readonly version: string; readonly sha256: string;
     readonly contributions: readonly { readonly arcCriterionId: string; readonly visionCriterionId: string }[] };
+  readonly visionOrigin?: "at-open" | "continuation";
+  readonly visionContinuation?: { readonly reason: string; readonly source: string };
+  readonly visionRecovery?: ArcVisionRecovery;
   readonly questions: readonly { readonly loopId: string; readonly question: string }[];
   readonly orientation: ArcOrientation;
   readonly source: ArcOrientationSource;
@@ -137,9 +147,42 @@ const admitNew: Admission = (record, criteria, evidence, receipts) => {
 // of time can supply a missing judgement. Read only the cited facts.
 export function createArcOutcomes(
   store: Store,
-  inquiry: Pick<Inquiry, "arc" | "arcIds" | "plan" | "readReceipt" | "questions" | "trace" | "ledger">,
+  inquiry: Pick<Inquiry, "arc" | "arcIds" | "plan" | "readReceipt" | "questions" | "trace" | "ledger" | "visionBinding">,
   admit: Admission = admitNew,
 ) {
+  function visionFields(arcId: string, arc: Arc, verdict?: string): {
+    readonly vision?: { readonly version: string; readonly sha256: string;
+      readonly contributions: readonly { readonly arcCriterionId: string; readonly visionCriterionId: string }[] };
+    readonly visionOrigin?: "at-open" | "continuation";
+    readonly visionContinuation?: { readonly reason: string; readonly source: string };
+    readonly visionRecovery?: ArcVisionRecovery;
+  } {
+    const bound = inquiry.visionBinding({ arcId });
+    if (bound) {
+      const vision = { version: bound.version, sha256: bound.sha256, contributions: bound.contributions };
+      return bound.origin === "continuation" ? {
+        vision, visionOrigin: "continuation",
+        visionContinuation: { reason: bound.reason ?? "", source: `.arc-loop/arcs/${arcId}/visionContinuation.json` },
+      } : { vision, visionOrigin: "at-open" };
+    }
+    if (verdict === "reached") return {};
+    const currentIsa = { cli: "arc-loop vision show", mcp: { name: "vision_show", arguments: {} } };
+    const newArc = { cli: "arc-loop arc create --vision <JSON>", mcp: { name: "arc_create", arguments: {
+      vision: { version: "<current>", contributions: [{ arcCriterionId: "<local ISC>", visionCriterionId: "<active ISA ISC>" }] } } } };
+    if (arc.schemaVersion === 4) return { visionRecovery: {
+      status: "not-recorded",
+      reason: "This arc was opened without a recorded ISA contribution. Its original records stay unchanged, but new plans and runs are refused because an arc must be part of one ISA vision. Read the current ISA criteria (do not create a new vision), then record an explicit append-only continuation for this still-open arc or open a new linked arc.",
+      currentIsa,
+      continuation: { cli: `arc-loop arc continue ${arcId} --vision <JSON> --reason <text>`,
+        mcp: { name: "arc_continue", arguments: { arc: arcId } } },
+      newArc,
+    } };
+    return { visionRecovery: {
+      status: "legacy-not-recorded",
+      reason: "This historical arc schema has no sealed local criteria or recorded ISA contribution; new work is refused and its records stay readable. Do not recreate the ISA: read the current one and open a new linked arc.",
+      currentIsa, newArc,
+    } };
+  }
   function resolve(record: ArcCriteria): readonly ArcCriterion[] {
     const source = record.criteria;
     if (source.kind === "declared") {
@@ -335,7 +378,7 @@ export function createArcOutcomes(
       const orientation = orientationFor(id, position, facts, inquiry.ledger({ arcId: id }));
       return [{
         arcId: id, idealState: arc.idealState, ...basis,
-        ...(arc.schemaVersion === 4 && arc.vision ? { vision: arc.vision } : {}),
+        ...visionFields(id, arc, position.verdict),
         position,
         orientation,
         work: {
@@ -356,7 +399,7 @@ export function createArcOutcomes(
     const arc = inquiry.arc({ arcId }), basis = criteriaFor(arc);
     const { position, facts } = positionFor(arcId, basis.criteria);
     const history = inquiry.ledger({ arcId });
-    return { ...history, ...basis, position, assessmentBasis: facts,
+    return { ...history, ...basis, ...visionFields(arcId, arc, position.verdict), position, assessmentBasis: facts,
       orientation: orientationFor(arcId, position, facts, history) };
   }
   function card(arcId: string): ArcWorkCard {
@@ -367,7 +410,7 @@ export function createArcOutcomes(
       arcId,
       idealState: arc.idealState,
       criteria: basis.criteria,
-      ...(arc.schemaVersion === 4 && arc.vision ? { vision: arc.vision } : {}),
+      ...visionFields(arcId, arc, position.verdict),
       questions: history.loops.map(l => ({ loopId: l.loopId, question: l.question })),
       orientation: orientationFor(arcId, position, facts, history),
       source: arcShowSource(arcId),

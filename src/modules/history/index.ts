@@ -166,7 +166,7 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
   const inquiry = createInquiry(
     store, () => identityStub,
     () => fail("HISTORY_LESSON_READ_UNAVAILABLE", "History projection does not resolve lessons."),
-    version => vision.show(version),
+    { current: () => vision.show(), version: version => vision.show(version) },
     () => ({ state: "VERIFIED" as const }),
   );
   const outcomes = createArcOutcomes(store, inquiry);
@@ -975,7 +975,8 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
   function arcCase(arcId: string) {
     checkId("arc", arcId);
     let arc: Arc;
-    try { arc = inquiry.arc({ arcId }); }
+    let binding: ReturnType<typeof inquiry.visionBinding>;
+    try { arc = inquiry.arc({ arcId }); binding = inquiry.visionBinding({ arcId }); }
     catch (error) {
       if (errorCode(error) === "ENOENT") return fail("UNKNOWN_ARC", "UNKNOWN_ARC:" + arcId);
       throw error;
@@ -1053,7 +1054,13 @@ export function createHistory(projectDir: string, options: HistoryOptions = {}) 
         arcId: arc.arcId, idealState: arc.idealState,
         ...(arc.schemaVersion === 4 ? {
           criteria: arc.criteria,
-          ...(arc.vision ? { vision: arc.vision } : {}),
+          ...(binding ? {
+            vision: { version: binding.version, sha256: binding.sha256, contributions: binding.contributions },
+            visionOrigin: binding.origin,
+            ...(binding.origin === "continuation" ? {
+              visionContinuation: { reason: binding.reason ?? "", source: `.arc-loop/arcs/${arcId}/visionContinuation.json` },
+            } : {}),
+          } : {}),
         } : {}),
       },
       assessments,

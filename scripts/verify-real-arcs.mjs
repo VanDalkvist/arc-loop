@@ -48,6 +48,7 @@ check('all real .arc-loop records parse, validate against the live Effect record
     if ((match = /^vision\/versions\/(vision-[0-9]{6})\/vision\.json$/u.exec(rel))) kind = 'vision';
     else if ((match = /^vision\/reviews\/(review-[0-9]{6})\/criterionReview\.json$/u.exec(rel))) kind = 'criterionReview';
     else if ((match = /^arcs\/(arc-[0-9]{6})\/arc\.json$/u.exec(rel))) kind = 'arc';
+    else if ((match = /^arcs\/(arc-[0-9]{6})\/visionContinuation\.json$/u.exec(rel))) kind = 'visionContinuation';
     else if ((match = /^arcs\/(arc-[0-9]{6})\/arcCriteria\.json$/u.exec(rel))) kind = 'arcCriteria';
     else if ((match = /^arcs\/(arc-[0-9]{6})\/assessments\/(decision-[0-9]{6})\/arcAssessment\.json$/u.exec(rel))) kind = 'arcAssessment';
     else if ((match = /^arcs\/(arc-[0-9]{6})\/loops\/(loop-[0-9]{6})\/loop\.json$/u.exec(rel))) kind = 'loop';
@@ -68,7 +69,7 @@ check('all real .arc-loop records parse, validate against the live Effect record
   assert.ok((kinds.vision ?? 0) >= 48);
   assert.ok((kinds.result ?? 0) >= 142);
   assert.ok((kinds.criterionReview ?? 0) >= 69);
-  for (const arc of ['arc-000020', 'arc-000056', 'arc-000057']) assert.ok(records.has('arcs/' + arc + '/arc.json'), arc + ' must be a real recorded arc');
+  for (const arc of ['arc-000020', 'arc-000056', 'arc-000057', 'arc-000060']) assert.ok(records.has('arcs/' + arc + '/arc.json'), arc + ' must be a real recorded arc');
 });
 
 check('real record links, digests, verdict counts and vision-review facts agree with stored records', () => {
@@ -109,6 +110,31 @@ check('real record links, digests, verdict counts and vision-review facts agree 
       const result = records.get(base + 'result.json');
       assert.equal(record.decisionId, match[5]);
       assert.equal(record.resultSha256, digest(result));
+    } else if ((match = /^arcs\/(arc-[0-9]{6})\/arc\.json$/u.exec(rel))) {
+      if (record.schemaVersion === 4 && record.vision) {
+        const version = records.get('vision/versions/' + record.vision.version + '/vision.json');
+        assert.ok(version, 'arc ISA snapshot exists');
+        assert.equal(record.vision.sha256, digest(version));
+        const localIds = new Set(record.criteria.map(item => item.id));
+        for (const link of record.vision.contributions) {
+          assert.ok(localIds.has(link.arcCriterionId), 'arc contribution local criterion exists');
+          const criterion = version.criteria.find(item => item.id === link.visionCriterionId);
+          assert.ok(criterion && !criterion.archive, 'arc contribution ISA criterion is active');
+        }
+      }
+    } else if ((match = /^arcs\/(arc-[0-9]{6})\/visionContinuation\.json$/u.exec(rel))) {
+      const arc = records.get('arcs/' + match[1] + '/arc.json');
+      assert.equal(record.arcId, match[1]);
+      assert.equal(record.arcSha256, digest(arc));
+      const version = records.get('vision/versions/' + record.vision.version + '/vision.json');
+      assert.ok(version, 'continuation ISA snapshot exists');
+      assert.equal(record.vision.sha256, digest(version));
+      const localIds = new Set(arc.criteria.map(item => item.id));
+      for (const link of record.vision.contributions) {
+        assert.ok(localIds.has(link.arcCriterionId), 'continuation local criterion exists');
+        const criterion = version.criteria.find(item => item.id === link.visionCriterionId);
+        assert.ok(criterion && !criterion.archive, 'continuation ISA criterion is active');
+      }
     } else if (/^arcs\/[^/]+\/assessments\/[^/]+\/arcAssessment\.json$/u.test(rel)) {
       for (const evidence of record.evidence) {
         const result = records.get('arcs/' + evidence.arcId + '/loops/' + evidence.loopId + '/turns/' + evidence.turnId + '/runs/' + evidence.runId + '/result.json');
@@ -200,6 +226,67 @@ check('real CLI arc verify reads an actual stored receipt and rejects an ambiguo
   const ambiguous = spawnSync(process.execPath, [entries, 'arc', 'verify', 'arc-000020', '--json'], { cwd: root, encoding: 'utf8', maxBuffer: 16 << 20 });
   assert.notEqual(ambiguous.status, 0);
   assert.equal(JSON.parse(ambiguous.stdout).code, 'AMBIGUOUS_ASSIGNMENT');
+});
+
+check('real CLI refuses creation and new work without a current ISA binding and preserves history', () => {
+  const current = cli(['vision', 'show']);
+  const active = current.vision.criteria.find(item => !item.archive);
+  const archived = current.vision.criteria.find(item => item.archive);
+  const oldVersion = [...records.keys()]
+    .filter(key => /^vision\/versions\/vision-[0-9]{6}\/vision\.json$/u.test(key))
+    .map(key => records.get(key).version)
+    .find(version => version !== current.vision.version);
+  assert.ok(active && archived && oldVersion, 'real ISA has active, archived and historical criteria');
+  const criteria = JSON.stringify([{ id: 'ISC-1', criterion: 'Boundary probe criterion' }]);
+  const before = walk(loopRoot).sort();
+  const refusal = (args, code) => {
+    const result = spawnSync(process.execPath, [entries, ...args, '--json'], {
+      cwd: root, encoding: 'utf8', maxBuffer: 16 << 20,
+    });
+    assert.notEqual(result.status, 0, args.join(' ') + ' must be refused');
+    const body = JSON.parse(result.stdout);
+    assert.equal(body.code, code, args.join(' ') + ': ' + body.message);
+    assert.ok(body.message.includes(code));
+    assert.ok(typeof body.hint === 'string' && body.hint.length > 0, code + ' must include a calm hint');
+    assert.ok(Array.isArray(body.cta?.commands) && body.cta.commands.length > 0, code + ' must include a structured CTA');
+  };
+  const missingVision = spawnSync(process.execPath, [entries, 'arc', 'create', '--ideal', 'Boundary probe', '--criteria', criteria, '--json'], { cwd: root, encoding: 'utf8', maxBuffer: 16 << 20 });
+  assert.notEqual(missingVision.status, 0);
+  const missingVisionBody = JSON.parse(missingVision.stdout);
+  assert.equal(missingVisionBody.code, 'MISSING_VISION_BINDING');
+  assert.match(missingVisionBody.message, /vision-000048|current ISA/);
+  assert.match(missingVisionBody.hint, /Do not record a new vision/);
+  assert.ok(missingVisionBody.cta.commands.some(item => item.command.includes('vision show')));
+  assert.ok(missingVisionBody.cta.commands.some(item => item.command.includes('prepare')));
+  refusal(['arc', 'create', '--ideal', 'Boundary probe', '--criteria', criteria, '--vision',
+    JSON.stringify({ version: current.vision.version, contributions: [] })], 'MISSING_VISION_CONTRIBUTION');
+  refusal(['arc', 'create', '--ideal', 'Boundary probe', '--criteria', criteria, '--vision',
+    JSON.stringify({ version: oldVersion, contributions: [{ arcCriterionId: 'ISC-1', visionCriterionId: active.id }] })], 'STALE_VISION');
+  refusal(['arc', 'create', '--ideal', 'Boundary probe', '--criteria', criteria, '--vision',
+    JSON.stringify({ version: current.vision.version, contributions: [{ arcCriterionId: 'ISC-1', visionCriterionId: archived.id }] })], 'VISION_ISC_ARCHIVED_AT_PIN');
+  refusal(['arc', 'create', '--ideal', 'Boundary probe', '--criteria', criteria, '--vision',
+    JSON.stringify({ version: current.vision.version, contributions: [{ arcCriterionId: 'ISC-999999', visionCriterionId: active.id }] })], 'UNKNOWN_LOCAL_ISC');
+  refusal(['arc', 'create', '--ideal', 'Boundary probe', '--criteria', criteria, '--vision',
+    JSON.stringify({ version: current.vision.version, contributions: [{ arcCriterionId: 'ISC-1', visionCriterionId: 'ISC-999999' }] })], 'UNKNOWN_VISION_ISC');
+  const unbound = [...records.entries()].find(([rel, record]) =>
+    /^arcs\/[^/]+\/arc\.json$/u.test(rel) && record.schemaVersion === 4 && !record.vision &&
+    records.has(rel.replace(/arc\.json$/u, 'loops/loop-000001/loop.json')))[1];
+  assert.ok(unbound, 'a real historical unlinked schema-4 arc exists');
+  const prediction = JSON.stringify({ goal: 'g', observation: 'o', hypothesis: 'h',
+    alternative: 'a', intervention: 'i', falsifier: 'f', checks: ['c'] });
+  refusal(['arc', 'plan', unbound.arcId, '--question', 'Boundary probe question?', '--prediction', prediction], 'UNBOUND_ARC');
+  refusal(['arc', 'continue', unbound.arcId, '--vision',
+    JSON.stringify({ version: current.vision.version, contributions: [{ arcCriterionId: 'ISC-1', visionCriterionId: active.id }] }),
+    '--reason', 'Boundary probe'], 'ARC_ALREADY_REACHED');
+  refusal(['arc', 'continue', 'arc-000056', '--vision',
+    JSON.stringify({ version: current.vision.version, contributions: [{ arcCriterionId: 'ISC-1', visionCriterionId: active.id }] }),
+    '--reason', 'Boundary probe'], 'ARC_ALREADY_BOUND');
+  refusal(['arc', 'continue', 'arc-000001', '--vision',
+    JSON.stringify({ version: current.vision.version, contributions: [{ arcCriterionId: 'ISC-1', visionCriterionId: active.id }] }),
+    '--reason', 'Boundary probe'], 'LEGACY_ARC_CANNOT_CONTINUE');
+  assert.deepEqual(walk(loopRoot).sort(), before, 'refusals must not write history');
+  assert.equal(cli(['arc', 'show', 'arc-000059']).arcId, 'arc-000059');
+  assert.equal(cli(['arc', 'show', 'arc-000060']).visionOrigin, 'at-open');
 });
 
 check('active path has no synthetic test files, fixtures or synthetic gate', () => {

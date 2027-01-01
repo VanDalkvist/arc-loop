@@ -22,12 +22,15 @@ npm exec -- arc-loop prepare
 
 Задача: получатель может открыть готовый отчёт. Квитанция отправки сама по себе этого не доказывает.
 
-В новом проекте:
+В новом проекте сначала владелец или делегированный участник записывает действующую ISA, затем открывает арку с явным вкладом в её активный критерий:
 
 ```sh
-npm exec -- arc-loop arc create --ideal 'Recipient can read the report' --criteria '[{"id":"ISC-1","criterion":"Recipient opens the report"}]'
+npm exec -- arc-loop vision record --payload '{"schemaVersion":1,"version":"vision-000001","name":"Report access","phase":"initial","idealState":{"l1":"Recipient can read the full report.","l2":"Recipient opens the report.","l3":"Recipient can read the report."},"jobs":"Author needs a trustworthy report.","problem":"Request acceptance is not report access.","vision":"Recipient opens the report and reads it.","outOfScope":"Delivery infrastructure.","language":"Report, recipient, request.","principles":"Observe the recipient.","constraints":"No secrets in records.","criteria":[{"id":"ISC-1","criterion":"Recipient opens the report.","probe":{"type":"manual","check":"Open the report as the recipient.","threshold":"The report content is visible.","tool":"Recipient browser"}}],"fog":[],"milestone":{"name":"Readable report","criteria":["ISC-1"],"context":"First recipient result."},"testStrategyContext":"Manual recipient check.","decisions":[],"verificationContext":"The recipient confirms content visibility.","references":"Primary report."}'
+npm exec -- arc-loop arc create --ideal 'Recipient can read the report' --criteria '[{"id":"ISC-1","criterion":"Recipient opens the report"}]' --vision '{"version":"vision-000001","contributions":[{"arcCriterionId":"ISC-1","visionCriterionId":"ISC-1"}]}'
 npm exec -- arc-loop arc plan arc-000001 --question 'Can the recipient read it?' --prediction '{"goal":"Readable report","observation":"Request accepted","hypothesis":"Report available","alternative":"Request only queued","intervention":"Open as recipient","falsifier":"Access denied","checks":["Recipient opens the report"]}'
 ```
+
+Если ISA уже записана, `vision show` возвращает её текущую версию, digest и активные критерии. Создание арки без действующей ISA и явного вклада в её активные критерии отклоняется с объяснением и действием восстановления; Arc Loop не создаёт ISA автоматически. Уже открытая арка без записи связи сохраняет прежние записи и может получить явное безопасное продолжение: `arc continue <arc> --vision ... --reason ...` (в MCP — `arc_continue`) добавляет append-only `visionContinuation.json`, не переписывая `arc.json`.
 
 Дальше по тому же примеру:
 

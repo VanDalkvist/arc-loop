@@ -9,7 +9,7 @@ export type {
   ArcKey, LoopKey, TurnKey, RunKey, Arc, Loop, Check, MeasurementSelection, Proposal, Plan,
   Instrument, Assignment, Observation, Observations, Result, LessonSource, LessonMoment, Lesson,
   Archive, Decision, ArcCriterion, ArcCriteria, ArcEvidence, ArcAssessment, CriterionReview, Records,
-  Artifact, IdKind,
+  Artifact, IdKind, ArcVisionBinding, VisionContinuation,
 } from "./schema.ts";
 
 const strict = { onExcessProperty: "error" } as const;

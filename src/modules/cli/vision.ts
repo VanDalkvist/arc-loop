@@ -61,7 +61,7 @@ export function createVisionCommands(vision: ReturnType<typeof createVision>, re
       run:({options})=>operation(()=>vision.change(options.payload)),
     })
     .command("compare",{
-      description:"Compare an arc's pinned ISA criteria with their current state, without changing its original promise. Also shows per distinct linked project ISC the original/current revisions, probe, threshold, standing confirmation, exact cited observations or absence reason, and the latest reasoned conclusion or gap. The result carries reassessment.nextActions (open missing/continuation, authority question, pending/stale reason or assess before review) and a read-only CTA; no work starts and the ISA does not change.",
+      description:"Compare an arc's pinned ISA criteria with their current state, without changing its original promise (bindingOrigin and continuation identify an explicit append-only continuation; it is not a confirmation). Also shows per distinct linked project ISC the original/current revisions, probe, threshold, standing confirmation, exact cited observations or absence reason, and the latest reasoned conclusion or gap. The result carries reassessment.nextActions (open missing/continuation, authority question, pending/stale reason or assess before review) and a read-only CTA; no work starts and the ISA does not change.",
       args:z.object({arc:z.string()}),
       output:z.looseObject({}).meta({type:"object"}),
       run:(c)=>{

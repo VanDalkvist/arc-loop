@@ -1,10 +1,12 @@
 import { openStore } from "../artifact-store/index.ts";
 import { createHistory } from "../history/index.ts";
-import type { Arc } from "../records/index.ts";
+import type { Arc, ArcVisionBinding } from "../records/index.ts";
 
 type Status = "reached" | "open" | "unknown" | "not_reached";
 export type RoadmapEntry = {
   arc: Arc;
+  vision?: ArcVisionBinding;
+  visionOrigin?: "at-open" | "continuation";
   status: Status;
   started: boolean;
   decisionId?: string;
@@ -21,16 +23,26 @@ export function readRoadmap(projectDir: string): RoadmapEntry[] {
     const path = ["arcs", id];
     const arc = store.read(path, "arc");
     if (arc.arcId !== id) throw new Error("Arc identity mismatch: " + id);
+    let vision: ArcVisionBinding | undefined;
+    let visionOrigin: "at-open" | "continuation" | undefined;
+    if (arc.schemaVersion === 4) {
+      if ("vision" in arc) { vision = arc.vision; visionOrigin = "at-open"; }
+      else if (store.optional(path, "visionContinuation")) {
+        vision = store.read(path, "visionContinuation").vision;
+        visionOrigin = "continuation";
+      }
+    }
+    const linked = vision ? { vision, visionOrigin } : {};
     const started = store.publishedIds([...path, "loops"], "loop", "loop").length > 0;
     const decisionId = store.publishedIds([...path, "assessments"], "decision", "arcAssessment").at(-1);
-    if (!decisionId) return { arc, started, status: "unknown" };
+    if (!decisionId) return { arc, ...linked, started, status: "unknown" };
     const decision = store.read([...path, "assessments", decisionId], "arcAssessment");
     if (decision.arcId !== id || decision.decisionId !== decisionId)
       throw new Error("Assessment identity mismatch: " + id + "/" + decisionId);
     if (!history.assessments.some(row => row.arcId === id && row.decisionId === decisionId &&
       row.verdict === decision.verdict))
       throw new Error("Assessment not in native history: " + id + "/" + decisionId);
-    return { arc, started, status: decision.verdict, decisionId };
+    return { arc, ...linked, started, status: decision.verdict, decisionId };
   });
 }
 
@@ -72,14 +84,14 @@ export function renderRoadmap(entries: readonly RoadmapEntry[]): string {
   for (const {icon, label, rows, help} of groups) {
     output.push(`## ${icon} ${label} · ${rows.length}`, "", help, "");
     if (!rows.length) output.push("Пока нет.", "");
-    for (const {arc, status, decisionId} of rows) {
+    for (const {arc, vision, visionOrigin, status, decisionId} of rows) {
       const root = ".arc-loop/arcs/" + arc.arcId;
       const link = `[Арка ${Number(arc.arcId.slice(4))}](${root}/arc.json)`;
       const assessment = decisionId
         ? `[Решение ${Number(decisionId.slice(9))}](${root}/assessments/${decisionId}/arcAssessment.json)`
         : "Оценки пока нет";
-      const linked = arc.schemaVersion === 4 && arc.vision
-        ? ` · [Vision: ${[...new Set(arc.vision.contributions.map(c=>c.visionCriterionId))].join(", ")}](.arc-loop/vision/versions/${arc.vision.version}/vision.json)`
+      const linked = vision
+        ? ` · [Vision${visionOrigin === "continuation" ? " (continued)" : ""}: ${[...new Set(vision.contributions.map(c=>c.visionCriterionId))].join(", ")}](.arc-loop/vision/versions/${vision.version}/vision.json)`
         : "";
       const local = status === "open" ? "Открыта · " : "";
       output.push(`- **${link}** — ${inline(arc.idealState)}  `,

@@ -43,7 +43,8 @@ const vision = createVision(store);
 let identity: Instrument | undefined;
 let delivery: ReturnType<typeof createEvidenceDelivery> | undefined;
 const inquiry = createInquiry(store, () => identity ??= identifyInstrument(), (id) => readProjectLesson(store, id),
-  version => vision.show(version), (assignment, observations) => delivery!.verify(assignment, observations));
+  { current: () => vision.show(), version: version => vision.show(version) },
+  (assignment, observations) => delivery!.verify(assignment, observations));
 const ownerPackage = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")) as {
   version: string; bundleDependencies: string[]; arcLoop: { defaultTools: string[] };
 };
@@ -63,7 +64,14 @@ const projectTools = createProjectTools(process.cwd(), {
 });
 const reviews=createReviews(store,inquiry,vision,arcOutcomes);
 const provenance = createProvenance(vision,
-  () => inquiry.arcIds().map(arcId => inquiry.arc({arcId})),
+  () => inquiry.arcIds().flatMap(arcId => {
+    const arc = inquiry.arc({ arcId });
+    const binding = inquiry.visionBinding({ arcId });
+    if (!binding || arc.schemaVersion !== 4) return [];
+    return [{ arcId: arc.arcId, idealState: arc.idealState, criteria: arc.criteria,
+      vision: { version: binding.version, sha256: binding.sha256, contributions: binding.contributions },
+      origin: binding.origin, ...(binding.reason !== undefined ? { reason: binding.reason } : {}) }];
+  }),
   arcId => {
     const position = arcOutcomes.ledger(arcId).position;
     return { verdict: position.verdict, ...(position.decisionId === undefined ? {} : {decisionId: position.decisionId}), summary: position.summary };
@@ -87,7 +95,10 @@ const ownerShell = oneShotShell && !agentDiscovery && !skillCommand && command !
 if (!skillCommand) {
   const registered = new Map<string, ToolBinding>();
   cli.command(createToolsCommands(projectTools, { owner: ownerShell, onRegistered: binding => registered.set(binding.id, binding) }));
-  cli.command(createPrepareCommand(createPrepare(process.cwd(),vision.show,memory.index,projectTools.catalog,()=>inquiry.arcIds().map(arcId=>inquiry.arc({arcId})),arcId=>arcOutcomes.card(arcId),registered)));
+  cli.command(createPrepareCommand(createPrepare(process.cwd(),vision.show,memory.index,projectTools.catalog,
+    ()=>inquiry.arcIds().map(arcId=>inquiry.arc({arcId})),
+    arcId=>inquiry.visionBinding({arcId}),
+    arcId=>arcOutcomes.card(arcId),registered)));
   cli.command(createVisionCommands(vision, reviews, provenance));
   cli.command(createHistoryCommands(process.cwd()));
 }
