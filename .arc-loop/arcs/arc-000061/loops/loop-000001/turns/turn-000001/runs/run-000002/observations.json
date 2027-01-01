@@ -1,0 +1,28 @@
+{
+  "arcId": "arc-000061",
+  "assignmentSha256": "7648065bb217285ed47a02fb1ef10a54a1274242bafbdb3804334ec85a2cb907",
+  "checks": [
+    {
+      "evidence": "src/modules/project-tools/index.ts; src/modules/prepare/index.ts; src/modules/cli/{arc,prepare,guidance}.ts; src/tools/*/{tools.json,package.json}; scripts/verify-real-arcs.mjs (8 checks at 96c6a11); офлайн-установка arc-loop-0.45.0.tgz в temp; копии конфигов/arc-loop",
+      "id": "check-0001",
+      "observed": "На финальной ревизии 96c6a11 discovery показывает состояния, а не только активные средства. В установленном из офлайн-архива 0.45.0 окружении без arc-loop.tools.json (копия Фермы) prepare --moment assessment: tools.states.active=11, momentTools содержит outcome-review state=active, callable=true, moments=[assessment], input.cli='arc-loop tools call outcome-review --schema'; arc show arc-000005 CTA включает prepare --moment planning и prepare --moment assessment; arc assess описание ведёт к prepare --moment assessment/outcome-review. В копии старого конфига pi-durable-audit: active=0, unavailable=9 (PROVIDER_REVISION_CHANGED), not_connected=2 (outcome-review, effect-file-diagnostics), карточки несут issue и connect/afterConnect. При owner disable/archive prepare показывает disabled_by_owner/archived_by_owner с ownerDecision без connect; discovery не пишет файлы и не импортирует/не вызывает обработчики; при пустом конфиге без harness-improvement outcome-review виден not_connected с tools_connect и подключается.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "src/modules/project-tools/index.ts; src/modules/cli/project-tools.ts; src/modules/prepare/index.ts; temp CLI/MCP probes: empty connections, stale pin+settings, owner disable/archive, untrusted; MCP reconnect; офлайн-установка 0.45.0",
+      "id": "check-0002",
+      "observed": "Делегированное подключение доступно агенту в CLI и MCP и не зависит от включённого harness-improvement. tools connect/tools_connect принимает только доверенные bundled defaults из поставки Arc Loop: подключает отсутствующее (connected outcome-review), обновляет устаревший активный пин с сохранением settings (refreshed harness-improvement 3 действия; custom settings сохранены), идемпотентно не меняет файл при повторе, пишет только arc-loop.tools.json атомарно. В MCP tools/list есть tools_connect; после reconnect появляется tools_call_outcome-review. Отказы: OWNER_DISABLED, OWNER_ARCHIVED (hint без CTA обхода, конфиг не меняется), NOT_TRUSTED_BUNDLED_TOOL (hint); локальный/сторонний пакет вне поставки не connectable; код подключения не импортирует провайдер и не делает внешних запросов; подключение нигде не выдаётся за применение/результат.",
+      "outcome": "PASS"
+    },
+    {
+      "evidence": "package.json; package-lock.json; src/tools/*; CHANGELOG.md; README.md; docs/installation.md; AGENTS.md; src/skills/arc-loop/SKILL.md; src/modules/tool-sdk/README.md; docs/research/2027-01-02/tool-discovery-and-delegated-connect.md; npm run check -- 61; npm test; npm run build; npm pack+offline install; ~/Projects/ferma docs/activity/evals/arc-000005-outcome-review.md (6ddd29ca); git diff 26b4bb7..96c6a11 -- .arc-loop (только arc-000061)",
+      "id": "check-0003",
+      "observed": "Все шесть bundled-пакетов входят в arcLoop.defaultTools и bundleDependencies; package.json/lock 0.45.0, пакеты 0.2.0/0.3.0/0.2.2 с моментами; SKILL/README/установка/AGENTS/README пакетов/tool-sdk/CHANGELOG обновлены; собственный arc-loop.tools.json — 11 active после tools connect. npm run check -- 61 exit 0; npm test exit 0 (8 checks, включая outcome-review на assessment и реальный вызов без verdict); npm run build exit 0; npm pack 0.45.0 и офлайн-установка в чистый temp consumer работают. Фактическая проверка в Ферме (Ferma-3-lead, отчёт docs/activity/evals/arc-000005-outcome-review.md, Ferma commit 6ddd29ca): без tools.json prepare --moment assessment показал active:11 и outcome-review active; ручное подключение не требовалось. Независимый слепой прогон Ferma-3-exec сам применил prepare --moment assessment и outcome-review; независимый Ferma-4-lead заключил ISC-1 INSUFFICIENT, ISC-2 CONTRADICTED/not reached на decision-000001; история не переписывалась, decision-000002 open, ISA vision-000001 не менялась. harness-change-guide дал absence/late-delivery consistent и вопросы без решения; harness-repetition-sensor — repeat_delivery/unknown. Реальные старые записи .arc-loop не переписаны; чужие проекты не изменялись.",
+      "outcome": "PASS"
+    }
+  ],
+  "loopId": "loop-000001",
+  "runId": "run-000002",
+  "schemaVersion": 2,
+  "turnId": "turn-000001"
+}
