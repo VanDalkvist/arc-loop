@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000061",
+  "decisionId": "decision-000001",
+  "evidence": [
+    {
+      "arcId": "arc-000061",
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "resultSha256": "af97e5ee163e4281bb6d9d289c66b00dca9ae54b0b47a1dedfdf33280088a2f4",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000061",
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "resultSha256": "af97e5ee163e4281bb6d9d289c66b00dca9ae54b0b47a1dedfdf33280088a2f4",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "arcId": "arc-000061",
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "resultSha256": "af97e5ee163e4281bb6d9d289c66b00dca9ae54b0b47a1dedfdf33280088a2f4",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "schemaVersion": 3,
+  "summary": "Arc 61 reached на ревизии 96c6a1111a3cbf7b3414ca160945bc5da63b034c (Arc Loop 0.45.0). Все шесть bundled-пакетов активны по умолчанию в проектах без arc-loop.tools.json; проектный конфиг остаётся авторитетным; prepare --moment/--all-tools показывает состояния active/not_connected/unavailable/disabled_by_owner/archived_by_owner с назначением и connect CTA; owner disable/archive не обходятся. Исполняющий агент через CLI/MCP tools connect может сам подключить/обновить только доверенный bundled default (метаданные, без импорта/вызова кода и внешних запросов, идемпотентно, сохраняет settings), независимо от harness-improvement; сторонние пакеты отклоняются. npm run check -- 61, npm test (8 checks), npm run build, офлайн-установка архива, контрпримеры и копия Фермы прошли; фактическая Ферма без tools.json показала outcome-review активным на assessment, слепой независимый Ferma-3-exec сам применил prepare --moment assessment и outcome-review, Ferma-4-lead и он заключили ISC-1 INSUFFICIENT/ISC-2 CONTRADICTED-or-NOT_REACHED по arc-000005 с 626 *.local; история и ISA не переписывались. Границы: доступность/подключение не гарантируют применение и результат; outcome-review не выносит вердикт; существующие конфиги с точными пинами требуют tools connect refresh; MCP сессия требует reconnect; own project criteria, требующие независимого поведенческого переноса (ISC-53/54/49/60), оставлены open с недостающими фактами, подтверждённые (ISC-23/9/14) — retain.",
+  "verdict": "reached"
+}
