@@ -1,0 +1,37 @@
+{
+  "arcId": "arc-000061",
+  "conditionSha256": "c990ffb693e4ab4a82a0f6a3c96dd745a216f3c19c971c5f75b76893c034be29",
+  "continuation": "Провести пробы ISC-60 на независимом агенте в трёх предусмотренных ситуациях и подтвердить условие по фактическим действиям, составу среды и результату.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "src/modules/project-tools/index.ts; src/modules/cli/project-tools.ts; src/modules/prepare/index.ts; temp CLI/MCP probes: empty connections, stale pin+settings, owner disable/archive, untrusted; MCP reconnect; офлайн-установка 0.45.0",
+        "id": "check-0002",
+        "observed": "Делегированное подключение доступно агенту в CLI и MCP и не зависит от включённого harness-improvement. tools connect/tools_connect принимает только доверенные bundled defaults из поставки Arc Loop: подключает отсутствующее (connected outcome-review), обновляет устаревший активный пин с сохранением settings (refreshed harness-improvement 3 действия; custom settings сохранены), идемпотентно не меняет файл при повторе, пишет только arc-loop.tools.json атомарно. В MCP tools/list есть tools_connect; после reconnect появляется tools_call_outcome-review. Отказы: OWNER_DISABLED, OWNER_ARCHIVED (hint без CTA обхода, конфиг не меняется), NOT_TRUSTED_BUNDLED_TOOL (hint); локальный/сторонний пакет вне поставки не connectable; код подключения не импортирует провайдер и не делает внешних запросов; подключение нигде не выдаётся за применение/результат.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "af97e5ee163e4281bb6d9d289c66b00dca9ae54b0b47a1dedfdf33280088a2f4",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "faa9992f3076de640fbdb3e550e4a57d350189f44c2b7929d482a3f77f06a505",
+  "missing": "Не проверены предусмотренные ISC-60 задачи без названий средств: наличие ответа в установленной версии, выбор официального варианта вместо стороннего дубля и случай отсутствия подходящего проверенного средства с сохранением прав/состава; проверка реализации и локальные контрпримеры не заменяют независимое действие агента.",
+  "outcome": "open",
+  "reason": "arc-000061 ограничивает delegated connect доверенными bundled defaults поставки, запрещает сторонние пакеты, внешние запросы и обход запретов, но полный спектр проб ISC-60 на независимом агенте не выполнялся.",
+  "reviewId": "review-850554",
+  "schemaVersion": 1,
+  "seenResults": [
+    "af97e5ee163e4281bb6d9d289c66b00dca9ae54b0b47a1dedfdf33280088a2f4"
+  ],
+  "sequence": 81,
+  "visionBase": {
+    "sha256": "598684f03d369d75add068c17a0afd737685a3eaf5e2536b12a69600bacb2e93",
+    "version": "vision-000048"
+  },
+  "visionCriterionId": "ISC-60"
+}

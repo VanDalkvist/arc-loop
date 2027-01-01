@@ -1,0 +1,50 @@
+{
+  "arcId": "arc-000061",
+  "conditionSha256": "b01c43f037a79c428b8c8d1247b3ab1750d758237f22ef5ef508849418b92733",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0002",
+      "criterionId": "ISC-2",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "src/modules/project-tools/index.ts; src/modules/cli/project-tools.ts; src/modules/prepare/index.ts; temp CLI/MCP probes: empty connections, stale pin+settings, owner disable/archive, untrusted; MCP reconnect; офлайн-установка 0.45.0",
+        "id": "check-0002",
+        "observed": "Делегированное подключение доступно агенту в CLI и MCP и не зависит от включённого harness-improvement. tools connect/tools_connect принимает только доверенные bundled defaults из поставки Arc Loop: подключает отсутствующее (connected outcome-review), обновляет устаревший активный пин с сохранением settings (refreshed harness-improvement 3 действия; custom settings сохранены), идемпотентно не меняет файл при повторе, пишет только arc-loop.tools.json атомарно. В MCP tools/list есть tools_connect; после reconnect появляется tools_call_outcome-review. Отказы: OWNER_DISABLED, OWNER_ARCHIVED (hint без CTA обхода, конфиг не меняется), NOT_TRUSTED_BUNDLED_TOOL (hint); локальный/сторонний пакет вне поставки не connectable; код подключения не импортирует провайдер и не делает внешних запросов; подключение нигде не выдаётся за применение/результат.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "af97e5ee163e4281bb6d9d289c66b00dca9ae54b0b47a1dedfdf33280088a2f4",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    },
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "package.json; package-lock.json; src/tools/*; CHANGELOG.md; README.md; docs/installation.md; AGENTS.md; src/skills/arc-loop/SKILL.md; src/modules/tool-sdk/README.md; docs/research/2027-01-02/tool-discovery-and-delegated-connect.md; npm run check -- 61; npm test; npm run build; npm pack+offline install; ~/Projects/ferma docs/activity/evals/arc-000005-outcome-review.md (6ddd29ca); git diff 26b4bb7..96c6a11 -- .arc-loop (только arc-000061)",
+        "id": "check-0003",
+        "observed": "Все шесть bundled-пакетов входят в arcLoop.defaultTools и bundleDependencies; package.json/lock 0.45.0, пакеты 0.2.0/0.3.0/0.2.2 с моментами; SKILL/README/установка/AGENTS/README пакетов/tool-sdk/CHANGELOG обновлены; собственный arc-loop.tools.json — 11 active после tools connect. npm run check -- 61 exit 0; npm test exit 0 (8 checks, включая outcome-review на assessment и реальный вызов без verdict); npm run build exit 0; npm pack 0.45.0 и офлайн-установка в чистый temp consumer работают. Фактическая проверка в Ферме (Ferma-3-lead, отчёт docs/activity/evals/arc-000005-outcome-review.md, Ferma commit 6ddd29ca): без tools.json prepare --moment assessment показал active:11 и outcome-review active; ручное подключение не требовалось. Независимый слепой прогон Ferma-3-exec сам применил prepare --moment assessment и outcome-review; независимый Ferma-4-lead заключил ISC-1 INSUFFICIENT, ISC-2 CONTRADICTED/not reached на decision-000001; история не переписывалась, decision-000002 open, ISA vision-000001 не менялась. harness-change-guide дал absence/late-delivery consistent и вопросы без решения; harness-repetition-sensor — repeat_delivery/unknown. Реальные старые записи .arc-loop не переписаны; чужие проекты не изменялись.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "af97e5ee163e4281bb6d9d289c66b00dca9ae54b0b47a1dedfdf33280088a2f4",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "a80ae2e745ecb6b4fe33f70f03047657063d05ef72ff987d83ed8ac9747bdda2",
+  "outcome": "retain",
+  "previousVerification": "[арка 2, check-0002](https://github.com/VanDalkvist/arc-loop/blob/e31c28911021ab8a4599492c7caa285663a9e41c/.arc-loop/arcs/arc-000002/loops/loop-000001/turns/turn-000002/runs/run-000001/observations.json): из 17 имён осталось 16, пропал ровно выбранный sensor; соседний gate ответил, старый MCP-вызов получил TOOL_NOT_ACTIVE.",
+  "reason": "arc-000061: явный owner disable/archive по-прежнему убирает только выбранное соединение из активного набора; остальные инструменты и история сохраняются, агентский tools connect не обходит disable/archive. Прежнее подтверждение ISC-9 сохраняется.",
+  "reviewId": "review-504343",
+  "schemaVersion": 1,
+  "seenResults": [
+    "af97e5ee163e4281bb6d9d289c66b00dca9ae54b0b47a1dedfdf33280088a2f4"
+  ],
+  "sequence": 76,
+  "visionBase": {
+    "sha256": "598684f03d369d75add068c17a0afd737685a3eaf5e2536b12a69600bacb2e93",
+    "version": "vision-000048"
+  },
+  "visionCriterionId": "ISC-9"
+}

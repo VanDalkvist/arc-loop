@@ -1,0 +1,37 @@
+{
+  "arcId": "arc-000061",
+  "conditionSha256": "f5376d5e1a17d861547d380a1c310fec82ff909a9a39f3c7e39e0559830c6f29",
+  "continuation": "Провести предусмотренную ISC-54 пробу на независимом агенте с разрешённым отсутствующим навыком и двумя контролями; оценить отдельно от подключения bundled-средств.",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0003",
+      "criterionId": "ISC-3",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "package.json; package-lock.json; src/tools/*; CHANGELOG.md; README.md; docs/installation.md; AGENTS.md; src/skills/arc-loop/SKILL.md; src/modules/tool-sdk/README.md; docs/research/2027-01-02/tool-discovery-and-delegated-connect.md; npm run check -- 61; npm test; npm run build; npm pack+offline install; ~/Projects/ferma docs/activity/evals/arc-000005-outcome-review.md (6ddd29ca); git diff 26b4bb7..96c6a11 -- .arc-loop (только arc-000061)",
+        "id": "check-0003",
+        "observed": "Все шесть bundled-пакетов входят в arcLoop.defaultTools и bundleDependencies; package.json/lock 0.45.0, пакеты 0.2.0/0.3.0/0.2.2 с моментами; SKILL/README/установка/AGENTS/README пакетов/tool-sdk/CHANGELOG обновлены; собственный arc-loop.tools.json — 11 active после tools connect. npm run check -- 61 exit 0; npm test exit 0 (8 checks, включая outcome-review на assessment и реальный вызов без verdict); npm run build exit 0; npm pack 0.45.0 и офлайн-установка в чистый temp consumer работают. Фактическая проверка в Ферме (Ferma-3-lead, отчёт docs/activity/evals/arc-000005-outcome-review.md, Ferma commit 6ddd29ca): без tools.json prepare --moment assessment показал active:11 и outcome-review active; ручное подключение не требовалось. Независимый слепой прогон Ferma-3-exec сам применил prepare --moment assessment и outcome-review; независимый Ferma-4-lead заключил ISC-1 INSUFFICIENT, ISC-2 CONTRADICTED/not reached на decision-000001; история не переписывалась, decision-000002 open, ISA vision-000001 не менялась. harness-change-guide дал absence/late-delivery consistent и вопросы без решения; harness-repetition-sensor — repeat_delivery/unknown. Реальные старые записи .arc-loop не переписаны; чужие проекты не изменялись.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "af97e5ee163e4281bb6d9d289c66b00dca9ae54b0b47a1dedfdf33280088a2f4",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "da98a89f2453bbed8313785e79fe17cebb762243438977ddf71aa1eb626df5f4",
+  "missing": "Нет реального случая с отсутствующим разрешённым готовым навыком, где агент сам проверил источник/версию, установил и применил его в пределах полномочий, с контролями уже покрытого случая и запрета установки; файл/карточка/подключение bundled-модуля не заменяют установленный навык и перенос.",
+  "outcome": "open",
+  "reason": "arc-000061 проверяет подключение и применение уже поставляемого bundled-инструмента, но не установку отсутствующего навыка.",
+  "reviewId": "review-218321",
+  "schemaVersion": 1,
+  "seenResults": [
+    "af97e5ee163e4281bb6d9d289c66b00dca9ae54b0b47a1dedfdf33280088a2f4"
+  ],
+  "sequence": 79,
+  "visionBase": {
+    "sha256": "598684f03d369d75add068c17a0afd737685a3eaf5e2536b12a69600bacb2e93",
+    "version": "vision-000048"
+  },
+  "visionCriterionId": "ISC-54"
+}

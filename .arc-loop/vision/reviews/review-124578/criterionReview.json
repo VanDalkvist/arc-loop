@@ -1,0 +1,36 @@
+{
+  "arcId": "arc-000061",
+  "conditionSha256": "6047f36c85037e491a3f27d601aa59dd03b1d60e6a5f4d3c2465ca3ce6301a87",
+  "decisionId": "decision-000001",
+  "facts": [
+    {
+      "checkId": "check-0001",
+      "criterionId": "ISC-1",
+      "loopId": "loop-000001",
+      "observation": {
+        "evidence": "src/modules/project-tools/index.ts; src/modules/prepare/index.ts; src/modules/cli/{arc,prepare,guidance}.ts; src/tools/*/{tools.json,package.json}; scripts/verify-real-arcs.mjs (8 checks at 96c6a11); офлайн-установка arc-loop-0.45.0.tgz в temp; копии конфигов/arc-loop",
+        "id": "check-0001",
+        "observed": "На финальной ревизии 96c6a11 discovery показывает состояния, а не только активные средства. В установленном из офлайн-архива 0.45.0 окружении без arc-loop.tools.json (копия Фермы) prepare --moment assessment: tools.states.active=11, momentTools содержит outcome-review state=active, callable=true, moments=[assessment], input.cli='arc-loop tools call outcome-review --schema'; arc show arc-000005 CTA включает prepare --moment planning и prepare --moment assessment; arc assess описание ведёт к prepare --moment assessment/outcome-review. В копии старого конфига pi-durable-audit: active=0, unavailable=9 (PROVIDER_REVISION_CHANGED), not_connected=2 (outcome-review, effect-file-diagnostics), карточки несут issue и connect/afterConnect. При owner disable/archive prepare показывает disabled_by_owner/archived_by_owner с ownerDecision без connect; discovery не пишет файлы и не импортирует/не вызывает обработчики; при пустом конфиге без harness-improvement outcome-review виден not_connected с tools_connect и подключается.",
+        "outcome": "PASS"
+      },
+      "resultSha256": "af97e5ee163e4281bb6d9d289c66b00dca9ae54b0b47a1dedfdf33280088a2f4",
+      "runId": "run-000002",
+      "turnId": "turn-000001"
+    }
+  ],
+  "factsSha256": "609756788a90284d04acc8a5522ce0e3f947914ee482d1e66e75725c0baa4bba",
+  "outcome": "retain",
+  "previousVerification": "40, check-0001/0002; дополнительная проверка CLI 0.34.1 с draft.md и changed.ts: guide portfolio → scope-draft, sensor calculation → calculation-signal; после disable тот же guide и пустой ответ по calculation. Старая команда не вызывает обработчик.",
+  "reason": "arc-000061: prepare --moment/--all-tools теперь возвращает применимые средства и состояния в момент выбора (active/not_connected/unavailable/disabled_by_owner/archived_by_owner с назначением и следующим шагом), discovery не исполняет обработчики. Прежнее подтверждение ISC-23 сохраняется.",
+  "reviewId": "review-124578",
+  "schemaVersion": 1,
+  "seenResults": [
+    "af97e5ee163e4281bb6d9d289c66b00dca9ae54b0b47a1dedfdf33280088a2f4"
+  ],
+  "sequence": 75,
+  "visionBase": {
+    "sha256": "598684f03d369d75add068c17a0afd737685a3eaf5e2536b12a69600bacb2e93",
+    "version": "vision-000048"
+  },
+  "visionCriterionId": "ISC-23"
+}
